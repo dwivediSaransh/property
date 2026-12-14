@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0297",
+  "epic": "EP-52",
+  "title": "Create accessible common design kit for web and native",
+  "category": "MOBILE",
+  "priority": "P1",
+  "sprint": "S09",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0296"
+  ],
+  "entryGate": "G09",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "55",
+  "plannedPaths": [
+    "packages/ui/src/tokens/accessibility.ts"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0297.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Tokens(typeScale,contrast,spacing,controls)",
+  "outputContract": "SharedTheme",
+  "testIds": [
+    "MHP-0297-HAPPY",
+    "MHP-0297-INVALID",
+    "MHP-0297-DENIED",
+    "MHP-0297-MISSING",
+    "MHP-0297-RETRY",
+    "MHP-0297-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0270",
+  "epic": "EP-47",
+  "title": "Regression test no-document seller roles on web",
+  "category": "IDENTITY_SECURITY",
+  "priority": "P0",
+  "sprint": "S11",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0269",
+    "MHP-0252",
+    "MHP-0439"
+  ],
+  "entryGate": "G04",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "55",
+  "plannedPaths": [
+    "tests/e2e/SellerOnboardingWeb.spec.ts"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0270.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Listing declarations and/or staff-obtained licensed/official evidence; no user-uploaded legal papers required.",
+  "outputContract": "Explicit NotAssessed/Unconfirmed status, source/coverage/reviewer/checkedAt when available; PII-safe public output.",
+  "testIds": [
+    "MHP-0270-HAPPY",
+    "MHP-0270-INVALID",
+    "MHP-0270-DENIED",
+    "MHP-0270-MISSING",
+    "MHP-0270-RETRY",
+    "MHP-0270-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

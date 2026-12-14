@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0284",
+  "epic": "EP-50",
+  "title": "Create native buyer search filters and map/list state",
+  "category": "LISTING",
+  "priority": "P0",
+  "sprint": "S10",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0283",
+    "MHP-0264"
+  ],
+  "entryGate": "G12",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "55",
+  "plannedPaths": [
+    "apps/mobile/src/features/search/BuyerSearchScreen.tsx"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0284.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Search(filters,bounds)",
+  "outputContract": "SearchPage",
+  "testIds": [
+    "MHP-0284-HAPPY",
+    "MHP-0284-INVALID",
+    "MHP-0284-DENIED",
+    "MHP-0284-MISSING",
+    "MHP-0284-RETRY",
+    "MHP-0284-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

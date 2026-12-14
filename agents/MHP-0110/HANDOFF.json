@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0110",
+  "epic": "EP-21",
+  "title": "Build document chain timeline",
+  "category": "DOC_GOVERNANCE",
+  "priority": "P1",
+  "sprint": "S05",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0109"
+  ],
+  "entryGate": "G04",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "apps/web/src/features/verification/DeedTimeline.tsx"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0110.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Build document chain timeline (inspect repo and approved contract).",
+  "outputContract": "Timeline displays deeds in date order with conflicting links highlighted",
+  "testIds": [
+    "MHP-0110-HAPPY",
+    "MHP-0110-INVALID",
+    "MHP-0110-DENIED",
+    "MHP-0110-MISSING",
+    "MHP-0110-RETRY",
+    "MHP-0110-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

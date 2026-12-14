@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0082",
+  "epic": "EP-16",
+  "title": "Add appointment availability validator",
+  "category": "LEADS",
+  "priority": "P0",
+  "sprint": "S07",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0081"
+  ],
+  "entryGate": "G05",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "services/api/Modules/Visits/AvailabilityValidator.cs"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0082.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Add appointment availability validator (inspect repo and approved contract).",
+  "outputContract": "Validator prevents double booking and enforces allowed windows",
+  "testIds": [
+    "MHP-0082-HAPPY",
+    "MHP-0082-INVALID",
+    "MHP-0082-DENIED",
+    "MHP-0082-MISSING",
+    "MHP-0082-RETRY",
+    "MHP-0082-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

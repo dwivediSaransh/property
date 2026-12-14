@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0036",
+  "epic": "EP-07",
+  "title": "Define buyer intent model",
+  "category": "DOC_GOVERNANCE",
+  "priority": "P0",
+  "sprint": "S04",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0025",
+    "MHP-0030",
+    "MHP-0175"
+  ],
+  "entryGate": "G03",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "services/api/Modules/Buyer/BuyerIntent.cs"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0036.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Define buyer intent model (inspect repo and approved contract).",
+  "outputContract": "Intent stores purpose, budget range, size, property type and location choices",
+  "testIds": [
+    "MHP-0036-HAPPY",
+    "MHP-0036-INVALID",
+    "MHP-0036-DENIED",
+    "MHP-0036-MISSING",
+    "MHP-0036-RETRY",
+    "MHP-0036-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

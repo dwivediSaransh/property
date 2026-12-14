@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0331",
+  "epic": "EP-58",
+  "title": "Create buyer market-position report",
+  "category": "BACKEND",
+  "priority": "P1",
+  "sprint": "S18",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0330",
+    "MHP-0324"
+  ],
+  "entryGate": "NONE",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "src/api/Features/Market/Reports/BuyerPositionReport.cs"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0331.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "BuyerReport {subject,stats,ask,delta,comps,coverage,asOf,caveats}",
+  "outputContract": "BuyerReport {subject,stats,ask,delta,comps,coverage,asOf,caveats}",
+  "testIds": [
+    "MHP-0331-HAPPY",
+    "MHP-0331-INVALID",
+    "MHP-0331-DENIED",
+    "MHP-0331-MISSING",
+    "MHP-0331-RETRY",
+    "MHP-0331-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

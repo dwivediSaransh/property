@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0221",
+  "epic": "EP-40",
+  "title": "Create design and usability regression matrix",
+  "category": "QUALITY",
+  "priority": "P0",
+  "sprint": "S10",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0220"
+  ],
+  "entryGate": "G08",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "tests/e2e/MarketplaceParity.spec.ts"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0221.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Create design and usability regression matrix (inspect repo and approved contract).",
+  "outputContract": "Cover desktop, 360px mobile web, Android, iOS, screen reader and Marathi",
+  "testIds": [
+    "MHP-0221-HAPPY",
+    "MHP-0221-INVALID",
+    "MHP-0221-DENIED",
+    "MHP-0221-MISSING",
+    "MHP-0221-RETRY",
+    "MHP-0221-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

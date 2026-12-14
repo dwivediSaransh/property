@@ -1,0 +1,13 @@
+﻿Feature ID,Feature,Tier,Requirement,Linked Epics,Guardrail
+F-01,Exact society/BHK sold rate,Paid pilot,Pilot only with approved comparable records and BHK evidence,EP-64;EP-65;EP-66,n >= 10 eligible records; coverage reviewed
+F-02,Society registration count per complete month,Paid pilot,Active only with sufficiently complete registration feed,EP-65;EP-66;EP-69,missing month != zero
+F-03,Society approximate asking rate,Free,Only active platform seller listings,EP-70,Not labelled registered sales
+F-04,Land Gat/CTS ASR and comparable range,Paid pilot,Official ASR manually validated; transaction feed approved,EP-62;EP-67,boundary/legal use not inferred
+F-05,Nearby opt-in sellers,Free pilot,Only self-opted in owner/verified agent,EP-68;EP-70,no cold outreach / no owner registry list
+F-06,Buyer wanted circle on map,Free pilot,Opt-in seller matching and privacy protection,EP-68,explicit seller consent
+F-07,"Multi-layer map, price and volume",Paid pilot,"Authorized cells, finite budget, coverage labels",EP-63;EP-69,No deprecated Google HeatmapLayer
+F-08,Seller price-position report,Paid pilot,Median/asking/ASR three sources clearly separated,EP-66;EP-67;EP-70,does not guarantee seller profit
+F-09,Society saved watchlist alerts,Pilot opt-in,User preference and market data alert rights,EP-70;EP-72,quiet hours & unsubscribe
+F-10,Nearby amenity Street View context,Later,Only where Google service coverage available,EP-63;EP-67,not title/access certificate
+F-11,Predictive valuation AI,Later,"Requires broad rights, supervised model and audit",EP-66,no precision claims from tiny sample
+F-12,Sale deed party / exact flat transaction browser,Not MVP,Privacy rights and redistribution unapproved,EP-65;EP-71,never reveal personal party names

@@ -1,0 +1,1 @@
+query SocietyPriceSummary($societyId:ID!,$towerId:ID,$bhk:Int,$areaBasis:AreaBasis!,$period:String!){societyPriceSummary(societyId:$societyId,towerId:$towerId,bhk:$bhk,areaBasis:$areaBasis,period:$period){societyId bhk areaBasis priceBand{median p25 p75 unit areaBasis eligibleSampleCount coverage provenance {sourceLabel checkedAt sourceRights limitations}}}}

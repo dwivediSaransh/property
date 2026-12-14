@@ -1,0 +1,8 @@
+﻿State,Trigger,User-visible behavior,Metric disclosure
+AVAILABLE,Rights valid; period source audit complete; quality meets thresholds; sampleN>=metric minimum,Show number with source/year/N/area basis and scope,Allowed
+THIN,Source legitimate and period known; sampleN below metric minimum,Show sample N/limited coverage; suppress price median or broaden with disclosure,Not numeric for price
+PARTIAL,One or more SRO/month/source missing or current month incomplete,"Label partial and present supported subrange, do not claim complete locale",Disable complete-month comparisons
+UNAVAILABLE,"No licensed source, no valid area/zone, missing data or unknown coverage",Show what is missing and available alternatives; no numeric zero,No invented metric
+RESTRICTED,License forbids use/export; paid eligibility absent for covered paid value,Return authorization/coverage state without leaking metric,No numeric metric
+STALE,Published snapshot exceeds approved freshness budget,Show as-of and prevent current-market claim; fail closed if license revoked,Disable unsupported current label
+AMBIGUOUS,"Property, village, land-use/area basis or zone matching uncertain",Display clarification step; do not present exact heat map or property-history claims,No precision escalation

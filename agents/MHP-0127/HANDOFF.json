@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0127",
+  "epic": "EP-25",
+  "title": "Create verification report DTO",
+  "category": "API_CONTRACT",
+  "priority": "P0",
+  "sprint": "S07",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0126"
+  ],
+  "entryGate": "G07",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "services/api/Modules/Reports/VerificationReportDto.cs"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0127.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Create verification report DTO (inspect repo and approved contract).",
+  "outputContract": "DTO exposes source, observed date, gaps, conflicts and confidence limits",
+  "testIds": [
+    "MHP-0127-HAPPY",
+    "MHP-0127-INVALID",
+    "MHP-0127-DENIED",
+    "MHP-0127-MISSING",
+    "MHP-0127-RETRY",
+    "MHP-0127-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

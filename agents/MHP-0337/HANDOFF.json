@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0337",
+  "epic": "EP-59",
+  "title": "Build market explorer filters on web",
+  "category": "LISTING",
+  "priority": "P1",
+  "sprint": "S19",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0330",
+    "MHP-0262"
+  ],
+  "entryGate": "NONE",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "src/web/app/market-insights/page.tsx"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0337.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "MarketFilter {geoId,class,window,unit,layer}; route query",
+  "outputContract": "MarketFilter {geoId,class,window,unit,layer}; route query",
+  "testIds": [
+    "MHP-0337-HAPPY",
+    "MHP-0337-INVALID",
+    "MHP-0337-DENIED",
+    "MHP-0337-MISSING",
+    "MHP-0337-RETRY",
+    "MHP-0337-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

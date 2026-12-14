@@ -1,0 +1,3 @@
+# Evidence truthfulness and semantic status
+
+Allowed status labels: `Not independently assessed`, `In staff review`, `Reviewed — no discrepancy in checks performed`, `Discrepancy found`, `Insufficient records`, `Not applicable`, `Source unavailable`. Never publish a generic green “Title clear”/“No litigation” guarantee. Each check requires `sourceName`, `retrievedAt`, `scope`, `matchConfidence`, `reviewedAt`, `limitations`, `redactionClass`, `reviewerRole`; absent fields should trigger a conservative state. Field visits may only support observable physical facts, not legal title. Link five buyer questions to explanations and corrections action. Use seller claims and official record evidence as separate entities.

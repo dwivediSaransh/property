@@ -1,0 +1,67 @@
+﻿New Epic,New Story,New Story Title,Hard Predecessors,Gate,Planned File,Mapped Regression IDs,Release Workstream
+EP-43,MHP-0241,Create database migration smoke baseline,MHP-0042;MHP-0013,G02,services/api/tests/DatabaseMigrationSmokeTests.cs,V3-R001,Foundation
+EP-43,MHP-0242,Define typed property identity and key constraints,MHP-0241,G02,services/api/Domain/Properties/PropertyIdentity.cs,V3-AT-0242,Foundation
+EP-43,MHP-0243,Publish shared GraphQL error contract and generated clients,MHP-0242,G02,contracts/graphql/errors.graphql,V3-AT-0243,Foundation
+EP-43,MHP-0244,Implement idempotency key and optimistic-write policy,MHP-0243,G02,services/api/Application/Common/IdempotencyGuard.cs,V3-R002,Foundation
+EP-43,MHP-0245,Build reliable outbox relay for listing and lead events,MHP-0244,G02,services/api/Infrastructure/Outbox/OutboxWorker.cs,V3-AT-0245,Foundation
+EP-43,MHP-0246,Create local web-native-API vertical slice smoke,MHP-0245,G02,tests/e2e/FoundationsVerticalSlice.spec.ts,V3-R003,Foundation
+EP-44,MHP-0247,Create listing publication eligibility projector,MHP-0043;MHP-0062;MHP-0132,G05,services/api/Application/Listings/PublicationEligibility.cs,V3-AT-0247,Listing
+EP-44,MHP-0248,Make publish mutation atomic with idempotent event,MHP-0247;MHP-0244;MHP-0245,G05,services/api/GraphQL/Listings/PublishListingMutation.cs,V3-AT-0248,Listing
+EP-44,MHP-0249,Implement index consumer with delete tombstones,MHP-0248;MHP-0245,G05,services/search/ListingIndexProjector.cs,V3-R004,Listing
+EP-44,MHP-0250,Add search read-after-publish fallback and lag status,MHP-0249,G05,services/api/Application/Search/SearchFreshnessService.cs,V3-AT-0250,Listing
+EP-44,MHP-0251,Implement safe listing edit and unpublish flow,MHP-0250,G05,services/api/GraphQL/Listings/UpdateAndWithdrawMutations.cs,V3-AT-0251,Listing
+EP-44,MHP-0252,Run draft-to-live-to-withdraw API/web integration tests,MHP-0251;MHP-0246,G05,tests/e2e/ListingPublishSearch.spec.ts,V3-R003;V3-R004,Listing
+EP-45,MHP-0253,Define canonical administrative geography reference IDs,MHP-0023;MHP-0059;MHP-0063,G05,services/api/Domain/Geo/MaharashtraAdminKey.cs,V3-R005,Geo
+EP-45,MHP-0254,Build survey and CTS autocomplete with disambiguation,MHP-0253,G05,services/api/GraphQL/Geo/ParcelLookupQuery.cs,V3-R005,Geo
+EP-45,MHP-0255,Persist location accuracy and seller-selected pin separately,MHP-0254,G05,services/api/Domain/Geo/PropertyLocation.cs,V3-R006,Geo
+EP-45,MHP-0256,Build bounds and radius search with scale-safe distance,MHP-0255,G05,services/api/Application/Search/GeoFilter.cs,V3-AT-0256,Geo
+EP-45,MHP-0257,Implement map/list cluster contract for web and native,MHP-0256,G05,contracts/graphql/mapClusters.graphql,V3-AT-0257,Geo
+EP-45,MHP-0258,Test rural/urban geocoding and accuracy disclosures,MHP-0257,G05,tests/geo/MaharashtraParcelLocationTests.cs,V3-R006,Geo
+EP-46,MHP-0259,Build server-rendered buyer search landing page,MHP-0064;MHP-0212;MHP-0215,G06,apps/web/app/buy/page.tsx,V3-AT-0259,Web
+EP-46,MHP-0260,Create typed multi-locality filter URL codec,MHP-0259,G06,apps/web/src/features/search/filterUrlCodec.ts,V3-R007;V3-R008,Web
+EP-46,MHP-0261,"Connect filters, pagination and sort to one GraphQL query",MHP-0260,G06,apps/web/src/features/search/useListingSearch.ts,V3-R007,Web
+EP-46,MHP-0262,Create evidence-aware responsive property details layout,MHP-0261,G06,apps/web/app/property/[id]/page.tsx,V3-R009,Web
+EP-46,MHP-0263,Implement accessible saved search and recently viewed states,MHP-0262,G06,apps/web/src/features/search/SavedSearchPanel.tsx,V3-AT-0263,Web
+EP-46,MHP-0264,Add complete buyer web journey Playwright regression,MHP-0263;MHP-0252;MHP-0258,G06,tests/e2e/BuyerSearchWeb.spec.ts,V3-R008,Web
+EP-47,MHP-0265,Create owner-agent-developer role routing and copy,MHP-0034;MHP-0050;MHP-0233,G04,apps/web/src/features/seller/SellerRoleEntry.tsx,V3-AT-0265,Web
+EP-47,MHP-0266,Persist draft with field-level conditional validation,MHP-0265;MHP-0244,G04,services/api/Application/Listings/SaveSellerDraft.cs,V3-R011,Web
+EP-47,MHP-0267,"Create commercial, flat, land, warehouse adaptive steps",MHP-0266,G04,apps/web/src/features/seller/PropertyTypeSteps.tsx,V3-AT-0267,Web
+EP-47,MHP-0268,Add agent mandate and builder authorization capture,MHP-0267,G04,services/api/Application/Sellers/MandateEvidenceHandler.cs,V3-R010,Web
+EP-47,MHP-0269,"Implement draft preview, submit and moderation status screen",MHP-0268,G04,apps/web/app/sell/[draftId]/review/page.tsx,V3-AT-0269,Web
+EP-47,MHP-0270,Run seller web journey matrix across user roles,MHP-0269;MHP-0252,G04,tests/e2e/SellerOnboardingWeb.spec.ts,V3-R010;V3-R011,Web
+EP-48,MHP-0271,Create source-scope and coverage DTO for each check,MHP-0128;MHP-0225;MHP-0114,G08,services/api/Domain/Verification/EvidenceCoverage.cs,V3-AT-0271,Trust
+EP-48,MHP-0272,Build custody chain and reviewer evidence assignment,MHP-0271,G08,services/api/Application/Verification/AssignReviewEvidence.cs,V3-AT-0272,Trust
+EP-48,MHP-0273,Implement chain-of-title discrepancy synthesis,MHP-0272,G08,services/api/Domain/Verification/TitleChainEvaluator.cs,V3-R012,Trust
+EP-48,MHP-0274,Build court case match review and scope limitations,MHP-0273,G08,services/api/Application/Verification/LitigationSearchReview.cs,V3-R013,Trust
+EP-48,MHP-0275,Expose five buyer answers via one GraphQL query,MHP-0274,G08,contracts/graphql/verificationSummary.graphql,V3-AT-0275,Trust
+EP-48,MHP-0276,"Test revocation, stale evidence and false title claims E2E",MHP-0275;MHP-0232,G08,tests/e2e/TrustDisclosure.spec.ts,V3-R012;V3-R013;V3-R014,Trust
+EP-49,MHP-0277,Create transaction intake entitlement preflight,MHP-0198;MHP-0206;MHP-0208,G11,services/market/SourceEntitlementGuard.cs,V3-R015,Market
+EP-49,MHP-0278,Build deterministic deed CSV mapper and quarantine,MHP-0277,G11,services/market/ingest/RegisteredSaleCsvMapper.cs,V3-R016,Market
+EP-49,MHP-0279,Implement robust comparables normalization and exclusions,MHP-0278,G11,services/market/analytics/ComparableSaleNormalizer.cs,V3-R016,Market
+EP-49,MHP-0280,Calculate monthly registration counts with coverage metadata,MHP-0279,G11,services/market/analytics/MonthlyRegistrationAggregator.cs,V3-R017,Market
+EP-49,MHP-0281,Expose sold/asking/ASR typed market snapshots,MHP-0280,G11,contracts/graphql/marketInsights.graphql,V3-R017;V3-R018;V3-R036,Market
+EP-49,MHP-0282,Build market tiles with explicit fallback on web and mobile,MHP-0281;MHP-0270,G11,packages/ui/src/market/MarketInsightTiles.tsx,V3-R015;V3-R018,Market
+EP-50,MHP-0283,Implement React Native typed navigation and deep link allowlist,MHP-0166;MHP-0217;MHP-0229,G12,apps/mobile/src/navigation/AppNavigator.tsx,V3-R019,Mobile
+EP-50,MHP-0284,Create native buyer search filters and map/list state,MHP-0283;MHP-0264,G12,apps/mobile/src/features/search/BuyerSearchScreen.tsx,V3-AT-0284,Mobile
+EP-50,MHP-0285,Create mobile seller listing wizard and photo upload,MHP-0284,G12,apps/mobile/src/features/sell/SellPropertyWizard.tsx,V3-AT-0285,Mobile
+EP-50,MHP-0286,Build trust and market status UI parity on native,MHP-0285;MHP-0276;MHP-0282,G12,apps/mobile/src/features/listing/ListingEvidencePanel.tsx,V3-R020,Mobile
+EP-50,MHP-0287,"Implement notification consent, secure tokens and safe logout",MHP-0286,G12,apps/mobile/src/services/notifications/NotificationRegistration.ts,V3-R021,Mobile
+EP-50,MHP-0288,Create Android/iOS build and real-device UAT checklist,MHP-0287;MHP-0264;MHP-0270;MHP-0276;MHP-0282;MHP-0294,G12,tests/mobile/MobileReleaseSmoke.md,V3-R022,Mobile
+EP-51,MHP-0289,Enforce contact eligibility and seller privacy at resolver,MHP-0077;MHP-0083;MHP-0239,G08,services/api/Application/Leads/ContactEligibility.cs,V3-R023,Conversion
+EP-51,MHP-0290,Create idempotent lead capture and consent ledger,MHP-0289,G08,services/api/Domain/Leads/LeadRequest.cs,V3-R024,Conversion
+EP-51,MHP-0291,Implement masked chat and bounded notification delivery,MHP-0290,G08,services/api/Application/Messaging/SafeConversation.cs,V3-R025,Conversion
+EP-51,MHP-0292,Connect visit booking to seller confirmed availability,MHP-0291,G08,services/api/GraphQL/Visits/ConfirmVisitMutation.cs,V3-R026,Conversion
+EP-51,MHP-0293,Add nonbinding offer and controlled document handoff,MHP-0292,G08,services/api/Application/Offers/CreateOfferDraft.cs,V3-R027,Conversion
+EP-51,MHP-0294,Create contact-to-visit-to-offer E2E fraud regression,MHP-0293;MHP-0264;MHP-0270;MHP-0276;MHP-0282,G08,tests/e2e/BuyerSellerConversion.spec.ts,V3-R025;V3-R027,Conversion
+EP-52,MHP-0295,Implement property taxonomy SEO landing pages and canonicals,MHP-0148;MHP-0165;MHP-0215,G09,apps/web/app/buy/[city]/[category]/page.tsx,V3-AT-0295,Experience
+EP-52,MHP-0296,Generate incremental XML sitemap with removal on withdraw,MHP-0295,G09,apps/web/app/sitemap.ts,V3-R028,Experience
+EP-52,MHP-0297,Create accessible common design kit for web and native,MHP-0296,G09,packages/ui/src/tokens/accessibility.ts,V3-R029,Experience
+EP-52,MHP-0298,Implement safe analytics consent and funnel attribution,MHP-0297,G09,services/api/Application/Analytics/ConsentAwareEvents.cs,V3-R030,Experience
+EP-52,MHP-0299,Build quality and conversion metrics without dark patterns,MHP-0298,G09,apps/web/src/features/growth/ConversionExperimentFlags.ts,V3-AT-0299,Experience
+EP-52,MHP-0300,"Run WCAG, Core Web Vitals and conversion regression",MHP-0299;MHP-0270;MHP-0282;MHP-0288;MHP-0294,G09,tests/e2e/LaunchUXQuality.spec.ts,V3-R029,Experience
+EP-53,MHP-0301,Enforce launch feature-flag and market data kill switches,MHP-0185;MHP-0155;MHP-0187,G10,services/api/Infrastructure/Flags/FeatureGate.cs,V3-R031,Launch
+EP-53,MHP-0302,Implement SLO dashboard and incident alert correlation,MHP-0301,G10,infra/monitoring/platform-slos.yaml,V3-AT-0302,Launch
+EP-53,MHP-0303,"Test database restore, outbox replay and operational rollback",MHP-0302,G10,infra/runbooks/restore-replay-drill.md,V3-R032,Launch
+EP-53,MHP-0304,Prepare secure release and pentest evidence matrix,MHP-0303,G10,security/LAUNCH_SECURITY_GATE.md,V3-R033,Launch
+EP-53,MHP-0305,"Create seller dispute, takedown and buyer support workflows",MHP-0304,G10,ops/support/LAUNCH_SUPPORT_SOP.md,V3-R034,Launch
+EP-53,MHP-0306,Assemble human-approved GA versus limited pilot launch certificate,MHP-0305;MHP-0252;MHP-0258;MHP-0264;MHP-0270;MHP-0276;MHP-0282;MHP-0288;MHP-0294;MHP-0300;MHP-0210;MHP-0240,G10,release/GO_NO_GO.md,V3-R035;V3-R036,Launch

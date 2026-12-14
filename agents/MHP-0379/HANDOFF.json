@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0379",
+  "epic": "EP-66",
+  "title": "Define comparable eligibility for society and BHK",
+  "category": "MARKET",
+  "priority": "P0",
+  "sprint": "S26",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0378",
+    "MHP-0370",
+    "MHP-0372"
+  ],
+  "entryGate": "Rights approved for live records; synthetic work allowed",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "60",
+  "plannedPaths": [
+    "src/api/Features/MarketIntelligence/DefineComparableEligibilityForSocietyAndBhk.cs",
+    "tests/MarketIntelligence/MHP_0379Tests.cs"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0379.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Input: society/tower/configuration/size/date/areaBasis match policy; {\"actorId\": \"SYNTHETIC-USER\", \"geoId\": \"SYNTHETIC-PUNE\", \"propertyClass\": \"RESALE_FLAT\", \"configuration\": \"2BHK\", \"areaBasis\": \"CARPET_SQFT\", \"period\": \"LAST_12_COMPLETE_MONTHS\", \"sourceMode\": \"SYNTHETIC\"}",
+  "outputContract": "Output: 2 BHK carpet listings compare only qualified 2 BHK carpet records; state/provenance contract {\"state\": \"AVAILABLE | PARTIAL | SUPPRESSED | UNAVAILABLE | FORBIDDEN\", \"metricValue\": \"nullable decimal\", \"sampleSize\": \"nullable int\", \"matchedEntityConfidence\": \"decimal or null\", \"asOf\": \"ISO date or null\", \"rightsVersion\": \"nullable string\", \"sourceRefs\": [\"approved source IDs only\"], \"disclaimer\": \"Not certified title/guaranteed price\"}",
+  "testIds": [
+    "MHP-0379-HAPPY",
+    "MHP-0379-INVALID",
+    "MHP-0379-DENIED",
+    "MHP-0379-MISSING",
+    "MHP-0379-RETRY",
+    "MHP-0379-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

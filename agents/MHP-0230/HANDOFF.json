@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0230",
+  "epic": "EP-41",
+  "title": "Implement evidence date and expiry warning",
+  "category": "RESEARCH",
+  "priority": "P0",
+  "sprint": "S10",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0229"
+  ],
+  "entryGate": "G07",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "services/verification/EvidenceFreshness.cs"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0230.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Implement evidence date and expiry warning (inspect repo and approved contract).",
+  "outputContract": "Calculate per-check freshness and change detected since last reviewer signoff",
+  "testIds": [
+    "MHP-0230-HAPPY",
+    "MHP-0230-INVALID",
+    "MHP-0230-DENIED",
+    "MHP-0230-MISSING",
+    "MHP-0230-RETRY",
+    "MHP-0230-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

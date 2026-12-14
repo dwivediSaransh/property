@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0018",
+  "epic": "EP-03",
+  "title": "Define Azure environment templates",
+  "category": "DEVOPS",
+  "priority": "P0",
+  "sprint": "S02",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0016"
+  ],
+  "entryGate": "G02",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "infra/azure/README.md"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0018.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Define Azure environment templates (inspect repo and approved contract).",
+  "outputContract": "IaC plan separates dev/staging/prod resource groups and identities",
+  "testIds": [
+    "MHP-0018-HAPPY",
+    "MHP-0018-INVALID",
+    "MHP-0018-DENIED",
+    "MHP-0018-MISSING",
+    "MHP-0018-RETRY",
+    "MHP-0018-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

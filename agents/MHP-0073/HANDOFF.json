@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0073",
+  "epic": "EP-14",
+  "title": "Create interest acknowledgement mutation",
+  "category": "BACKEND",
+  "priority": "P0",
+  "sprint": "S07",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0071"
+  ],
+  "entryGate": "G05",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "services/api/Modules/Matching/AcknowledgeInterest.cs"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0073.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Create interest acknowledgement mutation (inspect repo and approved contract).",
+  "outputContract": "Seller can accept or decline buyer interest with idempotency",
+  "testIds": [
+    "MHP-0073-HAPPY",
+    "MHP-0073-INVALID",
+    "MHP-0073-DENIED",
+    "MHP-0073-MISSING",
+    "MHP-0073-RETRY",
+    "MHP-0073-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

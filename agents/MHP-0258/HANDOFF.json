@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0258",
+  "epic": "EP-45",
+  "title": "Test rural/urban geocoding and accuracy disclosures",
+  "category": "GEO",
+  "priority": "P0",
+  "sprint": "S06",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0257"
+  ],
+  "entryGate": "G05",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "55",
+  "plannedPaths": [
+    "tests/geo/MaharashtraParcelLocationTests.cs"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0258.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Fixture(duplicateVillage,urbanCts,ruralGat,lowAccuracy)",
+  "outputContract": "Report",
+  "testIds": [
+    "MHP-0258-HAPPY",
+    "MHP-0258-INVALID",
+    "MHP-0258-DENIED",
+    "MHP-0258-MISSING",
+    "MHP-0258-RETRY",
+    "MHP-0258-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

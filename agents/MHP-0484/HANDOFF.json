@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0484",
+  "epic": "EP-80",
+  "title": "Design flat/society seller details form",
+  "category": "MOBILE",
+  "priority": "P0",
+  "sprint": "S39",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0483"
+  ],
+  "entryGate": "UX-G02",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "apps/web/src/features/seller/FlatForm.tsx"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0484.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Design tokens + screen inventory + existing GraphQL schema; never invent API response",
+  "outputContract": "Implemented, tested flat form with explicit error/empty/loading states",
+  "testIds": [
+    "MHP-0484-HAPPY",
+    "MHP-0484-INVALID",
+    "MHP-0484-DENIED",
+    "MHP-0484-MISSING",
+    "MHP-0484-RETRY",
+    "MHP-0484-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

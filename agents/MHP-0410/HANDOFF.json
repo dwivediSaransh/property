@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0410",
+  "epic": "EP-71",
+  "title": "Define staff-acquired deed retention; no seller-upload requirement",
+  "category": "RESEARCH",
+  "priority": "P0",
+  "sprint": "S31",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0409",
+    "MHP-0315"
+  ],
+  "entryGate": "Rights approved for live records; synthetic work allowed",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "60",
+  "plannedPaths": [
+    "src/api/Features/DataRights/DefinePurchasedDeedHandlingAndSellerUploadConsent.cs",
+    "tests/MarketIntelligence/MHP_0410Tests.cs"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0410.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Listing declarations and/or staff-obtained licensed/official evidence; no user-uploaded legal papers required.",
+  "outputContract": "Explicit NotAssessed/Unconfirmed status, source/coverage/reviewer/checkedAt when available; PII-safe public output.",
+  "testIds": [
+    "MHP-0410-HAPPY",
+    "MHP-0410-INVALID",
+    "MHP-0410-DENIED",
+    "MHP-0410-MISSING",
+    "MHP-0410-RETRY",
+    "MHP-0410-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

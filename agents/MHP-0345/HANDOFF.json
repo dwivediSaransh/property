@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0345",
+  "epic": "EP-60",
+  "title": "Enforce paywall at GraphQL/report/tiles API boundary",
+  "category": "API_CONTRACT",
+  "priority": "P1",
+  "sprint": "S20",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0344",
+    "MHP-0330",
+    "MHP-0312"
+  ],
+  "entryGate": "NONE",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "src/api/Features/Market/Auth/MarketEntitlementPolicy.cs"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0345.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "CanRead(actor,geo,metric,report)",
+  "outputContract": "Grant|Deny|Unavailable",
+  "testIds": [
+    "MHP-0345-HAPPY",
+    "MHP-0345-INVALID",
+    "MHP-0345-DENIED",
+    "MHP-0345-MISSING",
+    "MHP-0345-RETRY",
+    "MHP-0345-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

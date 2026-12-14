@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0240",
+  "epic": "EP-42",
+  "title": "Regression test contact and offer contracts",
+  "category": "API_CONTRACT",
+  "priority": "P1",
+  "sprint": "S11",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0239"
+  ],
+  "entryGate": "G08",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "tests/contact/ContactOfferRegressionTests.cs"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0240.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Regression test contact and offer contracts (inspect repo and approved contract).",
+  "outputContract": "Verify PII guards, consent, expired seller authority, forged offer, retry and audit",
+  "testIds": [
+    "MHP-0240-HAPPY",
+    "MHP-0240-INVALID",
+    "MHP-0240-DENIED",
+    "MHP-0240-MISSING",
+    "MHP-0240-RETRY",
+    "MHP-0240-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

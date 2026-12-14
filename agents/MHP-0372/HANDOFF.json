@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0372",
+  "epic": "EP-64",
+  "title": "Publish society configuration catalog API",
+  "category": "LISTING",
+  "priority": "P1",
+  "sprint": "S24",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0371",
+    "MHP-0360"
+  ],
+  "entryGate": "Rights approved for live records; synthetic work allowed",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "60",
+  "plannedPaths": [
+    "src/api/Features/MarketIntelligence/PublishSocietyConfigurationCatalogApi.cs",
+    "tests/MarketIntelligence/MHP_0372Tests.cs"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0372.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Input: society(id)->towers/configuration buckets with evidence states; {\"actorId\": \"SYNTHETIC-USER\", \"geoId\": \"SYNTHETIC-PUNE\", \"propertyClass\": \"RESALE_FLAT\", \"configuration\": \"2BHK\", \"areaBasis\": \"CARPET_SQFT\", \"period\": \"LAST_12_COMPLETE_MONTHS\", \"sourceMode\": \"SYNTHETIC\"}",
+  "outputContract": "Output: Web/mobile can browse 1/2/3 BHK and unknown separately; state/provenance contract {\"state\": \"AVAILABLE | PARTIAL | SUPPRESSED | UNAVAILABLE | FORBIDDEN\", \"metricValue\": \"nullable decimal\", \"sampleSize\": \"nullable int\", \"matchedEntityConfidence\": \"decimal or null\", \"asOf\": \"ISO date or null\", \"rightsVersion\": \"nullable string\", \"sourceRefs\": [\"approved source IDs only\"], \"disclaimer\": \"Not certified title/guaranteed price\"}",
+  "testIds": [
+    "MHP-0372-HAPPY",
+    "MHP-0372-INVALID",
+    "MHP-0372-DENIED",
+    "MHP-0372-MISSING",
+    "MHP-0372-RETRY",
+    "MHP-0372-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

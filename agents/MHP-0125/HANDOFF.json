@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0125",
+  "epic": "EP-24",
+  "title": "Build casework queue UI",
+  "category": "UI_DESIGN",
+  "priority": "P1",
+  "sprint": "S07",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0124"
+  ],
+  "entryGate": "G07",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "apps/web/src/features/verification/CaseQueue.tsx"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0125.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Build casework queue UI (inspect repo and approved contract).",
+  "outputContract": "Queue filters by assignment, SLA, evidence state and blockers",
+  "testIds": [
+    "MHP-0125-HAPPY",
+    "MHP-0125-INVALID",
+    "MHP-0125-DENIED",
+    "MHP-0125-MISSING",
+    "MHP-0125-RETRY",
+    "MHP-0125-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

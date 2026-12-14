@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0349",
+  "epic": "EP-61",
+  "title": "Publish reproducible synthetic market fixture and gold results",
+  "category": "LISTING",
+  "priority": "P0",
+  "sprint": "S21",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0321",
+    "MHP-0327",
+    "MHP-0323"
+  ],
+  "entryGate": "NONE",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "tests/fixtures/premium-market-synthetic.json"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0349.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Fixture {eligibleSales,nonSales,expectedMeans,medians,counts,coverageStates}",
+  "outputContract": "Fixture {eligibleSales,nonSales,expectedMeans,medians,counts,coverageStates}",
+  "testIds": [
+    "MHP-0349-HAPPY",
+    "MHP-0349-INVALID",
+    "MHP-0349-DENIED",
+    "MHP-0349-MISSING",
+    "MHP-0349-RETRY",
+    "MHP-0349-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

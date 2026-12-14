@@ -1,0 +1,15 @@
+{
+  "Screen ID": "WANTED",
+  "Screen": "Nearby buyer interest",
+  "Route / view": "/interest/nearby",
+  "Persona": "Buyer/Owner",
+  "Controls": "LocationPicker|Map|Card|ConsentControl|Modal",
+  "Desktop 1440 placement": "Opt-in interest map right; nearby interest summaries left",
+  "Mobile 390 placement": "Stack request form and opt-in alerts; map optional",
+  "Primary CTA/next": "Publish area interest / opt into lead",
+  "Critical states": "seller not opted in; private owner identity hidden",
+  "Tier": "MVP-free",
+  "Design status": "Wireframe drafted / not approved",
+  "Source": "design/wireframes/desktop/WANTED.svg",
+  "Mobile source": "design/wireframes/mobile/WANTED.svg"
+}

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0005",
+  "epic": "EP-00",
+  "title": "Approve MVP boundary log",
+  "category": "GEO",
+  "priority": "P1",
+  "sprint": "S01",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0004"
+  ],
+  "entryGate": "NONE",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "docs/product/SCOPE_BOUNDARY.md"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0005.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Approve MVP boundary log (inspect repo and approved contract).",
+  "outputContract": "Boundary separates Pune pilot, statewide-ready schema and post-MVP features",
+  "testIds": [
+    "MHP-0005-HAPPY",
+    "MHP-0005-INVALID",
+    "MHP-0005-DENIED",
+    "MHP-0005-MISSING",
+    "MHP-0005-RETRY",
+    "MHP-0005-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

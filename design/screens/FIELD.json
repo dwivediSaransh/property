@@ -1,0 +1,15 @@
+{
+  "Screen ID": "FIELD",
+  "Screen": "Field inspection",
+  "Route / view": "/staff/field/:id",
+  "Persona": "Inspector",
+  "Controls": "Checklist|LocationPicker|FilePicker|Button|StatusBanner",
+  "Desktop 1440 placement": "Tablet checklist with schedule and evidence context",
+  "Mobile 390 placement": "Offline draft first; photo opt in; sync review; no ownership assertion",
+  "Primary CTA/next": "Submit visit note with consent",
+  "Critical states": "GPS spoof risk; site access denied; no legal inference",
+  "Tier": "Internal",
+  "Design status": "Wireframe drafted / not approved",
+  "Source": "design/wireframes/desktop/FIELD.svg",
+  "Mobile source": "design/wireframes/mobile/FIELD.svg"
+}

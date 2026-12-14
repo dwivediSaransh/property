@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0528",
+  "epic": "EP-85",
+  "title": "Publish mobile Evergreen/Ivory and Ink/Sage controls",
+  "category": "LISTING",
+  "priority": "P0",
+  "sprint": "S46",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0525",
+    "MHP-0505"
+  ],
+  "entryGate": "DESIGN PALETTE APPROVED; API SCHEMA AND REPO PATH REVIEW PENDING",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "45",
+  "plannedPaths": [
+    "apps/mobile/src/features/...",
+    "apps/web/src/features/...",
+    "services/api/Features/...",
+    "tests/integration/..."
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0528.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "See contracts/screens/SCREEN.json and UI_API_Field_Bindings.csv",
+  "outputContract": "No fake empty values; GraphQL response and typed UI state per screen contract",
+  "testIds": [
+    "MHP-0528-HAPPY",
+    "MHP-0528-INVALID",
+    "MHP-0528-DENIED",
+    "MHP-0528-MISSING",
+    "MHP-0528-RETRY",
+    "MHP-0528-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

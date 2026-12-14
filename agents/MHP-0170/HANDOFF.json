@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0170",
+  "epic": "EP-33",
+  "title": "Implement visit calendar mobile screen",
+  "category": "MOBILE",
+  "priority": "P1",
+  "sprint": "S08",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0169"
+  ],
+  "entryGate": "G08",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "apps/mobile/src/features/visits/VisitScreen.tsx"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0170.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Implement visit calendar mobile screen (inspect repo and approved contract).",
+  "outputContract": "Screen displays time zone, rescheduling and cancellation state",
+  "testIds": [
+    "MHP-0170-HAPPY",
+    "MHP-0170-INVALID",
+    "MHP-0170-DENIED",
+    "MHP-0170-MISSING",
+    "MHP-0170-RETRY",
+    "MHP-0170-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

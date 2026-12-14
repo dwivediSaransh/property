@@ -1,0 +1,15 @@
+{
+  "Screen ID": "CONTACT",
+  "Screen": "Contact owner",
+  "Route / view": "/contact/:id",
+  "Persona": "Buyer",
+  "Controls": "Modal|PhoneEntry|ConsentControl|Button|StatusBanner",
+  "Desktop 1440 placement": "Modal 520px, context preview left and consent/CTA center",
+  "Mobile 390 placement": "Full-height bottom sheet, safe-area primary CTA",
+  "Primary CTA/next": "Submit lead with authorization",
+  "Critical states": "seller consent missing; phone obscured",
+  "Tier": "MVP-free",
+  "Design status": "Wireframe drafted / not approved",
+  "Source": "design/wireframes/desktop/CONTACT.svg",
+  "Mobile source": "design/wireframes/mobile/CONTACT.svg"
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0223",
+  "epic": "EP-41",
+  "title": "Define five buyer question answer schema",
+  "category": "PERSISTENCE",
+  "priority": "P0",
+  "sprint": "S08",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0127",
+    "MHP-0129",
+    "MHP-0210"
+  ],
+  "entryGate": "G07",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "services/verification/BuyerQuestionAnswer.cs"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0223.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Define five buyer question answer schema (inspect repo and approved contract).",
+  "outputContract": "Separate verified, title review, litigation, sold rates and registration volume with status and evidence",
+  "testIds": [
+    "MHP-0223-HAPPY",
+    "MHP-0223-INVALID",
+    "MHP-0223-DENIED",
+    "MHP-0223-MISSING",
+    "MHP-0223-RETRY",
+    "MHP-0223-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

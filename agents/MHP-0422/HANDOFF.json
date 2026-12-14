@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0422",
+  "epic": "EP-73",
+  "title": "Run location identity and BHK mismatch regression suite",
+  "category": "QUALITY",
+  "priority": "P0",
+  "sprint": "S33",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0421",
+    "MHP-0378"
+  ],
+  "entryGate": "Rights approved for live records; synthetic work allowed",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "60",
+  "plannedPaths": [
+    "tests/E2E/MarketIntelligence/RunLocationIdentityAndBhkMismatchRegressionSuiteTests.cs",
+    "tests/MarketIntelligence/MHP_0422Tests.cs"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0422.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Input: similar societies in adjacent wards duplicate survey and unknown BHK; {\"actorId\": \"SYNTHETIC-USER\", \"geoId\": \"SYNTHETIC-PUNE\", \"propertyClass\": \"RESALE_FLAT\", \"configuration\": \"2BHK\", \"areaBasis\": \"CARPET_SQFT\", \"period\": \"LAST_12_COMPLETE_MONTHS\", \"sourceMode\": \"SYNTHETIC\"}",
+  "outputContract": "Output: Wrong society/BHK never silently affects price median; state/provenance contract {\"state\": \"AVAILABLE | PARTIAL | SUPPRESSED | UNAVAILABLE | FORBIDDEN\", \"metricValue\": \"nullable decimal\", \"sampleSize\": \"nullable int\", \"matchedEntityConfidence\": \"decimal or null\", \"asOf\": \"ISO date or null\", \"rightsVersion\": \"nullable string\", \"sourceRefs\": [\"approved source IDs only\"], \"disclaimer\": \"Not certified title/guaranteed price\"}",
+  "testIds": [
+    "MHP-0422-HAPPY",
+    "MHP-0422-INVALID",
+    "MHP-0422-DENIED",
+    "MHP-0422-MISSING",
+    "MHP-0422-RETRY",
+    "MHP-0422-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

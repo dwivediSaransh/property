@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0471",
+  "epic": "EP-78",
+  "title": "Implement saved searches and alert controls",
+  "category": "MOBILE",
+  "priority": "P0",
+  "sprint": "S37",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0470"
+  ],
+  "entryGate": "UX-G02",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "apps/web/src/features/saved/SavedSearch.tsx"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0471.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Design tokens + screen inventory + existing GraphQL schema; never invent API response",
+  "outputContract": "Implemented, tested saved search panel with explicit error/empty/loading states",
+  "testIds": [
+    "MHP-0471-HAPPY",
+    "MHP-0471-INVALID",
+    "MHP-0471-DENIED",
+    "MHP-0471-MISSING",
+    "MHP-0471-RETRY",
+    "MHP-0471-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

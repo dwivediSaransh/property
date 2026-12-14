@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0259",
+  "epic": "EP-46",
+  "title": "Build server-rendered buyer search landing page",
+  "category": "UI_DESIGN",
+  "priority": "P0",
+  "sprint": "S09",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0064",
+    "MHP-0212",
+    "MHP-0215"
+  ],
+  "entryGate": "G06",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "55",
+  "plannedPaths": [
+    "apps/web/app/buy/page.tsx"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0259.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "URL(searchParams)",
+  "outputContract": "SearchState",
+  "testIds": [
+    "MHP-0259-HAPPY",
+    "MHP-0259-INVALID",
+    "MHP-0259-DENIED",
+    "MHP-0259-MISSING",
+    "MHP-0259-RETRY",
+    "MHP-0259-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

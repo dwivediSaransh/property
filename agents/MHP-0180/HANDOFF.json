@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0180",
+  "epic": "EP-35",
+  "title": "Create go/no-go test report template",
+  "category": "QUALITY",
+  "priority": "P1",
+  "sprint": "S04",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0179"
+  ],
+  "entryGate": "G02",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "docs/qa/RELEASE_TEST_REPORT.md"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0180.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Create go/no-go test report template (inspect repo and approved contract).",
+  "outputContract": "Report records scenario, outcome, evidence, defects and owner",
+  "testIds": [
+    "MHP-0180-HAPPY",
+    "MHP-0180-INVALID",
+    "MHP-0180-DENIED",
+    "MHP-0180-MISSING",
+    "MHP-0180-RETRY",
+    "MHP-0180-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

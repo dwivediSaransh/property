@@ -1,0 +1,6 @@
+﻿Gate ID,Name,Status,Approver,Evidence required,Related epics,Blocker
+UX-G01,Brand and content direction,Proposed,Owner,"Approved semantic colors, name/logo/tone, contrast report, bilingual usage and no-claim vocabulary",EP-75,Blocks production token freeze
+UX-G02,Component and shell standard,Unapproved,Design Lead + Frontend Lead,"Component catalogue stable; 44px targets, a11y patterns, responsive nav and signed component preview",EP-76;EP-77,Blocks conversion of wireframes to production pages
+UX-G03,Core buyer/seller screen design,Unapproved,Product + Compliance,"24 screens desktop/mobile signed, search/land/society/wanted/zero-upload + evidence content reviewed",EP-78;EP-79;EP-80,Blocks marketing/pilot design freeze
+UX-G04,Cross-client regression and ops,Unapproved,QA Lead + Mobile Lead,"Android/iOS/web snapshots and E2E paths, field staff roles, privacy, offline and a11y tests passed",EP-81;EP-82,Blocks public pilot
+UX-G05,Official source/trust wording review,Unapproved,Legal + Data Lead,"Price labels, ASR, deed source rights, sale sample suppression and litigation status reviewed",EP-79,Blocks paid trust/market publishing

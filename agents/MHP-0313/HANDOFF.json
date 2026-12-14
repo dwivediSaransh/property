@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0313",
+  "epic": "EP-55",
+  "title": "Create typed registered transaction storage",
+  "category": "PERSISTENCE",
+  "priority": "P0",
+  "sprint": "S15",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0310",
+    "MHP-0196"
+  ],
+  "entryGate": "NONE",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "src/api/Infrastructure/Persistence/Migrations/AddMarketRecords.cs"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0313.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "RegistrationEvent {sourceId,office,year,docNo,type,registrationDate,consideration,area,areaBasis,geoRef}",
+  "outputContract": "RegistrationEvent {sourceId,office,year,docNo,type,registrationDate,consideration,area,areaBasis,geoRef}",
+  "testIds": [
+    "MHP-0313-HAPPY",
+    "MHP-0313-INVALID",
+    "MHP-0313-DENIED",
+    "MHP-0313-MISSING",
+    "MHP-0313-RETRY",
+    "MHP-0313-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

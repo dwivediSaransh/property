@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0582",
+  "epic": "EP-91",
+  "title": "E2E buyer free search/map/detail/inquiry",
+  "category": "LEADS",
+  "priority": "P0",
+  "sprint": "S51",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0532",
+    "MHP-0534",
+    "MHP-0535",
+    "MHP-0536",
+    "MHP-0578",
+    "MHP-0579",
+    "MHP-0554"
+  ],
+  "entryGate": "DESIGN PALETTE APPROVED; API SCHEMA AND REPO PATH REVIEW PENDING",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "45",
+  "plannedPaths": [
+    "apps/mobile/src/features/...",
+    "apps/web/src/features/...",
+    "services/api/Features/...",
+    "tests/integration/..."
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0582.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "See contracts/screens/SCREEN.json and UI_API_Field_Bindings.csv",
+  "outputContract": "No fake empty values; GraphQL response and typed UI state per screen contract",
+  "testIds": [
+    "MHP-0582-HAPPY",
+    "MHP-0582-INVALID",
+    "MHP-0582-DENIED",
+    "MHP-0582-MISSING",
+    "MHP-0582-RETRY",
+    "MHP-0582-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

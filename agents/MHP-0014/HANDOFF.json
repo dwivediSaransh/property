@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0014",
+  "epic": "EP-02",
+  "title": "Define environment configuration boundaries",
+  "category": "DEVOPS",
+  "priority": "P0",
+  "sprint": "S02",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0012",
+    "MHP-0013"
+  ],
+  "entryGate": "G00",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "docs/architecture/ENVIRONMENT_MATRIX.md"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0014.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Define environment configuration boundaries (inspect repo and approved contract).",
+  "outputContract": "Local, staging and production secrets and storage are isolated",
+  "testIds": [
+    "MHP-0014-HAPPY",
+    "MHP-0014-INVALID",
+    "MHP-0014-DENIED",
+    "MHP-0014-MISSING",
+    "MHP-0014-RETRY",
+    "MHP-0014-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

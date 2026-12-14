@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0001",
+  "epic": "EP-00",
+  "title": "Capture pilot charter",
+  "category": "DOC_GOVERNANCE",
+  "priority": "P0",
+  "sprint": "S01",
+  "status": "Not Started",
+  "hardPredecessors": [],
+  "entryGate": "NONE",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "docs/product/PILOT_CHARTER.md"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0001.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Capture pilot charter (inspect repo and approved contract).",
+  "outputContract": "Charter identifies Pune/PCMC, MVP inclusions, exclusions and success KPIs",
+  "testIds": [
+    "MHP-0001-HAPPY",
+    "MHP-0001-INVALID",
+    "MHP-0001-DENIED",
+    "MHP-0001-MISSING",
+    "MHP-0001-RETRY",
+    "MHP-0001-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

@@ -1,0 +1,15 @@
+{
+  "Screen ID": "MAP",
+  "Screen": "Map explorer",
+  "Route / view": "/map",
+  "Persona": "Buyer",
+  "Controls": "Map|MapMarker|MapLegend|Drawer|Card|SearchBox",
+  "Desktop 1440 placement": "60% map right,40% scroll results left; overlay legend bottom-left; zoom controls right",
+  "Mobile 390 placement": "Map 45vh; swipable result list below; list fallback",
+  "Primary CTA/next": "Open nearby result",
+  "Critical states": "maps provider offline; no coordinates; clustering",
+  "Tier": "MVP-free",
+  "Design status": "Wireframe drafted / not approved",
+  "Source": "design/wireframes/desktop/MAP.svg",
+  "Mobile source": "design/wireframes/mobile/MAP.svg"
+}

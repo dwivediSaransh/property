@@ -1,0 +1,15 @@
+{
+  "Screen ID": "HELP",
+  "Screen": "Help/legal/data methods",
+  "Route / view": "/help",
+  "Persona": "All",
+  "Controls": "Accordion|SearchBox|Footer|Button",
+  "Desktop 1440 placement": "Article 820px + TOC rail; permanent policy links",
+  "Mobile 390 placement": "Single column docs; support sticky link",
+  "Primary CTA/next": "Open support/correction ticket",
+  "Critical states": "stale policy; unavailable government data",
+  "Tier": "MVP-free",
+  "Design status": "Wireframe drafted / not approved",
+  "Source": "design/wireframes/desktop/HELP.svg",
+  "Mobile source": "design/wireframes/mobile/HELP.svg"
+}

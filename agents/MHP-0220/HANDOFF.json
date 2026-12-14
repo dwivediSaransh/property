@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0220",
+  "epic": "EP-40",
+  "title": "Add accessible price and area controls",
+  "category": "DOC_GOVERNANCE",
+  "priority": "P0",
+  "sprint": "S10",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0219"
+  ],
+  "entryGate": "G08",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "packages/property-ui/src/PriceAreaControls.ts"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0220.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Add accessible price and area controls (inspect repo and approved contract).",
+  "outputContract": "INR notation, sq ft/guntha/acre conversion, slider plus accessible exact inputs",
+  "testIds": [
+    "MHP-0220-HAPPY",
+    "MHP-0220-INVALID",
+    "MHP-0220-DENIED",
+    "MHP-0220-MISSING",
+    "MHP-0220-RETRY",
+    "MHP-0220-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

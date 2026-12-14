@@ -1,0 +1,15 @@
+{
+  "Screen ID": "SELLDASH",
+  "Screen": "Seller dashboard",
+  "Route / view": "/dashboard/seller",
+  "Persona": "Seller",
+  "Controls": "Tabs|Table|Badge|EmptyState|Button",
+  "Desktop 1440 placement": "Listings status table; inquiry cards and next step",
+  "Mobile 390 placement": "Cards by listing and inquiry; filter status",
+  "Primary CTA/next": "Edit/withdraw listings",
+  "Critical states": "pending moderation; rejected; expired listing",
+  "Tier": "MVP-free",
+  "Design status": "Wireframe drafted / not approved",
+  "Source": "design/wireframes/desktop/SELLDASH.svg",
+  "Mobile source": "design/wireframes/mobile/SELLDASH.svg"
+}

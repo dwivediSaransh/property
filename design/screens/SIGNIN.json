@@ -1,0 +1,15 @@
+{
+  "Screen ID": "SIGNIN",
+  "Screen": "Sign in / OTP",
+  "Route / view": "/auth",
+  "Persona": "Buyer/Seller",
+  "Controls": "PhoneEntry|OTPInput|Button|StatusBanner",
+  "Desktop 1440 placement": "Centered 420px card; privacy copy and help link",
+  "Mobile 390 placement": "Safe-area form centered, mobile numeric keyboard avoidance",
+  "Primary CTA/next": "Verify phone without password",
+  "Critical states": "rate limited; expired OTP; wrong number",
+  "Tier": "MVP-free",
+  "Design status": "Wireframe drafted / not approved",
+  "Source": "design/wireframes/desktop/SIGNIN.svg",
+  "Mobile source": "design/wireframes/mobile/SIGNIN.svg"
+}

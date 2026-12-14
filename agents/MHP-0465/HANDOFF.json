@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0465",
+  "epic": "EP-78",
+  "title": "Design home hero with location search",
+  "category": "MOBILE",
+  "priority": "P0",
+  "sprint": "S37",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0464",
+    "MHP-0065"
+  ],
+  "entryGate": "UX-G02",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "apps/web/src/app/page.tsx"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0465.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Design tokens + screen inventory + existing GraphQL schema; never invent API response",
+  "outputContract": "Implemented, tested home screen with explicit error/empty/loading states",
+  "testIds": [
+    "MHP-0465-HAPPY",
+    "MHP-0465-INVALID",
+    "MHP-0465-DENIED",
+    "MHP-0465-MISSING",
+    "MHP-0465-RETRY",
+    "MHP-0465-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

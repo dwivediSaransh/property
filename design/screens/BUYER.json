@@ -1,0 +1,15 @@
+{
+  "Screen ID": "BUYER",
+  "Screen": "Buyer preferences",
+  "Route / view": "/welcome/buyer",
+  "Persona": "Buyer",
+  "Controls": "LocationPicker|FilterChip|CurrencyInput|Button",
+  "Desktop 1440 placement": "Single focus step in 720px form column",
+  "Mobile 390 placement": "One-screen per step, skip options clear",
+  "Primary CTA/next": "Save preferences",
+  "Critical states": "anonymous guest flow; invalid budget",
+  "Tier": "MVP-free",
+  "Design status": "Wireframe drafted / not approved",
+  "Source": "design/wireframes/desktop/BUYER.svg",
+  "Mobile source": "design/wireframes/mobile/BUYER.svg"
+}

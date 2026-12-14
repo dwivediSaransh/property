@@ -1,0 +1,54 @@
+{
+  "querySuccess": {
+    "data": {
+      "updateBuyerPreferences": {
+        "items": [],
+        "coverage": "AVAILABLE",
+        "asOf": "2026-10-01T00:00:00Z"
+      }
+    }
+  },
+  "empty": {
+    "data": {
+      "updateBuyerPreferences": null
+    },
+    "extensions": {
+      "state": "DATA_UNAVAILABLE",
+      "reason": "No covered source or matching records"
+    }
+  },
+  "unauthorized": {
+    "errors": [
+      {
+        "message": "Not authorized",
+        "extensions": {
+          "code": "FORBIDDEN",
+          "correlationId": "synthetic-test"
+        }
+      }
+    ]
+  },
+  "premiumLocked": {
+    "errors": [
+      {
+        "message": "Subscription required",
+        "extensions": {
+          "code": "ENTITLEMENT_REQUIRED",
+          "correlationId": "synthetic-test"
+        }
+      }
+    ]
+  },
+  "validationError": {
+    "errors": [
+      {
+        "message": "Invalid field",
+        "extensions": {
+          "code": "VALIDATION_FAILED",
+          "field": "input.area"
+        }
+      }
+    ]
+  },
+  "note": "These are synthetic UI-state fixtures, not real property transactions or a deployed API schema."
+}

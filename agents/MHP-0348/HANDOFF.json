@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0348",
+  "epic": "EP-60",
+  "title": "Implement cancellation, dispute, privacy and report access audit",
+  "category": "IDENTITY_SECURITY",
+  "priority": "P1",
+  "sprint": "S20",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0346",
+    "MHP-0336",
+    "MHP-0305"
+  ],
+  "entryGate": "NONE",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "src/web/features/premium/PremiumAccount.tsx"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0348.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "PremiumAccount {subscription,credits,receipts,requests}",
+  "outputContract": "PremiumAccount {subscription,credits,receipts,requests}",
+  "testIds": [
+    "MHP-0348-HAPPY",
+    "MHP-0348-INVALID",
+    "MHP-0348-DENIED",
+    "MHP-0348-MISSING",
+    "MHP-0348-RETRY",
+    "MHP-0348-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0168",
+  "epic": "EP-33",
+  "title": "Create mobile buyer search screen",
+  "category": "MOBILE",
+  "priority": "P1",
+  "sprint": "S08",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0166"
+  ],
+  "entryGate": "G08",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "apps/mobile/src/features/discovery/SearchScreen.tsx"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0168.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Create mobile buyer search screen (inspect repo and approved contract).",
+  "outputContract": "Screen provides property cards, filters and loading/error states",
+  "testIds": [
+    "MHP-0168-HAPPY",
+    "MHP-0168-INVALID",
+    "MHP-0168-DENIED",
+    "MHP-0168-MISSING",
+    "MHP-0168-RETRY",
+    "MHP-0168-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

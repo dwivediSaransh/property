@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0354",
+  "epic": "EP-61",
+  "title": "Implement rollout, refunds and disabled-data recovery procedure",
+  "category": "DEVOPS",
+  "priority": "P0",
+  "sprint": "S21",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0353",
+    "MHP-0348",
+    "MHP-0301"
+  ],
+  "entryGate": "G-PMI-PAID",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "docs/runbooks/PREMIUM_ROLLBACK.md"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0354.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "KillSwitch {reason,disabledAt,affectedOrders,refundRunbook}",
+  "outputContract": "KillSwitch {reason,disabledAt,affectedOrders,refundRunbook}",
+  "testIds": [
+    "MHP-0354-HAPPY",
+    "MHP-0354-INVALID",
+    "MHP-0354-DENIED",
+    "MHP-0354-MISSING",
+    "MHP-0354-RETRY",
+    "MHP-0354-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

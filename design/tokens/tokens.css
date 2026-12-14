@@ -1,0 +1,71 @@
+/* SOURCE OF TRUTH: tokens.json. Palette approved; brand and screens pending UX-G01 approval. */
+:root{
+  --color-ink: #17312D;
+  --color-ink-muted: #516560;
+  --color-brand900: #123E34;
+  --color-brand700: #17614F;
+  --color-brand600: #18735A;
+  --color-brand050: #EBF4F0;
+  --color-terracotta700: #8C4F2E;
+  --color-terracotta050: #FCF0E9;
+  --color-cream: #FAF8F3;
+  --color-paper: #FFFFFF;
+  --color-line: #DCE4DE;
+  --color-gray050: #F3F5F2;
+  --color-gray700: #3D4E48;
+  --color-success700: #1B674F;
+  --color-warning700: #835400;
+  --color-warning050: #FFF5DB;
+  --color-danger700: #A12B30;
+  --color-danger050: #FFF0F0;
+  --color-info700: #255C9A;
+  --color-info050: #EEF6FF;
+  --color-neutral050: #F4F5F3;
+  --color-unavailable: #5F6871;
+  --background: #FAF8F3;
+  --surface: #FFFFFF;
+  --surface-subtle: #F3F5F2;
+  --text: #17312D;
+  --text-secondary: #516560;
+  --border: #DCE4DE;
+  --action-primary: #17614F;
+  --action-primary-hover: #123E34;
+  --action-text: #FFFFFF;
+  --focus: #255C9A;
+  --link: #17614F;
+  --premium: #8C4F2E;
+  --success: #1B674F;
+  --warning: #835400;
+  --danger: #A12B30;
+  --info: #255C9A;
+  --unknown: #5F6871;
+  --space-0:0px;
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-5:20px;
+  --space-6:24px;
+  --space-8:32px;
+  --space-10:40px;
+  --space-12:48px;
+  --space-16:64px;
+  --space-20:80px;
+  --radius-xs:4px;
+  --radius-sm:8px;
+  --radius-md:12px;
+  --radius-lg:16px;
+  --radius-xl:24px;
+  --radius-pill:999px;
+  --font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;
+  --focus-ring: 0 0 0 3px #255C9A;
+}
+/* V5.3 approved semantic palette. All agents MUST reuse these roles. */
+:root{
+ --palette-primary:#17614F;
+ --palette-primary-canvas:#FAF8F3;
+ --palette-secondary-ink:#17312D;
+ --palette-secondary-surface:#EBF4F0;
+ --hero-surface:var(--palette-secondary-surface);
+ --control-focus:#255C9A;
+}

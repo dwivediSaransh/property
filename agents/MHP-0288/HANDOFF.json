@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0288",
+  "epic": "EP-50",
+  "title": "Create Android/iOS build and real-device UAT checklist",
+  "category": "QUALITY",
+  "priority": "P0",
+  "sprint": "S12",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0287",
+    "MHP-0264",
+    "MHP-0270",
+    "MHP-0276",
+    "MHP-0282",
+    "MHP-0294"
+  ],
+  "entryGate": "G12",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "55",
+  "plannedPaths": [
+    "tests/mobile/MobileReleaseSmoke.md"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0288.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Build(android,ios)",
+  "outputContract": "SignedTestArtifacts",
+  "testIds": [
+    "MHP-0288-HAPPY",
+    "MHP-0288-INVALID",
+    "MHP-0288-DENIED",
+    "MHP-0288-MISSING",
+    "MHP-0288-RETRY",
+    "MHP-0288-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

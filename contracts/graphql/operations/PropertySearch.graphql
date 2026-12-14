@@ -1,0 +1,1 @@
+query PropertySearch($filters: ListingFiltersInput!, $first: Int!, $after: String) { searchListings(filters:$filters,first:$first,after:$after) { nodes { id slug title propertyType locationLabel askingPrice { amount currency } area { value unit basis } photoUrl researchStatus sellerContactAvailable } pageInfo { endCursor hasNextPage } totalCount } }

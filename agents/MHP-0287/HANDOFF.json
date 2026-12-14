@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0287",
+  "epic": "EP-50",
+  "title": "Implement notification consent, secure tokens and safe logout",
+  "category": "LEADS",
+  "priority": "P0",
+  "sprint": "S12",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0286"
+  ],
+  "entryGate": "G12",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "55",
+  "plannedPaths": [
+    "apps/mobile/src/services/notifications/NotificationRegistration.ts"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0287.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Register(device,actor,optIn)",
+  "outputContract": "DeviceRegistration",
+  "testIds": [
+    "MHP-0287-HAPPY",
+    "MHP-0287-INVALID",
+    "MHP-0287-DENIED",
+    "MHP-0287-MISSING",
+    "MHP-0287-RETRY",
+    "MHP-0287-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

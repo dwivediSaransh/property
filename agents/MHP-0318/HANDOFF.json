@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0318",
+  "epic": "EP-55",
+  "title": "Add quarantine, reconciliation and completeness dashboard contract",
+  "category": "API_CONTRACT",
+  "priority": "P0",
+  "sprint": "S15",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0317",
+    "MHP-0311"
+  ],
+  "entryGate": "G-PMI-SOURCE",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "src/api/Features/Market/Import/ImportQaService.cs"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0318.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "BatchQA {accepted,rejected,duplicates,unmatched,sourceCoverage,completeness,errors}",
+  "outputContract": "BatchQA {accepted,rejected,duplicates,unmatched,sourceCoverage,completeness,errors}",
+  "testIds": [
+    "MHP-0318-HAPPY",
+    "MHP-0318-INVALID",
+    "MHP-0318-DENIED",
+    "MHP-0318-MISSING",
+    "MHP-0318-RETRY",
+    "MHP-0318-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

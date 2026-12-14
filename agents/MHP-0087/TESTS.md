@@ -1,0 +1,29 @@
+# V5.1 AUTHORITATIVE PRODUCT OVERRIDE — MHP-0087
+
+V5.1 OVERRIDE: This is an INDEPENDENT RESEARCH workflow. Do not ask buyer/seller to upload 7/12, 8A, mutation, property card, sale deed, identity/title documents or litigation papers as a prerequisite. Staff obtain evidence from official sources through permitted human lookup, an approved licensed source, or a lawful office visit; field visits are optional when relevant and lawful. Seller provides a declaration and voluntarily opts in to contact only. Never infer ownership, title-clear or no-litigation from missing data.
+
+**Latest scope:** Only assigned staff researchers or reviewers may place lawful official-source evidence into verification cases. Seller uploads do not serve as authority evidence or verification requirements.
+
+**Latest acceptance:** Given staff assigned to active case with source rights, restricted upload succeeds. Given seller/buyer or unknown rights, verification vault upload is denied and logged.
+
+**Latest hard dependencies:** MHP-0086;MHP-0428
+
+Where older text below mentions mandatory seller/buyer ownership papers, seller-provided title evidence, mandatory document upload, or implied verified status, IGNORE it; follow this override and the V5.1 combined backlog. Staff/reviewer documentation may be uploaded internally only when permitted.
+
+---
+
+# Test contract — MHP-0087
+
+- `T-MHP-0087-POS` — authorized valid scenario: Only owner or delegated verified actor can upload to case.
+- `T-MHP-0087-NEG` — invalid/edge scenario: Reject outside-case upload token.
+- `T-MHP-0087-AUTH` — unauthorized/non-owner attempt: fail without leaking data or side effects; for documentation require review/signoff evidence.
+
+## Evidence required to mark Done
+Record test command, result, timestamp, tested commit SHA, reviewer and exact `Files Changed` in source CSV. If tests cannot execute without an unapproved external connection, mark **Blocked** with failing dependency and a local mock option; never say Passed.
+
+## V3 test evidence expansion
+- `T-MHP-0087-POS` — happy: check `Implement vault upload authorization` and record observed status + evidence.
+- `T-MHP-0087-NEG` — invalid data: check `Implement vault upload authorization` and record observed status + evidence.
+- `T-MHP-0087-AUTH` — cross-user RBAC: check `Implement vault upload authorization` and record observed status + evidence.
+
+Use actual test runner discovered in repository. Prefer `dotnet test` for C# projects; web `npm test` / Playwright after checking scripts; native platform test runner after checking configuration. **No tests have been run for this backlog update.**

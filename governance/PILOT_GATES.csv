@@ -1,0 +1,11 @@
+﻿GateID,GateTitle,Status,Owner,Evidence,LaunchBlocker,NextAction
+G-L0,Free marketplace E2E,Not Approved,Engineering lead,No application or source approval evidence,Yes,Run web/mobile seller publish-buyer inquiry test
+G-L1,Geo identity and parcel rights,Not Approved,Data lead,No application or source approval evidence,Yes,Approve boundary sources and exact match QA
+G-L2,Govt commercial data rights,Not Approved,Legal counsel,No application or source approval evidence,Yes,Obtain written source-specific authorization
+G-L3,BHK/deed matching and coverage,Not Approved,Analytics lead,No application or source approval evidence,Yes,Measure precision/recall on lawful samples
+G-L4,Privacy and suppression,Not Approved,Privacy lead,No application or source approval evidence,Yes,Run repeated-filter reidentification attack tests
+G-L5,Google Maps terms/quota,Not Approved,Cloud lead,No application or source approval evidence,Yes,Restrict keys and run cost test
+G-L6,Seller opt-in consent,Not Approved,Legal/Product,No application or source approval evidence,Yes,Validate notification and deletion tests
+G-L7,Payments and native store rules,Not Approved,Security/Payments,No application or source approval evidence,Yes,Complete E2E entitlement and platform payment review
+G-L8,Incident rollback and disputes,Not Approved,Support/SRE,No application or source approval evidence,Yes,Run production-like revoke and recovery drill
+G-L9,Pune/PCMC limited paid market,Not Approved,Product lead,No application or source approval evidence,Yes,Approve actual coverage and customer messaging

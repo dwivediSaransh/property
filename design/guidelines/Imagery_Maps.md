@@ -1,0 +1,5 @@
+# Imagery, cards, map markers and transaction layers
+
+Property hero photos from rights-holding uploader only. EXIF stripped and faces/vehicle identifiers reviewed where necessary. Placeholder imagery must be neutral and labelled. Map basemap sourced via licensed API, quota and attribution; markers are approximate locations unless verified against authoritative parcel evidence. Do not use map pins as evidence of exact survey boundaries.
+
+Price layer legend always identifies **Registered consideration**, **Seller asking price** or **Official ASR**, area basis, date range, source and sample count. Gray hatch for suppressed/no coverage; never shade unknown data as zero value. Map tiles heat overlays may be rendered client side only from entitlement-authorized aggregates; no raw sale deed PII. Design for missing layers, data suppressions, Google API outages and keyboard accessible list fallback. Google Places Autocomplete (New) session token billing guidelines: https://developers.google.com/maps/documentation/places/web-service/using-session-tokens .

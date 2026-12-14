@@ -1,0 +1,1 @@
+mutation SaveListingDraft($id: ID,$input: ListingDraftInput!,$idempotencyKey: String!){saveListingDraft(id:$id,input:$input,idempotencyKey:$idempotencyKey){id version status updatedAt}}

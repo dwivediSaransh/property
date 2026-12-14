@@ -1,0 +1,10 @@
+﻿Launch Area,Relevant Epics,Priority,Minimum Acceptance,Status,Evidence Link,Go Live Impact
+Product scope and pilot inventory,EP-00;EP-36;EP-47,P0,"Demo and real consented pilot inventory, no unverified listings",Not Verified,,Block GA if P0; gate required
+Web search and seller funnels,EP-44;EP-46;EP-47,P0,"Browser E2E, media scan, stale/withdraw regression",Not Verified,,Block GA if P0; gate required
+Mobile iOS/Android,EP-50;EP-33,P0,Signed app builds + real device UAT,Not Verified,,Block GA if P0; gate required
+Legal review and claims,EP-17;EP-18;EP-23;EP-24;EP-41;EP-48,P0,"Counsel review, evidence scope/freshness and no unsupported certification",Not Verified,,Block GA if P0; gate required
+Registered sales metrics,EP-38;EP-39;EP-49,P0,"Licensed rights, instrument classification, dedup, completeness; else disabled",Not Verified,,Block GA if P0; gate required
+Privacy and application security,EP-31;EP-52;EP-53,P0,"Threat model/IDOR, consent, independent security approval",Not Verified,,Block GA if P0; gate required
+Conversion and fraud,EP-42;EP-51,P0,Lead/message/visit/offer auth/idempotency and takedown,Not Verified,,Block GA if P0; gate required
+SEO analytics and accessibility,EP-29;EP-32;EP-52,P1,"WCAG tests, safe indexability, consented conversion events",Not Verified,,Block GA if P0; gate required
+Production ops and disaster recovery,EP-03;EP-30;EP-53,P0,"SLO/alerts, backup restore, support, rollout and rollback",Not Verified,,Block GA if P0; gate required

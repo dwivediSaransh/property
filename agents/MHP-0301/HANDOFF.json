@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0301",
+  "epic": "EP-53",
+  "title": "Enforce launch feature-flag and market data kill switches",
+  "category": "BACKEND",
+  "priority": "P0",
+  "sprint": "S12",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0185",
+    "MHP-0155",
+    "MHP-0187"
+  ],
+  "entryGate": "G10",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "55",
+  "plannedPaths": [
+    "services/api/Infrastructure/Flags/FeatureGate.cs"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0301.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "IsEnabled(feature,region,environment)",
+  "outputContract": "Decision",
+  "testIds": [
+    "MHP-0301-HAPPY",
+    "MHP-0301-INVALID",
+    "MHP-0301-DENIED",
+    "MHP-0301-MISSING",
+    "MHP-0301-RETRY",
+    "MHP-0301-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

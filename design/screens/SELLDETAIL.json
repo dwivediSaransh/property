@@ -1,0 +1,15 @@
+{
+  "Screen ID": "SELLDETAIL",
+  "Screen": "Listing step 2 details",
+  "Route / view": "/sell/new/details",
+  "Persona": "Seller",
+  "Controls": "Stepper|AreaInput|CurrencyInput|Select|Checkbox|Button",
+  "Desktop 1440 placement": "Property-aware land/flat fields; helper text below label",
+  "Mobile 390 placement": "One form group per accordion; keyboard-aware next CTA",
+  "Primary CTA/next": "Save details",
+  "Critical states": "wrong area basis; negative price; zonal claim unsupported",
+  "Tier": "MVP-free",
+  "Design status": "Wireframe drafted / not approved",
+  "Source": "design/wireframes/desktop/SELLDETAIL.svg",
+  "Mobile source": "design/wireframes/mobile/SELLDETAIL.svg"
+}

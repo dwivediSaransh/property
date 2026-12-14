@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0341",
+  "epic": "EP-59",
+  "title": "Implement native buyer/seller premium reports and coverage UI",
+  "category": "MOBILE",
+  "priority": "P1",
+  "sprint": "S19",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0340",
+    "MHP-0339",
+    "MHP-0336"
+  ],
+  "entryGate": "NONE",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "src/mobile/screens/MarketReportScreen.tsx"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0341.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "MarketReportScreen {reportId}",
+  "outputContract": "MarketReportDto",
+  "testIds": [
+    "MHP-0341-HAPPY",
+    "MHP-0341-INVALID",
+    "MHP-0341-DENIED",
+    "MHP-0341-MISSING",
+    "MHP-0341-RETRY",
+    "MHP-0341-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

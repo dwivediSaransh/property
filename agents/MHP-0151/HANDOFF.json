@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0151",
+  "epic": "EP-30",
+  "title": "Define correlation ID middleware",
+  "category": "DOC_GOVERNANCE",
+  "priority": "P0",
+  "sprint": "S03",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0020",
+    "MHP-0030"
+  ],
+  "entryGate": "G02",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "services/api/Infrastructure/Telemetry/CorrelationMiddleware.cs"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0151.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Define correlation ID middleware (inspect repo and approved contract).",
+  "outputContract": "Every API request has validated trace and correlation IDs",
+  "testIds": [
+    "MHP-0151-HAPPY",
+    "MHP-0151-INVALID",
+    "MHP-0151-DENIED",
+    "MHP-0151-MISSING",
+    "MHP-0151-RETRY",
+    "MHP-0151-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

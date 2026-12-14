@@ -1,0 +1,6 @@
+﻿Blocker ID,Status,Severity,Owner,Affected Epics,Decision,Fallback
+MKT-B01,Open,Critical,Legal/Data Partner,EP-38;EP-39,"Transaction-level sale deed permission, lawful resale and retention/redistribution rights; no source API assumed","Reviewer-uploaded lawful synthetic/demo data, disabled market display in production"
+MKT-B02,Open,Critical,Government/Data Partner,EP-39;EP-32,"Locality/SRO monthly sale-type registration coverage, document-class partition and month completeness",Show unavailable with explanation; sourced annual/district counts must not masquerade as locality sales
+MKT-B03,Open,High,Product/Legal,EP-41;EP-24;EP-25,"Approved verification claims taxonomy, title-opinion boundary, court search limitations",Evidence reviewed / Not assessed / Conflicting documents with citations only
+MKT-B04,Open,High,Maps Provider/Legal,EP-11;EP-40,"Map usage/licensing, geocoding caching terms, location privacy",Address/locality-only UI without prohibited map-data storage
+MKT-B05,Open,Medium,Product/Operations,EP-40;EP-42,"Buyer contact policy, owner consent, offer/contract legal handoff approvals",Contact-request only and no automated legally binding contract

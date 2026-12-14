@@ -1,0 +1,37 @@
+{
+  "review_date": "2026-11-03",
+  "command": "python scripts/validate_project.py",
+  "status": "PASS",
+  "issues": 1856,
+  "epics": 92,
+  "stories": 588,
+  "tasks": 1176,
+  "hard_dependencies": 2819,
+  "acyclic": true,
+  "screens": 49,
+  "field_bindings": 369,
+  "planned_story_scenarios": 3528,
+  "implementation_statuses": {
+    "Not Started": 1856
+  },
+  "versioned_active_paths": [],
+  "errors": [],
+  "application_tests_executed": 0,
+  "human_gates_approved_by_this_check": 0,
+  "missing_epic_briefs_in_supplied_baseline": [
+    "EP-83",
+    "EP-84",
+    "EP-85",
+    "EP-86",
+    "EP-87",
+    "EP-88",
+    "EP-89",
+    "EP-90",
+    "EP-91"
+  ],
+  "limitations": [
+    "Planning structure only; no runtime, source-rights, staffing or launch approval.",
+    "Real implementation checkout/branch/SHA remains unresolved.",
+    "Free-only gate applicability, contract state mapping and D01-D08 decisions require human resolution."
+  ]
+}

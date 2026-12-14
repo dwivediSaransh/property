@@ -1,0 +1,15 @@
+{
+  "Screen ID": "PAYWALL",
+  "Screen": "Premium subscription",
+  "Route / view": "/pricing",
+  "Persona": "Buyer/Seller",
+  "Controls": "Card|RadioGroup|Button|Accordion|StatusBanner",
+  "Desktop 1440 placement": "2-tier pricing cards center, scope disclosure below; FAQ footer",
+  "Mobile 390 placement": "Single-column tiers and payment disclosures",
+  "Primary CTA/next": "Start eligible subscription checkout",
+  "Critical states": "ineligible data; provider declined; store billing policy",
+  "Tier": "Premium",
+  "Design status": "Wireframe drafted / not approved",
+  "Source": "design/wireframes/desktop/PAYWALL.svg",
+  "Mobile source": "design/wireframes/mobile/PAYWALL.svg"
+}

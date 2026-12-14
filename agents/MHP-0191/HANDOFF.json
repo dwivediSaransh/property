@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0191",
+  "epic": "EP-38",
+  "title": "Catalog registration-market data sources",
+  "category": "RIGHTS",
+  "priority": "P0",
+  "sprint": "S05",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0007",
+    "MHP-0109"
+  ],
+  "entryGate": "G04",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "docs/data/REGISTRATION_SOURCE_INVENTORY.md"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0191.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Catalog registration-market data sources (inspect repo and approved contract).",
+  "outputContract": "Document IGR Index-II, ASR, direct deed and aggregate publication sources, districts, rights and official URLs",
+  "testIds": [
+    "MHP-0191-HAPPY",
+    "MHP-0191-INVALID",
+    "MHP-0191-DENIED",
+    "MHP-0191-MISSING",
+    "MHP-0191-RETRY",
+    "MHP-0191-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

@@ -1,0 +1,45 @@
+# PLANNED CONTRACT V5.4 - schema-first. Not connected to a running server.
+scalar DateTime
+scalar Decimal
+scalar UUID
+
+enum PropertyType { FLAT RESIDENTIAL_PLOT AGRICULTURAL_LAND COMMERCIAL INDUSTRIAL WAREHOUSE }
+enum AreaBasis { CARPET BUILT_UP SUPER_BUILT_UP LAND_PARCEL }
+enum ResearchStatus { NOT_ASSESSED IN_PROGRESS REVIEWED INCONCLUSIVE }
+enum CoverageState { AVAILABLE INSUFFICIENT_SAMPLES NO_RIGHTS NO_SOURCE DATA_STALE }
+enum ListingStatus { DRAFT SUBMITTED UNDER_REVIEW PUBLISHED REJECTED ARCHIVED }
+
+type OperationError { code: String! message: String! field: String correlationId: String! retryable: Boolean! }
+type PageInfo { endCursor: String hasNextPage: Boolean! }
+type GeoPoint { latitude: Float! longitude: Float! precision: String! }
+type Money { amount: Decimal! currency: String! }
+type AreaMeasurement { value: Decimal! unit: String! basis: AreaBasis! }
+type Provenance { sourceLabel: String! checkedAt: DateTime sourceRights: String! matchingConfidence: String limitations: [String!]! }
+type ResearchCheck { category: String! status: ResearchStatus! summary: String! checkedAt: DateTime provenance: [Provenance!]! }
+type ResearchSummary { listingId: ID! overallStatus: ResearchStatus! checks: [ResearchCheck!]! limitations: [String!]! }
+type ListingCard { id: ID! slug: String! title: String! propertyType: PropertyType! locationLabel: String! askingPrice: Money! area: AreaMeasurement! photoUrl: String researchStatus: ResearchStatus! sellerContactAvailable: Boolean! }
+type ListingConnection { nodes: [ListingCard!]! pageInfo: PageInfo! totalCount: Int! }
+type ListingDetails { listing: ListingCard! description: String research: ResearchSummary! location: GeoPoint photos: [String!]! }
+input ListingFiltersInput { areaId: ID query: String propertyType: PropertyType minPrice: Decimal maxPrice: Decimal minArea: Decimal maxArea: Decimal areaUnit: String sort: String }
+input ListingDraftInput { propertyType: PropertyType! districtId: ID! talukaId: ID localityId: ID approximateArea: Decimal! areaUnit: String! askingPrice: Decimal description: String sellerRole: String! contactConsent: Boolean! }
+type ListingDraft { id: ID! version: Int! status: ListingStatus! updatedAt: DateTime! }
+type InquiryReceipt { id: ID! status: String! createdAt: DateTime! }
+input InquiryInput { listingId: ID! reason: String! message: String! contactPreference: String! consent: Boolean! idempotencyKey: String! }
+type PriceBand { median: Decimal p25: Decimal p75: Decimal unit: String! areaBasis: AreaBasis! eligibleSampleCount: Int! coverage: CoverageState! provenance: [Provenance!]! }
+type SocietyPriceResult { societyId: ID! bhk: Int areaBasis: AreaBasis! priceBand: PriceBand! }
+type LocalitySuggestion { id: ID! label: String! type: String! }
+type Entitlement { product: String! active: Boolean! expiresAt: DateTime }
+type Query {
+  featuredListings(areaId: ID, propertyType: PropertyType, pageSize: Int = 12): ListingConnection!
+  searchListings(filters: ListingFiltersInput!, first: Int = 20, after: String): ListingConnection!
+  listingDetails(listingId: ID!): ListingDetails
+  locationSuggestions(text: String!, sessionToken: String, types: [String!]): [LocalitySuggestion!]!
+  publicResearchSummary(listingId: ID!): ResearchSummary!
+  societyPriceSummary(societyId: ID!, towerId: ID, bhk: Int, areaBasis: AreaBasis!, period: String!): SocietyPriceResult!
+  myEntitlements: [Entitlement!]!
+}
+type Mutation {
+  saveListingDraft(id: ID, input: ListingDraftInput!, idempotencyKey: String!): ListingDraft!
+  submitListingForReview(listingId: ID!, version: Int!, acknowledgements: [String!]!): ListingDraft!
+  createInquiry(input: InquiryInput!): InquiryReceipt!
+}
