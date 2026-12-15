@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0105",
+  "epic": "EP-20",
+  "title": "Build RERA review checklist UI",
+  "category": "RESEARCH",
+  "priority": "P1",
+  "sprint": "S05",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0104"
+  ],
+  "entryGate": "G04",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "apps/web/src/features/verification/ReraChecklist.tsx"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0105.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Build RERA review checklist UI (inspect repo and approved contract).",
+  "outputContract": "Checklist distinguishes registered, exempt, not found and pending",
+  "testIds": [
+    "MHP-0105-HAPPY",
+    "MHP-0105-INVALID",
+    "MHP-0105-DENIED",
+    "MHP-0105-MISSING",
+    "MHP-0105-RETRY",
+    "MHP-0105-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

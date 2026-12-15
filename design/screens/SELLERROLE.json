@@ -1,0 +1,15 @@
+{
+  "Screen ID": "SELLERROLE",
+  "Screen": "Seller onboarding",
+  "Route / view": "/sell",
+  "Persona": "Seller",
+  "Controls": "RadioGroup|TextField|ConsentControl|Button",
+  "Desktop 1440 placement": "Left trust instructions; 620px role selection form right",
+  "Mobile 390 placement": "Single column role cards; consent; continue CTA sticky",
+  "Primary CTA/next": "Start zero-document listing",
+  "Critical states": "agent mandate not checked; consent missing",
+  "Tier": "MVP-free",
+  "Design status": "Wireframe drafted / not approved",
+  "Source": "design/wireframes/desktop/SELLERROLE.svg",
+  "Mobile source": "design/wireframes/mobile/SELLERROLE.svg"
+}

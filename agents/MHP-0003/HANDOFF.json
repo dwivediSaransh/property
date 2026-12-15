@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0003",
+  "epic": "EP-00",
+  "title": "Create stage-gate policy",
+  "category": "DOC_GOVERNANCE",
+  "priority": "P0",
+  "sprint": "S01",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0001"
+  ],
+  "entryGate": "NONE",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "docs/governance/STAGE_GATE_POLICY.md"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0003.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Create stage-gate policy (inspect repo and approved contract).",
+  "outputContract": "Each gate has criteria, evidence link and explicit approval requirement",
+  "testIds": [
+    "MHP-0003-HAPPY",
+    "MHP-0003-INVALID",
+    "MHP-0003-DENIED",
+    "MHP-0003-MISSING",
+    "MHP-0003-RETRY",
+    "MHP-0003-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

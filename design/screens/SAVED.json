@@ -1,0 +1,15 @@
+{
+  "Screen ID": "SAVED",
+  "Screen": "Saved & alerts",
+  "Route / view": "/saved",
+  "Persona": "Buyer",
+  "Controls": "Card|Checkbox|Select|EmptyState|Button",
+  "Desktop 1440 placement": "Saved cards two columns; alerts sidebar with locality tags",
+  "Mobile 390 placement": "One-column cards; notification settings under tab",
+  "Primary CTA/next": "Manage saved search",
+  "Critical states": "unauthenticated; zero saved; notification revoked",
+  "Tier": "MVP-free",
+  "Design status": "Wireframe drafted / not approved",
+  "Source": "design/wireframes/desktop/SAVED.svg",
+  "Mobile source": "design/wireframes/mobile/SAVED.svg"
+}

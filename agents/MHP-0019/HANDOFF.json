@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0019",
+  "epic": "EP-03",
+  "title": "Implement secrets retrieval adapter",
+  "category": "BACKEND",
+  "priority": "P0",
+  "sprint": "S02",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0017",
+    "MHP-0018"
+  ],
+  "entryGate": "G02",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "services/api/Infrastructure/Secrets/SecretProvider.cs"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0019.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Implement secrets retrieval adapter (inspect repo and approved contract).",
+  "outputContract": "Backend reads secrets via environment or managed identity without logging them",
+  "testIds": [
+    "MHP-0019-HAPPY",
+    "MHP-0019-INVALID",
+    "MHP-0019-DENIED",
+    "MHP-0019-MISSING",
+    "MHP-0019-RETRY",
+    "MHP-0019-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

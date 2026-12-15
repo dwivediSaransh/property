@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0104",
+  "epic": "EP-20",
+  "title": "Implement promoter-listing matching",
+  "category": "LISTING",
+  "priority": "P0",
+  "sprint": "S05",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0102",
+    "MHP-0103"
+  ],
+  "entryGate": "G04",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "services/api/Modules/Rera/MatchPromoter.cs"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0104.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Implement promoter-listing matching (inspect repo and approved contract).",
+  "outputContract": "Match flags spelling, legal entity or project mismatch for review",
+  "testIds": [
+    "MHP-0104-HAPPY",
+    "MHP-0104-INVALID",
+    "MHP-0104-DENIED",
+    "MHP-0104-MISSING",
+    "MHP-0104-RETRY",
+    "MHP-0104-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0445",
+  "epic": "EP-75",
+  "title": "Specify grid, breakpoints and safe areas",
+  "category": "IDENTITY_SECURITY",
+  "priority": "P0",
+  "sprint": "S34",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0444"
+  ],
+  "entryGate": "NONE",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "design/guidelines/Layout_Grid.md"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0445.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Design tokens + screen inventory + existing GraphQL schema; never invent API response",
+  "outputContract": "Implemented, tested responsive shell grid with explicit error/empty/loading states",
+  "testIds": [
+    "MHP-0445-HAPPY",
+    "MHP-0445-INVALID",
+    "MHP-0445-DENIED",
+    "MHP-0445-MISSING",
+    "MHP-0445-RETRY",
+    "MHP-0445-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

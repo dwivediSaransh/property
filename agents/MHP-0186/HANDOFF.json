@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0186",
+  "epic": "EP-37",
+  "title": "Create production deployment checklist",
+  "category": "DEVOPS",
+  "priority": "P0",
+  "sprint": "S12",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0185"
+  ],
+  "entryGate": "G09",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "docs/release/PRODUCTION_CHECKLIST.md"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0186.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Create production deployment checklist (inspect repo and approved contract).",
+  "outputContract": "Checklist includes secret rotation, backups, CI status and external approvals",
+  "testIds": [
+    "MHP-0186-HAPPY",
+    "MHP-0186-INVALID",
+    "MHP-0186-DENIED",
+    "MHP-0186-MISSING",
+    "MHP-0186-RETRY",
+    "MHP-0186-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

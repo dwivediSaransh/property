@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0149",
+  "epic": "EP-29",
+  "title": "Create design token reference",
+  "category": "IDENTITY_SECURITY",
+  "priority": "P1",
+  "sprint": "S05",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0147",
+    "MHP-0148"
+  ],
+  "entryGate": "G05",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "apps/web/src/styles/tokens.css"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0149.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Create design token reference (inspect repo and approved contract).",
+  "outputContract": "Tokens define focus, spacing, typography and state contrasts",
+  "testIds": [
+    "MHP-0149-HAPPY",
+    "MHP-0149-INVALID",
+    "MHP-0149-DENIED",
+    "MHP-0149-MISSING",
+    "MHP-0149-RETRY",
+    "MHP-0149-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

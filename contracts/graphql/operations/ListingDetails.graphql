@@ -1,0 +1,1 @@
+query ListingDetails($listingId: ID!) { listingDetails(listingId:$listingId) { listing { id slug title propertyType askingPrice { amount currency } area { value unit basis } researchStatus sellerContactAvailable } description photos research { overallStatus limitations checks { category status summary checkedAt } } } }

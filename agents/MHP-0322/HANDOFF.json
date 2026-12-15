@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0322",
+  "epic": "EP-56",
+  "title": "Rank nearby comparable registrations with size/date checks",
+  "category": "MARKET",
+  "priority": "P0",
+  "sprint": "S16",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0321",
+    "MHP-0204"
+  ],
+  "entryGate": "NONE",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "src/api/Features/Market/Analytics/ComparableSelector.cs"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0322.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "FindComparable(subject,geo,maxDistance,window)",
+  "outputContract": "{candidateIds,excludedReasons}",
+  "testIds": [
+    "MHP-0322-HAPPY",
+    "MHP-0322-INVALID",
+    "MHP-0322-DENIED",
+    "MHP-0322-MISSING",
+    "MHP-0322-RETRY",
+    "MHP-0322-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

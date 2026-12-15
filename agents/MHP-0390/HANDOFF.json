@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0390",
+  "epic": "EP-67",
+  "title": "Expose parcel pricing report with uncertainty bands",
+  "category": "MARKET",
+  "priority": "P1",
+  "sprint": "S27",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0389",
+    "MHP-0336"
+  ],
+  "entryGate": "Rights approved for live records; synthetic work allowed",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "60",
+  "plannedPaths": [
+    "src/api/Features/MarketIntelligence/ExposeParcelPricingReportWithUncertaintyBands.cs",
+    "tests/MarketIntelligence/MHP_0390Tests.cs"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0390.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Input: parcelId/use/area/date -> band metrics coverage flags; {\"actorId\": \"SYNTHETIC-USER\", \"geoId\": \"SYNTHETIC-PUNE\", \"propertyClass\": \"RESALE_FLAT\", \"configuration\": \"2BHK\", \"areaBasis\": \"CARPET_SQFT\", \"period\": \"LAST_12_COMPLETE_MONTHS\", \"sourceMode\": \"SYNTHETIC\"}",
+  "outputContract": "Output: Buyer sees price comparables and constraints with optional report export; state/provenance contract {\"state\": \"AVAILABLE | PARTIAL | SUPPRESSED | UNAVAILABLE | FORBIDDEN\", \"metricValue\": \"nullable decimal\", \"sampleSize\": \"nullable int\", \"matchedEntityConfidence\": \"decimal or null\", \"asOf\": \"ISO date or null\", \"rightsVersion\": \"nullable string\", \"sourceRefs\": [\"approved source IDs only\"], \"disclaimer\": \"Not certified title/guaranteed price\"}",
+  "testIds": [
+    "MHP-0390-HAPPY",
+    "MHP-0390-INVALID",
+    "MHP-0390-DENIED",
+    "MHP-0390-MISSING",
+    "MHP-0390-RETRY",
+    "MHP-0390-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

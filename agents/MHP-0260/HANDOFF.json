@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0260",
+  "epic": "EP-46",
+  "title": "Create typed multi-locality filter URL codec",
+  "category": "LISTING",
+  "priority": "P0",
+  "sprint": "S09",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0259"
+  ],
+  "entryGate": "G06",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "55",
+  "plannedPaths": [
+    "apps/web/src/features/search/filterUrlCodec.ts"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0260.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "parseFilters(query)",
+  "outputContract": "CanonicalFilters;serialize(filters)->URL",
+  "testIds": [
+    "MHP-0260-HAPPY",
+    "MHP-0260-INVALID",
+    "MHP-0260-DENIED",
+    "MHP-0260-MISSING",
+    "MHP-0260-RETRY",
+    "MHP-0260-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

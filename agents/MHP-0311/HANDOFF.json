@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0311",
+  "epic": "EP-54",
+  "title": "Specify locality coverage and withheld-value states",
+  "category": "BACKEND",
+  "priority": "P0",
+  "sprint": "S14",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0308",
+    "MHP-0309",
+    "MHP-0194"
+  ],
+  "entryGate": "NONE",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "contracts/market/coverage.schema.json"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0311.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Coverage {geoId,periodStart,periodEnd,capturedSources,expectedSources,completeness,state,asOf}",
+  "outputContract": "Coverage {geoId,periodStart,periodEnd,capturedSources,expectedSources,completeness,state,asOf}",
+  "testIds": [
+    "MHP-0311-HAPPY",
+    "MHP-0311-INVALID",
+    "MHP-0311-DENIED",
+    "MHP-0311-MISSING",
+    "MHP-0311-RETRY",
+    "MHP-0311-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0120",
+  "epic": "EP-23",
+  "title": "Build title-chain visual table",
+  "category": "PERSISTENCE",
+  "priority": "P1",
+  "sprint": "S06",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0119"
+  ],
+  "entryGate": "G07",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "apps/web/src/features/verification/TitleChainTable.tsx"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0120.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Build title-chain visual table (inspect repo and approved contract).",
+  "outputContract": "Reviewer sees ordered transfers, evidence links and missing predecessor gaps",
+  "testIds": [
+    "MHP-0120-HAPPY",
+    "MHP-0120-INVALID",
+    "MHP-0120-DENIED",
+    "MHP-0120-MISSING",
+    "MHP-0120-RETRY",
+    "MHP-0120-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

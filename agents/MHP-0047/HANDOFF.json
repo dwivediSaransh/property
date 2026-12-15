@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0047",
+  "epic": "EP-09",
+  "title": "Define residential flat field policy",
+  "category": "DOC_GOVERNANCE",
+  "priority": "P0",
+  "sprint": "S05",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0046"
+  ],
+  "entryGate": "G04",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "services/api/Modules/Forms/Policies/FlatFields.cs"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0047.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Define residential flat field policy (inspect repo and approved contract).",
+  "outputContract": "Resale flat policy captures carpet area, society, floor, parking and occupancy",
+  "testIds": [
+    "MHP-0047-HAPPY",
+    "MHP-0047-INVALID",
+    "MHP-0047-DENIED",
+    "MHP-0047-MISSING",
+    "MHP-0047-RETRY",
+    "MHP-0047-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0181",
+  "epic": "EP-36",
+  "title": "Document pilot coverage matrix",
+  "category": "DOC_GOVERNANCE",
+  "priority": "P0",
+  "sprint": "S09",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0130",
+    "MHP-0135",
+    "MHP-0140",
+    "MHP-0160",
+    "MHP-0165",
+    "MHP-0170",
+    "MHP-0180"
+  ],
+  "entryGate": "G09",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "docs/pilot/PILOT_COVERAGE.csv"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0181.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Document pilot coverage matrix (inspect repo and approved contract).",
+  "outputContract": "Matrix identifies city, property types, property-law applicability and out-of-scope data",
+  "testIds": [
+    "MHP-0181-HAPPY",
+    "MHP-0181-INVALID",
+    "MHP-0181-DENIED",
+    "MHP-0181-MISSING",
+    "MHP-0181-RETRY",
+    "MHP-0181-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

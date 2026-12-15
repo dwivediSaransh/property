@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0166",
+  "epic": "EP-33",
+  "title": "Bootstrap React Native navigation shell",
+  "category": "MOBILE",
+  "priority": "P0",
+  "sprint": "S08",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0040",
+    "MHP-0070",
+    "MHP-0085",
+    "MHP-0150"
+  ],
+  "entryGate": "G08",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "apps/mobile/src/navigation/AppNavigator.tsx"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0166.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Bootstrap React Native navigation shell (inspect repo and approved contract).",
+  "outputContract": "Navigation separates auth, buyer, seller and app settings stacks",
+  "testIds": [
+    "MHP-0166-HAPPY",
+    "MHP-0166-INVALID",
+    "MHP-0166-DENIED",
+    "MHP-0166-MISSING",
+    "MHP-0166-RETRY",
+    "MHP-0166-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

@@ -1,0 +1,15 @@
+{
+  "Screen ID": "SELLBASIC",
+  "Screen": "Listing step 1 basics",
+  "Route / view": "/sell/new/basics",
+  "Persona": "Seller",
+  "Controls": "Stepper|Tabs|TextField|LocationPicker|Button",
+  "Desktop 1440 placement": "Sidebar stepper; 720px basics form; autosave toolbar",
+  "Mobile 390 placement": "Top progress; form single column; sticky next/back",
+  "Primary CTA/next": "Save draft then property details",
+  "Critical states": "invalid locality; no documents requested",
+  "Tier": "MVP-free",
+  "Design status": "Wireframe drafted / not approved",
+  "Source": "design/wireframes/desktop/SELLBASIC.svg",
+  "Mobile source": "design/wireframes/mobile/SELLBASIC.svg"
+}

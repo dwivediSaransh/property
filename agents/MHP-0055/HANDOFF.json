@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0055",
+  "epic": "EP-10",
+  "title": "Build listing media gallery UI",
+  "category": "LISTING",
+  "priority": "P1",
+  "sprint": "S06",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0054"
+  ],
+  "entryGate": "G04",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "apps/web/src/features/listing/MediaGallery.tsx"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0055.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Build listing media gallery UI (inspect repo and approved contract).",
+  "outputContract": "Gallery supports preview, remove and reorder state",
+  "testIds": [
+    "MHP-0055-HAPPY",
+    "MHP-0055-INVALID",
+    "MHP-0055-DENIED",
+    "MHP-0055-MISSING",
+    "MHP-0055-RETRY",
+    "MHP-0055-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0391",
+  "epic": "EP-68",
+  "title": "Private willing-seller opt-in without documents",
+  "category": "DOC_GOVERNANCE",
+  "priority": "P0",
+  "sprint": "S28",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0289",
+    "MHP-0357",
+    "MHP-0427"
+  ],
+  "entryGate": "Rights approved for live records; synthetic work allowed",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "60",
+  "plannedPaths": [
+    "src/api/Features/SellerIntent/DefineSellerIntentOptInAndAuthorityContract.cs",
+    "tests/MarketIntelligence/MHP_0391Tests.cs"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0391.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Listing declarations and/or staff-obtained licensed/official evidence; no user-uploaded legal papers required.",
+  "outputContract": "Explicit NotAssessed/Unconfirmed status, source/coverage/reviewer/checkedAt when available; PII-safe public output.",
+  "testIds": [
+    "MHP-0391-HAPPY",
+    "MHP-0391-INVALID",
+    "MHP-0391-DENIED",
+    "MHP-0391-MISSING",
+    "MHP-0391-RETRY",
+    "MHP-0391-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

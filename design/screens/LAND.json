@@ -1,0 +1,15 @@
+{
+  "Screen ID": "LAND",
+  "Screen": "Land Parcel Explorer",
+  "Route / view": "/land/:id",
+  "Persona": "Buyer/Landowner",
+  "Controls": "LocationPicker|Map|Accordion|Table|StatusBanner|PriceTypeTag",
+  "Desktop 1440 placement": "Parcel metadata top; map/site evidence left; ASR and comparable right; legal disclaimer",
+  "Mobile 390 placement": "Parcel summary + zoom map; stacked research statuses",
+  "Primary CTA/next": "See comparable land activity",
+  "Critical states": "unverified survey match; missing geo boundary",
+  "Tier": "Premium-gated",
+  "Design status": "Wireframe drafted / not approved",
+  "Source": "design/wireframes/desktop/LAND.svg",
+  "Mobile source": "design/wireframes/mobile/LAND.svg"
+}

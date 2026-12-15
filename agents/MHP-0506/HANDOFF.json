@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0506",
+  "epic": "EP-83",
+  "title": "Create 49-screen responsive wireframe register and editable SVG assets",
+  "category": "PERSISTENCE",
+  "priority": "P0",
+  "sprint": "S42",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0505"
+  ],
+  "entryGate": "UX-PAL-APPROVED; UX-LAYOUT-REVIEW-PENDING",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "45",
+  "plannedPaths": [
+    "design/tokens/*",
+    "design/screens/*",
+    "design/wireframes/*",
+    "design/screen-specs/*"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0506.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Token JSON, screen inventory, existing UI primitives",
+  "outputContract": "Screen/component spec, implemented UI and evidence artifacts",
+  "testIds": [
+    "MHP-0506-HAPPY",
+    "MHP-0506-INVALID",
+    "MHP-0506-DENIED",
+    "MHP-0506-MISSING",
+    "MHP-0506-RETRY",
+    "MHP-0506-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

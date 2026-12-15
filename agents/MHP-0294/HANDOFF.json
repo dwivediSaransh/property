@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0294",
+  "epic": "EP-51",
+  "title": "Create contact-to-visit-to-offer E2E fraud regression",
+  "category": "QUALITY",
+  "priority": "P0",
+  "sprint": "S12",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0293",
+    "MHP-0264",
+    "MHP-0270",
+    "MHP-0276",
+    "MHP-0282"
+  ],
+  "entryGate": "G08",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "55",
+  "plannedPaths": [
+    "tests/e2e/BuyerSellerConversion.spec.ts"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0294.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Lead",
+  "outputContract": "Message->Visit->Offer->Cancel",
+  "testIds": [
+    "MHP-0294-HAPPY",
+    "MHP-0294-INVALID",
+    "MHP-0294-DENIED",
+    "MHP-0294-MISSING",
+    "MHP-0294-RETRY",
+    "MHP-0294-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

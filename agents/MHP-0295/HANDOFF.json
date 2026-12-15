@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0295",
+  "epic": "EP-52",
+  "title": "Implement property taxonomy SEO landing pages and canonicals",
+  "category": "DOC_GOVERNANCE",
+  "priority": "P1",
+  "sprint": "S09",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0148",
+    "MHP-0165",
+    "MHP-0215"
+  ],
+  "entryGate": "G09",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "55",
+  "plannedPaths": [
+    "apps/web/app/buy/[city]/[category]/page.tsx"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0295.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "SeoPage(city,category)",
+  "outputContract": "Metadata+Results",
+  "testIds": [
+    "MHP-0295-HAPPY",
+    "MHP-0295-INVALID",
+    "MHP-0295-DENIED",
+    "MHP-0295-MISSING",
+    "MHP-0295-RETRY",
+    "MHP-0295-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

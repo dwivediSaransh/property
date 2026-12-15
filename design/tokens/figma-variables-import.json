@@ -1,0 +1,149 @@
+{
+  "collection": "Deccan Ledger / Light (PROPOSED)",
+  "colors": {
+    "Core/ink": {
+      "type": "color",
+      "value": "#17312D"
+    },
+    "Core/inkMuted": {
+      "type": "color",
+      "value": "#516560"
+    },
+    "Core/brand900": {
+      "type": "color",
+      "value": "#123E34"
+    },
+    "Core/brand700": {
+      "type": "color",
+      "value": "#17614F"
+    },
+    "Core/brand600": {
+      "type": "color",
+      "value": "#18735A"
+    },
+    "Core/brand050": {
+      "type": "color",
+      "value": "#EBF4F0"
+    },
+    "Core/terracotta700": {
+      "type": "color",
+      "value": "#8C4F2E"
+    },
+    "Core/terracotta050": {
+      "type": "color",
+      "value": "#FCF0E9"
+    },
+    "Core/cream": {
+      "type": "color",
+      "value": "#FAF8F3"
+    },
+    "Core/paper": {
+      "type": "color",
+      "value": "#FFFFFF"
+    },
+    "Core/line": {
+      "type": "color",
+      "value": "#DCE4DE"
+    },
+    "Core/gray050": {
+      "type": "color",
+      "value": "#F3F5F2"
+    },
+    "Core/gray700": {
+      "type": "color",
+      "value": "#3D4E48"
+    },
+    "Core/success700": {
+      "type": "color",
+      "value": "#1B674F"
+    },
+    "Core/warning700": {
+      "type": "color",
+      "value": "#835400"
+    },
+    "Core/warning050": {
+      "type": "color",
+      "value": "#FFF5DB"
+    },
+    "Core/danger700": {
+      "type": "color",
+      "value": "#A12B30"
+    },
+    "Core/danger050": {
+      "type": "color",
+      "value": "#FFF0F0"
+    },
+    "Core/info700": {
+      "type": "color",
+      "value": "#255C9A"
+    },
+    "Core/info050": {
+      "type": "color",
+      "value": "#EEF6FF"
+    },
+    "Core/neutral050": {
+      "type": "color",
+      "value": "#F4F5F3"
+    },
+    "Core/unavailable": {
+      "type": "color",
+      "value": "#5F6871"
+    }
+  },
+  "spacing": {
+    "Spacing/0": {
+      "type": "number",
+      "value": 0
+    },
+    "Spacing/1": {
+      "type": "number",
+      "value": 4
+    },
+    "Spacing/2": {
+      "type": "number",
+      "value": 8
+    },
+    "Spacing/3": {
+      "type": "number",
+      "value": 12
+    },
+    "Spacing/4": {
+      "type": "number",
+      "value": 16
+    },
+    "Spacing/5": {
+      "type": "number",
+      "value": 20
+    },
+    "Spacing/6": {
+      "type": "number",
+      "value": 24
+    },
+    "Spacing/8": {
+      "type": "number",
+      "value": 32
+    },
+    "Spacing/10": {
+      "type": "number",
+      "value": 40
+    },
+    "Spacing/12": {
+      "type": "number",
+      "value": 48
+    },
+    "Spacing/16": {
+      "type": "number",
+      "value": 64
+    },
+    "Spacing/20": {
+      "type": "number",
+      "value": 80
+    }
+  },
+  "approvedPaletteV53": {
+    "Primary Evergreen": "#17614F",
+    "Primary Warm Ivory": "#FAF8F3",
+    "Secondary Deep Ink": "#17312D",
+    "Secondary Soft Sage": "#EBF4F0"
+  }
+}

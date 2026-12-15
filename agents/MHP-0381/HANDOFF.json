@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0381",
+  "epic": "EP-66",
+  "title": "Create tiered comparables exact tower society nearby",
+  "category": "MARKET",
+  "priority": "P0",
+  "sprint": "S26",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0380",
+    "MHP-0322"
+  ],
+  "entryGate": "Rights approved for live records; synthetic work allowed",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "60",
+  "plannedPaths": [
+    "src/api/Features/MarketIntelligence/CreateTieredComparablesExactTowerSocietyNearby.cs",
+    "tests/MarketIntelligence/MHP_0381Tests.cs"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0381.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Input: exact_tower -> exact_society -> adjacent_society with expansion reason; {\"actorId\": \"SYNTHETIC-USER\", \"geoId\": \"SYNTHETIC-PUNE\", \"propertyClass\": \"RESALE_FLAT\", \"configuration\": \"2BHK\", \"areaBasis\": \"CARPET_SQFT\", \"period\": \"LAST_12_COMPLETE_MONTHS\", \"sourceMode\": \"SYNTHETIC\"}",
+  "outputContract": "Output: UI labels broadened scope and never portrays nearby transactions as exact-building deals; state/provenance contract {\"state\": \"AVAILABLE | PARTIAL | SUPPRESSED | UNAVAILABLE | FORBIDDEN\", \"metricValue\": \"nullable decimal\", \"sampleSize\": \"nullable int\", \"matchedEntityConfidence\": \"decimal or null\", \"asOf\": \"ISO date or null\", \"rightsVersion\": \"nullable string\", \"sourceRefs\": [\"approved source IDs only\"], \"disclaimer\": \"Not certified title/guaranteed price\"}",
+  "testIds": [
+    "MHP-0381-HAPPY",
+    "MHP-0381-INVALID",
+    "MHP-0381-DENIED",
+    "MHP-0381-MISSING",
+    "MHP-0381-RETRY",
+    "MHP-0381-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

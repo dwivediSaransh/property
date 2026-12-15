@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0328",
+  "epic": "EP-57",
+  "title": "Produce transaction-density heatmap layer",
+  "category": "GEO",
+  "priority": "P0",
+  "sprint": "S17",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0327",
+    "MHP-0312"
+  ],
+  "entryGate": "NONE",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "src/api/Features/Market/Geo/TransactionDensityTiles.cs"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0328.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "MapTile {cellId,eligibleSaleDocCount,period,coverage,sourceVersion}",
+  "outputContract": "MapTile {cellId,eligibleSaleDocCount,period,coverage,sourceVersion}",
+  "testIds": [
+    "MHP-0328-HAPPY",
+    "MHP-0328-INVALID",
+    "MHP-0328-DENIED",
+    "MHP-0328-MISSING",
+    "MHP-0328-RETRY",
+    "MHP-0328-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

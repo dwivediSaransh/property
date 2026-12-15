@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0198",
+  "epic": "EP-38",
+  "title": "Enforce source rights before ingestion",
+  "category": "RIGHTS",
+  "priority": "P0",
+  "sprint": "S06",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0197"
+  ],
+  "entryGate": "G04",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "services/market/SourceRightsGuard.cs"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0198.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Enforce source rights before ingestion (inspect repo and approved contract).",
+  "outputContract": "Check licence, actor, purpose and retention policy on every ingestion/read",
+  "testIds": [
+    "MHP-0198-HAPPY",
+    "MHP-0198-INVALID",
+    "MHP-0198-DENIED",
+    "MHP-0198-MISSING",
+    "MHP-0198-RETRY",
+    "MHP-0198-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0130",
+  "epic": "EP-25",
+  "title": "Implement report correction trail",
+  "category": "BACKEND",
+  "priority": "P1",
+  "sprint": "S08",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0129"
+  ],
+  "entryGate": "G07",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "services/api/Modules/Reports/ReportRevision.cs"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0130.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Implement report correction trail (inspect repo and approved contract).",
+  "outputContract": "Correction makes new version with reason and prior version preserved",
+  "testIds": [
+    "MHP-0130-HAPPY",
+    "MHP-0130-INVALID",
+    "MHP-0130-DENIED",
+    "MHP-0130-MISSING",
+    "MHP-0130-RETRY",
+    "MHP-0130-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

@@ -1,0 +1,21 @@
+﻿Feature ID,Tier,Feature,Definition,Persona,Release,Coverage / Caveat
+FREE-01,Free,Search and map listings,Pune/PCMC available live inventory; listing asking prices only,All buyers,Current V3 base R0,No dependency on premium licence
+FREE-02,Free,Scoped verification evidence status,"Evidence checked/date, no title guarantee",All buyers,Current V3 base R0,Coverage date may be incomplete
+FREE-03,Free,Premium coverage preview,"Shows place/property types covered and months, not paid metric values",All buyers,Premium R1,No misrepresentation of availability
+PAY-01,Paid,Median registered consideration per area,Split property category; consistent area-basis; 12 complete months,Buyer/Seller,Premium R1,min 10 eligible comps
+PAY-02,Paid,"Average, P25/P75 and count",Arithmetic mean and robust median both exposed,Buyer/Seller,Premium R1,Outliers and n visible
+PAY-03,Paid,Sale-registration activity chart,"Month-level eligible documents and trend, not unique properties unless linked",Buyer/Seller,Premium R1,No partial-month conflation
+PAY-04,Paid,Registered transaction density heatmap,Privacy-suppressed cell counts and coverage mask,Buyer/Seller,Premium R1,No precise sensitive property points
+PAY-05,Paid,Registered price heatmap,Median per compatible unit and property class,Buyer/Seller,Premium R1,Sparse cells suppressed
+PAY-06,Paid,Annual ASR rate vs registered rate,Official year+zone matched guidance benchmark beside eligible sold median,Buyer/Seller,Premium R1,ASR not sale price
+PAY-07,Paid,Nearest comparable sales,"Date, broad locality, rate, type, area quality and count only as lawfully distributable",Buyer/Seller,Premium R1,No unlicensed party names
+PAY-08,Paid,Subject asking-price comparison,Delta vs registered benchmark with ranges and limitations,Buyer/Seller,Premium R1,Not a valuation certificate
+PAY-09,Paid,Seller asking position report,Sellers receive ranges and optional private scenario,Seller,Premium R1,Actual profit/loss unknown
+PAY-10,Paid,Exportable scoped market report,"Watermarked report including snapshot date, limitations and geography",Buyer/Seller,Premium R1,Export rights verified
+PAY-11,Paid,Paid account entitlements,Web checkout and compliant native purchase; revoke/access audit,Buyer/Seller,Premium R1,Apple/Google policies apply
+LATER-01,Later,Whole Maharashtra village/ward expansion,Add geographies only after licensed coverage passes QA,All,R2,Incomplete coverage truthful
+LATER-02,Later,Valuation estimates adjusted for project amenities,Requires legitimate model validation and comparable density,All,R2,No assured value
+LATER-03,Later,Price movement alerts and watchlists,Scheduled monitoring of actual covered datasets,All,R2,Source license update cadence
+LATER-04,Later,Rental yield and investment economics,"Requires rental comps, expenses, vacancy and separate sources",All,R2,Not reliable from sales-only data
+LATER-05,Later,Individual-property deep history,Subject to lawful matching/rights and evidence review,All,R2,No promise each property is known
+LATER-06,Later,Broker/developer B2B APIs,Commercial redistribution and tenant-rate-limit contracts,Business,R2,Separate licensing may be required

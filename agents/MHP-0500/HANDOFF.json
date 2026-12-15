@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0500",
+  "epic": "EP-82",
+  "title": "Publish component documentation and token contract tests",
+  "category": "API_CONTRACT",
+  "priority": "P1",
+  "sprint": "S41",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0499"
+  ],
+  "entryGate": "UX-G03",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "design/components/Component_Inventory.csv"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0500.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Design tokens + screen inventory + existing GraphQL schema; never invent API response",
+  "outputContract": "Implemented, tested storybook catalog / reference docs with explicit error/empty/loading states",
+  "testIds": [
+    "MHP-0500-HAPPY",
+    "MHP-0500-INVALID",
+    "MHP-0500-DENIED",
+    "MHP-0500-MISSING",
+    "MHP-0500-RETRY",
+    "MHP-0500-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

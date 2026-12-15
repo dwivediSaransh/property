@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0124",
+  "epic": "EP-24",
+  "title": "Implement second-review QA decision",
+  "category": "QUALITY",
+  "priority": "P0",
+  "sprint": "S07",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0122",
+    "MHP-0123"
+  ],
+  "entryGate": "G07",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "services/api/Modules/Verification/QualityDecision.cs"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0124.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Implement second-review QA decision (inspect repo and approved contract).",
+  "outputContract": "Independent QA records rationale, reviewer and immutable decision timestamp",
+  "testIds": [
+    "MHP-0124-HAPPY",
+    "MHP-0124-INVALID",
+    "MHP-0124-DENIED",
+    "MHP-0124-MISSING",
+    "MHP-0124-RETRY",
+    "MHP-0124-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

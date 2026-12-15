@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0119",
+  "epic": "EP-23",
+  "title": "Add ownership contradiction rule",
+  "category": "RESEARCH",
+  "priority": "P0",
+  "sprint": "S06",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0117",
+    "MHP-0118"
+  ],
+  "entryGate": "G07",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "services/api/Modules/Title/OwnershipContradictions.cs"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0119.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Add ownership contradiction rule (inspect repo and approved contract).",
+  "outputContract": "Rule flags inconsistent holders, area, parcel and dates across evidence",
+  "testIds": [
+    "MHP-0119-HAPPY",
+    "MHP-0119-INVALID",
+    "MHP-0119-DENIED",
+    "MHP-0119-MISSING",
+    "MHP-0119-RETRY",
+    "MHP-0119-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

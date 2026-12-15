@@ -1,0 +1,15 @@
+{
+  "Screen ID": "MARKET",
+  "Screen": "Market intelligence",
+  "Route / view": "/insights/:geo",
+  "Persona": "Subscriber",
+  "Controls": "Map|MapLegend|Tabs|Chart|Table|Badge|DateRange",
+  "Desktop 1440 placement": "Map and rate legend; KPI grid; sample table and method drawer; filters top",
+  "Mobile 390 placement": "KPI scroll cards; map with toggle overlays; tabular text alternative",
+  "Primary CTA/next": "Choose geo/BHK/period",
+  "Critical states": "suppressed cell; incomplete records; licence denied",
+  "Tier": "Premium",
+  "Design status": "Wireframe drafted / not approved",
+  "Source": "design/wireframes/desktop/MARKET.svg",
+  "Mobile source": "design/wireframes/mobile/MARKET.svg"
+}

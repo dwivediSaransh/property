@@ -1,0 +1,15 @@
+{
+  "Screen ID": "ADMIN",
+  "Screen": "Moderation queue",
+  "Route / view": "/staff/moderation",
+  "Persona": "Staff",
+  "Controls": "Table|Select|Tabs|Modal|Badge",
+  "Desktop 1440 placement": "Left queue 65%, right review detail; approve/reject drawer",
+  "Mobile 390 placement": "Staff tablet responsive; desktop recommended; no public mobile admin",
+  "Primary CTA/next": "Approve authorized listing",
+  "Critical states": "dual action; missing permissions; audit log",
+  "Tier": "Internal",
+  "Design status": "Wireframe drafted / not approved",
+  "Source": "design/wireframes/desktop/ADMIN.svg",
+  "Mobile source": "design/wireframes/mobile/ADMIN.svg"
+}

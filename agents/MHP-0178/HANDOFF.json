@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0178",
+  "epic": "EP-35",
+  "title": "Add GraphQL authorization regression suite",
+  "category": "API_CONTRACT",
+  "priority": "P0",
+  "sprint": "S04",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0176"
+  ],
+  "entryGate": "G02",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "tests/GraphQL/GraphQLAuthRegressionTests.cs"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0178.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Add GraphQL authorization regression suite (inspect repo and approved contract).",
+  "outputContract": "Tests assert protected queries and mutations reject unauthorized actors",
+  "testIds": [
+    "MHP-0178-HAPPY",
+    "MHP-0178-INVALID",
+    "MHP-0178-DENIED",
+    "MHP-0178-MISSING",
+    "MHP-0178-RETRY",
+    "MHP-0178-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

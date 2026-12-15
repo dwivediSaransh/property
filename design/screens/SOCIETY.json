@@ -1,0 +1,15 @@
+{
+  "Screen ID": "SOCIETY",
+  "Screen": "Society & BHK Explorer",
+  "Route / view": "/society/:slug",
+  "Persona": "Buyer/Resident",
+  "Controls": "Combobox|Tabs|Select|Chart|Table|MapLegend|PriceTypeTag",
+  "Desktop 1440 placement": "Society breadcrumb; BHK+area toggles top; metric cards row; chart; comp table; source-asof rail",
+  "Mobile 390 placement": "Single-column metric cards, tabs for transactions and availability; data table horizontal safe view",
+  "Primary CTA/next": "Unlock eligible registered comparables",
+  "Critical states": "BHK match unknown; area basis mismatch; <10 samples",
+  "Tier": "Premium-gated",
+  "Design status": "Wireframe drafted / not approved",
+  "Source": "design/wireframes/desktop/SOCIETY.svg",
+  "Mobile source": "design/wireframes/mobile/SOCIETY.svg"
+}

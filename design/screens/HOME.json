@@ -1,0 +1,15 @@
+{
+  "Screen ID": "HOME",
+  "Screen": "Home / landing",
+  "Route / view": "/",
+  "Persona": "Public",
+  "Controls": "SearchBox|Tabs|FilterChip|Card|Button|Footer",
+  "Desktop 1440 placement": "Global header 76px; left headline+trust; centered locality search; category tabs; 3 card teaser grid; footer",
+  "Mobile 390 placement": "Compact header 60; location picker; stacked tabs; single-column cards; bottom nav",
+  "Primary CTA/next": "Open Search Results",
+  "Critical states": "empty location; loading autocomplete; no match",
+  "Tier": "MVP-free",
+  "Design status": "Wireframe drafted / not approved",
+  "Source": "design/wireframes/desktop/HOME.svg",
+  "Mobile source": "design/wireframes/mobile/HOME.svg"
+}

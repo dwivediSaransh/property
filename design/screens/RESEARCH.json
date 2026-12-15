@@ -1,0 +1,15 @@
+{
+  "Screen ID": "RESEARCH",
+  "Screen": "Staff research case",
+  "Route / view": "/staff/research/:id",
+  "Persona": "Staff",
+  "Controls": "Stepper|Table|Accordion|EvidenceStatus|Button",
+  "Desktop 1440 placement": "Case metadata header; source checklist left; findings forms right",
+  "Mobile 390 placement": "Tablet field-friendly cards; secure login; no shared links",
+  "Primary CTA/next": "Submit scoped finding for second review",
+  "Critical states": "no source evidence; reviewer separation",
+  "Tier": "Internal",
+  "Design status": "Wireframe drafted / not approved",
+  "Source": "design/wireframes/desktop/RESEARCH.svg",
+  "Mobile source": "design/wireframes/mobile/RESEARCH.svg"
+}

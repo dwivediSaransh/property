@@ -1,0 +1,10 @@
+﻿Usage,Foreground,Background,Contrast,Minimum Ratio,Result
+Primary action,#FFFFFF,#17614F,7.34,4.5,PASS
+Primary hover,#FFFFFF,#123E34,11.9,4.5,PASS
+Body on cream,#17312D,#FAF8F3,13.07,4.5,PASS
+Secondary body,#516560,#FAF8F3,5.85,4.5,PASS
+Error,#A12B30,#FFFFFF,7.23,4.5,PASS
+Warning,#835400,#FFF5DB,5.98,4.5,PASS
+Premium copy,#8C4F2E,#FFFFFF,6.42,4.5,PASS
+Focus ring on white,#255C9A,#FFFFFF,6.83,3,PASS
+Link on white,#17614F,#FFFFFF,7.34,4.5,PASS

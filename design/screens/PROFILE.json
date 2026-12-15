@@ -1,0 +1,15 @@
+{
+  "Screen ID": "PROFILE",
+  "Screen": "Profile and privacy",
+  "Route / view": "/settings",
+  "Persona": "All",
+  "Controls": "Tabs|TextField|Switch|ConsentControl|Button",
+  "Desktop 1440 placement": "2-col sections privacy, notifications, account actions",
+  "Mobile 390 placement": "Stack list of settings sections; clear revoke CTA",
+  "Primary CTA/next": "Revoke consent or export data request",
+  "Critical states": "logged-out; deletion pending; server failed",
+  "Tier": "MVP-free",
+  "Design status": "Wireframe drafted / not approved",
+  "Source": "design/wireframes/desktop/PROFILE.svg",
+  "Mobile source": "design/wireframes/mobile/PROFILE.svg"
+}

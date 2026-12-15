@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0016",
+  "epic": "EP-03",
+  "title": "Create .NET build workflow",
+  "category": "DEVOPS",
+  "priority": "P0",
+  "sprint": "S02",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0015"
+  ],
+  "entryGate": "G02",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    ".github/workflows/api-ci.yml"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0016.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Create .NET build workflow (inspect repo and approved contract).",
+  "outputContract": "PR workflow restores, builds and tests services/api",
+  "testIds": [
+    "MHP-0016-HAPPY",
+    "MHP-0016-INVALID",
+    "MHP-0016-DENIED",
+    "MHP-0016-MISSING",
+    "MHP-0016-RETRY",
+    "MHP-0016-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

@@ -1,0 +1,15 @@
+{
+  "Screen ID": "DETAIL",
+  "Screen": "Property detail",
+  "Route / view": "/properties/:slug",
+  "Persona": "Buyer",
+  "Controls": "ImageGallery|Breadcrumb|Badge|EvidenceStatus|Accordion|Button|Modal",
+  "Desktop 1440 placement": "Gallery top 50%; 8-col details left; sticky 4-col contact/price rail right",
+  "Mobile 390 placement": "Stack gallery/price/key facts; fixed safe-area contact bar; accordions",
+  "Primary CTA/next": "Contact verified-authorized seller",
+  "Critical states": "withdrawn; incomplete evidence; price redaction",
+  "Tier": "MVP-free",
+  "Design status": "Wireframe drafted / not approved",
+  "Source": "design/wireframes/desktop/DETAIL.svg",
+  "Mobile source": "design/wireframes/mobile/DETAIL.svg"
+}

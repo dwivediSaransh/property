@@ -1,0 +1,15 @@
+{
+  "Screen ID": "SELLMEDIA",
+  "Screen": "Listing step 3 photos",
+  "Route / view": "/sell/new/media",
+  "Persona": "Seller",
+  "Controls": "Stepper|FilePicker|UploadProgress|Button",
+  "Desktop 1440 placement": "Optional media gallery, rights checkbox and reorder controls",
+  "Mobile 390 placement": "Camera/gallery opt-in; skip media button persistent",
+  "Primary CTA/next": "Continue without legal documents or images",
+  "Critical states": "photo EXIF removed; failed upload; skip allowed",
+  "Tier": "MVP-free",
+  "Design status": "Wireframe drafted / not approved",
+  "Source": "design/wireframes/desktop/SELLMEDIA.svg",
+  "Mobile source": "design/wireframes/mobile/SELLMEDIA.svg"
+}

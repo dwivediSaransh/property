@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0346",
+  "epic": "EP-60",
+  "title": "Meter premium use and refund/revoke rights",
+  "category": "BACKEND",
+  "priority": "P1",
+  "sprint": "S20",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0345"
+  ],
+  "entryGate": "NONE",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "src/api/Features/Billing/PremiumUsageLedger.cs"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0346.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "UsageLedger {account,reportKey,chargeId,credits,remaining,version}",
+  "outputContract": "UsageLedger {account,reportKey,chargeId,credits,remaining,version}",
+  "testIds": [
+    "MHP-0346-HAPPY",
+    "MHP-0346-INVALID",
+    "MHP-0346-DENIED",
+    "MHP-0346-MISSING",
+    "MHP-0346-RETRY",
+    "MHP-0346-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

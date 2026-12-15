@@ -1,0 +1,15 @@
+{
+  "Screen ID": "VERIFY",
+  "Screen": "Evidence & research report",
+  "Route / view": "/verification/:id",
+  "Persona": "Buyer",
+  "Controls": "EvidenceStatus|Accordion|Table|StatusBanner|Button",
+  "Desktop 1440 placement": "Left checks grid and scope; right source timeline; corrections CTA",
+  "Mobile 390 placement": "Five question cards; each opens methodology and date",
+  "Primary CTA/next": "Request staff research/correction",
+  "Critical states": "not assessed; conflict; no-match ≠ no litigation",
+  "Tier": "MVP-free",
+  "Design status": "Wireframe drafted / not approved",
+  "Source": "design/wireframes/desktop/VERIFY.svg",
+  "Mobile source": "design/wireframes/mobile/VERIFY.svg"
+}

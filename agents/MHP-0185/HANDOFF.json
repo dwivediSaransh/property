@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0185",
+  "epic": "EP-36",
+  "title": "Draft go/no-go evidence bundle",
+  "category": "RESEARCH",
+  "priority": "P1",
+  "sprint": "S11",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0184",
+    "MHP-0210",
+    "MHP-0222",
+    "MHP-0232",
+    "MHP-0240"
+  ],
+  "entryGate": "G09",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "docs/pilot/PILOT_GO_NO_GO.md"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0185.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Draft go/no-go evidence bundle (inspect repo and approved contract).",
+  "outputContract": "Bundle cites passed gates, tests, privacy review and operations staffing",
+  "testIds": [
+    "MHP-0185-HAPPY",
+    "MHP-0185-INVALID",
+    "MHP-0185-DENIED",
+    "MHP-0185-MISSING",
+    "MHP-0185-RETRY",
+    "MHP-0185-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

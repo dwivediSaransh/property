@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0276",
+  "epic": "EP-48",
+  "title": "Test revocation, stale evidence and false title claims E2E",
+  "category": "RESEARCH",
+  "priority": "P0",
+  "sprint": "S10",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0275",
+    "MHP-0232"
+  ],
+  "entryGate": "G08",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "55",
+  "plannedPaths": [
+    "tests/e2e/TrustDisclosure.spec.ts"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0276.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "RevokeEvidence",
+  "outputContract": "RequerySummary->NeedsReview",
+  "testIds": [
+    "MHP-0276-HAPPY",
+    "MHP-0276-INVALID",
+    "MHP-0276-DENIED",
+    "MHP-0276-MISSING",
+    "MHP-0276-RETRY",
+    "MHP-0276-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

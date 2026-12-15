@@ -1,0 +1,15 @@
+{
+  "Screen ID": "RESULTS",
+  "Screen": "Search results",
+  "Route / view": "/properties",
+  "Persona": "Buyer",
+  "Controls": "SearchBox|FilterChip|Select|Card|Pagination|Map|Drawer",
+  "Desktop 1440 placement": "Sticky header; 304px left filter rail; 2-col property cards; map/list toggle top right",
+  "Mobile 390 placement": "Search bar; horizontal chips; 1-col cards; filters full-height bottom sheet; bottom nav",
+  "Primary CTA/next": "Open Property Detail",
+  "Critical states": "no-results; too-broad; invalid geometry; network error",
+  "Tier": "MVP-free",
+  "Design status": "Wireframe drafted / not approved",
+  "Source": "design/wireframes/desktop/RESULTS.svg",
+  "Mobile source": "design/wireframes/mobile/RESULTS.svg"
+}

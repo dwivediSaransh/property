@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "review_date": "2026-11-03",
+  "backup": "C:\\Projects\\Property-backups\\Property-before-consolidation-20261103-005401.zip",
+  "original_files": 7317,
+  "preserved_issue_rows": 1856,
+  "preserved_fields": [
+    "Story ID",
+    "Status",
+    "Dependencies",
+    "Acceptance Criteria",
+    "Entry Gate",
+    "Release",
+    "Estimate Minutes",
+    "Parent"
+  ],
+  "removed_issue_snapshots_checked_for_id_retention": 36,
+  "human_approval_fields_unchanged": true,
+  "renamed_targets_exist": true,
+  "runtime_tests_executed": 0,
+  "known_baseline_gap": "EP-83 through EP-91 have no linked epic briefs; requires scope review before affected implementation."
+}

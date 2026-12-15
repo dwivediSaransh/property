@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0353",
+  "epic": "EP-61",
+  "title": "Run human legal/security/data-quality launch approvals",
+  "category": "RIGHTS",
+  "priority": "P0",
+  "sprint": "S21",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0352",
+    "MHP-0350",
+    "MHP-0312"
+  ],
+  "entryGate": "G-PMI-PAID",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "governance/PREMIUM_GO_NO_GO.md"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0353.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "ApprovalRecord {gate,owner,evidenceUri,decision,date}",
+  "outputContract": "ApprovalRecord {gate,owner,evidenceUri,decision,date}",
+  "testIds": [
+    "MHP-0353-HAPPY",
+    "MHP-0353-INVALID",
+    "MHP-0353-DENIED",
+    "MHP-0353-MISSING",
+    "MHP-0353-RETRY",
+    "MHP-0353-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

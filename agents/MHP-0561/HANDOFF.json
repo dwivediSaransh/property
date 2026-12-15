@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0561",
+  "epic": "EP-88",
+  "title": "Wire RESEARCH mobile + web screen to typed API and backend",
+  "category": "RESEARCH",
+  "priority": "P0",
+  "sprint": "S49",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0532",
+    "MHP-0506",
+    "MHP-0560"
+  ],
+  "entryGate": "DESIGN PALETTE APPROVED; API SCHEMA AND REPO PATH REVIEW PENDING",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "45",
+  "plannedPaths": [
+    "apps/mobile/src/features/...",
+    "apps/web/src/features/...",
+    "services/api/Features/...",
+    "tests/integration/..."
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0561.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "See contracts/screens/SCREEN.json and UI_API_Field_Bindings.csv",
+  "outputContract": "No fake empty values; GraphQL response and typed UI state per screen contract",
+  "testIds": [
+    "MHP-0561-HAPPY",
+    "MHP-0561-INVALID",
+    "MHP-0561-DENIED",
+    "MHP-0561-MISSING",
+    "MHP-0561-RETRY",
+    "MHP-0561-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

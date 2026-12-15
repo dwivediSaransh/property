@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0429",
+  "epic": "EP-74",
+  "title": "Create independent research case and assignment EF schema",
+  "category": "PERSISTENCE",
+  "priority": "P0",
+  "sprint": "S04",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0427",
+    "MHP-0030"
+  ],
+  "entryGate": "V5.1 Rights/Operations review pending",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "60",
+  "plannedPaths": [
+    "src/api/Verification/ResearchCase.cs"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0429.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Staff-only RecordLookupRequest or SellerDeclaration with no legal-file upload.",
+  "outputContract": "ResearchCase relational schema",
+  "testIds": [
+    "MHP-0429-HAPPY",
+    "MHP-0429-INVALID",
+    "MHP-0429-DENIED",
+    "MHP-0429-MISSING",
+    "MHP-0429-RETRY",
+    "MHP-0429-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

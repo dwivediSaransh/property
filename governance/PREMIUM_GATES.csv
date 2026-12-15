@@ -1,0 +1,8 @@
+﻿Gate ID,Gate,Human Owner,Exit Criteria,Status,Market Launch
+G-PMI-01,Rights and licensing,Legal + Product,"No source ingest, commercial derivative or resale until permitted purpose and provenance approved",Pending,Blocked
+G-PMI-02,Comparable and geo methodology,Market Data Reviewer,Record type/area basis/units/percentile/matching/dedup thresholds signed off,Pending,Blocked
+G-PMI-03,Privacy and security,Security + Privacy Officer,"PII removal, RBAC/IDOR, suppression, exports, retention and query leak tests",Pending,Blocked
+G-PMI-04,Payments and store compliance,Finance + Product + Mobile Release,"Tax, refunds, consumer disclosures and Android/iOS digital-content policies accepted",Pending,Blocked
+G-PMI-05,Pune/PCMC coverage and honest completeness,Market Data + Ops,"Chosen SROs, locality polygons, months, class coverage audited; lack of data disclosed",Pending,Blocked
+G-PMI-06,Real app E2E + operational readiness,Tech Lead + QA,"Verified code deployed in staging, regression passed on web/mobile, source outages/kill-switch rehearsed",Pending,Blocked
+G-PMI-07,Premium pilot human go/no-go,Product + Legal + Ops,Every prior gate approved with evidence and signed decision; feature-flag limited pilot,Pending,Blocked

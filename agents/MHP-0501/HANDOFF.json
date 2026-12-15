@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0501",
+  "epic": "EP-82",
+  "title": "Instrument UX funnels with privacy-safe analytics",
+  "category": "MARKET",
+  "priority": "P1",
+  "sprint": "S41",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0500"
+  ],
+  "entryGate": "UX-G03",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "apps/web/src/lib/analytics/uxEvents.ts"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0501.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Design tokens + screen inventory + existing GraphQL schema; never invent API response",
+  "outputContract": "Implemented, tested funnel specification with explicit error/empty/loading states",
+  "testIds": [
+    "MHP-0501-HAPPY",
+    "MHP-0501-INVALID",
+    "MHP-0501-DENIED",
+    "MHP-0501-MISSING",
+    "MHP-0501-RETRY",
+    "MHP-0501-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

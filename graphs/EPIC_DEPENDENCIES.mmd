@@ -1,0 +1,239 @@
+flowchart TD
+  EP_00["EP-00: Program governance and stage-gate control"]
+  EP_01["EP-01: Legal boundaries and official data rights"]
+  EP_02["EP-02: Solution architecture and repository conventions"]
+  EP_04["EP-04: Maharashtra property taxonomy and geo reference"]
+  EP_03["EP-03: Cloud infrastructure and CI/CD"]
+  EP_05["EP-05: Identity, account and authorization"]
+  EP_11["EP-11: Maps, geocoding and parcel-aware location"]
+  EP_30["EP-30: Operational telemetry and immutable audit trails"]
+  EP_34["EP-34: GraphQL contract, pagination and client SDK"]
+  EP_06["EP-06: Seller onboarding and authority evidence"]
+  EP_07["EP-07: Buyer intent and saved preferences"]
+  EP_17["EP-17: Private document vault and evidence custody"]
+  EP_35["EP-35: Automated QA, fixtures and contract testing"]
+  EP_08["EP-08: Property entities and listing lifecycle"]
+  EP_29["EP-29: Localization, accessibility and UX consistency"]
+  EP_18["EP-18: Maharashtra land RoR and urban property records"]
+  EP_20["EP-20: MahaRERA project and promoter checks"]
+  EP_21["EP-21: Registration index, encumbrance and deed evidence"]
+  EP_22["EP-22: Litigation search and dispute red-flag review"]
+  EP_31["EP-31: Security, privacy and data retention hardening"]
+  EP_09["EP-09: Conditional property-specific listing forms"]
+  EP_10["EP-10: Listing media upload and processing"]
+  EP_12["EP-12: Discovery search and listing filters"]
+  EP_19["EP-19: Mutation entries, survey and parcel reconciliation"]
+  EP_38["EP-38: Official transaction data rights and source provenance"]
+  EP_13["EP-13: Swipe cards and saved property actions"]
+  EP_23["EP-23: Chain of title and ownership reconciliation"]
+  EP_39["EP-39: Actual sold-price comparables and monthly deed analytics"]
+  EP_14["EP-14: Lead eligibility and buyer-seller matches"]
+  EP_24["EP-24: Verification case workflow and reviewer QA"]
+  EP_15["EP-15: Buyer-seller messaging and notifications"]
+  EP_16["EP-16: Viewing appointments and visit workflow"]
+  EP_25["EP-25: Risk disclosure and buyer verification reports"]
+  EP_26["EP-26: Administration and listing moderation"]
+  EP_33["EP-33: React Native iOS and Android client"]
+  EP_32["EP-32: Business analytics and operational reporting"]
+  EP_41["EP-41: Buyer-facing verification answers and trust UX"]
+  EP_27["EP-27: Fraud detection and abuse prevention"]
+  EP_28["EP-28: Subscriptions, billing and entitlements (post-pilot optional)"]
+  EP_40["EP-40: NoBroker-parity buyer and seller experiences on web and mobile"]
+  EP_42["EP-42: Contact owner, offers and document/contract handoff"]
+  EP_36["EP-36: Pune and PCMC controlled pilot operations"]
+  EP_37["EP-37: Release readiness and statewide rollout"]
+  EP_43["EP-43: Executable cross-client contracts and persistence"]
+  EP_45["EP-45: Maharashtra parcel and hyperlocal geospatial fidelity"]
+  EP_44["EP-44: Seller listing lifecycle to indexed buyer search E2E"]
+  EP_47["EP-47: Seller and agent web onboarding through approval"]
+  EP_49["EP-49: Licensed transaction intelligence from import to buyer metrics"]
+  EP_52["EP-52: Competitive SEO, acquisition, accessibility and privacy UX"]
+  EP_46["EP-46: Buyer web search, property detail and saved discovery"]
+  EP_50["EP-50: React Native buyer/seller app store production journeys"]
+  EP_48["EP-48: Evidence-to-buyer answers end-to-end with legal guardrails"]
+  EP_51["EP-51: Owner contact, visits and conversion transaction flow"]
+  EP_53["EP-53: Security, operations, support and market launch controls"]
+  EP_54["EP-54: Premium market intelligence and legal scope"]
+  EP_55["EP-55: Licensed registered-sale ingestion and quality"]
+  EP_56["EP-56: Registered-sale comparable and ASR metrics"]
+  EP_57["EP-57: Hyperlocal transaction heat maps and liquidity"]
+  EP_58["EP-58: Property-level buyer and seller pricing guidance"]
+  EP_59["EP-59: Web and React Native premium market experience"]
+  EP_60["EP-60: Premium entitlement, billing and consumer trust"]
+  EP_61["EP-61: Premium data product verification and pilot go-live"]
+  EP_62["EP-62: Geographic identity, parcels and locality hierarchy"]
+  EP_63["EP-63: Google Maps advanced search and reliable geospatial overlays"]
+  EP_64["EP-64: Society, tower, flat configuration and area basis"]
+  EP_65["EP-65: Official deed matching and instrument semantics"]
+  EP_66["EP-66: Society and BHK specific registered sale price engine"]
+  EP_67["EP-67: Land parcel price, government ASR and location factors"]
+  EP_68["EP-68: Nearby willing seller acquisition and privacy by design"]
+  EP_69["EP-69: Multi-layer market heat maps and activity coverage"]
+  EP_70["EP-70: Price Explorer web UX for buyers and resident sellers"]
+  EP_71["EP-71: Deed rights, private data handling and audit gates"]
+  EP_72["EP-72: React Native society maps and nearby seller parity"]
+  EP_73["EP-73: E2E release evidence, field pilot and commercial launch"]
+  EP_74["EP-74: Staff-led independent records research, field verification, and no-document seller journey"]
+  EP_75["EP-75: Brand strategy, semantic tokens and cross-platform parity"]
+  EP_76["EP-76: Atomic UI components and form patterns"]
+  EP_77["EP-77: Headers, navigation, app shell and states"]
+  EP_78["EP-78: Search, map, filters and discovery layouts"]
+  EP_79["EP-79: Property detail, official evidence and premium insights UX"]
+  EP_80["EP-80: Zero-document seller onboarding and willing-seller UX"]
+  EP_81["EP-81: React Native parity and staff operator interfaces"]
+  EP_82["EP-82: Accessibility, visual regression and UX launch approval"]
+  EP_83["EP-83: Approved brand palette and comprehensive UX wireframe delivery"]
+  EP_84["EP-84: Cross-platform typed GraphQL and REST contracts"]
+  EP_85["EP-85: React Native infrastructure, state and secure transport"]
+  EP_86["EP-86: Buyer mobile/web discovery and listing API integration"]
+  EP_87["EP-87: Seller mobile/web zero-document workflow and lead integration"]
+  EP_88["EP-88: Verification, research and field staff workflow API integration"]
+  EP_89["EP-89: Premium society/land market and billing API integration"]
+  EP_90["EP-90: Authentication, inquiry and support integration"]
+  EP_91["EP-91: E2E integration and launch-readiness validation"]
+  EP_00 --> EP_01
+  EP_00 --> EP_02
+  EP_00 --> EP_04
+  EP_02 --> EP_03
+  EP_02 --> EP_05
+  EP_03 --> EP_05
+  EP_03 --> EP_11
+  EP_04 --> EP_11
+  EP_03 --> EP_30
+  EP_05 --> EP_30
+  EP_02 --> EP_34
+  EP_04 --> EP_34
+  EP_05 --> EP_34
+  EP_01 --> EP_06
+  EP_04 --> EP_06
+  EP_05 --> EP_06
+  EP_34 --> EP_06
+  EP_04 --> EP_07
+  EP_05 --> EP_07
+  EP_34 --> EP_07
+  EP_01 --> EP_17
+  EP_03 --> EP_17
+  EP_05 --> EP_17
+  EP_34 --> EP_17
+  EP_02 --> EP_35
+  EP_03 --> EP_35
+  EP_34 --> EP_35
+  EP_04 --> EP_08
+  EP_05 --> EP_08
+  EP_06 --> EP_08
+  EP_34 --> EP_08
+  EP_06 --> EP_29
+  EP_07 --> EP_29
+  EP_01 --> EP_18
+  EP_04 --> EP_18
+  EP_17 --> EP_18
+  EP_01 --> EP_20
+  EP_17 --> EP_20
+  EP_01 --> EP_21
+  EP_17 --> EP_21
+  EP_01 --> EP_22
+  EP_17 --> EP_22
+  EP_05 --> EP_31
+  EP_17 --> EP_31
+  EP_30 --> EP_31
+  EP_04 --> EP_09
+  EP_08 --> EP_09
+  EP_03 --> EP_10
+  EP_08 --> EP_10
+  EP_08 --> EP_12
+  EP_11 --> EP_12
+  EP_34 --> EP_12
+  EP_18 --> EP_19
+  EP_01 --> EP_38
+  EP_17 --> EP_38
+  EP_21 --> EP_38
+  EP_05 --> EP_13
+  EP_12 --> EP_13
+  EP_18 --> EP_23
+  EP_19 --> EP_23
+  EP_21 --> EP_23
+  EP_22 --> EP_23
+  EP_38 --> EP_39
+  EP_11 --> EP_39
+  EP_06 --> EP_14
+  EP_07 --> EP_14
+  EP_13 --> EP_14
+  EP_17 --> EP_24
+  EP_18 --> EP_24
+  EP_20 --> EP_24
+  EP_21 --> EP_24
+  EP_22 --> EP_24
+  EP_23 --> EP_24
+  EP_14 --> EP_15
+  EP_30 --> EP_15
+  EP_11 --> EP_16
+  EP_14 --> EP_16
+  EP_24 --> EP_25
+  EP_05 --> EP_26
+  EP_08 --> EP_26
+  EP_24 --> EP_26
+  EP_07 --> EP_33
+  EP_13 --> EP_33
+  EP_16 --> EP_33
+  EP_29 --> EP_33
+  EP_14 --> EP_32
+  EP_25 --> EP_32
+  EP_30 --> EP_32
+  EP_39 --> EP_32
+  EP_25 --> EP_41
+  EP_39 --> EP_41
+  EP_05 --> EP_27
+  EP_26 --> EP_27
+  EP_05 --> EP_28
+  EP_26 --> EP_28
+  EP_12 --> EP_40
+  EP_29 --> EP_40
+  EP_33 --> EP_40
+  EP_14 --> EP_42
+  EP_15 --> EP_42
+  EP_17 --> EP_42
+  EP_40 --> EP_42
+  EP_41 --> EP_42
+  EP_25 --> EP_36
+  EP_26 --> EP_36
+  EP_27 --> EP_36
+  EP_31 --> EP_36
+  EP_32 --> EP_36
+  EP_33 --> EP_36
+  EP_35 --> EP_36
+  EP_38 --> EP_36
+  EP_39 --> EP_36
+  EP_40 --> EP_36
+  EP_41 --> EP_36
+  EP_42 --> EP_36
+  EP_36 --> EP_37
+  EP_54 --> EP_55
+  EP_55 --> EP_56
+  EP_56 --> EP_57
+  EP_57 --> EP_58
+  EP_58 --> EP_59
+  EP_59 --> EP_60
+  EP_60 --> EP_61
+  EP_54 --> EP_62
+  EP_62 --> EP_63
+  EP_62 --> EP_64
+  EP_64 --> EP_65
+  EP_65 --> EP_66
+  EP_62 --> EP_67
+  EP_65 --> EP_67
+  EP_62 --> EP_68
+  EP_63 --> EP_69
+  EP_66 --> EP_69
+  EP_67 --> EP_69
+  EP_66 --> EP_70
+  EP_67 --> EP_70
+  EP_68 --> EP_70
+  EP_69 --> EP_70
+  EP_54 --> EP_71
+  EP_65 --> EP_71
+  EP_68 --> EP_71
+  EP_69 --> EP_71
+  EP_70 --> EP_72
+  EP_71 --> EP_72
+  EP_71 --> EP_73
+  EP_72 --> EP_73

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0007",
+  "epic": "EP-01",
+  "title": "Register official source inventory",
+  "category": "RIGHTS",
+  "priority": "P0",
+  "sprint": "S01",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0006"
+  ],
+  "entryGate": "G00",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "docs/legal/OFFICIAL_SOURCE_REGISTER.csv"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0007.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "Existing bounded input for Register official source inventory (inspect repo and approved contract).",
+  "outputContract": "7/12, 8A, property card, MahaRERA and IGR list coverage and lawful channels",
+  "testIds": [
+    "MHP-0007-HAPPY",
+    "MHP-0007-INVALID",
+    "MHP-0007-DENIED",
+    "MHP-0007-MISSING",
+    "MHP-0007-RETRY",
+    "MHP-0007-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0330",
+  "epic": "EP-57",
+  "title": "Serve geo analytics snapshot with cache invalidation",
+  "category": "API_CONTRACT",
+  "priority": "P0",
+  "sprint": "S17",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0329",
+    "MHP-0324",
+    "MHP-0312",
+    "MHP-0208"
+  ],
+  "entryGate": "NONE",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "src/api/GraphQL/Queries/MarketInsightQuery.cs"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0330.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "marketInsight(input:{geoId,period,propertyClass,layer})",
+  "outputContract": "{state,metrics,cells,asOf,rightsVersion}",
+  "testIds": [
+    "MHP-0330-HAPPY",
+    "MHP-0330-INVALID",
+    "MHP-0330-DENIED",
+    "MHP-0330-MISSING",
+    "MHP-0330-RETRY",
+    "MHP-0330-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}

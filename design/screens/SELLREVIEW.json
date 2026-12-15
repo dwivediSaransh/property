@@ -1,0 +1,15 @@
+{
+  "Screen ID": "SELLREVIEW",
+  "Screen": "Listing step 4 review",
+  "Route / view": "/sell/new/review",
+  "Persona": "Seller",
+  "Controls": "Stepper|Card|ConsentControl|StatusBanner|Button",
+  "Desktop 1440 placement": "Preview listing left; consent/right publication policy rail",
+  "Mobile 390 placement": "Vertical summary with edit links; publish bottom",
+  "Primary CTA/next": "Submit for moderation",
+  "Critical states": "duplicate/withdrawn; misleading verification claim",
+  "Tier": "MVP-free",
+  "Design status": "Wireframe drafted / not approved",
+  "Source": "design/wireframes/desktop/SELLREVIEW.svg",
+  "Mobile source": "design/wireframes/mobile/SELLREVIEW.svg"
+}

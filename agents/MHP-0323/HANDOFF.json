@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0",
+  "storyId": "MHP-0323",
+  "epic": "EP-56",
+  "title": "Add ASR versioned zone and property-class schedule",
+  "category": "PERSISTENCE",
+  "priority": "P0",
+  "sprint": "S16",
+  "status": "Not Started",
+  "hardPredecessors": [
+    "MHP-0308",
+    "MHP-0313",
+    "MHP-0207"
+  ],
+  "entryGate": "NONE",
+  "readyToImplement": false,
+  "statusReason": "No verified predecessor completion, gate approval, or repository implementation evidence in source package",
+  "estimatedMinutesPlanning": "50",
+  "plannedPaths": [
+    "src/api/Features/Market/Asr/AsrScheduleRepository.cs"
+  ],
+  "sourceOfTruth": {
+    "backlog": "backlog/MASTER_ISSUES.csv",
+    "story": "stories/MHP-0323.md",
+    "uiBindings": "backlog/UI_API_Field_Bindings.csv"
+  },
+  "inputContract": "AsrRate {year,zoneId,propertyClass,unit,rateINR,sourceEvidence,geoMatchLevel}",
+  "outputContract": "AsrRate {year,zoneId,propertyClass,unit,rateINR,sourceEvidence,geoMatchLevel}",
+  "testIds": [
+    "MHP-0323-HAPPY",
+    "MHP-0323-INVALID",
+    "MHP-0323-DENIED",
+    "MHP-0323-MISSING",
+    "MHP-0323-RETRY",
+    "MHP-0323-REGRESSION"
+  ],
+  "evidenceTemplate": {
+    "branch": "",
+    "beforeSha": "",
+    "afterSha": "",
+    "actualFilesChanged": [],
+    "testCommand": "",
+    "testOutputLink": "",
+    "uiScreenshots": [],
+    "apiTraceSanitized": "",
+    "reviewer": "",
+    "approval": "PENDING",
+    "rollbackVerified": false,
+    "blockerIds": []
+  },
+  "policyRules": [
+    "No mandatory seller documents",
+    "No clear title / no litigation guarantee",
+    "No unauthorized bulk data access",
+    "No sample prices shown as real sales"
+  ],
+  "contractReconciled": false,
+  "implementationVerified": false
+}
