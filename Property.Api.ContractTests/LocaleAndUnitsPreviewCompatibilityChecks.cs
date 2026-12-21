@@ -191,12 +191,16 @@ public static class LocaleAndUnitsPreviewCompatibilityChecks
               "web review status and canonical lang param agree with the contract and filter serializer");
 
         var keyBlock = Regex.Match(web, @"export const DISCOVERY_MESSAGE_KEYS\s*:\s*readonly DiscoveryMessageKey\[\]\s*=\s*\[([\s\S]*?)\]\s*as const;");
-        var webKeys = keyBlock.Success
-            ? Regex.Matches(keyBlock.Groups[1].Value, @"'([^']+)'").Select(m => m.Groups[1].Value).ToHashSet(StringComparer.Ordinal)
-            : new HashSet<string>(StringComparer.Ordinal);
-        Check(keyBlock.Success && webKeys.Count == 147
-              && LocaleCatalogDictionaries.EnglishCanonical.Keys.All(key => webKeys.Contains(key)),
-              "web registers the full 147-key catalog including all 23 embedded subset keys");
+        var registeredKeys = keyBlock.Success
+            ? Regex.Matches(keyBlock.Groups[1].Value, @"'([^']+)'").Select(m => m.Groups[1].Value).ToArray()
+            : [];
+        var webKeys = registeredKeys.ToHashSet(StringComparer.Ordinal);
+        var declaredKeys = Union(web, @"export type DiscoveryMessageKey\s*=\s*([^;]+);");
+        Check(keyBlock.Success && registeredKeys.Length == webKeys.Count
+              && declaredKeys.Length == webKeys.Count && webKeys.SetEquals(declaredKeys)
+              && webKeys.Count >= 147
+              && LocaleCatalogDictionaries.EnglishCanonical.Keys.All(webKeys.Contains),
+              "web registers every declared catalog key once, retaining the historical minimum and the 23 embedded wire keys");
         string ObjectBody(string source, string marker)
         {
             var start = source.IndexOf(marker, StringComparison.Ordinal);

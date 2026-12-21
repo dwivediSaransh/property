@@ -26,7 +26,26 @@ public static class RegistryTransactionPreviewCompatibilityChecks
         "contracts/api-preview/REGISTRY_TRANSACTION_PREVIEW_CONTRACT.json";
     private const string WebListingRelativePath = ".property-parity/apps/property/src/app/listing-detail.ts";
     private const string WebTrustRelativePath = ".property-parity/apps/property/src/app/verification-trust.ts";
+    private const string WebLocaleRelativePath = ".property-parity/apps/property/src/app/locale.ts";
     private const string MobileAdapterRelativePath = ".property-parity/apps/property-mobile/src/mobile-view.adapter.ts";
+
+    private static string SourceSlice(string source, string startMarker, string endMarker)
+    {
+        var start = source.IndexOf(startMarker, StringComparison.Ordinal);
+        if (start < 0) return "";
+        var end = source.IndexOf(endMarker, start + startMarker.Length, StringComparison.Ordinal);
+        return end < 0 ? "" : source[start..end];
+    }
+
+    private static bool MatchesSource(string source, string pattern) =>
+        Regex.IsMatch(source, pattern, RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
+
+    private static string CatalogText(string source, string key)
+    {
+        var entries = Regex.Matches(source, Regex.Escape(key) + """\s*:\s*'([^'\r\n]+)'""",
+            RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
+        return entries.Count == 1 ? entries[0].Groups[1].Value.Trim() : "";
+    }
 
     public static async Task<int> RunAsync(
         HttpClient client,
@@ -134,23 +153,51 @@ public static class RegistryTransactionPreviewCompatibilityChecks
         // ---- Web verification badges and mobile summary models reconciled read-only. ----
         var webListingPath = Path.Combine(repoRoot, WebListingRelativePath.Replace('/', Path.DirectorySeparatorChar));
         var webTrustPath = Path.Combine(repoRoot, WebTrustRelativePath.Replace('/', Path.DirectorySeparatorChar));
+        var webLocalePath = Path.Combine(repoRoot, WebLocaleRelativePath.Replace('/', Path.DirectorySeparatorChar));
         var mobilePath = Path.Combine(repoRoot, MobileAdapterRelativePath.Replace('/', Path.DirectorySeparatorChar));
-        foreach (var path in new[] { webListingPath, webTrustPath, mobilePath })
+        foreach (var path in new[] { webListingPath, webTrustPath, webLocalePath, mobilePath })
             if (!File.Exists(path))
                 throw new InvalidOperationException("web/mobile inspection source not found; set PROPERTY_REPO_ROOT: " + path);
         var webListing = await File.ReadAllTextAsync(webListingPath, cancellationToken);
         var webTrust = await File.ReadAllTextAsync(webTrustPath, cancellationToken);
+        var webLocale = await File.ReadAllTextAsync(webLocalePath, cancellationToken);
         var mobile = await File.ReadAllTextAsync(mobilePath, cancellationToken);
         Check(webListing.Contains("export type RegistryCoverageState = 'UNAVAILABLE' | 'ZERO_RECORDED' | 'RECORDED_COUNT';", StringComparison.Ordinal)
               && webListing.Contains("export function formatRegistryTransactionSummary(", StringComparison.Ordinal)
               && webListing.Contains("registrationConsideration: number | null;", StringComparison.Ordinal)
               && webListing.Contains("data-registry-transaction-indicator", StringComparison.Ordinal),
               "web listing badge keeps the tri-state coverage, null consideration and non-color indicator hook");
-        Check(webTrust.Contains("export interface VerificationRegistryBadgeView", StringComparison.Ordinal)
-              && webTrust.Contains("statusBadgeAriaLabel", StringComparison.Ordinal)
-              && webTrust.Contains("REGISTRY UNAVAILABLE", StringComparison.Ordinal)
-              && webTrust.Contains("never coerced to 0 recorded transactions", StringComparison.Ordinal),
-              "web verification badge carries an aria label and never coerces missing coverage to zero");
+        // Check the bounded source path rather than its historical uppercase presentation copy.
+        var registrySummary = SourceSlice(webListing, "export function formatRegistryTransactionSummary(", "export type CourtCheckState");
+        var unavailableSummary = SourceSlice(registrySummary, "summary.state === 'UNAVAILABLE'", "summary.state === 'ZERO_RECORDED'");
+        var registryBadge = SourceSlice(webTrust, "export function formatVerificationRegistryBadge(", "export interface VerificationCourtSummaryView");
+        var unavailableBadge = SourceSlice(registryBadge, "} else {", "return Object.freeze({");
+        var english = SourceSlice(webLocale, "export const ENGLISH_DISCOVERY_MESSAGES", "export const DRAFT_MARATHI_DISCOVERY_MESSAGES");
+        var marathiStart = webLocale.IndexOf("export const DRAFT_MARATHI_DISCOVERY_MESSAGES", StringComparison.Ordinal);
+        var marathi = marathiStart < 0 ? "" : webLocale[marathiStart..];
+        const string unavailableKey = "'verification.registryUnavailable'";
+        var englishLabel = CatalogText(english, unavailableKey);
+        var marathiLabel = CatalogText(marathi, unavailableKey);
+        Check(englishLabel.Length > 0
+              && marathiLabel.Length > 0
+              && !string.Equals(englishLabel, marathiLabel, StringComparison.Ordinal)
+              && marathiLabel.Any(ch => ch is >= '\u0900' and <= '\u097F'),
+              "web unavailable registry label is defined independently in the English and Marathi catalogs");
+        Check(unavailableSummary.Contains("state: 'UNAVAILABLE'", StringComparison.Ordinal)
+              && CatalogText(unavailableSummary, "countLabel") == englishLabel
+              && unavailableSummary.Contains("never shown as 0 recorded transactions", StringComparison.Ordinal)
+              && registryBadge.Contains("formatRegistryTransactionSummary(summary)", StringComparison.Ordinal)
+              && registryBadge.Contains("regView.state === 'UNAVAILABLE'", StringComparison.Ordinal)
+              && registryBadge.Contains("state: regView.state", StringComparison.Ordinal)
+              && registryBadge.Contains("notice: regView.notice", StringComparison.Ordinal)
+              && MatchesSource(unavailableBadge, """recordedTransactions\s*=\s*null\s*;[\s\S]*?if\s*\(activeLocale\s*===\s*'mr'\)\s*\{\s*countLabel\s*=\s*getDiscoveryMessage\(\s*'verification\.registryUnavailable'\s*,\s*activeLocale\s*,"""),
+              "web unavailable registry coverage keeps a null count, the never-zero notice and the localized label");
+        Check(webListing.Contains("""[attr.aria-label]="verificationCard().statusBadgeAriaLabel" """.TrimEnd(), StringComparison.Ordinal)
+              && webListing.Contains("""[attr.data-registry-transaction-indicator]="verificationCard().registryBadge.state" """.TrimEnd(), StringComparison.Ordinal)
+              && webListing.Contains("""[attr.data-registry-count]="verificationCard().registryBadge.recordedTransactions" """.TrimEnd(), StringComparison.Ordinal)
+              && webListing.Contains("{{ verificationCard().registryBadge.countLabel }}", StringComparison.Ordinal)
+              && webListing.Contains("{{ verificationCard().registryBadge.notice }}", StringComparison.Ordinal),
+              "web template renders the accessible trust label and exposed registry state, nullable count, label and notice without color-only communication");
         Check(mobile.Contains("Pune Sub-Registrar synthetic lookup slot (offline/unavailable fixture)", StringComparison.Ordinal)
               && mobile.Contains("Public registry inspection under Registration Act 1908 s.57 does not authorize contact harvesting.", StringComparison.Ordinal)
               && mobile.Contains("Independent title deeds and Sub-Registrar registered index search remain mandatory.", StringComparison.Ordinal),
