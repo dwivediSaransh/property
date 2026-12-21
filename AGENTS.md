@@ -31,3 +31,7 @@ This is a planning bundle. Select one READY story only after its hard predecesso
 Use `HANDOFF.json` for exact changed paths, branch/SHA, commands, test outputs, blockers, reviewer evidence and rollback. Keep Files Changed and verification fields planning-only until real implementation occurs. Do not mark Done without reviewed evidence. Human gates cannot be self-approved by an agent.
 
 Run `python scripts/validate_project.py` for planning integrity. Static success does not establish runtime QA, source permission or launch readiness.
+
+## Current standalone API source authority
+
+For Property.Api and Property.Api.ContractTests implementation, use the shared canonical Property coordinator and exact admitted scope. The historical planning CSV below is a read-only reference, never a second live implementation ledger. Angular/mobile remain upstream; only the standalone API is implemented here. Read docs/api/AGENTS.md and docs/api/STANDALONE_RUNBOOK.md. Human source-rights, provider and production gates remain unchanged.

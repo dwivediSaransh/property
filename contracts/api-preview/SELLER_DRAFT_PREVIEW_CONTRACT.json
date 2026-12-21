@@ -1,0 +1,830 @@
+{
+  "contract": "property-seller-draft-preview",
+  "version": 1,
+  "story": "MHP-NET-046",
+  "languageNeutral": true,
+  "status": "candidate-planning-contract",
+  "acceptanceState": "Done Candidate pending independent matching-commit review; this document is not an accepted contract yet.",
+  "title": "Language-neutral local synthetic seller-draft validation and zero-document listing preview request/response contract for the Property .NET API",
+  "boundary": {
+    "runtimeEndpointInThisSlice": false,
+    "noRuntimeEndpoint": true,
+    "endpointReservedForLaterSlices": "POST /property/preview/seller-draft/validate",
+    "executionBoundary": "Internal synthetic local stateless preview over numeric loopback when implemented by later slices. No HTTP registration, identity authority, persistence, message queue, file upload, telephony/provider call, live listing publication, deployment or client cutover is authorized by this contract.",
+    "provenanceOnly": true,
+    "stateless": true,
+    "noPersistence": true,
+    "noFileUpload": true,
+    "noContactHarvesting": true,
+    "gatesUnwaived": "Original product gates, source-rights/title/legal checks, human localization/linguistic/legal review, identity, entitlement, persistence, live-data and release gates remain in force and are unwaived. This contract cites MHP-0063, MHP-0236, MHP-0475 and MHP-0598 for provenance only and waives none of their gates."
+  },
+  "inspectionSources": [
+    "apps/property/src/app/seller-draft.ts (accepted web seller wizard: SellerDraft, SellerDeclarationDraft, SellerRole, SellerPropertyType, SELLER_ROLE_OPTIONS, SELLER_PROPERTY_TYPE_OPTIONS, SELLER_WIZARD_STEPS, validateSellerDeclaration, describeSellerOwnershipBoundary, submitSellerDeclarationPreview)",
+    "apps/property/src/app/search-filters.ts (accepted web locality ids pune/pcmc, budget validation and coverage=unavailable boundary)",
+    "apps/property/src/app/locale.ts (seller.* English catalog: zero-document policy, role labels, ownership disclaimer, unavailable notices and validation messages; Marathi catalog is draft-pending human review)",
+    "apps/property-mobile/src/section-navigation.ts (SellerDraftState, SellerRoleType, SELLER_ROLE_OPTIONS, SELLER_DRAFT_LOCALITY_OPTIONS, SELLER_DRAFT_PROPERTY_CLASS_OPTIONS, documentUploadRequired=false, publishingState=UNAVAILABLE, declarationNotice)",
+    "apps/property-mobile/src/preview-locale.ts (SELLER_DRAFT_* error vocabulary; locality/class/asking validation)",
+    "packages/property-foundation/src/public-status.ts (foundationStatus: listingState UNAVAILABLE, FOUNDATION_ONLY)",
+    "autopilot/projects/property/backend/DISCOVERY_PREVIEW_CONTRACT.json (accepted MHP-NET-026 INR/units/synthetic-provenance pattern)",
+    "autopilot/projects/property/backend/SELLER_DRAFT_AND_LISTING_PREVIEW_PLAN.json (preserved prior-run planning source for MHP-NET-046..050)"
+  ],
+  "provenance": {
+    "kind": "SYNTHETIC_LOCAL_PREVIEW",
+    "notLive": true,
+    "noSourceRightsClaim": true,
+    "noTitleOrOwnershipClaim": true,
+    "noCleanTitleGuarantee": true,
+    "noListingPublication": true,
+    "noContactHarvesting": true,
+    "requiredOnEveryResponse": true,
+    "statement": "Synthetic local stateless preview only. Every response carries this provenance; no live listing, registry, identity, contact, title or ownership source is queried. Declaration fields stay in memory for the duration of the request and are not persisted. Missing or unavailable values are reported as unavailable or rejected, never coerced to zero or to an arbitrary fixture.",
+    "exampleFixtureIds": [
+      "seller-draft-flat-pune-01",
+      "seller-draft-agri-pcmc-01"
+    ]
+  },
+  "units": {
+    "currency": "INR",
+    "moneyBaseUnit": "RUPEES",
+    "expectedPriceUnit": "INR_RUPEES",
+    "moneyRepresentation": "integer rupees (no paise, no decimal, no formatted string); an absent expected price is rejected, never represented as 0",
+    "expectedPriceMeaning": "Non-binding indicative expected-price boundary supplied by the seller. It is not a listing fee, registered consideration, ASR/government rate, market median, title value or sale contract.",
+    "timestampFormat": "ISO-8601 UTC with milliseconds (e.g. 2026-11-24T10:00:00.000Z) or null when not applicable",
+    "locale": {
+      "param": "lang",
+      "allowed": ["en"],
+      "default": "en",
+      "note": "Only English canonical copy is committed here. Marathi seller catalog remains draft-pending human linguistic and legal review; no mr evaluation copy is authorized in this slice."
+    }
+  },
+  "operation": {
+    "id": "validate-seller-draft",
+    "method": "POST",
+    "path": "/property/preview/seller-draft/validate",
+    "reservedButNotRegisteredInThisSlice": true,
+    "requestContentType": "application/json",
+    "requestEnvelope": {
+      "closed": true,
+      "acceptedKeys": [
+        "propertyType",
+        "localityId",
+        "villageName",
+        "sellerRole",
+        "sharePhotos",
+        "consentToShareContact",
+        "expectedPrice"
+      ],
+      "requiredKeys": [
+        "propertyType",
+        "localityId",
+        "sellerRole",
+        "consentToShareContact",
+        "expectedPrice"
+      ],
+      "optionalKeys": [
+        "villageName",
+        "sharePhotos"
+      ],
+      "note": "Exactly the accepted keys are permitted. Any other key is rejected by class (private, mutation or unknown); no key is silently ignored and no value is coerced."
+    },
+    "responseEnvelope": {
+      "acceptedOutcome": "ACCEPTED_FOR_SYNTHETIC_PREVIEW",
+      "rejectedOutcome": "REJECTED",
+      "successKeys": [
+        "outcome",
+        "evaluation",
+        "provenance"
+      ],
+      "errorKeys": [
+        "outcome",
+        "error",
+        "provenance"
+      ],
+      "errorShape": {
+        "code": "string from constraints.errorCodes",
+        "message": "client-safe message with no private data, no stack detail and no echo of rejected values",
+        "clientSafe": true
+      },
+      "note": "An evaluation and an error are mutually exclusive. No rejected value, private field, mutation field, uploaded document reference or live-contact detail is ever returned."
+    }
+  },
+  "fieldSemantics": {
+    "propertyType": {
+      "type": "string",
+      "required": true,
+      "units": "closed vocabulary",
+      "allowed": ["flat-apartment", "agricultural-land"],
+      "meaning": "Seller-selected broad property class from the web seller wizard; zero documents either way.",
+      "absent": "rejected with INVALID_PROPERTY_TYPE",
+      "note": "The web query aliases flat/flat-apartment/apartment and land/plot/agricultural/agricultural-land collapse to these two canonical ids in the client. The wire contract accepts only canonical ids; aliases are client concerns and are not coerced server-side."
+    },
+    "localityId": {
+      "type": "string",
+      "required": true,
+      "pattern": "^[A-Za-z][A-Za-z0-9 .\\-]{1,63}$",
+      "maxLength": 64,
+      "meaning": "Opaque coverage locality identifier. Web fixture ids pune and pcmc are accepted examples; mobile labels such as 'PCMC · Wakad' are view refinements and are not mapped or asserted equivalent here.",
+      "absent": "rejected with INVALID_LOCALITY_ID"
+    },
+    "villageName": {
+      "type": "string|null",
+      "required": false,
+      "maxLength": 120,
+      "pattern": "^[A-Za-z][A-Za-z0-9 .\\-]{0,119}$|^$",
+      "meaning": "Optional seller-supplied village or sub-locality text. Empty string and null both mean omitted.",
+      "absent": null,
+      "note": "Hostile script, SQL, path or control-character payloads are rejected with HOSTILE_INPUT_REJECTED rather than stored, echoed or normalized."
+    },
+    "sellerRole": {
+      "type": "string",
+      "required": true,
+      "units": "closed vocabulary",
+      "allowed": ["owner-declarant", "authorized-representative"],
+      "meaning": "Unverified seller role declaration. It does not prove ownership, authority, clean title or a right to list.",
+      "absent": "rejected with INVALID_SELLER_ROLE",
+      "labels": {
+        "owner-declarant": "Declared owner (unverified declaration)",
+        "authorized-representative": "Authorized representative (unverified declaration)"
+      },
+      "note": "The mobile client has a richer four-role vocabulary (owner_occupant, family_representative, authorized_agent, builder_developer). No equivalence is invented; those are mobile-view refinements, not canonical wire roles."
+    },
+    "sharePhotos": {
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "meaning": "Preference to share optional photos when submissions open. No file upload, attachment or image data is accepted in this stateless request.",
+      "note": "false is a valid preference, not a validation failure."
+    },
+    "consentToShareContact": {
+      "type": "boolean",
+      "required": true,
+      "meaning": "Explicit consent to reciprocal opt-in contact introductions. It does not prove ownership and does not authorize contact harvesting, storage or delivery in this slice.",
+      "absent": "rejected with INVALID_SELLER_ROLE only for role; a false value is rejected with CONSENT_REQUIRED",
+      "note": "Must be exactly true for a valid evaluation; string 'true', 1 and truthy values are rejected, not coerced."
+    },
+    "expectedPrice": {
+      "type": "integer",
+      "required": true,
+      "units": "INR rupees",
+      "min": 1,
+      "max": 1000000000000,
+      "meaning": "Positive integer indicative expected-price boundary.",
+      "absent": "rejected with INVALID_EXPECTED_PRICE_REQUIRED; never rendered as 0",
+      "note": "Zero, negative, non-integer, non-finite, numeric-string and overflow values are rejected with bounded client-safe errors."
+    }
+  },
+  "constraints": {
+    "closedVocabularies": {
+      "propertyType": ["flat-apartment", "agricultural-land"],
+      "sellerRole": ["owner-declarant", "authorized-representative"],
+      "ownershipBoundaryState": ["role-required", "consent-required", "declaration-preview-only"],
+      "listingPublicationState": ["UNAVAILABLE"],
+      "documentUploadRequired": [false],
+      "outcome": ["ACCEPTED_FOR_SYNTHETIC_PREVIEW", "REJECTED"]
+    },
+    "sellerPropertyTypeOptions": [
+      {
+        "id": "flat-apartment",
+        "label": "Flat / Apartment",
+        "description": "Residential apartment, flat, or builder floor (zero documents)"
+      },
+      {
+        "id": "agricultural-land",
+        "label": "Agricultural Land / Plot",
+        "description": "Agricultural land, farm plot, or open land (zero documents)"
+      }
+    ],
+    "sellerRoleOptions": [
+      {
+        "id": "owner-declarant",
+        "label": "Declared owner (unverified declaration)",
+        "unverified": true
+      },
+      {
+        "id": "authorized-representative",
+        "label": "Authorized representative (unverified declaration)",
+        "unverified": true
+      }
+    ],
+    "expectedPrice": {
+      "integerRupees": true,
+      "noPaise": true,
+      "finiteRequired": true,
+      "strictlyPositive": true,
+      "minValue": 1,
+      "maxValue": 1000000000000,
+      "absentRepresentation": "rejected, never null-zero substitution"
+    },
+    "hostileInput": {
+      "rejectPatterns": ["script tag", "SQL comment/statement", "path traversal", "control characters", "template interpolation", "URL-encoded payload"],
+      "scope": ["localityId", "villageName", "sellerRole", "propertyType", "any unknown key name"],
+      "outcome": "HOSTILE_INPUT_REJECTED",
+      "noEcho": true
+    },
+    "errorCodes": [
+      "INVALID_PROPERTY_TYPE",
+      "INVALID_LOCALITY_ID",
+      "INVALID_VILLAGE_NAME",
+      "INVALID_SELLER_ROLE",
+      "CONSENT_REQUIRED",
+      "INVALID_EXPECTED_PRICE_REQUIRED",
+      "INVALID_EXPECTED_PRICE",
+      "INVALID_EXPECTED_PRICE_TOO_LARGE",
+      "HOSTILE_INPUT_REJECTED",
+      "PRIVATE_FIELDS_PRESENT",
+      "MUTATION_FIELDS_PRESENT",
+      "UNKNOWN_FIELDS_PRESENT"
+    ],
+    "rejectedFields": {
+      "private": {
+        "code": "PRIVATE_FIELDS_PRESENT",
+        "names": [
+          "ownerPhone",
+          "ownerEmail",
+          "ownerName",
+          "sellerContact",
+          "governmentId",
+          "directContactAddress",
+          "titleDeed",
+          "identityDocument",
+          "propertyDocument",
+          "documentUpload"
+        ],
+        "rule": "Identity, title, contact and document fields are never accepted as request keys and never present in a response."
+      },
+      "mutation": {
+        "code": "MUTATION_FIELDS_PRESENT",
+        "names": [
+          "publishListing",
+          "persistDraft",
+          "createListing",
+          "uploadDocument",
+          "verifyOwnership",
+          "markTitleVerified",
+          "sendContactIntro",
+          "chargeListingFee",
+          "setPriceOverride",
+          "setRoleOverride"
+        ],
+        "rule": "Any key that would mutate state, publish, verify, transmit or charge is rejected; this operation is stateless and read-only in effect."
+      },
+      "unknown": {
+        "code": "UNKNOWN_FIELDS_PRESENT",
+        "rule": "Any key outside operation.requestEnvelope.acceptedKeys is rejected. No silently ignored keys."
+      }
+    },
+    "clientOnlyFieldsNotAcceptedOnWire": [
+      {
+        "name": "currentStep",
+        "reason": "Web wizard step state is client-only; stateless validation does not accept or persist step position. Supplying it yields UNKNOWN_FIELDS_PRESENT."
+      }
+    ],
+    "maxRequestBytes": 8192,
+    "noLeak": "Error outcomes never include owner contact, private records, title/litigation claims, uploaded documents, internal stack detail or the rejected field's supplied value."
+  },
+  "guarantees": {
+    "zeroDocument": {
+      "documentsRequired": false,
+      "fileUploadControlRendered": false,
+      "notice": "Title, property, and identity document uploads are never required to list or preview, and no file upload control is rendered.",
+      "source": "apps/property/src/app/locale.ts seller.documentFreeGuarantee; apps/property-mobile/src/section-navigation.ts SellerDraftState.documentUploadRequired=false"
+    },
+    "ownershipBoundary": {
+      "notice": "A seller role declaration and contact consent do not prove ownership or clean title.",
+      "source": "apps/property/src/app/locale.ts seller.ownershipDisclaimer; apps/property-mobile/src/section-navigation.ts SellerDraftState.declarationNotice",
+      "states": {
+        "role-required": "No seller role declared yet",
+        "consent-required": "Consent to share contact details for reciprocal introductions is required.",
+        "declaration-preview-only": "Declaration preview only; no ownership, authority or title result is produced."
+      }
+    },
+    "priceBoundary": {
+      "notice": "Expected price is a non-binding indicative boundary in INR rupees. No listing fee, lock-in, registered consideration, ASR/government rate, market median, title value or sale contract is derived.",
+      "source": "apps/property/src/app/seller-draft.ts SELLER_WIZARD_STEPS pricing step; apps/property/src/app/search-filters.ts evaluateLocalityMarketComparison keeps numeric value:null without source rights"
+    },
+    "liveListingPublication": {
+      "state": "UNAVAILABLE",
+      "reason": "FOUNDATION_ONLY",
+      "notice": "Listing submissions are not open yet. Your seller role declaration stays in memory only and does not prove ownership.",
+      "mobileNotice": "Publishing is unavailable in preview mode. Live listing, market broadcasting, and native verification gates remain pending.",
+      "noPersistence": true,
+      "noMarketBroadcast": true,
+      "source": "packages/property-foundation/src/public-status.ts foundationStatus; apps/property/src/app/locale.ts seller.previewUnavailableNotice; apps/property-mobile/src/section-navigation.ts publishingDisabledReason"
+    }
+  },
+  "invalidRequestOutcomes": {
+    "envelope": {
+      "outcome": "REJECTED",
+      "error": "{code,message,clientSafe}",
+      "provenance": "required synthetic provenance object"
+    },
+    "rules": [
+      "Reject missing, empty or unknown propertyType with INVALID_PROPERTY_TYPE; never coerce to flat-apartment.",
+      "Reject missing or unknown sellerRole with INVALID_SELLER_ROLE; never default to owner-declarant.",
+      "Reject consentToShareContact=false or non-boolean with CONSENT_REQUIRED; never treat absence as consent.",
+      "Reject absent expectedPrice with INVALID_EXPECTED_PRICE_REQUIRED, zero/negative/non-integer with INVALID_EXPECTED_PRICE, and values above 1000000000000 with INVALID_EXPECTED_PRICE_TOO_LARGE.",
+      "Reject hostile locality/village text with HOSTILE_INPUT_REJECTED without echo or normalization.",
+      "Reject private, mutation and unknown keys by class with PRIVATE_FIELDS_PRESENT / MUTATION_FIELDS_PRESENT / UNKNOWN_FIELDS_PRESENT.",
+      "Never return an evaluation alongside an error; never echo a rejected value; never expose a stack, PII or title claim."
+    ]
+  },
+  "gatedProductStories": [
+    {
+      "id": "MHP-0063",
+      "title": "Add geospatial bounding filter",
+      "layer": "Backend",
+      "statusAtCitation": "Backlog",
+      "preservedRequirements": "Bounding rectangle validated and split safely across longitude wrap; malformed coordinates rejected; unauthorized access denied; focused positive/negative/access-control test; no unapproved government feed or supported title/litigation claim.",
+      "useHere": "provenance only",
+      "note": "Not implemented, renamed or waived by this seller-draft contract. Its entry gate and tests remain required in its own lane."
+    },
+    {
+      "id": "MHP-0236",
+      "title": "Add owner contact interface native",
+      "layer": "ReactNative",
+      "statusAtCitation": "Backlog",
+      "preservedRequirements": "Parity with web inquiry and verified contact eligibility; interrupted app does not resubmit; unauthorized actor denied; source/permission/coverage metadata; focused positive, negative, authorization and offline regressions.",
+      "useHere": "provenance only",
+      "note": "This contract accepts a consent boolean only for a stateless preview. It does not implement contact delivery, native contact UI or eligibility, and waives none of MHP-0236's gates."
+    },
+    {
+      "id": "MHP-0475",
+      "title": "Design society BHK rate explorer",
+      "layer": "Web/UI",
+      "statusAtCitation": "Backlog",
+      "preservedRequirements": "BHK+area-basis selection shows sample count and source as-of; unknown BHK/carpet area excludes records; keyboard and screen-reader requirements; mobile touch target >=44 logical px.",
+      "useHere": "provenance only",
+      "note": "Expected price is not a society/BHK rate. No median, sample count or market-rate display is produced and no design approval is implied."
+    },
+    {
+      "id": "MHP-0598",
+      "title": "Research staff workflow and source rights integration",
+      "layer": "Research operations",
+      "statusAtCitation": "Blocked",
+      "preservedRequirements": "Rights-approved staff research, RBAC, audit, PII redaction, reviewer correction workflow and itemized scoped findings; no clean-title guarantee.",
+      "useHere": "provenance only",
+      "note": "No source rights, title verification, audit workflow or release approval is granted or waived here. The zero-document guarantee is a preview boundary, not a claim that research or rights work is complete."
+    }
+  ],
+  "consumerDifferences": [
+    {
+      "field": "seller role vocabulary",
+      "web": "SellerRole = '' | 'owner-declarant' | 'authorized-representative' with labels from seller.roleOwnerDeclarant / seller.roleAuthorizedRepresentative (seller-draft.ts, locale.ts)",
+      "mobile": "SellerRoleType has four refined ids: owner_occupant, family_representative, authorized_agent, builder_developer (section-navigation.ts)",
+      "reconciliation": "Canonical wire vocabulary is the web's two ids. Mobile refinements remain view-level; no 1:1 mapping is invented and no mobile id is accepted as a canonical wire role."
+    },
+    {
+      "field": "property classification",
+      "web": "SellerPropertyType = '' | 'flat-apartment' | 'agricultural-land' with two option descriptions (seller-draft.ts)",
+      "mobile": "propertyClass strings: 'Residential Apartment' | 'Commercial Office' | 'Development Plot' (section-navigation.ts)",
+      "reconciliation": "Canonical wire uses the web two-value vocabulary. Mobile classes are not projected onto it; a Commercial Office is not silently called a flat-apartment."
+    },
+    {
+      "field": "locality identifier",
+      "web": "localityId is an id from search-filters.ts LOCALITIES: 'pune' or 'pcmc', both coverage=unavailable",
+      "mobile": "locality is a human label such as 'PCMC · Wakad' or 'Pune · Hinjawadi' (SELLER_DRAFT_LOCALITY_OPTIONS)",
+      "reconciliation": "localityId is opaque and validated by pattern/length only. No equivalence between 'pcmc' and 'PCMC · Wakad' is asserted."
+    },
+    {
+      "field": "expected price representation",
+      "web": "expectedPrice is a positive integer INR boundary with no listing fee or lock-in (seller wizard pricing step)",
+      "mobile": "askingAmountText is a digits-only string such as '12000000' parsed from a formatted ₹ string; SELLER_DRAFT_ASKING_* codes enforce positive and bounded",
+      "reconciliation": "Canonical wire is an integer rupee number. The mobile string is a view/input concern and is never used as a second source of truth."
+    },
+    {
+      "field": "documents and publication",
+      "web": "seller.documentFreeGuarantee and seller.previewUnavailableNotice; no file upload control rendered",
+      "mobile": "documentUploadRequired=false and publishingState='UNAVAILABLE' with publishingDisabledReason (SellerDraftState)",
+      "reconciliation": "Both clients agree: zero documents and unavailable publication. The contract carries those exact guarantees; no file, publish or contact delivery key is accepted."
+    },
+    {
+      "field": "language",
+      "web": "lang param supported en|mr; Marathi catalog is draft-pending human linguistic and legal review (locale.ts)",
+      "mobile": "preview-locale.ts has en/hi/mr catalogs but no wire lang param in the seller draft request",
+      "reconciliation": "Only English canonical copy is committed. No mr evaluation copy is authorized until the human review gate passes."
+    }
+  ],
+  "reuseTable": [
+    {
+      "capability": "Seller role/property vocabularies, validation and ownership boundary",
+      "sourceExport": "apps/property/src/app/seller-draft.ts: SellerRole, SellerPropertyType, SELLER_ROLE_OPTIONS, SELLER_PROPERTY_TYPE_OPTIONS, validateSellerDeclaration, describeSellerOwnershipBoundary, submitSellerDeclarationPreview",
+      "consumingPath": "constraints.closedVocabularies / sellerRoleOptions / sellerPropertyTypeOptions / invalidRequestOutcomes / guarantees.ownershipBoundary",
+      "verification": "Two canonical roles, two canonical property types, labels, boundary states, consent rule and unavailable submission result reconciled by source inspection into closed example payloads.",
+      "gap": "No shared SellerDraft DTO exists in packages/property-foundation; this contract is the reconciling reference only, not a client import."
+    },
+    {
+      "capability": "Zero-document and unavailable-publication notices",
+      "sourceExport": "apps/property/src/app/locale.ts: seller.documentFreeGuarantee, seller.ownershipDisclaimer, seller.previewUnavailableNotice; packages/property-foundation/src/public-status.ts: foundationStatus",
+      "consumingPath": "guarantees.zeroDocument / guarantees.ownershipBoundary / guarantees.liveListingPublication",
+      "verification": "Exact English copy reproduced in canonical examples; listingState=UNAVAILABLE and reason=FOUNDATION_ONLY preserved verbatim.",
+      "gap": "Marathi catalog remains draft-pending human linguistic and legal review; no mr copy is committed."
+    },
+    {
+      "capability": "Mobile seller draft state and disclaimers",
+      "sourceExport": "apps/property-mobile/src/section-navigation.ts: SellerDraftState, SellerRoleType, SELLER_DRAFT_* options, documentUploadRequired=false, publishingState=UNAVAILABLE, declarationNotice; preview-locale.ts SELLER_DRAFT_* codes",
+      "consumingPath": "consumerDifferences / guarantees / constraints.rejectedFields",
+      "verification": "Four-role refinement and three-class refinement recorded without invented mapping; zero-document and unavailable-publishing flags reconciled with web copy.",
+      "gap": "Mobile refinements have no canonical wire representation; no shared DTO and no mobile client cutover in this slice."
+    },
+    {
+      "capability": "Locality/coverage and price-boundary discipline",
+      "sourceExport": "apps/property/src/app/search-filters.ts: LOCALITIES, validateFilters, evaluateLocalityMarketComparison (value:null without source rights, COHORT_PRIVACY_MIN_SAMPLE_N=10)",
+      "consumingPath": "fieldSemantics.localityId / guarantees.priceBoundary / provenance",
+      "verification": "Locality ids pune/pcmc kept opaque with coverage unavailable semantics; expected price never becomes a market median or registered value.",
+      "gap": "No numeric market comparison is produced; the cohort threshold and source-rights gate remain in their own stories."
+    },
+    {
+      "capability": "Accepted synthetic preview contract pattern",
+      "sourceExport": "autopilot/projects/property/backend/DISCOVERY_PREVIEW_CONTRACT.json (MHP-NET-026), INQUIRY_AND_INTRODUCTION_PREVIEW_CONTRACT.json (MHP-NET-041)",
+      "consumingPath": "boundary / provenance / units / examples / rejectedFields",
+      "verification": "Synthetic provenance, INR integer units, closed error vocabulary, provenance-only gate citations and no-runtime-endpoint boundary follow the accepted pattern.",
+      "gap": "This pattern is app-owned JSON, not an admitted Coefficiant.Core .NET package; no shared .NET library is consumed."
+    }
+  ],
+  "examples": [
+    {
+      "id": "validate-req-owner-declarant-valid",
+      "op": "validate",
+      "direction": "request",
+      "title": "Valid owner-declarant flat draft with explicit INR expected price",
+      "endpoint": "POST /property/preview/seller-draft/validate",
+      "payload": {
+        "propertyType": "flat-apartment",
+        "localityId": "pune",
+        "villageName": null,
+        "sellerRole": "owner-declarant",
+        "sharePhotos": false,
+        "consentToShareContact": true,
+        "expectedPrice": 7500000
+      },
+      "expect": { "valid": true, "errorCode": null }
+    },
+    {
+      "id": "validate-resp-owner-declarant-valid",
+      "op": "validate",
+      "direction": "response",
+      "title": "Accepted synthetic evaluation with zero-document and UNAVAILABLE disclosure",
+      "endpoint": "POST /property/preview/seller-draft/validate",
+      "payload": {
+        "outcome": "ACCEPTED_FOR_SYNTHETIC_PREVIEW",
+        "evaluation": {
+          "propertyType": "flat-apartment",
+          "localityId": "pune",
+          "villageName": null,
+          "sellerRole": "owner-declarant",
+          "roleLabel": "Declared owner (unverified declaration)",
+          "sharePhotos": false,
+          "expectedPrice": { "amountInr": 7500000, "currency": "INR", "unit": "INR_RUPEES", "basis": "NON_BINDING_EXPECTED_PRICE_BOUNDARY" },
+          "priceBoundaryNotice": "Expected price is a non-binding indicative boundary in INR rupees. No listing fee, lock-in, registered consideration, ASR/government rate, market median, title value or sale contract is derived.",
+          "ownershipBoundary": {
+            "state": "declaration-preview-only",
+            "roleLabel": "Declared owner (unverified declaration)",
+            "notice": "A seller role declaration and contact consent do not prove ownership or clean title."
+          },
+          "zeroDocumentGuarantee": {
+            "documentsRequired": false,
+            "fileUploadControlRendered": false,
+            "notice": "Title, property, and identity document uploads are never required to list or preview, and no file upload control is rendered."
+          },
+          "liveListingPublication": {
+            "state": "UNAVAILABLE",
+            "reason": "FOUNDATION_ONLY",
+            "noPersistence": true,
+            "noMarketBroadcast": true,
+            "notice": "Listing submissions are not open yet. Your seller role declaration stays in memory only and does not prove ownership."
+          }
+        },
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noTitleOrOwnershipClaim": true,
+          "noCleanTitleGuarantee": true,
+          "noListingPublication": true,
+          "sourceFixtureId": "seller-draft-flat-pune-01"
+        }
+      },
+      "expect": { "valid": true }
+    },
+    {
+      "id": "validate-req-authorized-representative-valid",
+      "op": "validate",
+      "direction": "request",
+      "title": "Valid authorized-representative agricultural-land draft with optional village",
+      "endpoint": "POST /property/preview/seller-draft/validate",
+      "payload": {
+        "propertyType": "agricultural-land",
+        "localityId": "pcmc",
+        "villageName": "Wakad",
+        "sellerRole": "authorized-representative",
+        "sharePhotos": true,
+        "consentToShareContact": true,
+        "expectedPrice": 12000000
+      },
+      "expect": { "valid": true, "errorCode": null }
+    },
+    {
+      "id": "validate-resp-authorized-representative-valid",
+      "op": "validate",
+      "direction": "response",
+      "title": "Accepted authorized-representative evaluation with unchanged guarantees",
+      "endpoint": "POST /property/preview/seller-draft/validate",
+      "payload": {
+        "outcome": "ACCEPTED_FOR_SYNTHETIC_PREVIEW",
+        "evaluation": {
+          "propertyType": "agricultural-land",
+          "localityId": "pcmc",
+          "villageName": "Wakad",
+          "sellerRole": "authorized-representative",
+          "roleLabel": "Authorized representative (unverified declaration)",
+          "sharePhotos": true,
+          "expectedPrice": { "amountInr": 12000000, "currency": "INR", "unit": "INR_RUPEES", "basis": "NON_BINDING_EXPECTED_PRICE_BOUNDARY" },
+          "priceBoundaryNotice": "Expected price is a non-binding indicative boundary in INR rupees. No listing fee, lock-in, registered consideration, ASR/government rate, market median, title value or sale contract is derived.",
+          "ownershipBoundary": {
+            "state": "declaration-preview-only",
+            "roleLabel": "Authorized representative (unverified declaration)",
+            "notice": "A seller role declaration and contact consent do not prove ownership or clean title."
+          },
+          "zeroDocumentGuarantee": {
+            "documentsRequired": false,
+            "fileUploadControlRendered": false,
+            "notice": "Title, property, and identity document uploads are never required to list or preview, and no file upload control is rendered."
+          },
+          "liveListingPublication": {
+            "state": "UNAVAILABLE",
+            "reason": "FOUNDATION_ONLY",
+            "noPersistence": true,
+            "noMarketBroadcast": true,
+            "notice": "Listing submissions are not open yet. Your seller role declaration stays in memory only and does not prove ownership."
+          }
+        },
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noTitleOrOwnershipClaim": true,
+          "noCleanTitleGuarantee": true,
+          "noListingPublication": true,
+          "sourceFixtureId": "seller-draft-agri-pcmc-01"
+        }
+      },
+      "expect": { "valid": true }
+    },
+    {
+      "id": "validate-req-role-required",
+      "op": "validate",
+      "direction": "request",
+      "title": "Empty seller role is rejected, not defaulted",
+      "endpoint": "POST /property/preview/seller-draft/validate",
+      "payload": {
+        "propertyType": "flat-apartment",
+        "localityId": "pune",
+        "sellerRole": "",
+        "consentToShareContact": true,
+        "expectedPrice": 7500000
+      },
+      "expect": { "valid": false, "errorCode": "INVALID_SELLER_ROLE" }
+    },
+    {
+      "id": "validate-resp-role-required",
+      "op": "validate",
+      "direction": "response",
+      "title": "Bounded client-safe role rejection with no evaluation",
+      "endpoint": "POST /property/preview/seller-draft/validate",
+      "payload": {
+        "outcome": "REJECTED",
+        "error": {
+          "code": "INVALID_SELLER_ROLE",
+          "message": "Please select a seller role declaration.",
+          "clientSafe": true
+        },
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noTitleOrOwnershipClaim": true,
+          "noCleanTitleGuarantee": true,
+          "noListingPublication": true
+        }
+      },
+      "expect": { "valid": true }
+    },
+    {
+      "id": "validate-req-consent-false",
+      "op": "validate",
+      "direction": "request",
+      "title": "False contact consent is rejected",
+      "endpoint": "POST /property/preview/seller-draft/validate",
+      "payload": {
+        "propertyType": "flat-apartment",
+        "localityId": "pune",
+        "sellerRole": "owner-declarant",
+        "sharePhotos": false,
+        "consentToShareContact": false,
+        "expectedPrice": 7500000
+      },
+      "expect": { "valid": false, "errorCode": "CONSENT_REQUIRED" }
+    },
+    {
+      "id": "validate-resp-consent-false",
+      "op": "validate",
+      "direction": "response",
+      "title": "Consent rejection uses accepted web copy without echoing values",
+      "endpoint": "POST /property/preview/seller-draft/validate",
+      "payload": {
+        "outcome": "REJECTED",
+        "error": {
+          "code": "CONSENT_REQUIRED",
+          "message": "Consent to share contact details for reciprocal introductions is required.",
+          "clientSafe": true
+        },
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noTitleOrOwnershipClaim": true,
+          "noCleanTitleGuarantee": true,
+          "noListingPublication": true
+        }
+      },
+      "expect": { "valid": true }
+    },
+    {
+      "id": "validate-req-invalid-property-type",
+      "op": "validate",
+      "direction": "request",
+      "title": "Unknown property type is rejected, not coerced",
+      "endpoint": "POST /property/preview/seller-draft/validate",
+      "payload": {
+        "propertyType": "farmhouse",
+        "localityId": "pune",
+        "sellerRole": "owner-declarant",
+        "consentToShareContact": true,
+        "expectedPrice": 7500000
+      },
+      "expect": { "valid": false, "errorCode": "INVALID_PROPERTY_TYPE" }
+    },
+    {
+      "id": "validate-req-missing-expected-price",
+      "op": "validate",
+      "direction": "request",
+      "title": "Absent expected price is rejected, never rendered as zero",
+      "endpoint": "POST /property/preview/seller-draft/validate",
+      "payload": {
+        "propertyType": "flat-apartment",
+        "localityId": "pune",
+        "sellerRole": "owner-declarant",
+        "consentToShareContact": true
+      },
+      "expect": { "valid": false, "errorCode": "INVALID_EXPECTED_PRICE_REQUIRED" }
+    },
+    {
+      "id": "validate-req-zero-expected-price",
+      "op": "validate",
+      "direction": "request",
+      "title": "Zero expected price is rejected",
+      "endpoint": "POST /property/preview/seller-draft/validate",
+      "payload": {
+        "propertyType": "flat-apartment",
+        "localityId": "pune",
+        "sellerRole": "owner-declarant",
+        "consentToShareContact": true,
+        "expectedPrice": 0
+      },
+      "expect": { "valid": false, "errorCode": "INVALID_EXPECTED_PRICE" }
+    },
+    {
+      "id": "validate-req-negative-expected-price",
+      "op": "validate",
+      "direction": "request",
+      "title": "Negative expected price is rejected",
+      "endpoint": "POST /property/preview/seller-draft/validate",
+      "payload": {
+        "propertyType": "flat-apartment",
+        "localityId": "pune",
+        "sellerRole": "owner-declarant",
+        "consentToShareContact": true,
+        "expectedPrice": -1
+      },
+      "expect": { "valid": false, "errorCode": "INVALID_EXPECTED_PRICE" }
+    },
+    {
+      "id": "validate-req-overflow-expected-price",
+      "op": "validate",
+      "direction": "request",
+      "title": "Overflow expected price is bounded and rejected",
+      "endpoint": "POST /property/preview/seller-draft/validate",
+      "payload": {
+        "propertyType": "flat-apartment",
+        "localityId": "pune",
+        "sellerRole": "owner-declarant",
+        "consentToShareContact": true,
+        "expectedPrice": 1000000000001
+      },
+      "expect": { "valid": false, "errorCode": "INVALID_EXPECTED_PRICE_TOO_LARGE" }
+    },
+    {
+      "id": "validate-req-hostile-village",
+      "op": "validate",
+      "direction": "request",
+      "title": "Hostile script/SQL village payload is rejected without echo",
+      "endpoint": "POST /property/preview/seller-draft/validate",
+      "payload": {
+        "propertyType": "flat-apartment",
+        "localityId": "pune",
+        "villageName": "<script>alert('x')</script>; DROP TABLE listings;--",
+        "sellerRole": "owner-declarant",
+        "consentToShareContact": true,
+        "expectedPrice": 7500000
+      },
+      "expect": { "valid": false, "errorCode": "HOSTILE_INPUT_REJECTED" }
+    },
+    {
+      "id": "validate-req-private-fields",
+      "op": "validate",
+      "direction": "request",
+      "title": "Private identity/contact/title fields are rejected",
+      "endpoint": "POST /property/preview/seller-draft/validate",
+      "payload": {
+        "propertyType": "flat-apartment",
+        "localityId": "pune",
+        "sellerRole": "owner-declarant",
+        "consentToShareContact": true,
+        "expectedPrice": 7500000,
+        "ownerPhone": "9876543210",
+        "governmentId": "1234-5678-9012",
+        "titleDeed": "attachment-ref"
+      },
+      "expect": { "valid": false, "errorCode": "PRIVATE_FIELDS_PRESENT" }
+    },
+    {
+      "id": "validate-req-mutation-fields",
+      "op": "validate",
+      "direction": "request",
+      "title": "Mutation/publication/verification fields are rejected",
+      "endpoint": "POST /property/preview/seller-draft/validate",
+      "payload": {
+        "propertyType": "flat-apartment",
+        "localityId": "pune",
+        "sellerRole": "owner-declarant",
+        "consentToShareContact": true,
+        "expectedPrice": 7500000,
+        "publishListing": true,
+        "persistDraft": true,
+        "verifyOwnership": true,
+        "uploadDocument": "file-ref"
+      },
+      "expect": { "valid": false, "errorCode": "MUTATION_FIELDS_PRESENT" }
+    },
+    {
+      "id": "validate-req-unknown-field",
+      "op": "validate",
+      "direction": "request",
+      "title": "Unknown and client-only fields are rejected",
+      "endpoint": "POST /property/preview/seller-draft/validate",
+      "payload": {
+        "propertyType": "flat-apartment",
+        "localityId": "pune",
+        "sellerRole": "owner-declarant",
+        "consentToShareContact": true,
+        "expectedPrice": 7500000,
+        "currentStep": 3,
+        "listingFeeCharged": false
+      },
+      "expect": { "valid": false, "errorCode": "UNKNOWN_FIELDS_PRESENT" }
+    },
+    {
+      "id": "validate-resp-invalid-shape",
+      "op": "validate",
+      "direction": "response",
+      "title": "Bounded client-safe rejection envelope",
+      "endpoint": "POST /property/preview/seller-draft/validate",
+      "payload": {
+        "outcome": "REJECTED",
+        "error": {
+          "code": "UNKNOWN_FIELDS_PRESENT",
+          "message": "The request contains fields that are not accepted by this preview.",
+          "clientSafe": true
+        },
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noTitleOrOwnershipClaim": true,
+          "noCleanTitleGuarantee": true,
+          "noListingPublication": true
+        }
+      },
+      "expect": { "valid": true }
+    }
+  ],
+  "gaps": [
+    "No runtime endpoint is registered in this slice: NET-047 must implement validators, NET-048 the synthetic service, NET-049 the stateless HTTP route and NET-050 the parity checks against this accepted contract.",
+    "No shared SellerDraft DTO exists in packages/property-foundation; client import requires a separately scoped shared-foundation story.",
+    "Web two-role/two-type vocabularies and mobile four-role/three-class vocabularies have no approved equivalence mapping; this contract records both without inventing one.",
+    "Marathi seller catalog is draft-pending human linguistic and legal review; no localized evaluation copy is committed.",
+    "MHP-0063, MHP-0236, MHP-0475 and MHP-0598 are cited for provenance only. Their original product, source-rights, design, human and release gates remain open and unwaived.",
+    "No live identity, source rights, persistence, file upload, publication, market broadcasting, contact delivery, provider, payment or deployment is authorized; all later work stays synthetic and loopback-only until separate gates pass.",
+    "Error messages in rejection examples are canonical English client-safe copy; a .NET implementation may compute clientSafe=true, but the message text must stay bounded and must not echo rejected values."
+  ]
+}

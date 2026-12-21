@@ -1,0 +1,1145 @@
+{
+  "contract": "property-registry-transaction-preview",
+  "version": 1,
+  "story": "MHP-NET-061",
+  "languageNeutral": true,
+  "status": "planning-contract-candidate-pending-independent-review",
+  "title": "Registered deed index (Index II), encumbrance certificate and sub-registrar transaction history preview contract for the Property .NET API",
+  "boundary": {
+    "runtimeEndpointInThisSlice": false,
+    "executionBoundary": "Internal synthetic local read-only/stateless preview over numeric loopback only when implemented in later slices (MHP-NET-062..065). This document defines request/response examples and fixtures only. No HTTP registration, identity authority, persistence, live IGR/e-Search connection, provider, payment, deployment or client cutover is authorized by this contract.",
+    "provenanceOnly": true,
+    "gatesUnwaived": "Original product gates (including G04/G05/G07), Maharashtra legal/source-rights review, licensed-record clearance and human UX/linguistic approvals remain in force for every cited story. Nothing here implements, accepts or waives them.",
+    "timeboxMinutes": 45,
+    "predecessor": "MHP-NET-060",
+    "acceptanceState": "Submitted as Done Candidate for independent matching-source review. Downstream slices must treat this document as accepted only after that review records Done.",
+    "noTitleGuarantee": true
+  },
+  "inspectionSources": [
+    "apps/property/src/app/listing-detail.ts",
+    "apps/property/src/app/listing-detail.spec.ts",
+    "apps/property-mobile/src/mobile-view.adapter.ts",
+    "apps/property-mobile/src/viewmodels/foundation.ts",
+    "apps/property-mobile/src/preview-locale.ts",
+    "autopilot/projects/property/backend/VERIFICATION_TRUST_PREVIEW_CONTRACT.json",
+    "autopilot/projects/property/backend/LOCALE_AND_UNITS_PREVIEW_CONTRACT.json",
+    "autopilot/projects/property/backend/REGISTRY_TRANSACTION_PREVIEW_PLAN.json",
+    "autopilot/projects/property/backlog/epics/ep-21.csv",
+    "autopilot/projects/property/backlog/epics/ep-41.csv"
+  ],
+  "inspectedFindings": {
+    "listing-detail.ts": "Exports RegistryCoverageState='UNAVAILABLE'|'ZERO_RECORDED'|'RECORDED_COUNT', interface RegistryTransactionSummary {state, recordedTransactions: number|null, scope}, interface FormattedRegistryCoverage {state, countLabel, notice}, and formatRegistryTransactionSummary(summary). The formatter fails closed: UNAVAILABLE/null/non-finite/negative counts produce countLabel 'Unavailable' and a notice stating missing coverage is never shown as 0 recorded transactions and that asking price, registered consideration and ASR guidance remain separate. ZERO_RECORDED yields '0 recorded transactions (covered synthetic period)'; positive counts yield '<n> recorded transactions (synthetic sample)'. ListingDetail carries registrationConsideration: number|null and registryTransactions plus courtCheck, rorExtract and staffResearch evidence summaries. Fixture 'listing-1' has registrationConsideration 7200000 and registryTransactions {state:'ZERO_RECORDED', recordedTransactions:0, scope:'Synthetic Pune sub-registrar Q3 window (covered preview)'}; 'listing-2' has registrationConsideration null and {state:'UNAVAILABLE', recordedTransactions:null}.",
+    "verificationModels": "CourtEvidenceSummary {state:'NoMatchesFound'|'NotAssessed'|'Unavailable', scope, checkedAt}, RorExtractSummary {state:'ExtractMatched'|'NotAssessed'|'Unavailable', extractKind, scope, checkedAt} and StaffResearchSummary {state, scope, redactedFields, checkedAt} are the three existing evidence models. describeCourtCheckBoundary states zero court matches does not confirm absence of litigation; describeRorExtractBoundary states an RoR extract alone is not clean title, verified ownership or encumbrance clearance; describeStaffResearchRedaction states owner phone, email, government IDs and direct contact particulars are redacted and never harvested. sanitizeResearchScope applies a PII redaction pattern.",
+    "mobileTransactionModels": "apps/property-mobile/src/mobile-view.adapter.ts carries the transaction/registry consumer vocabulary: a 'Pune Sub-Registrar synthetic lookup slot (offline/unavailable fixture)', REGISTERED_CONSIDERATION money purpose (strictly separate from ADVERTISED_ASKING_AMOUNT and INFORMATIONAL_ASR_GUIDANCE), formatMarketRegisteredConsideration, and explicit Unavailable/Suppressed/Small-cell states that never become zero. It states 'Registered deeds, Sub-Registrar index extracts, encumbrance records, and RoR/7-12 records' are in scope while 'Independent legal title and ownership verification' is not, that lawful public registry inspection under Registration Act 1908 s.57 does not authorize contact harvesting, and that public registry indexes cannot verify unindexed or unentered filings.",
+    "gap": "No existing web or mobile implementation of Index II deed entries, SRO jurisdiction metadata, EC status indicators or an encumbrance HTTP contract was found in the named sources. The enums, fields and fixtures below are specified by this contract for the first time as a synthetic preview, not copied from an existing runtime.",
+    "reuseNote": "SHARED_REUSE.md still describes the historical NestJS Property backend. Per DOTNET_BACKEND_DECISION.md the .NET target services/property-api supersedes that direction; the stale sentence was read but not edited outside this story's exact scope."
+  },
+  "provenance": {
+    "kind": "SYNTHETIC_LOCAL_PREVIEW",
+    "notLive": true,
+    "noSourceRightsClaim": true,
+    "noTitleOrOwnershipClaim": true,
+    "noLitigationClearanceClaim": true,
+    "noGovernmentCertificationClaim": true,
+    "statement": "Every deed entry, SRO fixture, consideration amount and encumbrance indicator returned by a later implementation must carry explicit synthetic provenance and a visible informational-only notice. No fixture represents a real registered document, certified extract, live IGR/e-Search response, title opinion or legal clearance.",
+    "citedProductStories": [
+      {
+        "id": "EP-21",
+        "title": "Registration index, encumbrance and deed evidence",
+        "canonicalStatus": "Backlog",
+        "entryGate": "G07 — not explicitly reviewed",
+        "useHere": "provenance only",
+        "note": "Epic acceptance (five stories, test evidence, G07 reviewed, blockers documented) is untouched. Its known gap states IGR Maharashtra official record access/coverage is not presumed licensed. This contract neither satisfies nor waives it."
+      },
+      {
+        "id": "EP-41",
+        "title": "Buyer-facing verification answers and trust UX",
+        "canonicalStatus": "Backlog",
+        "entryGate": "G07 — not approved",
+        "useHere": "provenance only",
+        "note": "Epic requires all ten child stories and privacy regressions accepted with G07 human approval. This contract supplies vocabulary only; no buyer-facing trust badge, UX cutover or legal guarantee is approved here."
+      },
+      {
+        "id": "MHP-0106",
+        "title": "Define registration search scope",
+        "canonicalStatus": "Backlog",
+        "useHere": "provenance only",
+        "note": "Planned SRO/district/period/identifier/coverage scope is reflected as synthetic jurisdiction metadata; the original planned artifact and gate are untouched."
+      },
+      {
+        "id": "MHP-0107",
+        "title": "Create deed/index evidence model",
+        "canonicalStatus": "Backlog",
+        "useHere": "provenance only",
+        "note": "Deed number, registration date and party roles appear here only as redacted synthetic fixture fields; no RegisteredDeed.cs artifact or test evidence is claimed."
+      },
+      {
+        "id": "MHP-0108",
+        "title": "Implement manual encumbrance entry",
+        "canonicalStatus": "Backlog",
+        "useHere": "provenance only",
+        "note": "No result is never treated as a no-encumbrance guarantee; the acceptance criterion prohibiting that inference is preserved verbatim in nonCoercion."
+      },
+      {
+        "id": "MHP-0109",
+        "title": "Add search coverage assessment",
+        "canonicalStatus": "Backlog",
+        "useHere": "provenance only",
+        "note": "Complete/partial/not-available coverage semantics are represented by the synthetic coverage.state vocabulary; no licensed source or reviewer sign-off is asserted."
+      },
+      {
+        "id": "MHP-0228",
+        "title": "Display staff-performed verification status on web",
+        "canonicalStatus": "Backlog",
+        "useHere": "provenance only",
+        "note": "NotAssessed/Inconclusive states and traceable dates remain human-gated; no web file is edited."
+      },
+      {
+        "id": "MHP-0229",
+        "title": "Build native five-question summary",
+        "canonicalStatus": "Backlog",
+        "useHere": "provenance only",
+        "note": "Mobile parity wording and accessible source disclosures are a read-only consumer reference; no native build, device or release evidence is claimed."
+      },
+      {
+        "id": "MHP-0232",
+        "title": "Regression test negative trust claims",
+        "canonicalStatus": "Backlog",
+        "useHere": "provenance only",
+        "note": "The prohibition on 'Clear title'/'No litigation' assertions without qualifying context is carried into forbiddenResponseFields; no QA regression is executed by this contract slice."
+      }
+    ],
+    "noGateWaiver": true
+  },
+  "operations": [
+    {
+      "id": "GET_REGISTRY_TRANSACTIONS",
+      "method": "GET",
+      "path": "/property/preview/registry/transactions",
+      "summary": "Return a bounded synthetic Index II (Book I) deed-entry history and SRO jurisdiction metadata for one listing and supported locale.",
+      "queryParameters": {
+        "listingId": {
+          "type": "string",
+          "required": true,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "maxLength": 64
+        },
+        "lang": {
+          "type": "string",
+          "required": false,
+          "default": "en",
+          "allowedAfterNormalization": [
+            "en",
+            "mr"
+          ]
+        }
+      },
+      "requestShape": {
+        "listingId": "string (required, strict pattern above)",
+        "lang": "string|optional"
+      },
+      "responseEnvelope": {
+        "listingId": "string, echoed only from the validated allow-list",
+        "locale": "'en'|'mr'",
+        "provenance": "synthetic preview marker object",
+        "coverage": {
+          "state": "'RECORDED_COUNT'|'ZERO_RECORDED'|'UNAVAILABLE'",
+          "countLabel": "string from the web formatter semantics",
+          "notice": "bounded client-safe coverage notice",
+          "syntheticWindow": "bounded synthetic period and as-of marker"
+        },
+        "sroJurisdiction": "SRO jurisdiction metadata object from sroFixtures",
+        "transactions": "array of Index II deed entries, empty only for ZERO_RECORDED or UNAVAILABLE",
+        "disclosures": "legal boundary disclosure object (always present)",
+        "pendingHumanGates": "array of stable gate ids"
+      },
+      "validation": [
+        "Reject a missing, malformed, non-string, encoded-traversal, oversized (>64 chars) or character-set-violating listingId with INVALID_LISTING_ID; never echo the offending value.",
+        "Reject a well-formed but unrecognised listingId with UNKNOWN_LISTING_ID (HTTP 404).",
+        "Reject a lang whose primary subtag is not 'en' or 'mr' with INVALID_LOCALE; unlike the web resolver this API never defaults unsupported input to 'en'.",
+        "Unknown query keys are ignored and never echoed; no private field, mutation field or PII is accepted or returned.",
+        "Missing registry coverage yields UNAVAILABLE with recordedTransactions=null, never zero."
+      ]
+    },
+    {
+      "id": "GET_ENCUMBRANCE_CERTIFICATE",
+      "method": "GET",
+      "path": "/property/preview/registry/encumbrance",
+      "summary": "Return a bounded synthetic encumbrance certificate (EC) status, non-color accessibility indicator and jurisdiction notice for one listing.",
+      "queryParameters": {
+        "listingId": {
+          "type": "string",
+          "required": true,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "maxLength": 64
+        },
+        "lang": {
+          "type": "string",
+          "required": false,
+          "default": "en",
+          "allowedAfterNormalization": [
+            "en",
+            "mr"
+          ]
+        }
+      },
+      "requestShape": {
+        "listingId": "string (required, strict pattern above)",
+        "lang": "string|optional"
+      },
+      "responseEnvelope": {
+        "listingId": "string, echoed only from the validated allow-list",
+        "locale": "'en'|'mr'",
+        "provenance": "synthetic preview marker object",
+        "encumbrance": {
+          "status": "'NIL_ENCUMBRANCE'|'ACTIVE_MORTGAGE'|'CHARGE_REGISTERED'|'RECORD_UNAVAILABLE'",
+          "indicator": "non-color indicator object {symbol,shape,textLabel,ariaLabel,colorAlone:false}",
+          "explanation": "bounded client-safe scope-limited explanation"
+        },
+        "ecCertificate": {
+          "certificateNumber": "synthetic only",
+          "periodFrom": "YYYY-MM-DD",
+          "periodTo": "YYYY-MM-DD",
+          "sroJurisdiction": "SRO jurisdiction metadata object from sroFixtures",
+          "coverage": "'COMPLETE'|'PARTIAL'|'NOT_AVAILABLE'"
+        },
+        "considerationAmounts": "array of synthetic registered consideration amounts; unavailable entries use null and never zero",
+        "disclosures": "legal boundary disclosure object (always present)",
+        "pendingHumanGates": "array of stable gate ids"
+      },
+      "validation": [
+        "Same strict listingId and lang validation as GET_REGISTRY_TRANSACTIONS.",
+        "NIL_ENCUMBRANCE means no entry found within the covered synthetic EC window only; it is never rendered as clean title, freedom from encumbrance or a no-encumbrance guarantee.",
+        "RECORD_UNAVAILABLE is mandatory whenever coverage is PARTIAL/NOT_AVAILABLE or the source slot is offline; missing records never become NIL_ENCUMBRANCE or zero.",
+        "A mortgage, lien, charge or release entry is an evidenced observation with status and date; a release is never inferred without an explicit release record.",
+        "Every status carries a text symbol, a shape and an aria-label; color is never the sole indicator."
+      ]
+    }
+  ],
+  "listingId": {
+    "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+    "maxLength": 64,
+    "strictRejection": "Reject non-string, empty, whitespace, leading non-alphanumeric, traversal ('..', '/', '\\', percent-encoded variants), SQL/JS metacharacters, NUL/control characters and any value over 64 characters with INVALID_LISTING_ID (HTTP 400). A well-formed value absent from fixtures returns UNKNOWN_LISTING_ID (HTTP 404). The API never normalises a hostile identifier into a fixture and never echoes rejected input.",
+    "allowedFixtureIds": [
+      "listing-1",
+      "listing-2",
+      "fixture-pune-flat-01",
+      "fixture-pune-office-02"
+    ]
+  },
+  "locales": {
+    "supported": [
+      "en",
+      "mr"
+    ],
+    "normalization": "Trim, require a BCP-47-shaped /^[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]{2,8}){0,2}$/ tag, lowercase and take the primary subtag before '-' or '_'. 'en', 'en-IN', 'en_IN' resolve to 'en'; 'mr', 'mr-IN', 'mr_IN' resolve to 'mr'.",
+    "strictRejection": "Reject any value whose primary subtag is not 'en' or 'mr' with INVALID_LOCALE (HTTP 400). Mobile preview-locale.ts also supports hi-IN; this API deliberately does not, and that divergence is documented rather than silently broadened.",
+    "defaultWhenAbsent": "en",
+    "reviewStatusByLocale": {
+      "en": "canonical-english",
+      "mr": "draft-pending-human-linguistic-and-legal-review"
+    }
+  },
+  "sroFixtures": [
+    {
+      "sroCode": "SRO-PUNE-HAVELI-01",
+      "sroOfficeName": "Haveli Sub-Registrar Office No. 1 (synthetic)",
+      "district": "Pune",
+      "taluka": "Haveli",
+      "state": "Maharashtra",
+      "book": "Book I / Index II (synthetic)",
+      "jurisdictionNotice": "Synthetic jurisdiction slot only; no live Sub-Registrar or IGR connection.",
+      "sourceRightsStatus": "NOT_APPROVED"
+    },
+    {
+      "sroCode": "SRO-PUNE-MULSHI-02",
+      "sroOfficeName": "Mulshi Taluka Joint Sub-Registrar (synthetic)",
+      "district": "Pune",
+      "taluka": "Mulshi",
+      "state": "Maharashtra",
+      "book": "Book I / Index II (synthetic)",
+      "jurisdictionNotice": "Synthetic fixture; incomplete digitisation is represented as PARTIAL coverage, never as zero entries.",
+      "sourceRightsStatus": "NOT_APPROVED"
+    },
+    {
+      "sroCode": "SRO-PUNE-CITY-03",
+      "sroOfficeName": "Pune City Sub-Registrar Office No. 3 (synthetic)",
+      "district": "Pune",
+      "taluka": "Pune City",
+      "state": "Maharashtra",
+      "book": "Book I / Index II (synthetic)",
+      "jurisdictionNotice": "Synthetic fixture; confidentiality-restricted slots must fail closed to RECORD_UNAVAILABLE.",
+      "sourceRightsStatus": "NOT_APPROVED"
+    }
+  ],
+  "fixtureMatrix": [
+    {
+      "listingId": "listing-1",
+      "coverageState": "ZERO_RECORDED",
+      "recordedTransactions": 0,
+      "scope": "Synthetic Pune sub-registrar Q3 window (covered preview)",
+      "sroCode": "SRO-PUNE-HAVELI-01",
+      "transactions": [],
+      "encumbranceStatus": "NIL_ENCUMBRANCE",
+      "ecCoverage": "COMPLETE",
+      "note": "Aligns with the web listing-detail.ts listing-1 fixture. No entry in a covered synthetic window is not a no-encumbrance guarantee."
+    },
+    {
+      "listingId": "listing-2",
+      "coverageState": "UNAVAILABLE",
+      "recordedTransactions": null,
+      "scope": "Synthetic Pune registry coverage unavailable",
+      "sroCode": "SRO-PUNE-MULSHI-02",
+      "transactions": [],
+      "encumbranceStatus": "RECORD_UNAVAILABLE",
+      "ecCoverage": "NOT_AVAILABLE",
+      "note": "Aligns with the web listing-detail.ts listing-2 fixture (registrationConsideration null). Missing coverage is never coerced to zero."
+    },
+    {
+      "listingId": "fixture-pune-flat-01",
+      "coverageState": "RECORDED_COUNT",
+      "recordedTransactions": 2,
+      "scope": "Synthetic Pune Haveli Q3 Index II window (covered preview)",
+      "sroCode": "SRO-PUNE-HAVELI-01",
+      "transactions": [
+        "index-ii-2026-q3-0417",
+        "index-ii-2026-q3-0418"
+      ],
+      "encumbranceStatus": "ACTIVE_MORTGAGE",
+      "ecCoverage": "COMPLETE",
+      "note": "Two synthetic Index II deed entries with an evidenced mortgage observation; release is not inferred."
+    },
+    {
+      "listingId": "fixture-pune-office-02",
+      "coverageState": "RECORDED_COUNT",
+      "recordedTransactions": 1,
+      "scope": "Synthetic Pune City Q3 Index II window (covered preview)",
+      "sroCode": "SRO-PUNE-CITY-03",
+      "transactions": [
+        "index-ii-2026-q3-0912"
+      ],
+      "encumbranceStatus": "CHARGE_REGISTERED",
+      "ecCoverage": "PARTIAL",
+      "note": "One synthetic deed entry and a registered charge; a later synthetic release entry is not present, so the charge remains ACTIVE/CHARGE_REGISTERED."
+    }
+  ],
+  "indexIIDeedEntry": {
+    "description": "Synthetic Index II (Book I) deed entry. All party names are role labels, never personal identifiers.",
+    "fields": {
+      "deedId": "string, stable synthetic id",
+      "documentNumber": "string, synthetic registration document number",
+      "registrationDate": "string, ISO date YYYY-MM-DD",
+      "deedType": "'SALE_DEED'|'MORTGAGE_DEED'|'RELEASE_DEED'|'LEASE_DEED'|'CHARGE_DEED'",
+      "consideration": "consideration object (see considerationAmounts)",
+      "parties": "array of {role:'EXECUTANT'|'CLAIMANT'|'CHARGE_HOLDER', displayName:'Party A (redacted)'|...}",
+      "propertyReference": "string, synthetic survey/gat number only",
+      "sroCode": "string, one of sroFixtures.sroCode",
+      "sourceLabel": "string, always marked synthetic"
+    },
+    "forbiddenFields": [
+      "ownerPhone",
+      "ownerEmail",
+      "governmentId",
+      "aadhaar",
+      "pan",
+      "directContactAddress",
+      "unredactedPartyName"
+    ]
+  },
+  "encumbranceStatusCatalog": [
+    {
+      "status": "NIL_ENCUMBRANCE",
+      "symbol": "NIL",
+      "shape": "circle",
+      "textLabel": "No EC entry in covered window",
+      "ariaLabel": "Encumbrance status: no entry found in the covered synthetic window; this is not a title guarantee.",
+      "colorAlone": false,
+      "explanation": "No encumbrance entry was found in the covered synthetic EC window only. It does not establish clean title, absence of unindexed charges or freedom from litigation.",
+      "allowedCoverage": [
+        "COMPLETE"
+      ]
+    },
+    {
+      "status": "ACTIVE_MORTGAGE",
+      "symbol": "MORT",
+      "shape": "triangle",
+      "textLabel": "Mortgage entry recorded",
+      "ariaLabel": "Encumbrance status: a mortgage entry is recorded in the covered synthetic window.",
+      "colorAlone": false,
+      "explanation": "A synthetic mortgage observation is recorded with its own deed id and date. No discharge is inferred without an explicit release record.",
+      "allowedCoverage": [
+        "COMPLETE",
+        "PARTIAL"
+      ]
+    },
+    {
+      "status": "CHARGE_REGISTERED",
+      "symbol": "CHG",
+      "shape": "square",
+      "textLabel": "Charge registered",
+      "ariaLabel": "Encumbrance status: a registered charge is present in the covered synthetic window.",
+      "colorAlone": false,
+      "explanation": "A synthetic registered charge entry is present. The platform does not certify its discharge, priority or enforceability.",
+      "allowedCoverage": [
+        "COMPLETE",
+        "PARTIAL"
+      ]
+    },
+    {
+      "status": "RECORD_UNAVAILABLE",
+      "symbol": "NA",
+      "shape": "question",
+      "textLabel": "EC record unavailable",
+      "ariaLabel": "Encumbrance status: record unavailable; no conclusion can be drawn from missing data.",
+      "colorAlone": false,
+      "explanation": "The covered synthetic EC source is unavailable, partial or offline. Missing, stale or suppressed records are never rendered as nil encumbrance or zero.",
+      "allowedCoverage": [
+        "NOT_AVAILABLE",
+        "PARTIAL"
+      ]
+    }
+  ],
+  "nonColorAccessibility": {
+    "requirement": "Every encumbrance status must expose symbol, shape, textLabel and ariaLabel. Color may be decorative but must never be the sole carrier of status.",
+    "closedStatusSet": [
+      "NIL_ENCUMBRANCE",
+      "ACTIVE_MORTGAGE",
+      "CHARGE_REGISTERED",
+      "RECORD_UNAVAILABLE"
+    ],
+    "closedShapeSet": [
+      "circle",
+      "triangle",
+      "square",
+      "question"
+    ],
+    "screenReaderRule": "ariaLabel must state both the observed status and the limitation; no ariaLabel may say 'clear title', 'verified ownership', 'no litigation' or 'title guaranteed'.",
+    "contrastRule": "Text labels and symbols must remain readable in both light and high-contrast themes; this contract does not supply color hex values."
+  },
+  "considerationAmounts": {
+    "currency": "INR",
+    "purpose": "REGISTERED_CONSIDERATION",
+    "availabilityValues": [
+      "DISCLOSED",
+      "UNAVAILABLE",
+      "SUPPRESSED"
+    ],
+    "rules": [
+      "Registered consideration is a separate money purpose from ADVERTISED_ASKING_AMOUNT and INFORMATIONAL_ASR_GUIDANCE; no client or server arithmetic combines them.",
+      "UNAVAILABLE and SUPPRESSED amounts emit amount:null with an explicit reason; zero is never substituted for a missing or suppressed amount.",
+      "Amounts are synthetic integers in INR only; no shorthand conversion, per-area division or currency conversion is performed.",
+      "A synthetic consideration figure is informational evidence of a covered Index II entry, not an appraisal, market value or title assertion."
+    ]
+  },
+  "legalBoundaryDisclosures": {
+    "alwaysPresent": true,
+    "maharashtraIgrESearchNotice": "Maharashtra IGR / e-Search information shown here is an informational synthetic notice only. e-Search outputs and public index extracts are subject to source coverage, lag and access conditions; they are not certified copies, not legal opinions and not guarantees of title.",
+    "noTitleGuarantee": "The platform provides no title guarantee, ownership verification, litigation clearance or marketable-title certification. Independent legal title search, Sub-Registrar deed search and qualified counsel review remain indispensable.",
+    "lawfulInspectionNotice": "Any future public-register inspection must be lawful (including Registration Act 1908 s.57 for Book I/II indexes) and must suppress personal contact details and identity numbers under applicable data-protection law including DPDP Act 2023.",
+    "noResultIsNotNoEncumbrance": "No matching EC/deed result in a narrow synthetic window does not mean no encumbrance, no dispute or no unindexed filing.",
+    "revenueRecordNotice": "Record of Rights (7/12, 8A, property card) and mutation entries are fiscal revenue records; they neither create nor extinguish title and do not certify freedom from encumbrance.",
+    "unavailableNotice": "Unavailable, stale or suppressed records fail closed to RECORD_UNAVAILABLE/UNAVAILABLE and are never represented as nil, zero or verified.",
+    "syntheticOnlyNotice": "All SRO names, document numbers, dates, amounts and certificate numbers in this contract are synthetic fixtures with no live government connection."
+  },
+  "constraints": {
+    "errorCodes": [
+      "INVALID_LISTING_ID",
+      "UNKNOWN_LISTING_ID",
+      "INVALID_LOCALE",
+      "INVALID_QUERY",
+      "INVALID_JSON",
+      "INVALID_PAYLOAD_SIZE",
+      "UNKNOWN_FIELDS_PRESENT",
+      "PRIVATE_FIELDS_PRESENT",
+      "MUTATION_FIELDS_PRESENT",
+      "SOURCE_RIGHTS_DENIED"
+    ],
+    "statusCodes": {
+      "200": "Successful bounded synthetic preview with provenance and disclosures.",
+      "400": "Malformed, unsupported-locale, oversized, unknown/private/mutation-field request. Body is {error:{code,message,clientSafe:true}} with no echoed input.",
+      "403": "SOURCE_RIGHTS_DENIED when a caller attempts to assert licensed, certified or verified government data. No data is returned.",
+      "404": "UNKNOWN_LISTING_ID for a well-formed but unrecognised identifier."
+    },
+    "errorEnvelope": {
+      "required": [
+        "error"
+      ],
+      "error": {
+        "required": [
+          "code",
+          "message",
+          "clientSafe"
+        ],
+        "code": "string from constraints.errorCodes",
+        "message": "bounded client-safe text without the rejected value",
+        "clientSafe": true
+      },
+      "forbidden": [
+        "echoedInput",
+        "stackTrace",
+        "connectionString",
+        "serverPath",
+        "credential"
+      ]
+    },
+    "nonCoercion": [
+      "ZERO_RECORDED is emitted only for a covered synthetic window with an exact count of 0; UNAVAILABLE always emits recordedTransactions:null.",
+      "A null, non-finite or negative recordedTransactions value forces UNAVAILABLE regardless of the declared state.",
+      "NIL_ENCUMBRANCE is emitted only for COMPLETE synthetic EC coverage; PARTIAL/NOT_AVAILABLE forces RECORD_UNAVAILABLE or an evidenced non-nil status.",
+      "A missing or suppressed consideration amount is always null, never 0 and never borrowed from asking price or ASR guidance.",
+      "A release deed never clears an earlier mortgage or charge unless an explicit release record is present in the covered window.",
+      "No response field or aria-label may assert clean title, verified ownership, no litigation, government certification or legal opinion."
+    ],
+    "forbiddenResponseFields": [
+      "titleVerified",
+      "verifiedOwnership",
+      "clearTitle",
+      "noLitigation",
+      "governmentCertified",
+      "legalOpinion",
+      "ownerPhone",
+      "ownerEmail",
+      "governmentId",
+      "aadhaar",
+      "pan",
+      "directContactAddress",
+      "unredactedPartyName"
+    ],
+    "privateFieldRule": "forbiddenResponseFields must be absent at every response depth, including nested provenance, disclosure and accessibility objects."
+  },
+  "exactExamples": [
+    {
+      "id": "transactions-request-recorded",
+      "op": "GET_REGISTRY_TRANSACTIONS",
+      "direction": "request",
+      "title": "Well-formed recorded-count request with explicit locale",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/registry/transactions",
+        "query": {
+          "listingId": "fixture-pune-flat-01",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "transactions-response-recorded",
+      "op": "GET_REGISTRY_TRANSACTIONS",
+      "direction": "response",
+      "title": "Exact Index II deed entries with SRO metadata and disclosures",
+      "payload": {
+        "listingId": "fixture-pune-flat-01",
+        "locale": "en",
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "sourceRightsApproved": false
+        },
+        "coverage": {
+          "state": "RECORDED_COUNT",
+          "countLabel": "2 recorded transactions (synthetic sample)",
+          "notice": "Synthetic registry transaction sample count only; asking price, registered consideration, and ASR guidance remain separate.",
+          "recordedTransactions": 2,
+          "syntheticWindow": {
+            "from": "2026-07-01",
+            "to": "2026-09-30",
+            "asOf": "2026-11-25T00:00:00.000Z"
+          }
+        },
+        "sroJurisdiction": {
+          "sroCode": "SRO-PUNE-HAVELI-01",
+          "sroOfficeName": "Haveli Sub-Registrar Office No. 1 (synthetic)",
+          "district": "Pune",
+          "taluka": "Haveli",
+          "state": "Maharashtra",
+          "book": "Book I / Index II (synthetic)",
+          "jurisdictionNotice": "Synthetic jurisdiction slot only; no live Sub-Registrar or IGR connection.",
+          "sourceRightsStatus": "NOT_APPROVED"
+        },
+        "transactions": [
+          {
+            "deedId": "index-ii-2026-q3-0417",
+            "documentNumber": "SYN-2026-HAV-0417",
+            "registrationDate": "2026-08-14",
+            "deedType": "SALE_DEED",
+            "consideration": {
+              "amount": 7200000,
+              "currency": "INR",
+              "purpose": "REGISTERED_CONSIDERATION",
+              "availability": "DISCLOSED",
+              "notice": "Synthetic registered consideration only; separate from asking price and ASR guidance."
+            },
+            "parties": [
+              {
+                "role": "EXECUTANT",
+                "displayName": "Party A (redacted)"
+              },
+              {
+                "role": "CLAIMANT",
+                "displayName": "Party B (redacted)"
+              }
+            ],
+            "propertyReference": "Synthetic Gat No. 412 (preview only)",
+            "sroCode": "SRO-PUNE-HAVELI-01",
+            "sourceLabel": "Synthetic Index II fixture — no live registry connection"
+          },
+          {
+            "deedId": "index-ii-2026-q3-0418",
+            "documentNumber": "SYN-2026-HAV-0418",
+            "registrationDate": "2026-08-21",
+            "deedType": "MORTGAGE_DEED",
+            "consideration": {
+              "amount": null,
+              "currency": "INR",
+              "purpose": "REGISTERED_CONSIDERATION",
+              "availability": "UNAVAILABLE",
+              "notice": "Consideration unavailable for this synthetic entry; missing consideration is never zero."
+            },
+            "parties": [
+              {
+                "role": "EXECUTANT",
+                "displayName": "Party B (redacted)"
+              },
+              {
+                "role": "CHARGE_HOLDER",
+                "displayName": "Financial institution (redacted)"
+              }
+            ],
+            "propertyReference": "Synthetic Gat No. 412 (preview only)",
+            "sroCode": "SRO-PUNE-HAVELI-01",
+            "sourceLabel": "Synthetic Index II fixture — no live registry connection"
+          }
+        ],
+        "disclosures": {
+          "maharashtraIgrESearchNotice": "Maharashtra IGR / e-Search information shown here is an informational synthetic notice only. e-Search outputs and public index extracts are subject to source coverage, lag and access conditions; they are not certified copies, not legal opinions and not guarantees of title.",
+          "noTitleGuarantee": "The platform provides no title guarantee, ownership verification, litigation clearance or marketable-title certification. Independent legal title search and counsel review remain indispensable.",
+          "noResultIsNotNoEncumbrance": "No matching EC/deed result in a narrow synthetic window does not mean no encumbrance, no dispute or no unindexed filing.",
+          "syntheticOnlyNotice": "All SRO names, document numbers, dates, amounts and certificate numbers in this response are synthetic fixtures with no live government connection."
+        },
+        "pendingHumanGates": [
+          "G04",
+          "G07",
+          "IGR_SOURCE_RIGHTS_REVIEW",
+          "LEGAL_TITLE_REVIEW"
+        ]
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "transactions-request-zero",
+      "op": "GET_REGISTRY_TRANSACTIONS",
+      "direction": "request",
+      "title": "Default locale with zero-recorded web fixture",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/registry/transactions",
+        "query": {
+          "listingId": "listing-1"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "mobile_app"
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "transactions-response-zero",
+      "op": "GET_REGISTRY_TRANSACTIONS",
+      "direction": "response",
+      "title": "Zero recorded in a covered window is distinct from unavailable",
+      "payload": {
+        "listingId": "listing-1",
+        "locale": "en",
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "sourceRightsApproved": false
+        },
+        "coverage": {
+          "state": "ZERO_RECORDED",
+          "countLabel": "0 recorded transactions (covered synthetic period)",
+          "notice": "Zero transactions were recorded within this covered synthetic period. Zero recorded transactions is distinct from unavailable registry coverage, and asking price, registered consideration, and ASR guidance remain separate.",
+          "recordedTransactions": 0,
+          "syntheticWindow": {
+            "from": "2026-07-01",
+            "to": "2026-09-30",
+            "asOf": "2026-11-25T00:00:00.000Z"
+          }
+        },
+        "sroJurisdiction": {
+          "sroCode": "SRO-PUNE-HAVELI-01",
+          "sroOfficeName": "Haveli Sub-Registrar Office No. 1 (synthetic)",
+          "district": "Pune",
+          "taluka": "Haveli",
+          "state": "Maharashtra",
+          "book": "Book I / Index II (synthetic)",
+          "jurisdictionNotice": "Synthetic jurisdiction slot only; no live Sub-Registrar or IGR connection.",
+          "sourceRightsStatus": "NOT_APPROVED"
+        },
+        "transactions": [],
+        "disclosures": {
+          "maharashtraIgrESearchNotice": "Maharashtra IGR / e-Search information shown here is an informational synthetic notice only. e-Search outputs and public index extracts are subject to source coverage, lag and access conditions; they are not certified copies, not legal opinions and not guarantees of title.",
+          "noTitleGuarantee": "The platform provides no title guarantee, ownership verification, litigation clearance or marketable-title certification. Independent legal title search and counsel review remain indispensable.",
+          "noResultIsNotNoEncumbrance": "No matching EC/deed result in a narrow synthetic window does not mean no encumbrance, no dispute or no unindexed filing.",
+          "syntheticOnlyNotice": "All SRO names, document numbers, dates, amounts and certificate numbers in this response are synthetic fixtures with no live government connection."
+        },
+        "pendingHumanGates": [
+          "G04",
+          "G07",
+          "IGR_SOURCE_RIGHTS_REVIEW",
+          "LEGAL_TITLE_REVIEW"
+        ]
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "transactions-response-unavailable",
+      "op": "GET_REGISTRY_TRANSACTIONS",
+      "direction": "response",
+      "title": "Unavailable coverage never becomes zero",
+      "payload": {
+        "listingId": "listing-2",
+        "locale": "en",
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "sourceRightsApproved": false
+        },
+        "coverage": {
+          "state": "UNAVAILABLE",
+          "countLabel": "Unavailable",
+          "notice": "Registry transaction coverage is unavailable for this scope. Missing coverage is never shown as 0 recorded transactions, and asking price, registered consideration, and ASR guidance remain separate.",
+          "recordedTransactions": null,
+          "syntheticWindow": {
+            "from": null,
+            "to": null,
+            "asOf": "2026-11-25T00:00:00.000Z"
+          }
+        },
+        "sroJurisdiction": {
+          "sroCode": "SRO-PUNE-MULSHI-02",
+          "sroOfficeName": "Mulshi Taluka Joint Sub-Registrar (synthetic)",
+          "district": "Pune",
+          "taluka": "Mulshi",
+          "state": "Maharashtra",
+          "book": "Book I / Index II (synthetic)",
+          "jurisdictionNotice": "Synthetic fixture; incomplete digitisation is represented as PARTIAL coverage, never as zero entries.",
+          "sourceRightsStatus": "NOT_APPROVED"
+        },
+        "transactions": [],
+        "disclosures": {
+          "maharashtraIgrESearchNotice": "Maharashtra IGR / e-Search information shown here is an informational synthetic notice only. e-Search outputs and public index extracts are subject to source coverage, lag and access conditions; they are not certified copies, not legal opinions and not guarantees of title.",
+          "noTitleGuarantee": "The platform provides no title guarantee, ownership verification, litigation clearance or marketable-title certification. Independent legal title search and counsel review remain indispensable.",
+          "unavailableNotice": "Unavailable, stale or suppressed records fail closed to RECORD_UNAVAILABLE/UNAVAILABLE and are never represented as nil, zero or verified.",
+          "syntheticOnlyNotice": "All SRO names, document numbers, dates, amounts and certificate numbers in this response are synthetic fixtures with no live government connection."
+        },
+        "pendingHumanGates": [
+          "G04",
+          "G07",
+          "IGR_SOURCE_RIGHTS_REVIEW",
+          "LEGAL_TITLE_REVIEW"
+        ]
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "encumbrance-request-active",
+      "op": "GET_ENCUMBRANCE_CERTIFICATE",
+      "direction": "request",
+      "title": "Marathi locale request for evidenced mortgage status",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/registry/encumbrance",
+        "query": {
+          "listingId": "fixture-pune-flat-01",
+          "lang": "mr-IN"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "encumbrance-response-active",
+      "op": "GET_ENCUMBRANCE_CERTIFICATE",
+      "direction": "response",
+      "title": "ACTIVE_MORTGAGE with non-color indicator and separate consideration",
+      "payload": {
+        "listingId": "fixture-pune-flat-01",
+        "locale": "mr",
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "sourceRightsApproved": false
+        },
+        "encumbrance": {
+          "status": "ACTIVE_MORTGAGE",
+          "indicator": {
+            "symbol": "MORT",
+            "shape": "triangle",
+            "textLabel": "Mortgage entry recorded",
+            "ariaLabel": "Encumbrance status: a mortgage entry is recorded in the covered synthetic window.",
+            "colorAlone": false
+          },
+          "explanation": "A synthetic mortgage observation is recorded with its own deed id and date. No discharge is inferred without an explicit release record."
+        },
+        "ecCertificate": {
+          "certificateNumber": "SYN-EC-2026-HAV-0418",
+          "periodFrom": "2026-07-01",
+          "periodTo": "2026-09-30",
+          "sroJurisdiction": {
+            "sroCode": "SRO-PUNE-HAVELI-01",
+            "sroOfficeName": "Haveli Sub-Registrar Office No. 1 (synthetic)",
+            "district": "Pune",
+            "taluka": "Haveli",
+            "state": "Maharashtra",
+            "book": "Book I / Index II (synthetic)",
+            "jurisdictionNotice": "Synthetic jurisdiction slot only; no live Sub-Registrar or IGR connection.",
+            "sourceRightsStatus": "NOT_APPROVED"
+          },
+          "coverage": "COMPLETE"
+        },
+        "considerationAmounts": [
+          {
+            "deedId": "index-ii-2026-q3-0417",
+            "amount": 7200000,
+            "currency": "INR",
+            "purpose": "REGISTERED_CONSIDERATION",
+            "availability": "DISCLOSED",
+            "notice": "Synthetic registered consideration only; separate from asking price and ASR guidance."
+          },
+          {
+            "deedId": "index-ii-2026-q3-0418",
+            "amount": null,
+            "currency": "INR",
+            "purpose": "REGISTERED_CONSIDERATION",
+            "availability": "UNAVAILABLE",
+            "notice": "Consideration unavailable for this synthetic entry; missing consideration is never zero."
+          }
+        ],
+        "reviewStatus": "draft-pending-human-linguistic-and-legal-review",
+        "disclosures": {
+          "maharashtraIgrESearchNotice": "Maharashtra IGR / e-Search information shown here is an informational synthetic notice only. e-Search outputs and public index extracts are subject to source coverage, lag and access conditions; they are not certified copies, not legal opinions and not guarantees of title.",
+          "noTitleGuarantee": "The platform provides no title guarantee, ownership verification, litigation clearance or marketable-title certification. Independent legal title search and counsel review remain indispensable.",
+          "noResultIsNotNoEncumbrance": "No matching EC/deed result in a narrow synthetic window does not mean no encumbrance, no dispute or no unindexed filing.",
+          "syntheticOnlyNotice": "All SRO names, document numbers, dates, amounts and certificate numbers in this response are synthetic fixtures with no live government connection."
+        },
+        "pendingHumanGates": [
+          "G04",
+          "G07",
+          "IGR_SOURCE_RIGHTS_REVIEW",
+          "LEGAL_TITLE_REVIEW"
+        ]
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "encumbrance-response-unavailable",
+      "op": "GET_ENCUMBRANCE_CERTIFICATE",
+      "direction": "response",
+      "title": "RECORD_UNAVAILABLE with question shape and no nil inference",
+      "payload": {
+        "listingId": "listing-2",
+        "locale": "en",
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "sourceRightsApproved": false
+        },
+        "encumbrance": {
+          "status": "RECORD_UNAVAILABLE",
+          "indicator": {
+            "symbol": "NA",
+            "shape": "question",
+            "textLabel": "EC record unavailable",
+            "ariaLabel": "Encumbrance status: record unavailable; no conclusion can be drawn from missing data.",
+            "colorAlone": false
+          },
+          "explanation": "The covered synthetic EC source is unavailable, partial or offline. Missing, stale or suppressed records are never rendered as nil encumbrance or zero."
+        },
+        "ecCertificate": {
+          "certificateNumber": null,
+          "periodFrom": null,
+          "periodTo": null,
+          "sroJurisdiction": {
+            "sroCode": "SRO-PUNE-MULSHI-02",
+            "sroOfficeName": "Mulshi Taluka Joint Sub-Registrar (synthetic)",
+            "district": "Pune",
+            "taluka": "Mulshi",
+            "state": "Maharashtra",
+            "book": "Book I / Index II (synthetic)",
+            "jurisdictionNotice": "Synthetic fixture; incomplete digitisation is represented as PARTIAL coverage, never as zero entries.",
+            "sourceRightsStatus": "NOT_APPROVED"
+          },
+          "coverage": "NOT_AVAILABLE"
+        },
+        "considerationAmounts": [
+          {
+            "deedId": null,
+            "amount": null,
+            "currency": "INR",
+            "purpose": "REGISTERED_CONSIDERATION",
+            "availability": "UNAVAILABLE",
+            "notice": "Consideration unavailable for this listing; missing consideration is never zero."
+          }
+        ],
+        "disclosures": {
+          "maharashtraIgrESearchNotice": "Maharashtra IGR / e-Search information shown here is an informational synthetic notice only. e-Search outputs and public index extracts are subject to source coverage, lag and access conditions; they are not certified copies, not legal opinions and not guarantees of title.",
+          "noTitleGuarantee": "The platform provides no title guarantee, ownership verification, litigation clearance or marketable-title certification. Independent legal title search and counsel review remain indispensable.",
+          "unavailableNotice": "Unavailable, stale or suppressed records fail closed to RECORD_UNAVAILABLE/UNAVAILABLE and are never represented as nil, zero or verified.",
+          "syntheticOnlyNotice": "All SRO names, document numbers, dates, amounts and certificate numbers in this response are synthetic fixtures with no live government connection."
+        },
+        "pendingHumanGates": [
+          "G04",
+          "G07",
+          "IGR_SOURCE_RIGHTS_REVIEW",
+          "LEGAL_TITLE_REVIEW"
+        ]
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "reject-traversal-listing-id",
+      "op": "GET_REGISTRY_TRANSACTIONS",
+      "direction": "request",
+      "title": "Path traversal listingId is rejected, not normalised",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/registry/transactions",
+        "query": {
+          "listingId": "../../etc/passwd",
+          "lang": "en"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "status": 400,
+        "errorCode": "INVALID_LISTING_ID"
+      }
+    },
+    {
+      "id": "reject-encoded-traversal-listing-id",
+      "op": "GET_ENCUMBRANCE_CERTIFICATE",
+      "direction": "request",
+      "title": "Percent-encoded traversal is rejected before decoding into a fixture",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/registry/encumbrance",
+        "query": {
+          "listingId": "..%2F..%2Fetc%2Fpasswd"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "status": 400,
+        "errorCode": "INVALID_LISTING_ID"
+      }
+    },
+    {
+      "id": "reject-metacharacter-listing-id",
+      "op": "GET_REGISTRY_TRANSACTIONS",
+      "direction": "request",
+      "title": "SQL/JS metacharacters and oversized ids never reach a fixture lookup",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/registry/transactions",
+        "query": {
+          "listingId": "listing-1;DROP TABLE listings--"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "status": 400,
+        "errorCode": "INVALID_LISTING_ID"
+      }
+    },
+    {
+      "id": "reject-unknown-listing-id",
+      "op": "GET_ENCUMBRANCE_CERTIFICATE",
+      "direction": "request",
+      "title": "Well-formed but unknown id returns 404 without echo",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/registry/encumbrance",
+        "query": {
+          "listingId": "does-not-exist"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "status": 404,
+        "errorCode": "UNKNOWN_LISTING_ID"
+      }
+    },
+    {
+      "id": "reject-unsupported-locale",
+      "op": "GET_REGISTRY_TRANSACTIONS",
+      "direction": "request",
+      "title": "hi-IN is supported by mobile preview-locale but not by this API",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/registry/transactions",
+        "query": {
+          "listingId": "listing-1",
+          "lang": "hi-IN"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "status": 400,
+        "errorCode": "INVALID_LOCALE"
+      }
+    },
+    {
+      "id": "reject-error-envelope",
+      "op": "GET_REGISTRY_TRANSACTIONS",
+      "direction": "response",
+      "title": "Bounded client-safe rejection without echo",
+      "payload": {
+        "error": {
+          "code": "INVALID_LISTING_ID",
+          "message": "Listing identifier is malformed or unsupported.",
+          "clientSafe": true
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_LISTING_ID"
+      }
+    }
+  ],
+  "goldens": [
+    {
+      "id": "coverage-triangle",
+      "assertion": "listing-1 -> ZERO_RECORDED with recordedTransactions 0; listing-2 -> UNAVAILABLE with recordedTransactions null; UNAVAILABLE can never be emitted with 0."
+    },
+    {
+      "id": "closed-status-set",
+      "assertion": "Exactly four encumbrance statuses exist: NIL_ENCUMBRANCE, ACTIVE_MORTGAGE, CHARGE_REGISTERED, RECORD_UNAVAILABLE; each has a distinct symbol, shape, textLabel and ariaLabel with colorAlone=false."
+    },
+    {
+      "id": "nil-is-windowed",
+      "assertion": "NIL_ENCUMBRANCE is only valid with ecCoverage COMPLETE and its explanation never says clean title, verified ownership, no litigation or title guaranteed."
+    },
+    {
+      "id": "consideration-separation",
+      "assertion": "UNAVAILABLE consideration emits amount:null, never 0; REGISTERED_CONSIDERATION is never combined with asking price or ASR guidance."
+    },
+    {
+      "id": "sro-fixture-closed",
+      "assertion": "Every sroCode in a response is one of the three declared synthetic SRO fixtures and every fixture has sourceRightsStatus NOT_APPROVED."
+    },
+    {
+      "id": "error-shape",
+      "assertion": "Every rejected example returns only {error:{code,message,clientSafe}} with the declared HTTP status and no echoed input, stack trace, path or credential."
+    },
+    {
+      "id": "disclosure-presence",
+      "assertion": "Every successful response contains the Maharashtra IGR/e-Search informational notice, the no-title-guarantee statement, the no-result-is-not-no-encumbrance statement and the synthetic-only notice."
+    }
+  ],
+  "consumerDifferences": [
+    {
+      "field": "unsupported lang",
+      "web": "resolveDiscoveryLocale defaults unsupported or malformed tags to 'en'.",
+      "mobile": "preview-locale.ts supports en-IN/hi-IN/mr-IN with draft review status.",
+      "reconciliation": "This API accepts only primary tags 'en' and 'mr' and rejects hi-IN with INVALID_LOCALE; never silently default or broaden the allow-list."
+    },
+    {
+      "field": "registry coverage",
+      "web": "formatRegistryTransactionSummary distinguishes UNAVAILABLE, ZERO_RECORDED and RECORDED_COUNT and never coerces missing to zero.",
+      "mobile": "Registered consideration availability states include Unavailable, Suppressed and small-cell protection, never zero.",
+      "reconciliation": "coverage.state and consideration.availability preserve the same tri-state semantics with null amounts."
+    },
+    {
+      "field": "encumbrance indicators",
+      "web": "No existing status indicator model; only RoR/court/staff research boundary text exists.",
+      "mobile": "Bottom-sheet/summary text warns that public registry inspection does not verify unindexed filings or establish title.",
+      "reconciliation": "The four-status catalog adds text, shape and aria-label indicators without claiming title, litigation or source certification."
+    },
+    {
+      "field": "Index II deed data",
+      "web": "listing-detail.ts holds only a coverage count, not deed-level entries.",
+      "mobile": "mobile-view.adapter.ts holds registered consideration market summaries, not deed-level entries.",
+      "reconciliation": "Deed entries and SRO jurisdiction metadata are new synthetic fixture vocabulary defined here for the first time; no client cutover is claimed."
+    }
+  ],
+  "reuseTable": [
+    {
+      "capability": "Registry coverage tri-state and no-zero coercion",
+      "sourceExport": "apps/property/src/app/listing-detail.ts:RegistryCoverageState, RegistryTransactionSummary, FormattedRegistryCoverage, formatRegistryTransactionSummary",
+      "consumingPath": "operations[].responseEnvelope.coverage, fixtureMatrix, constraints.nonCoercion and exactExamples transactions responses",
+      "executedTest": "Read-only inspection of the formatter branches; countLabel strings and notices in the examples are copied verbatim from the three formatter return objects.",
+      "gap": "No shared .NET coverage formatter exists; NET062..064 must implement and prove parity. No TypeScript runtime import into .NET."
+    },
+    {
+      "capability": "Verification evidence boundary models",
+      "sourceExport": "apps/property/src/app/listing-detail.ts:CourtEvidenceSummary, RorExtractSummary, StaffResearchSummary, describeCourtCheckBoundary, describeRorExtractBoundary, describeStaffResearchRedaction, sanitizeResearchScope",
+      "consumingPath": "legalBoundaryDisclosures and constraints.nonCoercion/forbiddenResponseFields",
+      "executedTest": "Read-only inspection: the no-litigation, RoR-not-title and PII-redaction limitations were reconciled into disclosures and forbidden fields.",
+      "gap": "These web models are read-only provenance here; no verification endpoint or web file changes."
+    },
+    {
+      "capability": "Mobile registered consideration and registry boundary vocabulary",
+      "sourceExport": "apps/property-mobile/src/mobile-view.adapter.ts:REGISTERED_CONSIDERATION, formatMarketRegisteredConsideration, lawful-inspection and unindexed-filing notices",
+      "consumingPath": "considerationAmounts, legalBoundaryDisclosures and consumerDifferences",
+      "executedTest": "Read-only inspection of the transaction/registry section; purpose separation and Unavailable-not-zero semantics were carried into the contract.",
+      "gap": "hi-IN mobile locale support is intentionally not adopted; no native build, device or release proof is claimed."
+    },
+    {
+      "capability": "BCP-47 locale validation and strict API rejection",
+      "sourceExport": "packages/platform-core/src/platform-context-normalizer.ts:normalizeLocale; apps/property/src/app/locale.ts:resolveDiscoveryLocale; apps/property-mobile/src/preview-locale.ts",
+      "consumingPath": "locales.normalization, locales.strictRejection and INVALID_LOCALE rejection example",
+      "executedTest": "Read-only comparison of the shared normalizer shape with the web default-to-en resolver and the mobile regional set; the strict API difference is explicit in consumerDifferences.",
+      "gap": "No reviewed shared .NET locale normalizer is consumed in this contract-only slice."
+    },
+    {
+      "capability": "Sibling accepted preview-contract structure",
+      "sourceExport": "autopilot/projects/property/backend/VERIFICATION_TRUST_PREVIEW_CONTRACT.json and LOCALE_AND_UNITS_PREVIEW_CONTRACT.json",
+      "consumingPath": "This document's section layout, request/response example idiom, provenance table and reuse/gaps sections",
+      "executedTest": "Structural comparison against the accepted NET051/NET056 contracts; no domain byte-copy of their fixtures.",
+      "gap": "Pattern reuse only; status is candidate pending independent review."
+    },
+    {
+      "capability": ".NET backend boundary and shared-core inventory",
+      "sourceExport": "autopilot/projects/property/backend/DOTNET_BACKEND_DECISION.md; autopilot/projects/saas-foundation/backend/BACKEND_REUSE_INVENTORY.md; packages/property-foundation/src/public-status.ts; autopilot/projects/property/frontend/SHARED_REUSE.md",
+      "consumingPath": "boundary.executionBoundary, provenance.citedProductStories and gaps",
+      "executedTest": "Read-only inspection confirms the .NET target is services/property-api only, paidEnabled=false is unchanged, and EP-21/EP-41 remain Backlog with G07 pending.",
+      "gap": "No common .NET registry/EC package is consumed; core workspace and shared package edits require separate stories."
+    }
+  ],
+  "gaps": [
+    "No HTTP endpoint exists in this slice; NET062..065 must implement validators, domain models, synthetic provider, endpoints and parity checks against this accepted contract.",
+    "No reviewed shared .NET registry/encumbrance/locale package exists; adding one requires a separate scoped shared-foundation story.",
+    "EP-21 and EP-41 remain Backlog with G07 not explicitly reviewed/not approved. Citations are provenance only and waive no child story, source-rights, licensed-data or legal gate.",
+    "No licensed Maharashtra IGR/e-Search access, official certification or human legal review is asserted; every fixture is synthetic with sourceRightsStatus NOT_APPROVED.",
+    "NIL_ENCUMBRANCE is a windowed observation only; no clean title, ownership, no-litigation or marketable-title claim is permitted now or in later slices.",
+    "Non-color indicators are specified as symbol/shape/aria-label only; contrast and high-contrast theme verification remain a client-side human-reviewed task.",
+    "The mobile bottom-sheet consumer is reconciled by read-only source inspection of mobile-view.adapter.ts; no Expo/native build, device test or release evidence is claimed.",
+    "No live identity, database, provider, persistence, payment, deployment or client cutover is granted; all later work stays synthetic and loopback-only until its own gates pass."
+  ]
+}
