@@ -1,0 +1,976 @@
+{
+  "contract": "property-record-of-rights-preview",
+  "version": 1,
+  "story": "MHP-NET-066",
+  "languageNeutral": true,
+  "status": "planning-contract-candidate-pending-independent-review",
+  "title": "Record of Rights (RoR / 7-12 Satbara Utara), survey/gat boundary and mutation (Ferfar) register preview contract for the Property .NET API",
+  "boundary": {
+    "runtimeEndpointInThisSlice": false,
+    "executionBoundary": "Internal synthetic local read-only/stateless preview over numeric loopback only when implemented in later slices (MHP-NET-067..070). This document defines request/response examples, Pune/PCMC fixtures and disclosures only. No HTTP registration, identity authority, persistence, live Mahabhulekh/IGR connection, surveyor verification, provider, payment, deployment or client cutover is authorized by this contract.",
+    "provenanceOnly": true,
+    "gatesUnwaived": "Original product gates (including G04/G05/G07), Maharashtra legal/source-rights and linguistic review, licensed-record clearance and human UX/legal approvals remain in force for every cited story. Nothing here implements, accepts or waives them.",
+    "timeboxMinutes": 45,
+    "predecessor": "MHP-NET-065",
+    "acceptanceState": "Submitted as Done Candidate for independent matching-source review. Downstream slices must treat this document as accepted only after that review records Done.",
+    "noTitleGuarantee": true,
+    "noLiveRevenueOfficeClaim": true
+  },
+  "inspectionSources": [
+    {
+      "path": "apps/property-mobile/test/ror-extract-boundary.screen.test.ts",
+      "usedFor": "Mobile RoR extract boundary vocabulary, presets and fail-closed extract-date semantics (MHP-MOB-054)."
+    },
+    {
+      "path": "apps/property-mobile/src/mobile-view.adapter.ts",
+      "usedFor": "SyntheticRorExtractInput / SYNTHETIC_ROR_PRESET_INPUTS field names: surveyGatNumber, mutationEntryNumber, revenueAssessmentDescription, occupantClass, potKharabaUncultivable, extractDateStatus."
+    },
+    {
+      "path": "apps/property/src/app/listing-detail.ts",
+      "usedFor": "RorExtractState ('ExtractMatched'|'NotAssessed'|'Unavailable'), describeRorExtractBoundary and rorExtractLabel web tokens."
+    },
+    {
+      "path": "autopilot/projects/property/backend/LOCALE_AND_UNITS_PREVIEW_CONTRACT.json",
+      "usedFor": "Accepted Guntha/Acre/SqFt/Hectare labels and exact integer conversions (1 Guntha = 1089 SqFt, 40 Guntha = 1 Acre, 1 Acre = 43560 SqFt); reused, not redefined."
+    },
+    {
+      "path": "autopilot/projects/property/backend/REGISTRY_TRANSACTION_PREVIEW_CONTRACT.json",
+      "usedFor": "Accepted numeric-loopback contract envelope, strict listingId/locale rejection, disclosure and golden idioms (MHP-NET-061..065)."
+    },
+    {
+      "path": "Mahabhulekh 7/12 (Satbara Utara) / Village Form VII-XII revenue-extract standard",
+      "usedFor": "Field semantics only: survey/gat + hissa, cultivable area, pot-kharaba, occupant class, Aakar assessment, Ferfar mutation entry. No official source access is claimed."
+    }
+  ],
+  "inspectedFindings": [
+    "Mobile source uses tri-state extractDateStatus AVAILABLE|UNAVAILABLE with missing/unverified dates failing closed to 'Unavailable / Unverified (Missing extract date)' and never today or verified.",
+    "Mobile presets cover certified mutation, missing extract date, pending mutation dispute (objection under MLRC s.150) and unindexed rural RoR; Pune villages Haveli, Mulshi, Maval and gat numbers 142/1, 88/2, 205 appear as synthetic values.",
+    "Mobile copy states RoR/7-12 mutation entries record fiscal revenue liability only, NEVER clean or marketable legal title, and that revenue entries neither create nor extinguish title.",
+    "Web listing-detail exposes RorExtractState and describeRorExtractBoundary with the same no-clean-title boundary across en/mr labels.",
+    "LOCALE_AND_UNITS_PREVIEW_CONTRACT defines exact integer conversions with SqFt canonical base and forbids IEEE-754 intermediates; this contract reuses them rather than inventing a second area engine.",
+    "No live Mahabhulekh, IGR Maharashtra, e-Search or revenue-office connection exists in the inspected sources; every value is a bundled synthetic fixture."
+  ],
+  "provenance": {
+    "kind": "SYNTHETIC_LOCAL_PREVIEW",
+    "notLive": true,
+    "noSourceRightsClaim": true,
+    "noTitleOrOwnershipClaim": true,
+    "noSurveyVerificationClaim": true,
+    "noLitigationClearanceClaim": true,
+    "noGovernmentCertificationClaim": true,
+    "statement": "Every survey/gat number, hissa, area figure, pot-kharaba classification, occupant role, Aakar amount, mutation entry and extract date returned by a later implementation must carry explicit synthetic provenance and a visible informational-only notice. No fixture represents a real 7/12 extract, certified revenue record, mutation certificate, survey record, title opinion or legal clearance.",
+    "citedProductStories": [
+      {
+        "id": "EP-21",
+        "title": "Registration index, encumbrance and deed evidence",
+        "canonicalStatus": "Backlog",
+        "entryGate": "G07 - not explicitly reviewed",
+        "useHere": "provenance only",
+        "note": "Epic acceptance and its source-rights/IGR-access gates are untouched. This contract neither satisfies nor waives them."
+      },
+      {
+        "id": "EP-41",
+        "title": "Buyer-facing verification answers and trust UX",
+        "canonicalStatus": "Backlog",
+        "entryGate": "G07 - not approved",
+        "useHere": "provenance only",
+        "note": "No buyer-facing RoR badge, UX cutover, legal title assurance or human linguistic approval is granted here."
+      },
+      {
+        "id": "MHP-MOB-054",
+        "title": "Explain Record of Rights extract limits without clean-title claims",
+        "canonicalStatus": "Done (separate mobile slice)",
+        "useHere": "read-only vocabulary provenance",
+        "note": "Mobile screen/test vocabulary was inspected, not modified or re-accepted."
+      },
+      {
+        "id": "MHP-FE-018",
+        "title": "Explain Record of Rights extract limits on listing detail",
+        "canonicalStatus": "Done (separate web slice)",
+        "useHere": "read-only vocabulary provenance",
+        "note": "Web listing-detail boundary tokens were inspected, not modified or re-accepted."
+      }
+    ]
+  },
+  "operations": [
+    {
+      "id": "GET_ROR_EXTRACT",
+      "method": "GET",
+      "path": "/property/preview/ror/extract",
+      "summary": "Return a bounded synthetic Record of Rights (7/12 / property card) revenue-extract preview for one listing and supported locale: survey/gat and hissa, cultivable area, pot-kharaba, anonymized occupant role and Aakar assessment, with legal boundary disclosures.",
+      "queryParameters": {
+        "listingId": {
+          "type": "string",
+          "required": true,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "maxLength": 64
+        },
+        "lang": {
+          "type": "string",
+          "required": false,
+          "default": "en",
+          "allowedAfterNormalization": [
+            "en",
+            "mr"
+          ]
+        }
+      },
+      "requestShape": {
+        "listingId": "string (required, strict pattern)",
+        "lang": "string|optional"
+      },
+      "responseEnvelope": {
+        "listingId": "string, echoed only from the validated allow-list",
+        "locale": "'en'|'mr'",
+        "provenance": "synthetic preview marker object",
+        "extract": {
+          "state": "'AVAILABLE'|'UNAVAILABLE'",
+          "extractKind": "string from the web/mobile 7/12 vocabulary",
+          "extractDate": "ISO-8601 string when AVAILABLE, null when UNAVAILABLE",
+          "extractDateStatus": "'AVAILABLE'|'UNAVAILABLE'",
+          "extractDateNotice": "bounded client-safe notice",
+          "surveyGatNumber": "string from rorFixtures",
+          "hissaNumber": "string from rorFixtures",
+          "village": "string",
+          "taluka": "string",
+          "district": "'Pune'|'Pune (PCMC)'",
+          "cultivableArea": "exact area object in Guntha, SqFt and Acre with unit source",
+          "potKharaba": "string or null",
+          "occupantRole": "anonymized role code from occupantRolesCatalog",
+          "occupantRoleLabel": "localized label, no personal identifiers",
+          "aakarAssessment": "INR amount object or null when pending/disputed"
+        },
+        "mutations": "array of active Ferfar mutation entry summaries (also available via the mutations route)",
+        "disclosures": "legal boundary disclosure object (always present)",
+        "pendingHumanGates": "array of stable gate ids"
+      },
+      "validation": [
+        "Reject a missing, malformed, non-string, encoded-traversal, oversized (>64 chars) or character-set-violating listingId with INVALID_LISTING_ID (HTTP 400); never echo the offending value.",
+        "Reject a well-formed but unrecognised listingId with UNKNOWN_LISTING_ID (HTTP 404).",
+        "Reject a lang whose primary subtag is not 'en' or 'mr' with INVALID_LOCALE (HTTP 400); hi-IN is out of scope for this API and the divergence is documented.",
+        "Reject unknown, private or mutation fields with UNKNOWN_FIELDS_PRESENT / PRIVATE_FIELDS_PRESENT / MUTATION_FIELDS_PRESENT (HTTP 400) without echoing them."
+      ]
+    },
+    {
+      "id": "GET_ROR_MUTATIONS",
+      "method": "GET",
+      "path": "/property/preview/ror/mutations",
+      "summary": "Return a bounded synthetic mutation (Ferfar) register entry list for one listing and supported locale with non-color status indicators and objection status.",
+      "queryParameters": {
+        "listingId": {
+          "type": "string",
+          "required": true,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "maxLength": 64
+        },
+        "lang": {
+          "type": "string",
+          "required": false,
+          "default": "en",
+          "allowedAfterNormalization": [
+            "en",
+            "mr"
+          ]
+        },
+        "includeHistory": {
+          "type": "boolean",
+          "required": false,
+          "default": false
+        }
+      },
+      "requestShape": {
+        "listingId": "string (required, strict pattern)",
+        "lang": "string|optional",
+        "includeHistory": "boolean|optional"
+      },
+      "responseEnvelope": {
+        "listingId": "string, echoed only from the validated allow-list",
+        "locale": "'en'|'mr'",
+        "provenance": "synthetic preview marker object",
+        "coverage": {
+          "state": "'RECORDED_COUNT'|'ZERO_RECORDED'|'UNAVAILABLE'",
+          "countLabel": "string",
+          "notice": "bounded client-safe notice"
+        },
+        "mutationEntries": "array of Ferfar entry objects from rorFixtures, empty only for ZERO_RECORDED or UNAVAILABLE",
+        "disclosures": "legal boundary disclosure object (always present)",
+        "pendingHumanGates": "array of stable gate ids"
+      },
+      "validation": [
+        "Same strict listingId, locale and unknown/private/mutation-field rejection as GET_ROR_EXTRACT.",
+        "includeHistory must be a JSON boolean literal; a string 'true' or any other type is INVALID_QUERY and is never coerced.",
+        "UNAVAILABLE coverage emits mutationEntries:null and an extractDateStatus UNAVAILABLE notice; it is never emitted as zero or as a verified-empty register."
+      ]
+    }
+  ],
+  "listingId": {
+    "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+    "maxLength": 64,
+    "strictRejection": "Reject non-string, empty, whitespace, leading non-alphanumeric, traversal ('..', '/', '\\\\', percent-encoded variants), SQL/JS metacharacters, NUL/control characters and any value over 64 characters with INVALID_LISTING_ID (HTTP 400). A well-formed value absent from fixtures returns UNKNOWN_LISTING_ID (HTTP 404). The API never normalises a hostile identifier into a fixture and never echoes rejected input.",
+    "allowedFixtureIds": [
+      "ror-pune-haveli-142",
+      "ror-pcmc-mulshi-88",
+      "ror-pune-maval-205",
+      "ror-pcmc-purandar-unindexed",
+      "listing-1",
+      "listing-2"
+    ]
+  },
+  "locales": {
+    "supported": [
+      "en",
+      "mr"
+    ],
+    "normalization": "Trim, require a BCP-47-shaped /^[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]{2,8}){0,2}$/ tag, lowercase and take the primary subtag before '-' or '_'. 'en', 'en-IN', 'en_IN' resolve to 'en'; 'mr', 'mr-IN', 'mr_IN' resolve to 'mr'.",
+    "strictRejection": "Reject any value whose primary subtag is not 'en' or 'mr' with INVALID_LOCALE (HTTP 400). Mobile preview-locale also supports hi-IN; this API deliberately does not, and that divergence is documented rather than silently broadened.",
+    "defaultWhenAbsent": "en",
+    "reviewStatusByLocale": {
+      "en": "canonical-english",
+      "mr": "draft-pending-human-linguistic-and-legal-review"
+    }
+  },
+  "areaUnits": {
+    "reusedFrom": "autopilot/projects/property/backend/LOCALE_AND_UNITS_PREVIEW_CONTRACT.json (accepted MHP-NET-060 contract)",
+    "supported": [
+      "Guntha",
+      "SqFt",
+      "Acre",
+      "Hectare"
+    ],
+    "canonicalBaseUnit": "SqFt",
+    "exactIntegerConversions": {
+      "Guntha_to_SqFt": 1089,
+      "SqFt_to_Guntha": "value / 1089",
+      "Guntha_to_Acre": "value / 40",
+      "Acre_to_Guntha": 40,
+      "Acre_to_SqFt": 43560,
+      "SqFt_to_Acre": "value / 43560"
+    },
+    "exactConversionStatements": [
+      "1 Guntha = 1089 SqFt exactly (integer).",
+      "40 Gunthas = 1 Acre exactly (integer).",
+      "1 Acre = 43560 SqFt exactly (1089 x 40, integer)."
+    ],
+    "hectare": "SI-derived synthetic conversion only (1 Hectare = 10000 m2, 1 ft = 0.3048 m exact). No Maharashtra revenue-office Hectare rule is asserted; authoritative equivalence remains a gated review.",
+    "arithmeticRule": "Use integer or exact rational arithmetic (.NET decimal/BigInteger numerator-denominator). No IEEE-754 double, no silent truncation, and never a false zero for a missing or unavailable cultivable area.",
+    "perFixtureRule": "Each cultivableArea object carries guntha (integer), sqFt (integer, guntha*1089), acre (exact rational denominator 40) and unitSource 'LOCALE_AND_UNITS_PREVIEW_CONTRACT v1'; the three representations must agree."
+  },
+  "occupantRolesCatalog": {
+    "anonymizedOnly": true,
+    "forbiddenFields": [
+      "personName",
+      "fatherName",
+      "aadhaar",
+      "pan",
+      "mobile",
+      "address",
+      "surveyChainDocument",
+      "signatureImage",
+      "contactDetail"
+    ],
+    "anonymizationNotice": "Only a role/tenure class is emitted. No occupant name, identity number, contact detail, family detail or document image is stored, logged or returned; DPDP Act 2023 data-minimisation applies.",
+    "roles": [
+      {
+        "code": "OCCUPANT_CLASS_I",
+        "en": "Occupant Class I (Bhogwatdar Varg-1)",
+        "mr": "भोगवटदार वर्ग-१",
+        "transferRestriction": "none recorded"
+      },
+      {
+        "code": "OCCUPANT_CLASS_II",
+        "en": "Occupant Class II (Bhogwatdar Varg-2 / Restricted Transfer)",
+        "mr": "भोगवटदार वर्ग-२ (मर्यादित हस्तांतरण)",
+        "transferRestriction": "restricted transfer"
+      },
+      {
+        "code": "HEIR_DISPUTED",
+        "en": "Disputed heir mutation / Objection registered under MLRC s.150",
+        "mr": "वारसा वाद / महसूल कायदा कलम १५० अंतर्गत आक्षेप",
+        "transferRestriction": "objection pending"
+      },
+      {
+        "code": "TENURE_UNASSESSED",
+        "en": "Tenure unassessed",
+        "mr": "हक्क मोजणी अपूर्ण",
+        "transferRestriction": "unassessed"
+      }
+    ]
+  },
+  "mutationStatusCatalog": [
+    {
+      "code": "CERTIFIED",
+      "label": {
+        "en": "Certified Pherphar",
+        "mr": "प्रमाणित फेरफार"
+      },
+      "symbol": "solid-check-in-circle",
+      "shape": "circle",
+      "textLabel": "Certified",
+      "colorAlone": false,
+      "meaning": "Synthetic mutation entry is certified in the fixture snapshot only."
+    },
+    {
+      "code": "PENCIL_PENDING_OBJECTION",
+      "label": {
+        "en": "Pencil entry under objection (MLRC s.150)",
+        "mr": "आक्षेपाखालील पेन्सिल नोंद (महसूल कायदा कलम १५०)"
+      },
+      "symbol": "open-triangle-with-exclamation",
+      "shape": "triangle",
+      "textLabel": "Pending objection",
+      "colorAlone": false,
+      "meaning": "Entry is not certified; an objection is recorded."
+    },
+    {
+      "code": "UNCERTIFIED",
+      "label": {
+        "en": "Uncertified Ferfar entry",
+        "mr": "अप्रमाणित फेरफार नोंद"
+      },
+      "symbol": "dashed-circle",
+      "shape": "circle-dashed",
+      "textLabel": "Uncertified",
+      "colorAlone": false,
+      "meaning": "Entry exists in the fixture but certification is not evidenced."
+    },
+    {
+      "code": "UNAVAILABLE",
+      "label": {
+        "en": "No digitized mutation entry available",
+        "mr": "डिजिटल फेरफार नोंद उपलब्ध नाही"
+      },
+      "symbol": "empty-square-with-dash",
+      "shape": "square",
+      "textLabel": "Unavailable",
+      "colorAlone": false,
+      "meaning": "Coverage is unavailable; never zero and never verified-empty."
+    }
+  ],
+  "rorFixtures": [
+    {
+      "listingId": "ror-pune-haveli-142",
+      "district": "Pune",
+      "village": "Haveli",
+      "taluka": "Haveli",
+      "surveyGatNumber": "Gat No. 142/1",
+      "hissaNumber": "Hissa No. 1A",
+      "cultivableArea": {
+        "guntha": 12,
+        "sqFt": 13068,
+        "acreNumerator": 12,
+        "acreDenominator": 40,
+        "potKharaba": "0.10 Hectare Pot-Kharaba (Class A)"
+      },
+      "occupantRole": "OCCUPANT_CLASS_I",
+      "aakarAssessmentInr": 140,
+      "aakarPeriod": "annual",
+      "aakarDescription": "Agricultural assessment: Rs. 140/yr (Land Revenue)",
+      "extractDate": "2026-09-12T00:00:00Z",
+      "extractState": "AVAILABLE",
+      "mutationEntries": [
+        {
+          "entryNumber": "Mutation Entry No. 4812",
+          "status": "CERTIFIED",
+          "summary": "Certified Pherphar (synthetic)"
+        }
+      ],
+      "sourceRightsStatus": "NOT_APPROVED"
+    },
+    {
+      "listingId": "ror-pcmc-mulshi-88",
+      "district": "Pune (PCMC)",
+      "village": "Mulshi",
+      "taluka": "Mulshi",
+      "surveyGatNumber": "Gat No. 88/2",
+      "hissaNumber": "Hissa No. 2",
+      "cultivableArea": {
+        "guntha": 8,
+        "sqFt": 8712,
+        "acreNumerator": 8,
+        "acreDenominator": 40,
+        "potKharaba": null
+      },
+      "occupantRole": "OCCUPANT_CLASS_II",
+      "aakarAssessmentInr": null,
+      "aakarPeriod": null,
+      "aakarDescription": "Non-agricultural assessment pending",
+      "extractDate": null,
+      "extractState": "UNAVAILABLE",
+      "extractDateNotice": "Extract date is missing or unverified and must never be assumed current or verified as of today.",
+      "mutationEntries": [],
+      "sourceRightsStatus": "NOT_APPROVED"
+    },
+    {
+      "listingId": "ror-pune-maval-205",
+      "district": "Pune",
+      "village": "Maval",
+      "taluka": "Maval",
+      "surveyGatNumber": "Gat No. 205",
+      "hissaNumber": "Hissa No. 1",
+      "cultivableArea": {
+        "guntha": 20,
+        "sqFt": 21780,
+        "acreNumerator": 20,
+        "acreDenominator": 40,
+        "potKharaba": "0.25 Hectare Pot-Kharaba (Class B)"
+      },
+      "occupantRole": "HEIR_DISPUTED",
+      "aakarAssessmentInr": null,
+      "aakarPeriod": null,
+      "aakarDescription": "Disputed revenue ledger assessment",
+      "extractDate": "2026-09-12T00:00:00Z",
+      "extractState": "AVAILABLE",
+      "mutationEntries": [
+        {
+          "entryNumber": "Mutation Entry No. 5104",
+          "status": "PENCIL_PENDING_OBJECTION",
+          "summary": "Pencil entry under objection (MLRC s.150) (synthetic)"
+        }
+      ],
+      "sourceRightsStatus": "NOT_APPROVED"
+    },
+    {
+      "listingId": "ror-pcmc-purandar-unindexed",
+      "district": "Pune (PCMC)",
+      "village": "Purandar",
+      "taluka": "Purandar",
+      "surveyGatNumber": "Unindexed Survey Block",
+      "hissaNumber": "Unindexed",
+      "cultivableArea": {
+        "guntha": null,
+        "sqFt": null,
+        "acreNumerator": null,
+        "acreDenominator": null,
+        "potKharaba": "Unindexed"
+      },
+      "occupantRole": "TENURE_UNASSESSED",
+      "aakarAssessmentInr": null,
+      "aakarPeriod": null,
+      "aakarDescription": "Unindexed assessment",
+      "extractDate": null,
+      "extractState": "UNAVAILABLE",
+      "extractDateNotice": "Unindexed revenue records fail closed to Unavailable.",
+      "mutationEntries": [],
+      "sourceRightsStatus": "NOT_APPROVED"
+    }
+  ],
+  "mutationEntryShape": {
+    "required": [
+      "entryNumber",
+      "status",
+      "summary",
+      "nonColorIndicator"
+    ],
+    "entryNumber": "string from rorFixtures, never an unverified live entry",
+    "status": "closed code from mutationStatusCatalog",
+    "objectionNotice": "present when status is PENCIL_PENDING_OBJECTION",
+    "nonColorIndicator": "symbol/shape/textLabel/ariaLabel with colorAlone=false from mutationStatusCatalog"
+  },
+  "legalBoundaryDisclosures": {
+    "alwaysPresent": true,
+    "maharashtraLandRevenueCodeNotice": "Record of Rights (7/12 Satbara Utara), Ferfar mutation entries and Aakar revenue assessment are fiscal land-revenue records under the Maharashtra Land Revenue Code 1966. They record liability for land revenue and mutation of names only.",
+    "fiscalLiabilityNotice": "An Aakar or assessment entry is a fiscal revenue liability figure, not a market value, price, consideration or proof of payment. No tax clearance or no-dues certificate is implied.",
+    "noCleanTitleGuarantee": "A Record of Rights extract, survey/gat entry or mutation entry neither creates nor extinguishes title. The platform provides no clean-title, ownership-verification, litigation-clearance or marketable-title guarantee. Independent legal title search and qualified counsel review remain indispensable.",
+    "surveyBoundaryNotice": "Survey/gat numbers, hissa and all cultivable-area figures in this preview are synthetic. No licensed survey, physical boundary verification, measurement or revenue-office certification is asserted.",
+    "objectionNotice": "A pending or pencil Ferfar entry under Maharashtra Land Revenue Code s.150 is not a certified mutation. An objection is not resolved by this preview.",
+    "anonymizationNotice": "Occupant data is reduced to an anonymized role class. No name, identity number, contact detail or document image is returned, logged or inferred; DPDP Act 2023 data-minimisation applies.",
+    "unavailableNotice": "Unavailable, unindexed, stale or suppressed revenue records fail closed to UNAVAILABLE and are never represented as nil, zero, certified or verified as of today.",
+    "syntheticOnlyNotice": "All district, village, gat, hissa, area, assessment, occupant-role, mutation and date values in this contract are synthetic fixtures with no live Mahabhulekh, IGR Maharashtra or revenue-office connection.",
+    "provenanceOnlyNotice": "Citations to EP-21 and EP-41 are provenance only. They do not satisfy, modify or waive any original product gate, source-rights review or human approval."
+  },
+  "constraints": {
+    "errorCodes": [
+      "INVALID_LISTING_ID",
+      "UNKNOWN_LISTING_ID",
+      "INVALID_LOCALE",
+      "INVALID_QUERY",
+      "INVALID_JSON",
+      "INVALID_PAYLOAD_SIZE",
+      "UNKNOWN_FIELDS_PRESENT",
+      "PRIVATE_FIELDS_PRESENT",
+      "MUTATION_FIELDS_PRESENT",
+      "SOURCE_RIGHTS_DENIED"
+    ],
+    "statusCodes": {
+      "200": "Successful bounded synthetic preview with provenance and disclosures.",
+      "400": "Malformed, unsupported-locale, oversized, unknown/private/mutation-field or wrong-type request. Body is {error:{code,message,clientSafe:true}} with no echoed input.",
+      "403": "SOURCE_RIGHTS_DENIED when a caller asserts licensed, certified or verified government revenue data. No data is returned.",
+      "404": "UNKNOWN_LISTING_ID for a well-formed but unrecognised identifier."
+    },
+    "errorEnvelope": {
+      "required": [
+        "error"
+      ],
+      "error": {
+        "required": [
+          "code",
+          "message",
+          "clientSafe"
+        ],
+        "code": "string from constraints.errorCodes",
+        "message": "bounded client-safe text without the rejected value",
+        "clientSafe": true
+      },
+      "forbidden": [
+        "echoedInput",
+        "stackTrace",
+        "connectionString",
+        "serverPath",
+        "credential",
+        "identityNumber"
+      ]
+    },
+    "nonCoercion": [
+      "UNAVAILABLE extractState or coverage emits null extractDate / null mutationEntries and is never 0, empty-but-verified, or current.",
+      "A missing, negative or non-integer cultivable guntha value forces cultivableArea to null fields, never a false zero; derived sqFt and acre stay null.",
+      "A null or pending Aakar assessment is emitted as null, never 0 and never inferred from asking price, ASR guidance or another fixture.",
+      "An anonymized occupantRole is a closed role code only; no personal identifier, contact field or document image is ever returned or logged.",
+      "A PENCIL_PENDING_OBJECTION or UNCERTIFIED Ferfar status is never promoted to CERTIFIED by this preview."
+    ],
+    "pendingHumanGates": [
+      "G04",
+      "G05",
+      "G07",
+      "IGR_SOURCE_RIGHTS_REVIEW",
+      "LEGAL_TITLE_REVIEW",
+      "MAHABHULEKH_SOURCE_RIGHTS_REVIEW",
+      "SURVEY_BOUNDARY_VERIFICATION",
+      "MR_LINGUISTIC_REVIEW"
+    ]
+  },
+  "exactExamples": [
+    {
+      "id": "extract-request-available",
+      "op": "GET_ROR_EXTRACT",
+      "direction": "request",
+      "title": "Well-formed available extract request with explicit locale",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/ror/extract",
+        "query": {
+          "listingId": "ror-pune-haveli-142",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "extract-response-available",
+      "op": "GET_ROR_EXTRACT",
+      "direction": "response",
+      "title": "Bounded synthetic 7/12 extract with disclosures",
+      "payload": {
+        "listingId": "ror-pune-haveli-142",
+        "locale": "en",
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "sourceRightsStatus": "NOT_APPROVED"
+        },
+        "extract": {
+          "state": "AVAILABLE",
+          "extractKind": "Synthetic 7/12 / Property Card revenue extract preview",
+          "extractDate": "2026-09-12T00:00:00Z",
+          "extractDateStatus": "AVAILABLE",
+          "extractDateNotice": "Extract date reflects synthetic snapshot time only",
+          "surveyGatNumber": "Gat No. 142/1",
+          "hissaNumber": "Hissa No. 1A",
+          "village": "Haveli",
+          "taluka": "Haveli",
+          "district": "Pune",
+          "cultivableArea": {
+            "guntha": 12,
+            "sqFt": 13068,
+            "acreNumerator": 12,
+            "acreDenominator": 40,
+            "unitSource": "LOCALE_AND_UNITS_PREVIEW_CONTRACT v1"
+          },
+          "potKharaba": "0.10 Hectare Pot-Kharaba (Class A)",
+          "occupantRole": "OCCUPANT_CLASS_I",
+          "occupantRoleLabel": "Occupant Class I (Bhogwatdar Varg-1)",
+          "aakarAssessment": {
+            "amountInr": 140,
+            "period": "annual",
+            "description": "Agricultural assessment: Rs. 140/yr (Land Revenue)"
+          }
+        },
+        "mutations": [
+          {
+            "entryNumber": "Mutation Entry No. 4812",
+            "status": "CERTIFIED",
+            "summary": "Certified Pherphar (synthetic)",
+            "nonColorIndicator": {
+              "symbol": "solid-check-in-circle",
+              "shape": "circle",
+              "textLabel": "Certified",
+              "ariaLabel": "Certified mutation entry",
+              "colorAlone": false
+            }
+          }
+        ],
+        "disclosures": {
+          "maharashtraLandRevenueCodeNotice": "fiscal revenue records under the Maharashtra Land Revenue Code 1966",
+          "noCleanTitleGuarantee": "neither creates nor extinguishes title",
+          "syntheticOnlyNotice": "synthetic fixtures with no live connection"
+        },
+        "pendingHumanGates": [
+          "G04",
+          "G05",
+          "G07",
+          "LEGAL_TITLE_REVIEW",
+          "MR_LINGUISTIC_REVIEW"
+        ]
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "mutations-request-dispute",
+      "op": "GET_ROR_MUTATIONS",
+      "direction": "request",
+      "title": "Mutation register request incl. pending objection fixture",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/ror/mutations",
+        "query": {
+          "listingId": "ror-pune-maval-205",
+          "lang": "mr",
+          "includeHistory": true
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "mutations-response-dispute",
+      "op": "GET_ROR_MUTATIONS",
+      "direction": "response",
+      "title": "Uncertified objection entry with non-color indicator",
+      "payload": {
+        "listingId": "ror-pune-maval-205",
+        "locale": "mr",
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "sourceRightsStatus": "NOT_APPROVED"
+        },
+        "coverage": {
+          "state": "RECORDED_COUNT",
+          "countLabel": "1 synthetic mutation entry",
+          "notice": "Fiscal revenue entries only; no title conclusion."
+        },
+        "mutationEntries": [
+          {
+            "entryNumber": "Mutation Entry No. 5104",
+            "status": "PENCIL_PENDING_OBJECTION",
+            "summary": "Pencil entry under objection (MLRC s.150) (synthetic)",
+            "objectionNotice": "A pending or pencil Ferfar entry under MLRC s.150 is not certified.",
+            "nonColorIndicator": {
+              "symbol": "open-triangle-with-exclamation",
+              "shape": "triangle",
+              "textLabel": "Pending objection",
+              "ariaLabel": "Pencil mutation entry under objection",
+              "colorAlone": false
+            }
+          }
+        ],
+        "disclosures": {
+          "fiscalLiabilityNotice": "Aakar is a fiscal liability, not a market value",
+          "noCleanTitleGuarantee": "revenue entries neither create nor extinguish title"
+        },
+        "pendingHumanGates": [
+          "G07",
+          "IGR_SOURCE_RIGHTS_REVIEW",
+          "LEGAL_TITLE_REVIEW"
+        ]
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "extract-request-unavailable",
+      "op": "GET_ROR_EXTRACT",
+      "direction": "request",
+      "title": "Missing extract date fixture fails closed",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/ror/extract",
+        "query": {
+          "listingId": "ror-pcmc-mulshi-88",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property-mobile",
+          "x-client-platform": "mobile_app"
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "extract-response-unavailable",
+      "op": "GET_ROR_EXTRACT",
+      "direction": "response",
+      "title": "UNAVAILABLE extract with null date and null Aakar",
+      "payload": {
+        "listingId": "ror-pcmc-mulshi-88",
+        "locale": "en",
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "sourceRightsStatus": "NOT_APPROVED"
+        },
+        "extract": {
+          "state": "UNAVAILABLE",
+          "extractKind": "Unavailable",
+          "extractDate": null,
+          "extractDateStatus": "UNAVAILABLE",
+          "extractDateNotice": "Extract date is missing or unverified and must never be assumed current or verified as of today.",
+          "surveyGatNumber": "Gat No. 88/2",
+          "hissaNumber": "Hissa No. 2",
+          "village": "Mulshi",
+          "taluka": "Mulshi",
+          "district": "Pune (PCMC)",
+          "cultivableArea": {
+            "guntha": 8,
+            "sqFt": 8712,
+            "acreNumerator": 8,
+            "acreDenominator": 40,
+            "unitSource": "LOCALE_AND_UNITS_PREVIEW_CONTRACT v1"
+          },
+          "potKharaba": null,
+          "occupantRole": "OCCUPANT_CLASS_II",
+          "occupantRoleLabel": "Occupant Class II (Bhogwatdar Varg-2 / Restricted Transfer)",
+          "aakarAssessment": null
+        },
+        "mutations": [],
+        "disclosures": {
+          "unavailableNotice": "Unavailable records fail closed to UNAVAILABLE and are never nil, zero, certified or verified",
+          "noCleanTitleGuarantee": "no ownership or title status established"
+        },
+        "pendingHumanGates": [
+          "G07",
+          "MAHABHULEKH_SOURCE_RIGHTS_REVIEW"
+        ]
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "extract-request-mr",
+      "op": "GET_ROR_EXTRACT",
+      "direction": "request",
+      "title": "Marathi locale normalization",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/ror/extract",
+        "query": {
+          "listingId": "ror-pune-haveli-142",
+          "lang": "mr-IN"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": true,
+        "note": "primary subtag 'mr' resolves; copy is draft-pending human review."
+      }
+    },
+    {
+      "id": "reject-malformed-listing-id",
+      "op": "GET_ROR_EXTRACT",
+      "direction": "request",
+      "title": "Traversal listing id rejected without echo",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/ror/extract",
+        "query": {
+          "listingId": "../../etc/passwd",
+          "lang": "en"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "status": 400,
+        "code": "INVALID_LISTING_ID",
+        "clientSafe": true,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-unsupported-locale",
+      "op": "GET_ROR_EXTRACT",
+      "direction": "request",
+      "title": "Unsupported hi-IN locale rejected",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/ror/extract",
+        "query": {
+          "listingId": "ror-pune-haveli-142",
+          "lang": "hi-IN"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "status": 400,
+        "code": "INVALID_LOCALE",
+        "clientSafe": true,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-unknown-listing-id",
+      "op": "GET_ROR_EXTRACT",
+      "direction": "request",
+      "title": "Well-formed but unrecognised id is 404",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/ror/extract",
+        "query": {
+          "listingId": "ror-does-not-exist",
+          "lang": "en"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "status": 404,
+        "code": "UNKNOWN_LISTING_ID",
+        "clientSafe": true,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-private-field",
+      "op": "GET_ROR_EXTRACT",
+      "direction": "request",
+      "title": "Private occupant identity field rejected",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/ror/extract",
+        "query": {
+          "listingId": "ror-pune-haveli-142",
+          "lang": "en",
+          "occupantAadhaar": "xxx"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "status": 400,
+        "code": "PRIVATE_FIELDS_PRESENT",
+        "clientSafe": true,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-wrong-type-includeHistory",
+      "op": "GET_ROR_MUTATIONS",
+      "direction": "request",
+      "title": "String includeHistory is not coerced to boolean",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/ror/mutations",
+        "query": {
+          "listingId": "ror-pune-maval-205",
+          "includeHistory": "true"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "status": 400,
+        "code": "INVALID_QUERY",
+        "clientSafe": true,
+        "noEcho": true
+      }
+    }
+  ],
+  "goldens": [
+    {
+      "id": "ror-area-conversion",
+      "assertion": "ror-pune-haveli-142 cultivableArea guntha 12 -> sqFt 13068 (12*1089) -> acre 12/40; all three agree and no IEEE-754 intermediate is used."
+    },
+    {
+      "id": "ror-unavailable-not-zero",
+      "assertion": "ror-pcmc-mulshi-88 extract state UNAVAILABLE emits extractDate null and aakarAssessment null, never 0 or verified-as-today."
+    },
+    {
+      "id": "ror-objection-not-certified",
+      "assertion": "ror-pune-maval-205 Mutation Entry No. 5104 stays PENCIL_PENDING_OBJECTION with a non-color indicator; it is never CERTIFIED."
+    },
+    {
+      "id": "ror-anonymized-occupant",
+      "assertion": "Every response emits only a closed occupantRole code and label; recursive walk finds no name, identity number, contact detail or document image."
+    },
+    {
+      "id": "ror-disclosures-always",
+      "assertion": "Every success response carries fiscal-liability, MLRC, no-clean-title, survey-boundary and synthetic-only disclosures plus pendingHumanGates."
+    },
+    {
+      "id": "ror-hostile-id-denial",
+      "assertion": "Malformed/listing-id traversal, unsupported locale, unknown id and private-field requests return the closed client-safe error code with no echoed input and no partial payload."
+    },
+    {
+      "id": "ror-neighbour-routes-unchanged",
+      "assertion": "Adding these routes never changes the registry/transaction, locale, inquiry or verification preview routes."
+    }
+  ],
+  "consumerDifferences": {
+    "web": "apps/property/src/app/listing-detail.ts exposes RorExtractState ('ExtractMatched'|'NotAssessed'|'Unavailable'), describeRorExtractBoundary and rorExtractLabel; this contract maps EXTRACT_AVAILABLE->ExtractMatched, UNAVAILABLE->Unavailable, absent->NotAssessed. Read-only provenance; no web file is edited or cut over.",
+    "mobile": "apps/property-mobile/test/ror-extract-boundary.screen.test.ts and mobile-view.adapter.ts use surveyGatNumber, mutationEntryNumber, revenueAssessmentDescription, occupantClass and potKharabaUncultivable with extractDateStatus AVAILABLE|UNAVAILABLE; the wire emits structured equivalents. Read-only provenance; no Expo/native build or device evidence is claimed.",
+    "locale": "Mobile preview-locale supports hi-IN; this API supports only en/mr and rejects hi-IN as INVALID_LOCALE. Documented divergence, not silently broadened."
+  },
+  "reuseTable": [
+    {
+      "capability": "Exact land-area units and conversions",
+      "sourceExport": "LOCALE_AND_UNITS_PREVIEW_CONTRACT.json (Guntha/SqFt/Acre/Hectare, canonical SqFt, integer conversions)",
+      "consumingPath": "areaUnits and rorFixtures[].cultivableArea",
+      "executedTest": "Baseline contract suite green (8788 checks); golden ror-area-conversion asserts 12 guntha = 13068 sqFt = 12/40 acre.",
+      "gap": "Reuse by reference only; no shared .NET area package exists (requires separate shared-foundation story)."
+    },
+    {
+      "capability": "Accepted numeric-loopback contract envelope and rejection idioms",
+      "sourceExport": "REGISTRY_TRANSACTION_PREVIEW_CONTRACT.json (MHP-NET-061..065 accepted evidence)",
+      "consumingPath": "operations, listingId, locales, constraints, exactExamples, goldens",
+      "executedTest": "Structural parity with accepted registry contract; strict listingId/locale/private-field examples included.",
+      "gap": "Pattern reuse only; no registry source or client file was copied or modified."
+    },
+    {
+      "capability": "Web RoR boundary and mobile RoR extract vocabulary",
+      "sourceExport": "apps/property/src/app/listing-detail.ts; apps/property-mobile/test/ror-extract-boundary.screen.test.ts; mobile-view.adapter.ts",
+      "consumingPath": "inspectionSources, inspectedFindings, occupantRolesCatalog, mutationStatusCatalog, consumerDifferences",
+      "executedTest": "Exact literals and field names read from the named sources at bounded scope.",
+      "gap": "Read-only provenance; no Angular/Jest, Expo build, device or release evidence."
+    },
+    {
+      "capability": "Property public status and .NET backend boundary",
+      "sourceExport": "DOTNET_BACKEND_DECISION.md; SHARED_REUSE.md; BACKEND_REUSE_INVENTORY.md; public-status.ts; core/README.md",
+      "consumingPath": "boundary and provenanceOnly decision to keep this story to contract JSON and handoff only",
+      "executedTest": "Baseline API build exit 0 and 8788-check contract suite exit 0 were re-run before authoring; no shared package or client file edited.",
+      "gap": "SHARED_REUSE.md still describes the historical NestJS target; out of this exact two-file scope, not edited."
+    }
+  ],
+  "gaps": [
+    "No live Mahabhulekh, IGR Maharashtra, e-Search or revenue-office connection; all district/village/gat/area/assessment/mutation values are synthetic fixtures with sourceRightsStatus NOT_APPROVED.",
+    "No clean title, ownership chain, litigation clearance, marketable title or survey boundary verification is established; MLRC s.150 objection status is a boundary notice only.",
+    "Marathi copy is draft-pending human linguistic and legal review; reviewStatus is a discriminator, not an approval.",
+    "EP-21 and EP-41 and their child stories remain at their own canonical statuses with G04/G05/G07 and source-rights gates pending; citations are provenance only and waive nothing.",
+    "Runtime slices MHP-NET-067..070 (domain/validator, service, HTTP endpoints, parity checks) are separate gated stories; no endpoint exists in this slice.",
+    "No reviewed shared .NET land-revenue/RoR package exists in the backend inventory; adding one needs a separate shared-foundation story."
+  ]
+}

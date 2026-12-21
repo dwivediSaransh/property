@@ -1,0 +1,735 @@
+{
+  "contract": "property-shortlist-and-compare-preview",
+  "version": 1,
+  "story": "MHP-NET-036",
+  "languageNeutral": true,
+  "status": "planning-contract-pending-independent-review",
+  "title": "Language-neutral local synthetic shortlist and side-by-side comparison preview contract for the Property .NET API",
+  "predecessorContract": "autopilot/projects/property/backend/DISCOVERY_PREVIEW_CONTRACT.json (accepted MHP-NET-026)",
+  "boundary": {
+    "runtimeEndpointInThisSlice": false,
+    "noRuntimeEndpoint": true,
+    "stateless": true,
+    "readOnly": true,
+    "executionBoundary": "Internal synthetic local read-only/stateless comparison preview. POST /property/preview/listings/compare is a contract declaration only in this slice: no HTTP registration, handler, identity authority, persistence, shortlist session, saved comparison, contact collection, live registry/title feed, provider, payment, deployment or client cutover is authorized here. Numeric-loopback implementation is deferred to later slices against this accepted contract.",
+    "provenanceOnly": true,
+    "gatesUnwaived": "Original product gates, source-rights/design approvals and human gates remain in force for every referenced story. This planning artifact changes no status and waives no gate.",
+    "downstreamConsumers": [
+      "MHP-NET-037 (typed domain models and request validators)",
+      "MHP-NET-038 (synthetic multi-listing read and comparison projection)",
+      "MHP-NET-039 (stateless comparison HTTP endpoint)",
+      "MHP-NET-040 (web/mobile parity and security checks)"
+    ]
+  },
+  "inspectionSources": [
+    "apps/property/src/app/shortlist.ts",
+    "apps/property/src/app/listing-detail.ts",
+    "apps/property/src/app/search-filters.ts",
+    "apps/property/src/app/locale.ts",
+    "autopilot/projects/property/contracts/fixtures/COMPARE.json",
+    "autopilot/projects/property/design/screen-specs/COMPARE.md",
+    "autopilot/projects/property/backend/DISCOVERY_PREVIEW_CONTRACT.json",
+    "autopilot/projects/property/backend/SHORTLIST_AND_COMPARE_PREVIEW_PLAN.json",
+    "autopilot/projects/property/backend/DOTNET_BACKEND_DECISION.md",
+    "packages/property-foundation/src/public-status.ts",
+    "packages/property-foundation/src/index.ts"
+  ],
+  "provenance": {
+    "kind": "SYNTHETIC_LOCAL_PREVIEW",
+    "notLive": true,
+    "noSourceRightsClaim": true,
+    "noTitleOrOwnershipClaim": true,
+    "noLitigationClearanceClaim": true,
+    "noPersistence": true,
+    "noContactCollection": true,
+    "noShortlistSession": true,
+    "sourceFixtureIds": [
+      "listing-1",
+      "listing-2",
+      "listing-3",
+      "listing-4",
+      "listing-5"
+    ],
+    "statement": "Every column returned by any later implementation of this contract carries an explicit SYNTHETIC_LOCAL_PREVIEW provenance object with its sourceFixtureId. Missing or unavailable money is JSON null rendered 'Unavailable (not zero)', never 0. Asking price, registered consideration and ASR guidance are independent disclosures; no comparative figure is derived from an absent value. No contact, document, mutation or consent field is accepted, logged or returned."
+  },
+  "units": {
+    "currency": "INR",
+    "moneyBaseUnit": "RUPEES",
+    "moneyRepresentation": "integer rupees (no paise); absent value is JSON null, never 0",
+    "askingPriceUnit": "INR_RUPEES",
+    "registrationConsiderationUnit": "INR_RUPEES",
+    "asrUnits": [
+      "INR_PER_CARPET_SQFT",
+      "INR_PER_LAND_SQM"
+    ],
+    "carpetAreaUnit": "CARPET_SQFT",
+    "landAreaUnit": "LAND_SQM",
+    "timestampFormat": "ISO-8601 UTC with milliseconds (e.g. 2026-11-22T09:00:00.000Z) or null when unassessed",
+    "explicitUnitRule": "Bare numeric money values are always integer INR rupees. The response envelope declares currency INR and a units map keyed by field so no consumer can read the three price-basis values as paise, dollars, percentages or interchangeable measures.",
+    "askingPrice": "INR_RUPEES",
+    "registrationConsideration": "INR_RUPEES"
+  },
+  "operations": [
+    {
+      "id": "listings-compare",
+      "method": "POST",
+      "path": "/property/preview/listings/compare",
+      "purpose": "Stateless, read-only side-by-side comparison of 1..4 shortlisted synthetic listing fixtures for a guest. Nothing is created, saved, matched against live listings or mutated. Returns projected attributes and independent price-basis disclosures with explicit provenance.",
+      "contentType": "application/json",
+      "requestFields": [
+        "listingIds",
+        "lang"
+      ],
+      "itemCount": {
+        "field": "listingIds",
+        "min": 1,
+        "max": 4,
+        "note": "The web shortlist capacity is MAX_SHORTLIST_ITEMS=4; compare accepts 1..4 ids and rejects 0 or >4 with a bounded client-safe error. No silent truncation or expansion."
+      },
+      "requestFieldSemantics": {
+        "listingIds": "Ordered array of 1..4 distinct well-formed listing identifiers; each must match the listingId pattern and resolve to an available synthetic fixture.",
+        "lang": "Optional web discovery locale, allowed en|mr, default en. Marathi catalog remains draft-pending human linguistic and legal review."
+      },
+      "responseEnvelope": {
+        "currency": "INR (required)",
+        "units": "field-keyed unit map (required): askingPrice/registrationConsideration=INR_RUPEES, asrGuidance unit is one of asrUnits or null.",
+        "columns": "ordered array of comparison columns, one per requested listing, in request order; length equals the request item count.",
+        "priceBasisIndependence": "string statement that the three price bases are independent (required)",
+        "crossLocality": "object naming compared localities and the no-invented-equivalence rule (required when >1 distinct locality)",
+        "provenance": "SYNTHETIC_LOCAL_PREVIEW envelope object (required)"
+      },
+      "columnFields": {
+        "listingId": "requested identifier",
+        "title": "synthetic fixture title",
+        "locality": "{ id, label, vocabulary } where vocabulary is web|mobile; no cross-vocabulary equivalence is asserted",
+        "propertyType": "web vocabulary type apartment|villa|plot|commercial",
+        "propertyClass": "mobile vocabulary class 'Residential Apartment'|'Commercial Office'|'Development Plot' or null when no class applies",
+        "askingPrice": "number|null, integer INR rupees, unverified advertised statement",
+        "registrationConsideration": "number|null, integer INR rupees, independent registered consideration",
+        "asrGuidance": "{ state, amountInr, unit, effectiveDate }|null informational ASR only",
+        "coverage": "available|unavailable; unavailable is never coerced to zero",
+        "evidenceLimitations": "string[] of boundary notes",
+        "provenance": "SYNTHETIC_LOCAL_PREVIEW object with sourceFixtureId"
+      },
+      "fieldSemantics": {
+        "askingPrice": {
+          "type": "number|null",
+          "units": "INR rupees",
+          "meaning": "Advertised asking amount; unverified seller statement, independent of registered consideration and ASR.",
+          "absent": "null, rendered 'Unavailable (not zero)'; a false zero is never a present price"
+        },
+        "registrationConsideration": {
+          "type": "number|null",
+          "units": "INR rupees",
+          "meaning": "Registered consideration of the synthetic fixture; an independent source state from asking price.",
+          "absent": "null; its absence says nothing about asking price or ASR"
+        },
+        "asrGuidance": {
+          "type": "{state,amountInr,unit,effectiveDate}|null",
+          "units": "amountInr in INR rupees; unit distinguishes INR_PER_CARPET_SQFT from INR_PER_LAND_SQM",
+          "meaning": "Informational Annual Statement Rate guidance, independent of asking price and registered consideration; never used to infer registered value or title.",
+          "absent": "null (state UNAVAILABLE); never inferred from the other two values"
+        },
+        "independence": "Asking price, registered consideration and ASR guidance are three independent disclosures that never silently merge. Absence, zero or equality of one never implies the state of another. Comparative notes are descriptive only; no derived market value, title or verification claim is produced."
+      },
+      "constraints": {
+        "listingId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "maxLength": 64,
+          "repeatedIdenticalSegmentsAreNotDistinct": true,
+          "duplicateOutcome": "DUPLICATE_LISTING_ID",
+          "unknownIdOutcome": "UNKNOWN_LISTING_ID",
+          "hostileIdOutcome": "INVALID_LISTING_ID"
+        },
+        "missingItemHandling": "A well-formed but uncatalogued id is rejected with UNKNOWN_LISTING_ID and no fallback fixture. Within a valid column, a missing individual money value is JSON null with coverage/state reflecting unavailable; it is never fabricated, zeroed or copied from another column.",
+        "duplicateHandling": "Repeated identical ids in one request are rejected with DUPLICATE_LISTING_ID rather than rendering the same fixture twice; repeated identical segments inside a single id are not distinct identifiers.",
+        "money": {
+          "integerRupees": true,
+          "finiteRequired": true,
+          "minValue": 0,
+          "maxAbsolute": 1000000000000,
+          "falseZeroIsAbsent": true,
+          "absentRepresentation": null
+        },
+        "locale": {
+          "param": "lang",
+          "allowed": [
+            "en",
+            "mr"
+          ],
+          "default": "en",
+          "marathiCatalogStatus": "draft-pending-human-linguistic-and-legal-review"
+        },
+        "errorCodes": [
+          "INVALID_COMPARE_ITEM_COUNT",
+          "DUPLICATE_LISTING_ID",
+          "INVALID_LISTING_ID",
+          "UNKNOWN_LISTING_ID",
+          "INVALID_LOCALE",
+          "UNKNOWN_FIELD",
+          "PRIVATE_FIELDS_PRESENT",
+          "MUTATION_FIELDS_REJECTED"
+        ]
+      },
+      "rejectedRequestFields": {
+        "contactAndPrivate": [
+          "ownerPhone",
+          "ownerEmail",
+          "governmentId",
+          "directContactAddress",
+          "sellerContact",
+          "ownerName",
+          "aadhaar",
+          "pan",
+          "email",
+          "phone"
+        ],
+        "mutation": [
+          "status",
+          "verified",
+          "verification",
+          "price",
+          "askingPrice",
+          "registrationConsideration",
+          "asrGuidance",
+          "action",
+          "update",
+          "delete",
+          "save",
+          "publish",
+          "titleClaim",
+          "ownershipClaim",
+          "litigationClaim"
+        ],
+        "rule": "The comparison is read-only. Any contact/PII field is rejected with PRIVATE_FIELDS_PRESENT and any mutation/claim field with MUTATION_FIELDS_REJECTED; unknown extra fields are rejected with UNKNOWN_FIELD. No field is echoed back and no value is persisted or logged."
+      },
+      "redaction": {
+        "marker": "[REDACTED]",
+        "piiPatterns": [
+          "email",
+          "indianMobile10Digit",
+          "formattedGovernmentId12Digit"
+        ],
+        "rule": "Comparison output never contains owner phone/email, government id, direct contact address, seller contact or owner name. Synthetic staff-research strings are PII-redacted by construction. No live contact is harvested or transmitted."
+      },
+      "invalidRequestOutcomes": {
+        "envelope": {
+          "error": {
+            "code": "string from constraints.errorCodes",
+            "message": "client-safe message with no private data, rejected-value echo, stack, path or framework detail",
+            "clientSafe": true
+          }
+        },
+        "noLeak": "Error outcomes never include owner contact, private records, title/litigation claims or internal stack detail."
+      }
+    }
+  ],
+  "crossLocalityNotes": [
+    {
+      "field": "locality identifier",
+      "web": "enum ids 'pune' and 'pcmc' (search-filters.ts LOCALITIES); coverage=unavailable on web detail; shortlist metadata maps listing-1/2/4 to pune and listing-3/5 to pcmc.",
+      "mobile": "ids 'all'/'wakad'/'hinjawadi' with labels 'PCMC · Wakad' and 'Pune · Hinjawadi' (section-navigation.ts).",
+      "reconciliation": "The contract carries a vocabulary discriminator per column and lists both sets; it invents NO equivalence between 'pcmc' and 'wakad' or between 'pune' and 'hinjawadi'. The 5-item cross-locality example compares pune against pcmc using web ids only."
+    },
+    {
+      "field": "property classification",
+      "web": "propertyType enum apartment|villa|plot|commercial (search-filters.ts).",
+      "mobile": "propertyClass strings 'Residential Apartment'|'Commercial Office'|'Development Plot'.",
+      "reconciliation": "Distinct fields retained; four web types do not map 1:1 to three mobile classes (villa has no mobile class, plot maps toward 'Development Plot'). A null mobile class is recorded, not fabricated."
+    },
+    {
+      "field": "price-basis disclosures",
+      "web": "formatMoney renders askingPrice/registrationConsideration/asrGuidance as separate en-IN INR strings; null renders 'Unavailable' (listing-detail.ts, shortlist.ts labels).",
+      "mobile": "advertisedAskingAmount is a formatted string with askingPriceNote; ASR is a discriminated UNAVAILABLE/AVAILABLE union with unit and effectiveDate.",
+      "reconciliation": "Canonical comparison keeps three independent number|null (ASR object|null) fields plus the units map; formatted strings and badges stay view concerns and are not a second source of truth."
+    },
+    {
+      "field": "comparison layout and evidence",
+      "design": "COMPARE.md compares asking price, area, evidence and location side by side; primary action 'View evidence'; states loading/empty/error/permission-denied; never treat green as proof of title or absence of litigation.",
+      "fixture": "COMPARE.json is a synthetic UI-state fixture (compareListings items, DATA_UNAVAILABLE, FORBIDDEN, ENTITLEMENT_REQUIRED, VALIDATION_FAILED) and explicitly not a deployed API schema.",
+      "reconciliation": "This contract defines a read-only comparison payload with explicit evidence limitations; the COMPARE.json entitlement/forbidden states are not implemented here and remain gated original stories."
+    },
+    {
+      "field": "language parameter",
+      "web": "explicit 'lang' URL param, allowed en|mr; Marathi catalog draft-pending human linguistic and legal review.",
+      "mobile": "no equivalent 'lang' browse filter in the Expo app.",
+      "reconciliation": "Compare accepts lang only in the web vocabulary; mobile requests omit it. No universal locale field is claimed."
+    }
+  ],
+  "gatedProductStories": [
+    {
+      "id": "MHP-0061",
+      "title": "Define listing filter DTO",
+      "layer": "Backend",
+      "status": "Backlog",
+      "preservedRequirements": "Filter supports city, locality, price, type, area, status and verified-evidence indicator; reject invalid min/max; deny unauthorized actors; published-only/verified-evidence regression.",
+      "useHere": "provenance only",
+      "note": "Not implemented, renamed or waived by this planning contract. Its entry gate and tests remain required in its own lane."
+    },
+    {
+      "id": "MHP-0062",
+      "title": "Implement indexed search query",
+      "layer": "Backend",
+      "status": "Backlog",
+      "preservedRequirements": "Return only public Published listings with stable ordering; reject draft/suspended records; bounded result counts; typed-consumer integration with unavailable and access-denied states; no unapproved government feed or verified/title/litigation claim.",
+      "useHere": "provenance only",
+      "note": "Requirements preserved. This read-only synthetic comparison does not implement indexed or published-only search; it looks up only the approved synthetic fixture catalogue."
+    },
+    {
+      "id": "MHP-0146",
+      "title": "Define locale translation keys",
+      "layer": "Backend/Web",
+      "status": "Backlog",
+      "preservedRequirements": "Versioned semantic keys cover buyer, seller and verification labels; human linguistic and legal review for localized catalogs.",
+      "useHere": "provenance only",
+      "note": "Requirements preserved. The lang param is accepted with en default and Marathi draft status recorded; no released localized comparison copy is produced or approved here."
+    }
+  ],
+  "reuseTable": [
+    {
+      "capability": "Shortlist capacity, id validation and in-memory boundary semantics",
+      "sourceExport": "apps/property/src/app/shortlist.ts: MAX_SHORTLIST_ITEMS, validateShortlistCandidateId, addShortlistItem, getShortlistedListings, describeShortlistBoundary",
+      "consumingPath": "operations[0].itemCount (1..4), constraints.listingId, boundary.readOnly/stateless, rejectedRequestFields.mutation",
+      "verification": "Max 4 items, duplicate/unknown/capacity reason vocabulary and IN_MEMORY_ONLY/no-network boundary reconciled into request constraints and examples; no client file edited.",
+      "gap": "Web shortlist is in-memory guest state; this contract is a stateless server-side projection and asserts no shared session or persistence."
+    },
+    {
+      "capability": "Independent nullable money fields, safe identifiers and PII redaction",
+      "sourceExport": "apps/property/src/app/listing-detail.ts: ListingDetail, getListingFixture, isShortlistableListingId, formatMoney, sanitizeResearchScope, SYNTHETIC_SHORTLIST_CATALOG_IDS",
+      "consumingPath": "fieldSemantics, constraints.money/listingId, redaction, examples compare-resp-*",
+      "verification": "Five catalog fixtures, separate askingPrice/registrationConsideration/asrGuidance, null-as-unavailable (never zero), safe id regex and [REDACTED] marker reproduced in response examples.",
+      "gap": "Web ASR is scalar; the canonical object-with-unit shape is a reconciling view, not a client change."
+    },
+    {
+      "capability": "ASR unit and availability semantics",
+      "sourceExport": "apps/property-mobile/src/mobile-view.adapter.ts (per accepted DISCOVERY_PREVIEW_CONTRACT.json reuse table): SyntheticAsrGuidanceSchema, AsrGuidanceUnitSchema",
+      "consumingPath": "units.asrUnits, fieldSemantics.asrGuidance, crossLocalityNotes price-basis disclosures",
+      "verification": "INR_PER_CARPET_SQFT and INR_PER_LAND_SQM units plus UNAVAILABLE null state reproduced; no fabricated market inference.",
+      "gap": "No shared compare DTO exists in packages/property-foundation; a separately scoped shared-foundation story is required before a client can import a canonical type."
+    },
+    {
+      "capability": "Evidence/market availability semantics and public status",
+      "sourceExport": "packages/property-foundation/src/index.ts and src/public-status.ts (per accepted DISCOVERY_PREVIEW_CONTRACT.json): EvidenceSummarySchema, MarketAvailabilitySchema, foundationStatus",
+      "consumingPath": "boundary.gatesUnwaived, provenance, constraints.money.falseZeroIsAbsent, crossLocalityNotes comparison layout",
+      "verification": "UNAVAILABLE never zero, provenance required on every column and FOUNDATION_ONLY/paidEnabled=false boundary preserved; no TypeScript runtime import into .NET.",
+      "gap": "No admitted Coefficiant.Core .NET package is consumed; neutral JSON contract is the reconciliation reference only."
+    },
+    {
+      "capability": "Established .NET planning-contract pattern",
+      "sourceExport": "autopilot/projects/property/backend/DISCOVERY_PREVIEW_CONTRACT.json (accepted MHP-NET-026) and INTENT_AND_GUIDANCE_PREVIEW_CONTRACT.json (accepted MHP-NET-031)",
+      "consumingPath": "whole document structure: boundary, provenance, units, operations, fieldSemantics, gatedProductStories, reuseTable, examples, gaps",
+      "verification": "Language-neutral JSON with exact examples and expect blocks, provenance-only gated-story citations and no runtime endpoint, matching the accepted contract family.",
+      "gap": "This is a planning artifact, not compiled code or a shared DTO; downstream NET037-NET040 implement and verify behavior."
+    }
+  ],
+  "examples": [
+    {
+      "id": "compare-req-valid-max-four",
+      "op": "listings-compare",
+      "direction": "request",
+      "title": "Four distinct synthetic ids at the maximum capacity are accepted",
+      "payload": {
+        "listingIds": [
+          "listing-1",
+          "listing-2",
+          "listing-3",
+          "listing-4"
+        ],
+        "lang": "en"
+      },
+      "expect": {
+        "valid": true,
+        "errorCode": null
+      }
+    },
+    {
+      "id": "compare-req-valid-single",
+      "op": "listings-compare",
+      "direction": "request",
+      "title": "A single item is a valid comparison input",
+      "payload": {
+        "listingIds": [
+          "listing-1"
+        ]
+      },
+      "expect": {
+        "valid": true,
+        "errorCode": null
+      }
+    },
+    {
+      "id": "compare-req-empty",
+      "op": "listings-compare",
+      "direction": "request",
+      "title": "Empty item array is rejected, not defaulted",
+      "payload": {
+        "listingIds": []
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_COMPARE_ITEM_COUNT"
+      }
+    },
+    {
+      "id": "compare-req-five-items",
+      "op": "listings-compare",
+      "direction": "request",
+      "title": "More than four items are rejected without truncation",
+      "payload": {
+        "listingIds": [
+          "listing-1",
+          "listing-2",
+          "listing-3",
+          "listing-4",
+          "listing-5"
+        ]
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_COMPARE_ITEM_COUNT"
+      }
+    },
+    {
+      "id": "compare-req-duplicate",
+      "op": "listings-compare",
+      "direction": "request",
+      "title": "Repeated identical id is rejected as a duplicate",
+      "payload": {
+        "listingIds": [
+          "listing-1",
+          "listing-2",
+          "listing-1"
+        ]
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "DUPLICATE_LISTING_ID"
+      }
+    },
+    {
+      "id": "compare-req-hostile-id",
+      "op": "listings-compare",
+      "direction": "request",
+      "title": "Hostile identifier is rejected without fixture fallback",
+      "payload": {
+        "listingIds": [
+          "listing-1",
+          "../../etc/passwd"
+        ]
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_LISTING_ID"
+      }
+    },
+    {
+      "id": "compare-req-unknown-id",
+      "op": "listings-compare",
+      "direction": "request",
+      "title": "Well-formed unknown id yields UNKNOWN_LISTING_ID, never an arbitrary fixture",
+      "payload": {
+        "listingIds": [
+          "listing-1",
+          "does-not-exist"
+        ]
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "UNKNOWN_LISTING_ID"
+      }
+    },
+    {
+      "id": "compare-req-contact-fields",
+      "op": "listings-compare",
+      "direction": "request",
+      "title": "Contact/PII fields are rejected on this read-only preview",
+      "payload": {
+        "listingIds": [
+          "listing-1"
+        ],
+        "ownerPhone": "9876543210",
+        "sellerContact": "owner@example.test"
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "PRIVATE_FIELDS_PRESENT"
+      }
+    },
+    {
+      "id": "compare-req-mutation-fields",
+      "op": "listings-compare",
+      "direction": "request",
+      "title": "Mutation/claim fields are rejected; comparison cannot alter a record",
+      "payload": {
+        "listingIds": [
+          "listing-1"
+        ],
+        "status": "published",
+        "verified": true,
+        "action": "update"
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "MUTATION_FIELDS_REJECTED"
+      }
+    },
+    {
+      "id": "compare-req-unknown-field",
+      "op": "listings-compare",
+      "direction": "request",
+      "title": "Unknown extra fields are rejected with a bounded client-safe error",
+      "payload": {
+        "listingIds": [
+          "listing-1"
+        ],
+        "debug": true
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "UNKNOWN_FIELD"
+      }
+    },
+    {
+      "id": "compare-resp-valid-max-four",
+      "op": "listings-compare",
+      "direction": "response",
+      "title": "Four columns, independent INR price bases, explicit provenance and pune/pcmc cross-locality note",
+      "payload": {
+        "currency": "INR",
+        "units": {
+          "askingPrice": "INR_RUPEES",
+          "registrationConsideration": "INR_RUPEES",
+          "asrGuidance": "INR_PER_CARPET_SQFT|INR_PER_LAND_SQM|null"
+        },
+        "columns": [
+          {
+            "listingId": "listing-1",
+            "title": "Synthetic Pune apartment listing",
+            "locality": {
+              "id": "pune",
+              "label": "Pune",
+              "vocabulary": "web"
+            },
+            "propertyType": "apartment",
+            "propertyClass": "Residential Apartment",
+            "askingPrice": 7500000,
+            "registrationConsideration": 7200000,
+            "asrGuidance": {
+              "state": "AVAILABLE",
+              "amountInr": 6800000,
+              "unit": "INR_PER_CARPET_SQFT",
+              "effectiveDate": "2026-04-01T00:00:00.000Z"
+            },
+            "coverage": "available",
+            "evidenceLimitations": [
+              "Synthetic fixture data; not a verified title or ownership record."
+            ],
+            "provenance": {
+              "kind": "SYNTHETIC_LOCAL_PREVIEW",
+              "notLive": true,
+              "noSourceRightsClaim": true,
+              "sourceFixtureId": "listing-1"
+            }
+          },
+          {
+            "listingId": "listing-2",
+            "title": "Synthetic Pune 3 BHK apartment preview",
+            "locality": {
+              "id": "pune",
+              "label": "Pune",
+              "vocabulary": "web"
+            },
+            "propertyType": "apartment",
+            "propertyClass": "Residential Apartment",
+            "askingPrice": 9200000,
+            "registrationConsideration": null,
+            "asrGuidance": {
+              "state": "AVAILABLE",
+              "amountInr": 8100000,
+              "unit": "INR_PER_CARPET_SQFT",
+              "effectiveDate": "2026-04-01T00:00:00.000Z"
+            },
+            "coverage": "unavailable",
+            "evidenceLimitations": [
+              "Synthetic fixture data; registered consideration is unavailable and not verified title."
+            ],
+            "provenance": {
+              "kind": "SYNTHETIC_LOCAL_PREVIEW",
+              "notLive": true,
+              "noSourceRightsClaim": true,
+              "sourceFixtureId": "listing-2"
+            }
+          },
+          {
+            "listingId": "listing-3",
+            "title": "Synthetic PCMC residential villa preview",
+            "locality": {
+              "id": "pcmc",
+              "label": "PCMC",
+              "vocabulary": "web"
+            },
+            "propertyType": "villa",
+            "propertyClass": null,
+            "askingPrice": 11500000,
+            "registrationConsideration": 10800000,
+            "asrGuidance": {
+              "state": "AVAILABLE",
+              "amountInr": 9900000,
+              "unit": "INR_PER_CARPET_SQFT",
+              "effectiveDate": "2026-04-01T00:00:00.000Z"
+            },
+            "coverage": "unavailable",
+            "evidenceLimitations": [
+              "Synthetic fixture data; villa has no mobile property class; not a verified title."
+            ],
+            "provenance": {
+              "kind": "SYNTHETIC_LOCAL_PREVIEW",
+              "notLive": true,
+              "noSourceRightsClaim": true,
+              "sourceFixtureId": "listing-3"
+            }
+          },
+          {
+            "listingId": "listing-4",
+            "title": "Synthetic Pune residential plot preview",
+            "locality": {
+              "id": "pune",
+              "label": "Pune",
+              "vocabulary": "web"
+            },
+            "propertyType": "plot",
+            "propertyClass": "Development Plot",
+            "askingPrice": 5400000,
+            "registrationConsideration": null,
+            "asrGuidance": {
+              "state": "AVAILABLE",
+              "amountInr": 4900000,
+              "unit": "INR_PER_LAND_SQM",
+              "effectiveDate": "2026-04-01T00:00:00.000Z"
+            },
+            "coverage": "unavailable",
+            "evidenceLimitations": [
+              "Synthetic fixture data; plot boundary and title checks remain unassessed."
+            ],
+            "provenance": {
+              "kind": "SYNTHETIC_LOCAL_PREVIEW",
+              "notLive": true,
+              "noSourceRightsClaim": true,
+              "sourceFixtureId": "listing-4"
+            }
+          }
+        ],
+        "priceBasisIndependence": "Asking price, registered consideration and ASR guidance are three independent disclosures in integer INR; a null value is 'Unavailable (not zero)' and never implies the state of another basis. No title, ownership or litigation claim is made.",
+        "comparativeNotes": [
+          {
+            "field": "askingPrice",
+            "unit": "INR_RUPEES",
+            "note": "Advertised, unverified seller statement; compared side by side, never treated as registered value."
+          },
+          {
+            "field": "registrationConsideration",
+            "unit": "INR_RUPEES",
+            "note": "Independent registered-consideration disclosure; null where the synthetic fixture has none."
+          },
+          {
+            "field": "asrGuidance",
+            "unit": "INR_PER_CARPET_SQFT|INR_PER_LAND_SQM",
+            "note": "Informational rate only; not used to infer consideration, market value or title."
+          }
+        ],
+        "crossLocality": {
+          "localitiesCompared": [
+            "pune",
+            "pcmc"
+          ],
+          "note": "Web locality ids are compared as declared. No equivalence is asserted between web pcmc and mobile wakad, or web pune and mobile hinjawadi."
+        },
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noPersistence": true,
+          "statement": "Synthetic preview fixtures only; no live listing, registry, title, ownership or litigation data."
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "compare-resp-missing-money-not-zero",
+      "op": "listings-compare",
+      "direction": "response",
+      "title": "Missing consideration and ASR are null/unavailable, never zero or copied across columns",
+      "payload": {
+        "currency": "INR",
+        "units": {
+          "askingPrice": "INR_RUPEES",
+          "registrationConsideration": "INR_RUPEES",
+          "asrGuidance": "INR_PER_CARPET_SQFT|INR_PER_LAND_SQM|null"
+        },
+        "columns": [
+          {
+            "listingId": "listing-5",
+            "title": "Synthetic PCMC commercial unit preview",
+            "locality": {
+              "id": "pcmc",
+              "label": "PCMC",
+              "vocabulary": "web"
+            },
+            "propertyType": "commercial",
+            "propertyClass": "Commercial Office",
+            "askingPrice": 13000000,
+            "registrationConsideration": null,
+            "asrGuidance": null,
+            "coverage": "unavailable",
+            "evidenceLimitations": [
+              "Synthetic fixture data; registered consideration and ASR guidance are unavailable."
+            ],
+            "provenance": {
+              "kind": "SYNTHETIC_LOCAL_PREVIEW",
+              "notLive": true,
+              "noSourceRightsClaim": true,
+              "sourceFixtureId": "listing-5"
+            }
+          }
+        ],
+        "priceBasisIndependence": "Asking price is present while registered consideration and ASR are independently unavailable (null); no value is zeroed or inferred from another basis.",
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noPersistence": true
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "compare-resp-invalid",
+      "op": "listings-compare",
+      "direction": "response",
+      "title": "Bounded client-safe invalid comparison response with no private detail",
+      "payload": {
+        "error": {
+          "code": "DUPLICATE_LISTING_ID",
+          "message": "A listing id appears more than once in the comparison.",
+          "clientSafe": true
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    }
+  ],
+  "gaps": [
+    "No HTTP endpoint exists in this slice. MHP-NET-037..040 must implement domain types, validators, the synthetic read/projection, the stateless endpoint and parity checks against this accepted contract.",
+    "No shared ShortlistCompare DTO exists in packages/property-foundation; a separately scoped shared-foundation story is required before either client can import a canonical type. Package presence is not adoption.",
+    "Web locality ids (pune/pcmc) and mobile ids (wakad/hinjawadi) have no approved equivalence mapping; this contract records both with a vocabulary discriminator and invents none.",
+    "Web scalar ASR and mobile unit-bearing ASR are not equivalent; the object-with-unit canonical shape is a reconciling view, not a client change.",
+    "Marathi catalog is draft-pending human linguistic and legal review; no released localized comparison copy is committed here.",
+    "COMPARE.json FORBIDDEN/ENTITLEMENT_REQUIRED/DATA_UNAVAILABLE UI states and COMPARE.md design review are gated original work; this synthetic preview does not implement or waive them.",
+    "No live source rights, identity authority, persistence, provider, payment or deployment is granted; all later implementation stays synthetic and loopback-only until separate gates pass."
+  ]
+}

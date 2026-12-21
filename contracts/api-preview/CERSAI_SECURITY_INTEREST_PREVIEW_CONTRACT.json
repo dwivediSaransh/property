@@ -1,0 +1,1246 @@
+{
+  "contract": "property-cersai-security-interest-preview",
+  "version": 1,
+  "story": "MHP-NET-086",
+  "languageNeutral": true,
+  "status": "planning-contract-candidate-pending-independent-review",
+  "title": "CERSAI asset security interest search and encumbrance preview contract",
+  "boundary": {
+    "runtimeEndpointInThisSlice": false,
+    "executionBoundary": "Internal synthetic local read-only/stateless preview over numeric loopback only when implemented in later slices (MHP-NET-087..090). This document defines exact JSON request/response/rejection examples, CERSAI asset-category and registered-security-interest catalogs, anonymized lender fixtures, satisfaction states and SARFAESI Act 2002 statutory caveats only. No HTTP registration, identity authority, persistence, live CERSAI portal connection, source-rights review, title opinion, legal advice, provider, payment, deployment or client cutover is authorized by this contract.",
+    "provenanceOnly": true,
+    "gatesUnwaived": "Original product gates (including G04/G05/G07), CERSAI source-rights review, security-interest document and charge-register review, advocate/title review, Maharashtra legal approval and human linguistic/UX sign-off remain in force for every cited story. Nothing here implements, accepts or waives them.",
+    "timeboxMinutes": 50,
+    "predecessor": "MHP-NET-085",
+    "acceptanceState": "Submitted as Done Candidate for independent matching-source review. Downstream slices must treat this document as accepted only after that review records Done.",
+    "noTitleCertificationClaim": true,
+    "noCleanEncumbranceClaim": true,
+    "noPriorityOrEnforceabilityClaim": true,
+    "noLiveCersaiSearchClaim": true,
+    "noLegalAdviceClaim": true
+  },
+  "inspectionSources": [
+    {
+      "path": "CERSAI_SECURITY_INTEREST_PREVIEW_PLAN.json",
+      "usedFor": "Owner-authorized planning provenance (planning story MHP-0689): bounded NET086..NET090 slice chain, exact file list and timebox. Read-only; not edited."
+    },
+    {
+      "path": "apps/property-mobile/src/mobile-view.adapter.ts",
+      "usedFor": "MHP-MOB-067 Encumbrance Status & Registry Transaction History vocabulary: EncumbranceStatus closed set, non-color indicators, statutory caveats, strict zero-defect non-coercion rule and DRT/DRAT exclusion (read-only)."
+    },
+    {
+      "path": "apps/property/src/app/verification-trust.ts",
+      "usedFor": "Web encumbrance-clearance boundary and mandatory legal-disclosure copy; 'encumbranceFree' badge vocabulary read-only."
+    },
+    {
+      "path": "apps/property/src/app/listing-detail.ts",
+      "usedFor": "Buyer listing-detail encumbrance/charge disclaimer vocabulary (read-only)."
+    },
+    {
+      "path": "autopilot/projects/property/backend/MAHARERA_PREVIEW_CONTRACT.json",
+      "usedFor": "Most recent accepted contract-definition envelope, rejection and golden idioms (MHP-NET-076, Done). Pattern reuse only."
+    },
+    {
+      "path": "autopilot/projects/property/backend/MUNICIPAL_TAX_PREVIEW_CONTRACT.json",
+      "usedFor": "Accepted closed-catalog / non-color indicator / strict rejection idioms (MHP-NET-081, Done). Pattern reuse only."
+    }
+  ],
+  "inspectedFindings": [
+    "Mobile EncumbranceStatus is the closed set CLEAR | MORTGAGED | UNASSESSED | UNAVAILABLE | OFFLINE; missing or offline registry data fails closed and is never coerced to a clear or clean-title state.",
+    "Mobile strict zero-defect rule: 'A search showing no registered charges does not confirm that unrecorded encumbrances, family partition claims, or pending litigation do not exist.'",
+    "Mobile DRT/DRAT financial encumbrance is explicitly excluded; a sub-registrar Encumbrance Certificate (EC / Form 15) reflects only registered Index-II documents.",
+    "Web verification-trust states a 7/12 extract, property card or mutation entry reflects revenue records only and is not encumbrance clearance or marketable title.",
+    "No live CERSAI source right or portal connection exists in this repository; every asset id, charge, lender and satisfaction state must stay synthetic with sourceRightsStatus NOT_APPROVED."
+  ],
+  "provenance": {
+    "kind": "SYNTHETIC_LOCAL_PREVIEW",
+    "notLive": true,
+    "noSourceRightsClaim": true,
+    "noTitleOrOwnershipClaim": true,
+    "noCleanEncumbranceClaim": true,
+    "noPriorityOrEnforceabilityClaim": true,
+    "noLegalAdviceClaim": true,
+    "statement": "Every CERSAI asset id, asset category, registered security interest, anonymized lender, charge amount, registration date and satisfaction state returned by a later implementation must carry explicit synthetic provenance and a visible informational-only notice. No fixture represents a real CERSAI registration, a real bank or financial institution, a real charge, a title opinion, a priority/valuation conclusion or legal advice.",
+    "citedProductStories": [
+      {
+        "id": "EP-20",
+        "title": "Verification-trust and encumbrance answer checks",
+        "canonicalStatus": "Backlog",
+        "entryGate": "G07 - not explicitly reviewed",
+        "useHere": "provenance only",
+        "note": "No badge, UX cutover or source-right approval is granted."
+      },
+      {
+        "id": "MHP-MOB-067",
+        "title": "Encumbrance status and registry transaction bottom-sheet",
+        "canonicalStatus": "Delivered mobile synthetic preview",
+        "useHere": "read-only vocabulary provenance",
+        "note": "No Expo build, device or release evidence; no mobile file edited."
+      },
+      {
+        "id": "MHP-NET-085",
+        "title": "Accepted predecessor parity slice",
+        "canonicalStatus": "Done (accepted predecessor)",
+        "useHere": "dependency provenance",
+        "note": "Predecessor verified Done before edits; no predecessor file was edited."
+      },
+      {
+        "id": "MHP-NET-076",
+        "title": "MahaRERA preview contract",
+        "canonicalStatus": "Done (accepted contract)",
+        "useHere": "accepted envelope/golden idom provenance",
+        "note": "Envelope, rejection and golden idioms reused; no predecessor file was edited."
+      }
+    ]
+  },
+  "operations": [
+    {
+      "id": "GET_CERSAI_SECURITY_INTEREST",
+      "method": "GET",
+      "path": "/property/preview/encumbrance/cersai",
+      "summary": "Return a bounded synthetic CERSAI security-interest preview for one asset id and supported locale: asset id, closed CERSAI asset category, security-interest records with registered charge type, anonymized lender, registration date and satisfaction status, plus mandatory SARFAESI Act 2002 statutory caveats.",
+      "queryParameters": {
+        "assetId": {
+          "type": "string",
+          "required": true,
+          "pattern": "^CER-[0-9]{10}$",
+          "minLength": 14,
+          "maxLength": 14
+        },
+        "lang": {
+          "type": "string",
+          "required": false,
+          "default": "en",
+          "allowedAfterNormalization": [
+            "en",
+            "mr"
+          ]
+        }
+      },
+      "requestShape": {
+        "assetId": "string (required, strict ^CER-[0-9]{10}$, 14 chars)",
+        "lang": "string|optional"
+      },
+      "responseEnvelope": {
+        "assetId": "string, echoed only from the validated allow-list",
+        "locale": "'en'|'mr'",
+        "provenance": "synthetic preview marker object",
+        "coverage": {
+          "state": "'RECORDED_MATCH'|'NOT_INDEXED'|'UNAVAILABLE'",
+          "countLabel": "string",
+          "notice": "bounded client-safe notice"
+        },
+        "securityInterests": "array of synthetic security-interest objects from cersaiSecurityInterestFixtures; empty only for NOT_INDEXED or UNAVAILABLE",
+        "disclosures": "legal boundary disclosure object (always present)",
+        "pendingHumanGates": "array of stable gate ids"
+      },
+      "validation": [
+        "Reject missing, malformed, non-string, encoded-traversal, oversized (!=14 chars), wrong-prefix or character-set-violating assetId with INVALID_ASSET_ID (HTTP 400); never echo the offending value.",
+        "Reject a lang whose primary subtag is not 'en' or 'mr' with INVALID_LOCALE (HTTP 400); hi-IN remains mobile preview-locale only and this API does not silently broaden it.",
+        "Reject unknown, private or mutation fields with UNKNOWN_FIELDS_PRESENT / PRIVATE_FIELDS_PRESENT / MUTATION_FIELDS_PRESENT (HTTP 400) without echoing them.",
+        "Reject a non-string, over-sized or duplicate query parameter with INVALID_QUERY (HTTP 400); reject a malformed request body with INVALID_JSON (HTTP 400).",
+        "An asserted live CERSAI feed, certified charge register or bank source right returns SOURCE_RIGHTS_DENIED (HTTP 403) with no data.",
+        "Reject a well-formed but unrecognised assetId with UNKNOWN_ASSET_ID (HTTP 404); an unindexed/unavailable fixture returns coverage NOT_INDEXED/UNAVAILABLE with an empty securityInterests[] and never a satisfied or clear record."
+      ]
+    },
+    {
+      "id": "GET_ENCUMBRANCE_CHARGES",
+      "method": "GET",
+      "path": "/property/preview/encumbrance/charges",
+      "summary": "Return a bounded synthetic charge register preview for one asset id (optionally scoped by a strict survey number) and supported locale: closed charge-type catalog codes, non-color satisfaction indicators, anonymized lender codes and statutory non-coercion caveats.",
+      "queryParameters": {
+        "assetId": {
+          "type": "string",
+          "required": true,
+          "pattern": "^CER-[0-9]{10}$",
+          "minLength": 14,
+          "maxLength": 14
+        },
+        "surveyNumber": {
+          "type": "string",
+          "required": false,
+          "pattern": "^[0-9]{1,4}[A-Z]{0,2}/([A-Z]{1,2}/)?[0-9]{1,4}$",
+          "maxLength": 12
+        },
+        "lang": {
+          "type": "string",
+          "required": false,
+          "default": "en",
+          "allowedAfterNormalization": [
+            "en",
+            "mr"
+          ]
+        }
+      },
+      "requestShape": {
+        "assetId": "string (required, strict ^CER-[0-9]{10}$)",
+        "surveyNumber": "string|optional (strict survey-number pattern)",
+        "lang": "string|optional"
+      },
+      "responseEnvelope": {
+        "assetId": "string, echoed only from the validated allow-list",
+        "surveyNumber": "string|null, echoed only when validated",
+        "locale": "'en'|'mr'",
+        "provenance": "synthetic preview marker object",
+        "coverage": {
+          "state": "'RECORDED_MATCH'|'NOT_INDEXED'|'UNAVAILABLE'",
+          "countLabel": "string",
+          "notice": "bounded client-safe notice"
+        },
+        "charges": "array of synthetic charge objects from chargeFixtures; empty only for NOT_INDEXED or UNAVAILABLE",
+        "disclosures": "legal boundary disclosure object (always present)",
+        "pendingHumanGates": "array of stable gate ids"
+      },
+      "validation": [
+        "Reject missing, malformed, non-string, encoded-traversal, oversized (!=14 chars), wrong-prefix or character-set-violating assetId with INVALID_ASSET_ID (HTTP 400); never echo the offending value.",
+        "Reject a lang whose primary subtag is not 'en' or 'mr' with INVALID_LOCALE (HTTP 400); hi-IN remains mobile preview-locale only and this API does not silently broaden it.",
+        "Reject unknown, private or mutation fields with UNKNOWN_FIELDS_PRESENT / PRIVATE_FIELDS_PRESENT / MUTATION_FIELDS_PRESENT (HTTP 400) without echoing them.",
+        "Reject a non-string, over-sized or duplicate query parameter with INVALID_QUERY (HTTP 400); reject a malformed request body with INVALID_JSON (HTTP 400).",
+        "An asserted live CERSAI feed, certified charge register or bank source right returns SOURCE_RIGHTS_DENIED (HTTP 403) with no data.",
+        "Reject a malformed surveyNumber with INVALID_SURVEY_NUMBER (HTTP 400); a well-formed survey number with no matching fixture returns UNKNOWN_SURVEY_NUMBER (HTTP 404), never a fabricated charge."
+      ]
+    }
+  ],
+  "locales": {
+    "default": "en",
+    "allowedAfterNormalization": [
+      "en",
+      "mr"
+    ],
+    "normalization": {
+      "en-IN": "en",
+      "en_IN": "en",
+      "mr-IN": "mr",
+      "mr_IN": "mr",
+      "en": "en",
+      "mr": "mr"
+    },
+    "strictRejection": {
+      "rejected": [
+        "hi-IN",
+        "hi_IN",
+        "hi",
+        "ta-IN",
+        "bn-IN",
+        "en-US-x-private",
+        "",
+        "EN",
+        "mr-IN-x-extra"
+      ],
+      "errorCode": "INVALID_LOCALE",
+      "status": 400,
+      "noEcho": true,
+      "note": "Mobile preview supplies hi-IN labels; this API deliberately rejects hi-IN as INVALID_LOCALE. Documented divergence, never silently broadened."
+    }
+  },
+  "assetId": {
+    "pattern": "^CER-[0-9]{10}$",
+    "length": 14,
+    "allowedFixtureIds": [
+      "CER-0000000001",
+      "CER-0000000002",
+      "CER-0000000003"
+    ],
+    "strictRejection": {
+      "reject": [
+        "",
+        "CER-000000000",
+        "CER-00000000001",
+        "CER0000000001",
+        "cer-0000000001",
+        "CER-000000000a",
+        "../CER-0000000001",
+        "CER-0000000001%2F",
+        "CER-0000000001\n",
+        12345,
+        null,
+        true
+      ],
+      "errorCode": "INVALID_ASSET_ID",
+      "status": 400,
+      "noEcho": true
+    },
+    "unknownWellFormedExample": "CER-9999999999",
+    "unknownErrorCode": "UNKNOWN_ASSET_ID",
+    "unknownStatus": 404
+  },
+  "surveyNumber": {
+    "pattern": "^[0-9]{1,4}[A-Z]{0,2}/([A-Z]{1,2}/)?[0-9]{1,4}$",
+    "maxLength": 12,
+    "allowedFixtureValues": [
+      "231/A/512",
+      "88/412",
+      "17B/903"
+    ],
+    "strictRejection": {
+      "reject": [
+        "",
+        "abc/123",
+        "231/A/512/9",
+        "../../231",
+        "2 3 1 / 5 1 2",
+        "231/A/512<script>",
+        231
+      ],
+      "errorCode": "INVALID_SURVEY_NUMBER",
+      "status": 400,
+      "noEcho": true
+    },
+    "unknownWellFormedExample": "999/999",
+    "unknownErrorCode": "UNKNOWN_SURVEY_NUMBER",
+    "unknownStatus": 404
+  },
+  "assetCategoryCatalog": [
+    {
+      "code": "IMMOVABLE_PROPERTY",
+      "labelEn": "Immovable property",
+      "labelMr": "स्थावर मालमत्ता"
+    },
+    {
+      "code": "MOVABLE_PLANT_MACHINERY",
+      "labelEn": "Movable plant and machinery",
+      "labelMr": "जंगम यंत्रसामग्री"
+    },
+    {
+      "code": "RECEIVABLES",
+      "labelEn": "Receivables",
+      "labelMr": "प्राप्य रक्का"
+    },
+    {
+      "code": "INVENTORY_STOCK",
+      "labelEn": "Inventory and stock",
+      "labelMr": "साठा"
+    },
+    {
+      "code": "VEHICLES",
+      "labelEn": "Vehicles",
+      "labelMr": "वाहने"
+    },
+    {
+      "code": "SECURITIES_SHARES",
+      "labelEn": "Securities and shares",
+      "labelMr": "सिक्युरिटीज व समभाग"
+    }
+  ],
+  "chargeTypeCatalog": [
+    {
+      "code": "EQUITABLE_MORTGAGE",
+      "labelEn": "Equitable mortgage",
+      "labelMr": "समान गहाण",
+      "definition": "Security interest created by deposit of title documents; not necessarily a registered Index-II instrument."
+    },
+    {
+      "code": "SIMPLE_MORTGAGE",
+      "labelEn": "Simple mortgage",
+      "labelMr": "साधा गहाण",
+      "definition": "Registered mortgage creating a charge over immovable property without transfer of possession."
+    },
+    {
+      "code": "HYPOTHECATION",
+      "labelEn": "Hypothecation",
+      "labelMr": "गहाणखत (हायपोथिकेशन)",
+      "definition": "Charge over movable assets or receivables without delivery of possession."
+    },
+    {
+      "code": "REGISTERED_CHARGE",
+      "labelEn": "Registered charge",
+      "labelMr": "नोंदणीकृत बोजा",
+      "definition": "Other registered security interest recorded with the central registry."
+    }
+  ],
+  "satisfactionStatusCatalog": [
+    {
+      "code": "ACTIVE",
+      "labelEn": "Active charge",
+      "symbol": "!",
+      "shape": "triangle",
+      "ariaLabel": "Active registered security interest",
+      "colorAlone": false
+    },
+    {
+      "code": "SATISFIED",
+      "labelEn": "Satisfied / discharged",
+      "symbol": "OK",
+      "shape": "check",
+      "ariaLabel": "Registered security interest satisfied",
+      "colorAlone": false
+    },
+    {
+      "code": "PARTIALLY_SATISFIED",
+      "labelEn": "Partially satisfied",
+      "symbol": "~",
+      "shape": "half-circle",
+      "ariaLabel": "Security interest partially satisfied",
+      "colorAlone": false
+    },
+    {
+      "code": "NOT_INDEXED",
+      "labelEn": "Not indexed / unavailable",
+      "symbol": "?",
+      "shape": "square",
+      "ariaLabel": "Charge index not available, fails closed",
+      "colorAlone": false
+    }
+  ],
+  "anonymizedLenderCatalog": {
+    "policy": "anonymizedOnly",
+    "closedCodes": [
+      "LENDER_SC_A",
+      "LENDER_SC_B",
+      "LENDER_NBFC_C"
+    ],
+    "labels": {
+      "LENDER_SC_A": "Scheduled commercial bank (redacted)",
+      "LENDER_SC_B": "Scheduled commercial bank (redacted)",
+      "LENDER_NBFC_C": "Non-banking financial company (redacted)"
+    },
+    "forbiddenFields": [
+      "lenderName",
+      "accountNumber",
+      "ifsc",
+      "pan",
+      "customerId",
+      "loanAccountNumber",
+      "branchAddress",
+      "contactNumber",
+      "documentImage"
+    ],
+    "notice": "Lenders are closed anonymized codes only. No real institution, account identifier, contact or document image is returned or logged."
+  },
+  "cersaiSecurityInterestFixtures": [
+    {
+      "assetId": "CER-0000000001",
+      "assetCategory": "IMMOVABLE_PROPERTY",
+      "surveyNumber": "231/A/512",
+      "securityInterests": [
+        {
+          "chargeId": "CHG-0001-A",
+          "chargeType": "SIMPLE_MORTGAGE",
+          "lenderCode": "LENDER_SC_A",
+          "registrationDate": "2019-08-14",
+          "registrationNumber": "CERSAI-2019-008144",
+          "satisfactionStatus": "ACTIVE",
+          "satisfactionDate": null,
+          "chargeAmountINR": "4500000",
+          "sourceRightsStatus": "NOT_APPROVED"
+        }
+      ],
+      "coverageState": "RECORDED_MATCH",
+      "sourceRightsStatus": "NOT_APPROVED"
+    },
+    {
+      "assetId": "CER-0000000002",
+      "assetCategory": "IMMOVABLE_PROPERTY",
+      "surveyNumber": "88/412",
+      "securityInterests": [
+        {
+          "chargeId": "CHG-0002-A",
+          "chargeType": "EQUITABLE_MORTGAGE",
+          "lenderCode": "LENDER_NBFC_C",
+          "registrationDate": "2017-03-02",
+          "registrationNumber": "CERSAI-2017-003102",
+          "satisfactionStatus": "SATISFIED",
+          "satisfactionDate": "2024-06-12",
+          "chargeAmountINR": "2800000",
+          "sourceRightsStatus": "NOT_APPROVED"
+        }
+      ],
+      "coverageState": "RECORDED_MATCH",
+      "sourceRightsStatus": "NOT_APPROVED"
+    },
+    {
+      "assetId": "CER-0000000003",
+      "assetCategory": "IMMOVABLE_PROPERTY",
+      "surveyNumber": "17B/903",
+      "securityInterests": [],
+      "coverageState": "NOT_INDEXED",
+      "sourceRightsStatus": "NOT_APPROVED"
+    }
+  ],
+  "chargeFixtures": [
+    {
+      "assetId": "CER-0000000001",
+      "surveyNumber": "231/A/512",
+      "chargeId": "CHG-0001-A",
+      "chargeType": "SIMPLE_MORTGAGE",
+      "lenderCode": "LENDER_SC_A",
+      "registrationDate": "2019-08-14",
+      "satisfactionStatus": "ACTIVE",
+      "satisfactionDate": null,
+      "nonColorIndicator": "!",
+      "sourceRightsStatus": "NOT_APPROVED"
+    },
+    {
+      "assetId": "CER-0000000002",
+      "surveyNumber": "88/412",
+      "chargeId": "CHG-0002-A",
+      "chargeType": "EQUITABLE_MORTGAGE",
+      "lenderCode": "LENDER_NBFC_C",
+      "registrationDate": "2017-03-02",
+      "satisfactionStatus": "SATISFIED",
+      "satisfactionDate": "2024-06-12",
+      "nonColorIndicator": "OK",
+      "sourceRightsStatus": "NOT_APPROVED"
+    },
+    {
+      "assetId": "CER-0000000002",
+      "surveyNumber": "88/412",
+      "chargeId": "CHG-0002-B",
+      "chargeType": "HYPOTHECATION",
+      "lenderCode": "LENDER_SC_B",
+      "registrationDate": "2021-11-19",
+      "satisfactionStatus": "PARTIALLY_SATISFIED",
+      "satisfactionDate": null,
+      "nonColorIndicator": "~",
+      "sourceRightsStatus": "NOT_APPROVED"
+    },
+    {
+      "assetId": "CER-0000000003",
+      "surveyNumber": "17B/903",
+      "chargeId": null,
+      "chargeType": null,
+      "lenderCode": null,
+      "registrationDate": null,
+      "satisfactionStatus": "NOT_INDEXED",
+      "satisfactionDate": null,
+      "nonColorIndicator": "?",
+      "sourceRightsStatus": "NOT_APPROVED"
+    }
+  ],
+  "nonColorIndicators": [
+    {
+      "status": "ACTIVE",
+      "symbol": "!",
+      "shape": "triangle",
+      "ariaLabel": "Active registered security interest",
+      "colorAlone": false
+    },
+    {
+      "status": "SATISFIED",
+      "symbol": "OK",
+      "shape": "check",
+      "ariaLabel": "Registered security interest satisfied",
+      "colorAlone": false
+    },
+    {
+      "status": "PARTIALLY_SATISFIED",
+      "symbol": "~",
+      "shape": "half-circle",
+      "ariaLabel": "Security interest partially satisfied",
+      "colorAlone": false
+    },
+    {
+      "status": "NOT_INDEXED",
+      "symbol": "?",
+      "shape": "square",
+      "ariaLabel": "Charge index not available, fails closed",
+      "colorAlone": false
+    }
+  ],
+  "legalBoundaryDisclosures": {
+    "sarfaesiRegistrationNotice": "Registration of security interest with the Central Registry of Securitisation Asset Reconstruction and Security Interest of India (CERSAI) is a statutory record under the Securitisation and Reconstruction of Financial Assets and Enforcement of Security Interest Act, 2002 (SARFAESI Act 2002). It does NOT certify title, marketable title, ownership, valuation, priority, enforceability or freedom from other encumbrances.",
+    "noCleanEncumbranceNotice": "A CERSAI search showing no registered charge is not proof of an unencumbered property. Unregistered equitable mortgages by deposit of title deeds, oral arrangements, statutory or tax liens, and revenue (RoR / 7-12) entries are not certified by CERSAI.",
+    "notIndexedFailClosedNotice": "An unindexed, unavailable or offline CERSAI lookup fails closed: missing records are strictly NOT_INDEXED / UNAVAILABLE and never a satisfied, clear or no-charge conclusion.",
+    "noSatisfactionGuaranteeNotice": "A satisfied or discharged charge entry reflects a recorded satisfaction only; it is not a guarantee that no other charge, claim, litigation or undisclosed encumbrance exists.",
+    "noPriorityOrEnforceabilityNotice": "Charge priority, valuation and enforcement steps under the SARFAESI Act 2002 (including section 13 measures) and any DRT / DRAT proceeding are outside this preview and are not concluded here.",
+    "drtExclusionNotice": "Debt Recovery Tribunal (DRT / DRAT financial encumbrance) excluded",
+    "strictZeroDefectNotice": "Strict Zero-Defect Non-Coercion Rule: Absence of recorded adverse entries, missing records, or unindexed documents is NEVER a guarantee of zero defects or clean title. A search showing no registered charges does not confirm that unrecorded encumbrances, family partition claims, or pending litigation do not exist.",
+    "ecScopeNotice": "Statutory Caveat: Encumbrance Certificate (EC / Form 15) reflects only registered documents entered in Sub-Registrar Index-II. Unregistered equitable mortgages by deposit of title deeds, oral agreements, statutory tax liens, and revenue entries (RoR / 7-12) are not certified.",
+    "legalAdviceNotice": "This preview is informational and is not legal advice, a title report, a charge certificate or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English notices are approved.",
+    "privacyNotice": "Lenders and parties are anonymized codes; no account number, IFSC, PAN, customer identifier, contact detail, identity number or document image is returned or logged.",
+    "mandatoryDisclosureNotice": "Mandatory statutory disclosure: Legal disclaimers cannot be bypassed, dismissed, or hidden in accordance with Maharashtra property disclosure requirements.",
+    "noPaymentOrValuationClaim": "No charge amount returned by this preview is a valuation, a payoff figure, a demand or a payment instrument; no payment is accepted or initiated here."
+  },
+  "statutoryCaveats": [
+    "Registration of security interest under the SARFAESI Act 2002 does not certify title or freedom from encumbrances.",
+    "No CERSAI match is not a clean-charge or clean-title conclusion; unindexed and unregistered interests remain possible.",
+    "Satisfied charge status is a recorded fact only, not a guarantee against other claims or litigation.",
+    "Charge priority, valuation and SARFAESI section 13 enforcement and DRT / DRAT proceedings are outside this preview.",
+    "The preview is informational, not legal advice, and carries no source right, title, payment or valuation conclusion."
+  ],
+  "constraints": {
+    "errorCodes": [
+      "INVALID_ASSET_ID",
+      "UNKNOWN_ASSET_ID",
+      "INVALID_SURVEY_NUMBER",
+      "UNKNOWN_SURVEY_NUMBER",
+      "INVALID_LOCALE",
+      "INVALID_QUERY",
+      "INVALID_JSON",
+      "INVALID_PAYLOAD_SIZE",
+      "UNKNOWN_FIELDS_PRESENT",
+      "PRIVATE_FIELDS_PRESENT",
+      "MUTATION_FIELDS_PRESENT",
+      "SOURCE_RIGHTS_DENIED"
+    ],
+    "statusCodes": {
+      "200": "Successful bounded synthetic preview with provenance and mandatory statutory disclosures.",
+      "400": "Malformed, unsupported-locale, wrong-pattern, unknown/private/mutation-field or wrong-type request. Body is {error:{code,message,clientSafe:true}} with no echoed input.",
+      "403": "SOURCE_RIGHTS_DENIED when a caller asserts a live CERSAI feed, certified charge register or bank source right. No data is returned.",
+      "404": "UNKNOWN_ASSET_ID or UNKNOWN_SURVEY_NUMBER for a well-formed but unrecognised identifier."
+    },
+    "errorEnvelope": {
+      "required": [
+        "error"
+      ],
+      "error": {
+        "required": [
+          "code",
+          "message",
+          "clientSafe"
+        ],
+        "code": "string from constraints.errorCodes",
+        "message": "bounded client-safe text without the rejected value",
+        "clientSafe": true
+      },
+      "forbidden": [
+        "echoedInput",
+        "stackTrace",
+        "connectionString",
+        "serverPath",
+        "credential",
+        "accountNumber",
+        "ifsc",
+        "pan",
+        "customerId",
+        "lenderName",
+        "assetIdEcho"
+      ]
+    },
+    "nonCoercion": [
+      "An asset id is never normalised into a fixture; malformed input is a bounded 400 with no echo.",
+      "An unindexed or unavailable fixture emits an empty securityInterests[]/charges[] and coverage NOT_INDEXED/UNAVAILABLE, never a satisfied, clear or no-charge record.",
+      "A satisfied charge is never promoted to a clean-title, no-encumbrance or marketable-title conclusion.",
+      "A charge type is a closed catalog code only; no free-text or undocumented charge type is projected.",
+      "A lender is a closed anonymized code; no institution name, account identifier, contact or document image is ever returned or logged.",
+      "A non-color indicator carries symbol, shape and ariaLabel with colorAlone=false and is never conveyed by color alone."
+    ],
+    "pendingHumanGates": [
+      "G04",
+      "G05",
+      "G07",
+      "CERSAI_SOURCE_RIGHTS_REVIEW",
+      "CHARGE_REGISTER_DOCUMENT_REVIEW",
+      "LEGAL_TITLE_REVIEW",
+      "SARFAESI_LEGAL_REVIEW",
+      "MR_LINGUISTIC_REVIEW"
+    ]
+  },
+  "exactExamples": [
+    {
+      "id": "cersai-request-active",
+      "op": "GET_CERSAI_SECURITY_INTEREST",
+      "direction": "request",
+      "title": "CERSAI request active charge",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/encumbrance/cersai",
+        "query": {
+          "assetId": "CER-0000000001",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "cersai-request-satisfied",
+      "op": "GET_CERSAI_SECURITY_INTEREST",
+      "direction": "request",
+      "title": "CERSAI request satisfied charge",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/encumbrance/cersai",
+        "query": {
+          "assetId": "CER-0000000002",
+          "lang": "mr"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "cersai-request-not-indexed",
+      "op": "GET_CERSAI_SECURITY_INTEREST",
+      "direction": "request",
+      "title": "CERSAI request unindexed asset fails closed",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/encumbrance/cersai",
+        "query": {
+          "assetId": "CER-0000000003",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "charges-request-active",
+      "op": "GET_ENCUMBRANCE_CHARGES",
+      "direction": "request",
+      "title": "Charges request with survey number",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/encumbrance/charges",
+        "query": {
+          "assetId": "CER-0000000001",
+          "surveyNumber": "231/A/512",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "charges-request-no-survey",
+      "op": "GET_ENCUMBRANCE_CHARGES",
+      "direction": "request",
+      "title": "Charges request without optional survey number",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/encumbrance/charges",
+        "query": {
+          "assetId": "CER-0000000002"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "reject-missing-asset-id",
+      "op": "GET_CERSAI_SECURITY_INTEREST",
+      "direction": "request",
+      "title": "Reject missing-asset-id",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/encumbrance/cersai",
+        "query": {
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_ASSET_ID",
+        "status": 400,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-malformed-asset-id",
+      "op": "GET_CERSAI_SECURITY_INTEREST",
+      "direction": "request",
+      "title": "Reject malformed-asset-id",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/encumbrance/cersai",
+        "query": {
+          "assetId": "CER-123",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_ASSET_ID",
+        "status": 400,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-traversal-asset-id",
+      "op": "GET_CERSAI_SECURITY_INTEREST",
+      "direction": "request",
+      "title": "Reject traversal-asset-id",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/encumbrance/cersai",
+        "query": {
+          "assetId": "../CER-0000000001",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_ASSET_ID",
+        "status": 400,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-nonstring-asset-id",
+      "op": "GET_CERSAI_SECURITY_INTEREST",
+      "direction": "request",
+      "title": "Reject nonstring-asset-id",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/encumbrance/cersai",
+        "query": {
+          "assetId": 12345,
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_ASSET_ID",
+        "status": 400,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-unknown-asset-id",
+      "op": "GET_CERSAI_SECURITY_INTEREST",
+      "direction": "request",
+      "title": "Reject unknown-asset-id",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/encumbrance/cersai",
+        "query": {
+          "assetId": "CER-9999999999",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "UNKNOWN_ASSET_ID",
+        "status": 404,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-invalid-locale",
+      "op": "GET_CERSAI_SECURITY_INTEREST",
+      "direction": "request",
+      "title": "Reject invalid-locale",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/encumbrance/cersai",
+        "query": {
+          "assetId": "CER-0000000001",
+          "lang": "hi-IN"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_LOCALE",
+        "status": 400,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-malformed-survey",
+      "op": "GET_ENCUMBRANCE_CHARGES",
+      "direction": "request",
+      "title": "Reject malformed-survey",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/encumbrance/charges",
+        "query": {
+          "assetId": "CER-0000000001",
+          "surveyNumber": "abc/123",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_SURVEY_NUMBER",
+        "status": 400,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-unknown-survey",
+      "op": "GET_ENCUMBRANCE_CHARGES",
+      "direction": "request",
+      "title": "Reject unknown-survey",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/encumbrance/charges",
+        "query": {
+          "assetId": "CER-0000000001",
+          "surveyNumber": "999/999",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "UNKNOWN_SURVEY_NUMBER",
+        "status": 404,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-private-field",
+      "op": "GET_CERSAI_SECURITY_INTEREST",
+      "direction": "request",
+      "title": "Reject private-field",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/encumbrance/cersai",
+        "query": {
+          "assetId": "CER-0000000001",
+          "accountNumber": "XXXX",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "PRIVATE_FIELDS_PRESENT",
+        "status": 400,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-source-rights-assertion",
+      "op": "GET_CERSAI_SECURITY_INTEREST",
+      "direction": "request",
+      "title": "Reject source-rights-assertion",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/encumbrance/cersai",
+        "query": {
+          "assetId": "CER-0000000001",
+          "liveCersaiFeed": "true",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "SOURCE_RIGHTS_DENIED",
+        "status": 403,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "cersai-response-active",
+      "op": "GET_CERSAI_SECURITY_INTEREST",
+      "direction": "response",
+      "title": "Active simple mortgage with SARFAESI caveats",
+      "payload": {
+        "assetId": "CER-0000000001",
+        "locale": "en",
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "sourceRightsStatus": "NOT_APPROVED"
+        },
+        "coverage": {
+          "state": "RECORDED_MATCH",
+          "countLabel": "1 synthetic security interest matched",
+          "notice": "Synthetic CERSAI preview only"
+        },
+        "securityInterests": [
+          {
+            "chargeId": "CHG-0001-A",
+            "chargeType": "SIMPLE_MORTGAGE",
+            "lenderCode": "LENDER_SC_A",
+            "registrationDate": "2019-08-14",
+            "registrationNumber": "CERSAI-2019-008144",
+            "satisfactionStatus": "ACTIVE",
+            "satisfactionDate": null,
+            "chargeAmountINR": "4500000",
+            "sourceRightsStatus": "NOT_APPROVED"
+          }
+        ],
+        "disclosures": {
+          "sarfaesiRegistrationNotice": "Registration of security interest with the Central Registry of Securitisation Asset Reconstruction and Security Interest of India (CERSAI) is a statutory record under the Securitisation and Reconstruction of Financial Assets and Enforcement of Security Interest Act, 2002 (SARFAESI Act 2002). It does NOT certify title, marketable title, ownership, valuation, priority, enforceability or freedom from other encumbrances.",
+          "noCleanEncumbranceNotice": "A CERSAI search showing no registered charge is not proof of an unencumbered property. Unregistered equitable mortgages by deposit of title deeds, oral arrangements, statutory or tax liens, and revenue (RoR / 7-12) entries are not certified by CERSAI.",
+          "notIndexedFailClosedNotice": "An unindexed, unavailable or offline CERSAI lookup fails closed: missing records are strictly NOT_INDEXED / UNAVAILABLE and never a satisfied, clear or no-charge conclusion.",
+          "noPriorityOrEnforceabilityNotice": "Charge priority, valuation and enforcement steps under the SARFAESI Act 2002 (including section 13 measures) and any DRT / DRAT proceeding are outside this preview and are not concluded here.",
+          "legalAdviceNotice": "This preview is informational and is not legal advice, a title report, a charge certificate or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English notices are approved."
+        },
+        "pendingHumanGates": [
+          "G04",
+          "G05",
+          "G07",
+          "CERSAI_SOURCE_RIGHTS_REVIEW",
+          "CHARGE_REGISTER_DOCUMENT_REVIEW",
+          "LEGAL_TITLE_REVIEW",
+          "SARFAESI_LEGAL_REVIEW",
+          "MR_LINGUISTIC_REVIEW"
+        ]
+      },
+      "expect": {
+        "valid": true,
+        "contentType": "application/json; charset=utf-8"
+      }
+    },
+    {
+      "id": "cersai-response-not-indexed",
+      "op": "GET_CERSAI_SECURITY_INTEREST",
+      "direction": "response",
+      "title": "Unindexed asset fails closed with empty list",
+      "payload": {
+        "assetId": "CER-0000000003",
+        "locale": "en",
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "sourceRightsStatus": "NOT_APPROVED"
+        },
+        "coverage": {
+          "state": "NOT_INDEXED",
+          "countLabel": "No indexed synthetic security interest",
+          "notice": "Unindexed CERSAI preview fails closed"
+        },
+        "securityInterests": [],
+        "disclosures": {
+          "sarfaesiRegistrationNotice": "Registration of security interest with the Central Registry of Securitisation Asset Reconstruction and Security Interest of India (CERSAI) is a statutory record under the Securitisation and Reconstruction of Financial Assets and Enforcement of Security Interest Act, 2002 (SARFAESI Act 2002). It does NOT certify title, marketable title, ownership, valuation, priority, enforceability or freedom from other encumbrances.",
+          "notIndexedFailClosedNotice": "An unindexed, unavailable or offline CERSAI lookup fails closed: missing records are strictly NOT_INDEXED / UNAVAILABLE and never a satisfied, clear or no-charge conclusion.",
+          "strictZeroDefectNotice": "Strict Zero-Defect Non-Coercion Rule: Absence of recorded adverse entries, missing records, or unindexed documents is NEVER a guarantee of zero defects or clean title. A search showing no registered charges does not confirm that unrecorded encumbrances, family partition claims, or pending litigation do not exist.",
+          "legalAdviceNotice": "This preview is informational and is not legal advice, a title report, a charge certificate or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English notices are approved."
+        },
+        "pendingHumanGates": [
+          "G04",
+          "G05",
+          "G07",
+          "CERSAI_SOURCE_RIGHTS_REVIEW",
+          "CHARGE_REGISTER_DOCUMENT_REVIEW",
+          "LEGAL_TITLE_REVIEW",
+          "SARFAESI_LEGAL_REVIEW",
+          "MR_LINGUISTIC_REVIEW"
+        ]
+      },
+      "expect": {
+        "valid": true,
+        "contentType": "application/json; charset=utf-8",
+        "assertions": [
+          "securityInterests is empty",
+          "coverage.state is NOT_INDEXED"
+        ]
+      }
+    },
+    {
+      "id": "charges-response-satisfied-and-partial",
+      "op": "GET_ENCUMBRANCE_CHARGES",
+      "direction": "response",
+      "title": "Satisfied, partial and active charge indicators",
+      "payload": {
+        "assetId": "CER-0000000002",
+        "surveyNumber": "88/412",
+        "locale": "en",
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "sourceRightsStatus": "NOT_APPROVED"
+        },
+        "coverage": {
+          "state": "RECORDED_MATCH",
+          "countLabel": "2 synthetic charges matched",
+          "notice": "Synthetic CERSAI charge register only"
+        },
+        "charges": [
+          {
+            "assetId": "CER-0000000002",
+            "surveyNumber": "88/412",
+            "chargeId": "CHG-0002-A",
+            "chargeType": "EQUITABLE_MORTGAGE",
+            "lenderCode": "LENDER_NBFC_C",
+            "registrationDate": "2017-03-02",
+            "satisfactionStatus": "SATISFIED",
+            "satisfactionDate": "2024-06-12",
+            "nonColorIndicator": "OK",
+            "sourceRightsStatus": "NOT_APPROVED"
+          },
+          {
+            "assetId": "CER-0000000002",
+            "surveyNumber": "88/412",
+            "chargeId": "CHG-0002-B",
+            "chargeType": "HYPOTHECATION",
+            "lenderCode": "LENDER_SC_B",
+            "registrationDate": "2021-11-19",
+            "satisfactionStatus": "PARTIALLY_SATISFIED",
+            "satisfactionDate": null,
+            "nonColorIndicator": "~",
+            "sourceRightsStatus": "NOT_APPROVED"
+          }
+        ],
+        "disclosures": {
+          "sarfaesiRegistrationNotice": "Registration of security interest with the Central Registry of Securitisation Asset Reconstruction and Security Interest of India (CERSAI) is a statutory record under the Securitisation and Reconstruction of Financial Assets and Enforcement of Security Interest Act, 2002 (SARFAESI Act 2002). It does NOT certify title, marketable title, ownership, valuation, priority, enforceability or freedom from other encumbrances.",
+          "noSatisfactionGuaranteeNotice": "A satisfied or discharged charge entry reflects a recorded satisfaction only; it is not a guarantee that no other charge, claim, litigation or undisclosed encumbrance exists.",
+          "drtExclusionNotice": "Debt Recovery Tribunal (DRT / DRAT financial encumbrance) excluded",
+          "legalAdviceNotice": "This preview is informational and is not legal advice, a title report, a charge certificate or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English notices are approved."
+        },
+        "pendingHumanGates": [
+          "G04",
+          "G05",
+          "G07",
+          "CERSAI_SOURCE_RIGHTS_REVIEW",
+          "CHARGE_REGISTER_DOCUMENT_REVIEW",
+          "LEGAL_TITLE_REVIEW",
+          "SARFAESI_LEGAL_REVIEW",
+          "MR_LINGUISTIC_REVIEW"
+        ]
+      },
+      "expect": {
+        "valid": true,
+        "contentType": "application/json; charset=utf-8"
+      }
+    }
+  ],
+  "goldens": [
+    {
+      "id": "contract-identity",
+      "assertion": "contract=property-cersai-security-interest-preview, version=1, story=MHP-NET-086, languageNeutral=true, runtimeEndpointInThisSlice=false."
+    },
+    {
+      "id": "operation-paths",
+      "assertion": "operations declare exactly GET /property/preview/encumbrance/cersai and GET /property/preview/encumbrance/charges."
+    },
+    {
+      "id": "asset-id-shape",
+      "assertion": "Every fixture assetId matches ^CER-[0-9]{10}$ (length 14); no malformed value is ever projected and rejected values are never echoed."
+    },
+    {
+      "id": "active-charge-fidelity",
+      "assertion": "CER-0000000001 has exactly one SIMPLE_MORTGAGE charge from LENDER_SC_A with satisfactionStatus ACTIVE and satisfactionDate null."
+    },
+    {
+      "id": "satisfaction-catalog",
+      "assertion": "satisfactionStatusCatalog is the closed four-code set ACTIVE, SATISFIED, PARTIALLY_SATISFIED, NOT_INDEXED with symbol/shape/ariaLabel and colorAlone=false."
+    },
+    {
+      "id": "charge-type-catalog",
+      "assertion": "chargeTypeCatalog is the closed set EQUITABLE_MORTGAGE, SIMPLE_MORTGAGE, HYPOTHECATION, REGISTERED_CHARGE; no undocumented charge type is projected."
+    },
+    {
+      "id": "not-indexed-fails-closed",
+      "assertion": "CER-0000000003 returns coverage NOT_INDEXED with an empty securityInterests[] and never a satisfied, clear or no-charge state."
+    },
+    {
+      "id": "anonymized-lenders",
+      "assertion": "Every lenderCode is in the anonymized closed set; forbiddenFields (accountNumber, ifsc, pan, customerId, lenderName, contactNumber) never appear in any response golden."
+    },
+    {
+      "id": "sarfaesi-caveat",
+      "assertion": "Every success response golden includes the SARFAESI Act 2002 non-certification notice and the legal-advice notice verbatim from legalBoundaryDisclosures."
+    },
+    {
+      "id": "strict-rejections",
+      "assertion": "All rejection examples carry a constraints.errorCodes code, an HTTP 400/403/404 status, clientSafe envelope and noEcho=true."
+    },
+    {
+      "id": "golden-examples",
+      "assertion": "exactExamples contains request, response and rejection examples for both operations with application/json; charset=utf-8 on every response golden."
+    },
+    {
+      "id": "pending-gates",
+      "assertion": "constraints.pendingHumanGates lists G04/G05/G07 plus CERSAI_SOURCE_RIGHTS_REVIEW, CHARGE_REGISTER_DOCUMENT_REVIEW, LEGAL_TITLE_REVIEW, SARFAESI_LEGAL_REVIEW and MR_LINGUISTIC_REVIEW as unwaived."
+    }
+  ],
+  "consumerDifferences": {
+    "web": "apps/property/src/app/verification-trust.ts encumbrance-clearance boundary and mandatory legal-disclosure copy are read-only provenance; the wire maps them into legalBoundaryDisclosures. No web file is edited or cut over and no Angular/Jest/SSR evidence is claimed.",
+    "mobile": "apps/property-mobile/src/mobile-view.adapter.ts MHP-MOB-067 EncumbranceStatus, non-color indicators, strict zero-defect rule, DRT/DRAT exclusion and EC/Form 15 caveat are read-only provenance; the wire emits structured equivalents. No Expo build, device or release evidence is claimed.",
+    "locale": "Mobile preview-locale supports hi-IN; this API supports only en/mr and rejects hi-IN as INVALID_LOCALE. Documented divergence, never silently broadened."
+  },
+  "reuseTable": [
+    {
+      "capability": "Accepted numeric-loopback contract envelope and rejection idioms",
+      "sourceExport": "MAHARERA_PREVIEW_CONTRACT.json (NET076, Done), COURT_RECORD_PREVIEW_CONTRACT.json (NET071, Done), MUNICIPAL_TAX_PREVIEW_CONTRACT.json (NET081, Done)",
+      "consumingPath": "operations, assetId, surveyNumber, locales, constraints, exactExamples, goldens",
+      "executedTest": "Structural parity with accepted contracts; strict identifier/locale/private-field examples validated by the focused offline checker.",
+      "gap": "Pattern reuse only; no accepted source or client file was copied or modified."
+    },
+    {
+      "capability": "Mobile encumbrance status, non-color indicators and statutory caveats",
+      "sourceExport": "apps/property-mobile/src/mobile-view.adapter.ts MHP-MOB-067 (read-only)",
+      "consumingPath": "satisfactionStatusCatalog, nonColorIndicators, legalBoundaryDisclosures.strictZeroDefectNotice/drtExclusionNotice/ecScopeNotice, goldens",
+      "executedTest": "Verbatim statutory/zero-defect/DRT literals transcribed and asserted by the focused checker; closed status and indicator sets reconciled.",
+      "gap": "Read-only provenance; no Expo build, device or release evidence; no mobile file edited."
+    },
+    {
+      "capability": "Web encumbrance-clearance boundary and mandatory disclosure",
+      "sourceExport": "apps/property/src/app/verification-trust.ts; apps/property/src/app/listing-detail.ts (read-only)",
+      "consumingPath": "legalBoundaryDisclosures.mandatoryDisclosureNotice/noCleanEncumbranceNotice, consumerDifferences.web, goldens",
+      "executedTest": "Boundary and mandatory-notice copy transcribed and asserted; no title or encumbrance-free conclusion projected.",
+      "gap": "Read-only provenance; no Angular/Jest/SSR render or client cutover evidence."
+    },
+    {
+      "capability": "Property public status and .NET backend boundary",
+      "sourceExport": "DOTNET_BACKEND_DECISION.md, SHARED_REUSE.md, BACKEND_REUSE_INVENTORY.md, packages/property-foundation/src/public-status.ts, core/README.md",
+      "consumingPath": "boundary, provenance and the two-file scope decision",
+      "executedTest": "Baseline/final API build exit 0; pre-existing RED contract suite recorded with exact failure evidence; no shared package, identity or client file edited.",
+      "gap": "SHARED_REUSE.md and BACKEND_REUSE_INVENTORY.md still describe the historical NestJS Property target; outside this exact two-file scope, not edited."
+    },
+    {
+      "capability": "Closed catalog and fail-closed coverage idioms",
+      "sourceExport": "RECORD_OF_RIGHTS_PREVIEW_CONTRACT.json (NET066, Done); MUNICIPAL_TAX_PREVIEW_CONTRACT.json (NET081, Done)",
+      "consumingPath": "assetCategoryCatalog, chargeTypeCatalog, coverage states and nonCoercion",
+      "executedTest": "Closed catalogs, not-indexed fail-closed golden and color-alone non-vacuity probe asserted by the focused checker.",
+      "gap": "Pattern reuse only; no UI component rendered in this contract-only slice."
+    }
+  ],
+  "gaps": [
+    "No live CERSAI portal connection or source right exists; all asset ids, categories, charges, lenders, amounts and satisfaction states are synthetic fixtures with sourceRightsStatus NOT_APPROVED.",
+    "No certified charge register, security-interest document, CERSAI extract or advocate/title opinion was reviewed; CHARGE_REGISTER_DOCUMENT_REVIEW, LEGAL_TITLE_REVIEW and SARFAESI_LEGAL_REVIEW remain pending.",
+    "CERSAI registration never certifies title, marketable title, ownership, valuation, priority, enforceability or freedom from other encumbrances; SARFAESI Act 2002 enforcement and DRT/DRAT proceedings are outside this preview.",
+    "Marathi labels and notices are draft-pending human linguistic and legal review; only English canonical notices are approved. hi-IN remains mobile-preview-only and is rejected by this API.",
+    "No reviewed shared .NET CERSAI package exists in the backend inventory; adding one needs a separate shared-foundation story.",
+    "The canonical full ContractTests runner remains RED at the pre-existing foreign MHP-NET-065 web-literal gate; this contract-only slice adds no .NET source and neither introduces nor repairs that failure.",
+    "Runtime slices MHP-NET-087..090 (domain/validator, provider/service, loopback endpoints, parity) are separate gated stories; no endpoint exists in this slice."
+  ]
+}

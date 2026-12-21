@@ -1,0 +1,1375 @@
+{
+  "contract": "property-asr-valuation-preview",
+  "version": 1,
+  "story": "MHP-NET-091",
+  "languageNeutral": true,
+  "status": "planning-contract-candidate-pending-independent-review",
+  "title": "Maharashtra Annual Statement of Rates (ASR / Ready Reckoner) and stamp duty guidance preview contract for Property.Api",
+  "boundary": {
+    "runtimeEndpointInThisSlice": false,
+    "executionBoundary": "Internal synthetic local read-only/stateless preview over numeric loopback only when implemented in later slices (MHP-NET-092..095). This document defines exact JSON request/response/error examples, the closed AsrGuidanceUnit and AsrAvailabilityState enums, FY 2026-27 synthetic fixtures (Wakad residential apartment, Hinjawadi development plot, missing-coverage UNAVAILABLE), price-independence disclosures (LD-04) and non-coercion rules ensuring missing ASR is never coerced to INR 0 or inferred from asking price. No live IGR e-ASR feed, official valuation, stamp-duty computation or payment, title approval, legal advice, persistence, provider, deployment or client cutover is authorized by this contract.",
+    "provenanceOnly": true,
+    "gatesUnwaived": "Original product gates (including G04/G05/G07), IGR source-rights review, statutory stamp-duty computation review, Maharashtra legal approval, title approval and human linguistic/UX sign-off remain in force for every cited story. Nothing here implements, accepts or waives them.",
+    "timeboxMinutes": 50,
+    "predecessor": "MHP-NET-090",
+    "acceptanceState": "Submitted as Done Candidate for independent matching-source review. Downstream slices must treat this document as accepted only after that review records Done.",
+    "noLiveIgreAsrClaim": true,
+    "noOfficialValuationClaim": true,
+    "noStampDutyComputationOrPaymentClaim": true,
+    "noTitleApprovalClaim": true,
+    "noLegalAdviceClaim": true,
+    "noPriceInferenceClaim": true
+  },
+  "inspectionSources": [
+    {
+      "path": "autopilot/projects/property/backend/ASR_VALUATION_PREVIEW_PLAN.json",
+      "usedFor": "Owner-authorized planning provenance (MHP-0690): bounded NET091..095 slice chain, exact file list and timebox. Read-only; not edited."
+    },
+    {
+      "path": "apps/property-mobile/src/mobile-view.adapter.ts",
+      "usedFor": "Closed AsrGuidanceUnitSchema, SyntheticAsrGuidanceSchema, ASR_GUIDANCE_PRESETS, SYNTHETIC_ASR_RESIDENTIAL_WAKAD (6850 INR_PER_CARPET_SQFT), SYNTHETIC_ASR_PLOT_HINJAWADI (24500 INR_PER_LAND_SQM), SYNTHETIC_ASR_MISSING_COVERAGE (UNAVAILABLE nulls) and the invalid-payload fail-closed fixture. Read-only."
+    },
+    {
+      "path": "apps/property/src/app/verification-trust.ts",
+      "usedFor": "Verbatim LD-04 English and Marathi price-independence notices and mandatory legal/privacy/entitlement vocabulary. Read-only."
+    },
+    {
+      "path": "apps/property/src/app/buyer-intent.ts",
+      "usedFor": "ASR guidance unavailable notice and separate coverage states; confirms missing ASR is never shown as zero and stays separate from asking price and registered consideration. Read-only."
+    },
+    {
+      "path": "packages/property-foundation/src/index.ts",
+      "usedFor": "MarketAvailabilitySchema non-coercion idiom: UNAVAILABLE/SUPPRESSED carry reason plus null value; AVAILABLE requires positive data. Read-only."
+    },
+    {
+      "path": "autopilot/projects/property/backend/MAHARERA_PREVIEW_CONTRACT.json",
+      "usedFor": "Accepted language-neutral contract envelope, exactExamples/goldens/rejection idioms (MHP-NET-076, Done). Pattern reuse only."
+    },
+    {
+      "path": "autopilot/projects/property/backend/COURT_RECORD_PREVIEW_CONTRACT.json",
+      "usedFor": "Accepted strict 400/403/404 envelopes, closed error codes, no-echo and forbidden-field idioms (MHP-NET-071, Done). Pattern reuse only."
+    },
+    {
+      "path": "services/property-api/Property.Api/Application/LocalityGuidanceService.cs",
+      "usedFor": "Existing .NET string asrGuidanceState and null-unavailable vocabulary; confirms the backend already models missing ASR as unavailable rather than zero. Read-only."
+    }
+  ],
+  "inspectedFindings": [
+    "Mobile exposes AsrGuidanceUnitSchema with exactly INR_PER_CARPET_SQFT and INR_PER_LAND_SQM, and SyntheticAsrGuidanceSchema as a strict discriminated union on state: AVAILABLE requires a finite positive ratePerUnit, unit, effectiveDate, fiscalYear, zoneLabel, propertyCategory and purpose; UNAVAILABLE requires reason plus null ratePerUnit/unit/effectiveDate.",
+    "The mobile fixtures are 6850 INR_PER_CARPET_SQFT for the Wakad residential apartment and 24500 INR_PER_LAND_SQM for the Hinjawadi development plot, both effective 2026-04-01 with fiscalYear 'FY 2026–27 (Synthetic preview)'; missing coverage is UNAVAILABLE with null rate/unit/effectiveDate.",
+    "The mobile invalid-payload preset is a negative fixture (ratePerUnit 0 with INVALID_UNIT and empty effectiveDate), not a valid contract state; it must fail closed and is never emitted.",
+    "verification-trust.ts LD-04 English and Marathi are the canonical verbatim price-independence text; they are used unchanged in every 200 disclosures.priceIndependence.ld04.",
+    "packages/property-foundation/src/index.ts states 'Numeric market output cannot be constructed from source absence or asking/ASR' and models UNAVAILABLE/SUPPRESSED with a null value, reinforcing the non-coercion rule.",
+    "No existing .NET ASR type, endpoint or stamp-duty guidance exists in services/property-api; LocalityGuidanceService only carries a string asrGuidanceState, so this contract introduces the closed vocabulary without copying a runtime implementation.",
+    "No web or mobile source contains a computed stamp-duty amount or payment flow; any such claim would be out of scope and is forbidden here.",
+    "The plan names three synthetic fixtures; the NOT_INDEXED state is required by the closed enum but has no mobile fixture, so its example is marked contract-shape-only for NET093 parity."
+  ],
+  "provenance": {
+    "kind": "SYNTHETIC_LOCAL_PREVIEW",
+    "notLive": true,
+    "noSourceRightsClaim": true,
+    "noOfficialValuationClaim": true,
+    "noStampDutyComputationOrPaymentClaim": true,
+    "noTitleApprovalClaim": true,
+    "noLegalAdviceClaim": true,
+    "noPriceInferenceClaim": true,
+    "statement": "Every ASR guidance object, fixture and example returned by a later implementation must carry explicit synthetic provenance and a visible informational-only notice. No fixture represents a real Maharashtra ASR notification, IGR e-ASR record, registered valuation, stamp-duty computation, payment, title approval or legal conclusion.",
+    "citedProductStories": [
+      {
+        "id": "EP-21",
+        "title": "Property local discovery and valuation preview",
+        "canonicalStatus": "Backlog",
+        "entryGate": "G07 - not explicitly reviewed",
+        "useHere": "provenance only",
+        "note": "Epic acceptance and its source-rights/legal gates are untouched; this contract neither satisfies nor waives them."
+      },
+      {
+        "id": "EP-41",
+        "title": "Buyer-facing verification answers and trust UX",
+        "canonicalStatus": "Backlog",
+        "entryGate": "G07 - not approved",
+        "useHere": "provenance only",
+        "note": "No buyer-facing ASR or stamp-duty copy is certified by this contract."
+      }
+    ]
+  },
+  "operations": [
+    {
+      "id": "GET_ASR_VALUATION",
+      "method": "GET",
+      "path": "/property/preview/valuation/asr",
+      "summary": "Return a bounded synthetic Maharashtra Annual Statement of Rates (ASR / Ready Reckoner) guidance projection for one listing: closed unit, positive rate per unit or fail-closed UNAVAILABLE/NOT_INDEXED with nulls, FY 2026-27 synthetic metadata and verbatim LD-04 price-independence disclosures.",
+      "queryParameters": {
+        "listingId": {
+          "type": "string",
+          "required": true,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "maxLength": 64
+        },
+        "lang": {
+          "type": "string",
+          "required": false,
+          "default": "en",
+          "allowedAfterNormalization": [
+            "en",
+            "mr"
+          ]
+        }
+      },
+      "requestShape": {
+        "listingId": "string (required, strict pattern)",
+        "lang": "string|optional"
+      },
+      "responseEnvelope": {
+        "operation": "GET_ASR_VALUATION",
+        "listingId": "string, echoed only from validated allow-list",
+        "locale": "'en'|'mr'",
+        "provenance": "synthetic preview marker object",
+        "currency": "'INR'",
+        "units": "currency and closed ASR unit vocabulary",
+        "asr": "AsrGuidance object: AVAILABLE (positive ratePerUnit, unit, effectiveDate, fiscalYear, zoneLabel, propertyCategory, purpose) or UNAVAILABLE/NOT_INDEXED (reason plus null ratePerUnit/unit/effectiveDate)",
+        "disclosures": "legal boundary disclosure object (always present, includes disclosures.priceIndependence.ld04.english and .marathi verbatim)",
+        "pendingHumanGates": "array of stable gate ids"
+      },
+      "validation": [
+        "Reject missing, blank or non-string listingId with INVALID_QUERY (HTTP 400); never echo the offending value.",
+        "Reject malformed, oversized (>64 chars) or character-set-violating listingId with INVALID_LISTING_ID (HTTP 400); never echo the offending value.",
+        "Reject a well-formed but unrecognised listingId with UNKNOWN_LISTING_ID (HTTP 404).",
+        "Reject a lang whose primary subtag is not 'en' or 'mr' with INVALID_LOCALE (HTTP 400); hi-IN remains unavailable and this API does not silently broaden it.",
+        "Reject unknown, private or mutation fields with UNKNOWN_FIELDS_PRESENT / PRIVATE_FIELDS_PRESENT / MUTATION_FIELDS_PRESENT (HTTP 400) without echoing them.",
+        "Reject a source-rights assertion (for example sourceRightsStatus=APPROVED or certifiedOfficialRate=true) with SOURCE_RIGHTS_DENIED (HTTP 403) and no data.",
+        "Reject a non-GET method or any unsupported path variant with INVALID_QUERY (HTTP 400) and no data."
+      ],
+      "nonCoercion": [
+        "Missing ASR is never coerced to INR 0; ratePerUnit, unit and effectiveDate are null on UNAVAILABLE and NOT_INDEXED.",
+        "No rate is inferred from asking price, registered consideration or any other price input; such inputs are not accepted query parameters.",
+        "UNAVAILABLE means missing coverage; NOT_INDEXED means the synthetic index has no ASR zone row. Both are distinct from AVAILABLE and neither implies indexed, verified, clear or certified.",
+        "An AVAILABLE rate is finite, positive and exactly the synthetic fixture value; zero, negative, NaN or Infinity are never emitted.",
+        "The response echoes only the validated listingId and normalized locale; no other request value is reflected."
+      ]
+    },
+    {
+      "id": "GET_STAMP_DUTY_GUIDANCE",
+      "method": "GET",
+      "path": "/property/preview/valuation/stamp-duty",
+      "summary": "Return synthetic stamp-duty guidance that mirrors the ASR guidance basis, states computationPerformed=false and dutyAmount=null, and discloses that the registering authority computes any statutory liability; no amount, payment or instruction is produced.",
+      "queryParameters": {
+        "listingId": {
+          "type": "string",
+          "required": true,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "maxLength": 64
+        },
+        "lang": {
+          "type": "string",
+          "required": false,
+          "default": "en",
+          "allowedAfterNormalization": [
+            "en",
+            "mr"
+          ]
+        }
+      },
+      "requestShape": {
+        "listingId": "string (required, strict pattern)",
+        "lang": "string|optional"
+      },
+      "responseEnvelope": {
+        "operation": "GET_STAMP_DUTY_GUIDANCE",
+        "listingId": "string, echoed only from validated allow-list",
+        "locale": "'en'|'mr'",
+        "provenance": "synthetic preview marker object",
+        "currency": "'INR'",
+        "units": "currency and closed ASR unit vocabulary",
+        "asr": "same AsrGuidance projection as GET_ASR_VALUATION for the listing",
+        "stampDutyGuidance": "{state mirrors asr.state; dutyAmount always null; currency 'INR'; computationPerformed false; computationAuthority 'Registrar of Assurances / Government of Maharashtra'; notice}",
+        "disclosures": "legal boundary disclosure object (always present, includes disclosures.stampDuty computation/payment notices and disclosures.priceIndependence.ld04 verbatim)",
+        "pendingHumanGates": "array of stable gate ids"
+      },
+      "validation": [
+        "Same strict listingId, locale, unknown/private/mutation-field and source-rights rules as GET_ASR_VALUATION.",
+        "dutyAmount is null on every response, including AVAILABLE; computationPerformed is always false and paymentFacilitated is not present because no payment capability exists.",
+        "A source-rights assertion is denied with SOURCE_RIGHTS_DENIED (HTTP 403) and no data."
+      ],
+      "nonCoercion": [
+        "No stamp-duty amount is computed, estimated, certified or returned; dutyAmount is null and never 0.",
+        "ASR availability does not imply a stamp-duty liability, amount or payment obligation.",
+        "UNAVAILABLE/NOT_INDEXED ASR mirrors into UNAVAILABLE/NOT_INDEXED stamp guidance with null asr basis fields and null dutyAmount.",
+        "No payment, challan, receipt or payment instruction is created, accepted or facilitated."
+      ]
+    }
+  ],
+  "closedEnums": {
+    "AsrGuidanceUnit": [
+      "INR_PER_CARPET_SQFT",
+      "INR_PER_LAND_SQM"
+    ],
+    "AsrAvailabilityState": [
+      "AVAILABLE",
+      "UNAVAILABLE",
+      "NOT_INDEXED"
+    ]
+  },
+  "asrGuidanceUnits": {
+    "INR_PER_CARPET_SQFT": "INR per square foot on a carpet area basis",
+    "INR_PER_LAND_SQM": "INR per square metre on a land area basis"
+  },
+  "asrAvailabilityStates": {
+    "AVAILABLE": "Synthetic zone row exists with a finite positive ratePerUnit, a valid unit, effectiveDate, fiscalYear, zoneLabel, propertyCategory and purpose.",
+    "UNAVAILABLE": "Missing synthetic coverage for the listing/locality; reason plus null ratePerUnit/unit/effectiveDate. Never zero and never inferred.",
+    "NOT_INDEXED": "The synthetic registry index has no ASR zone row for the listing/locality; reason plus null ratePerUnit/unit/effectiveDate. Distinct from UNAVAILABLE and never zero."
+  },
+  "localePolicy": {
+    "canonicalLocales": [
+      "en",
+      "mr"
+    ],
+    "default": "en",
+    "rejected": [
+      "hi-IN",
+      "en-IN",
+      "mr-IN",
+      ""
+    ],
+    "rule": "Only primary subtags en and mr are canonical; unsupported locales are rejected with INVALID_LOCALE (HTTP 400) and never silently mapped."
+  },
+  "fixtures": {
+    "fiscalYear": "FY 2026–27 (Synthetic preview)",
+    "effectiveDate": "2026-04-01",
+    "items": [
+      {
+        "id": "synthetic-wakad-apartment",
+        "label": "Wakad residential apartment (synthetic)",
+        "asr": {
+          "state": "AVAILABLE",
+          "ratePerUnit": 6850,
+          "unit": "INR_PER_CARPET_SQFT",
+          "effectiveDate": "2026-04-01",
+          "fiscalYear": "FY 2026–27 (Synthetic preview)",
+          "zoneLabel": "Synthetic ASR Zone · PCMC Wakad Sample",
+          "propertyCategory": "Residential Apartment",
+          "purpose": "Statutory stamp-duty reference guidance (synthetic informational preview only)"
+        }
+      },
+      {
+        "id": "synthetic-hinjawadi-plot",
+        "label": "Hinjawadi development plot (synthetic)",
+        "asr": {
+          "state": "AVAILABLE",
+          "ratePerUnit": 24500,
+          "unit": "INR_PER_LAND_SQM",
+          "effectiveDate": "2026-04-01",
+          "fiscalYear": "FY 2026–27 (Synthetic preview)",
+          "zoneLabel": "Synthetic ASR Zone · Suburban Plot Sample",
+          "propertyCategory": "Development Plot",
+          "purpose": "Statutory stamp-duty reference guidance (synthetic informational preview only)"
+        }
+      },
+      {
+        "id": "synthetic-missing-coverage",
+        "label": "Missing ASR coverage (synthetic)",
+        "asr": {
+          "state": "UNAVAILABLE",
+          "reason": "Missing synthetic ASR zone coverage for this preview fixture or locality",
+          "ratePerUnit": null,
+          "unit": null,
+          "effectiveDate": null
+        }
+      }
+    ],
+    "notIndexedShapeExample": {
+      "id": "synthetic-not-indexed-locality",
+      "label": "Not-indexed synthetic locality (contract shape only, no live fixture)",
+      "asr": {
+        "state": "NOT_INDEXED",
+        "reason": "Synthetic registry index has no ASR zone row for this listing or locality; NOT_INDEXED is distinct from UNAVAILABLE and never zero.",
+        "ratePerUnit": null,
+        "unit": null,
+        "effectiveDate": null
+      }
+    }
+  },
+  "ld04": {
+    "id": "LD-04",
+    "jurisdiction": "Maharashtra, India",
+    "topic": "price independence",
+    "english": "Asking price, registered consideration and ASR guidance are independent measures. Absence of one does not imply absence, zero or equality of another. No registered value or title claim is inferred from asking price or ASR.",
+    "marathi": "मागणी केलेली किंमत, नोंदणीकृत व्यवहार मोबदला आणि एएसआर मार्गदर्शन ही स्वतंत्र मूल्यमापने आहेत. एकाचा अभाव दुसऱ्याचा अभाव, शून्य किंवा समानता दर्शवत नाही. मागणी किंमत किंवा एएसआर वरून कोणताही नोंदणीकृत व्यवहार किंवा मालकी दावा गृहीत धरला जात नाही.",
+    "verbatimSource": "apps/property/src/app/verification-trust.ts LEGAL_DISCLAIMERS_EN and LEGAL_DISCLAIMERS_MR (LD-04)",
+    "appliesTo": [
+      "GET_ASR_VALUATION",
+      "GET_STAMP_DUTY_GUIDANCE"
+    ],
+    "requiredInEvery200": "disclosures.priceIndependence.ld04.english and .marathi",
+    "nonCoercion": "Absence of one measure never implies absence, zero or equality of another; no registered value or title claim is inferred from asking price or ASR."
+  },
+  "stampDuty": {
+    "computationPerformed": false,
+    "paymentFacilitated": false,
+    "amountEmitted": false,
+    "dutyAmount": null,
+    "computationAuthority": "Registrar of Assurances / Government of Maharashtra",
+    "statutoryNote": "Stamp duty is a statutory liability computed by the registering authority under the applicable Act, rules and tariff. This preview is informational, does not compute or certify any amount, and facilitates no payment.",
+    "noLegalAdvice": "This preview is not legal advice and is not a stamp-duty certificate or determination."
+  },
+  "constraints": {
+    "errorCodes": [
+      "INVALID_QUERY",
+      "INVALID_LISTING_ID",
+      "INVALID_LOCALE",
+      "UNKNOWN_FIELDS_PRESENT",
+      "PRIVATE_FIELDS_PRESENT",
+      "MUTATION_FIELDS_PRESENT",
+      "SOURCE_RIGHTS_DENIED",
+      "UNKNOWN_LISTING_ID"
+    ],
+    "statusCodes": {
+      "200": "Successful bounded synthetic preview with provenance, disclosures and pending human gates.",
+      "400": "Malformed, unsupported-locale, oversized, unknown/private/mutation-field, wrong-type or unsupported-method request. Body is {error:{code,message,clientSafe:true}} with no echoed input.",
+      "403": "SOURCE_RIGHTS_DENIED when a caller asserts licensed, certified or verified official IGR e-ASR data. No data is returned.",
+      "404": "UNKNOWN_LISTING_ID for a well-formed but unrecognised identifier."
+    },
+    "errorEnvelope": {
+      "required": [
+        "error"
+      ],
+      "error": {
+        "required": [
+          "code",
+          "message",
+          "clientSafe"
+        ],
+        "code": "string from constraints.errorCodes",
+        "message": "bounded client-safe text without the rejected value",
+        "clientSafe": true
+      },
+      "forbidden": [
+        "echoedInput",
+        "stackTrace",
+        "connectionString",
+        "serverPath",
+        "credential",
+        "identityNumber",
+        "listingIdEcho",
+        "queryEcho"
+      ]
+    },
+    "nonCoercion": [
+      "Missing ASR is never coerced to INR 0 and is never inferred from asking price; UNAVAILABLE/NOT_INDEXED emit null ratePerUnit/unit/effectiveDate.",
+      "No response or fixture includes askingPrice, registeredConsideration or any price-derived value.",
+      "UNAVAILABLE and NOT_INDEXED are distinct coverage states; neither implies indexed, verified, clear or certified.",
+      "An AVAILABLE rate is finite, positive and exactly the synthetic fixture value; zero, negative, NaN or Infinity are never emitted.",
+      "Stamp-duty dutyAmount is always null and computationPerformed is always false."
+    ],
+    "closedEnums": {
+      "AsrGuidanceUnit": [
+        "INR_PER_CARPET_SQFT",
+        "INR_PER_LAND_SQM"
+      ],
+      "AsrAvailabilityState": [
+        "AVAILABLE",
+        "UNAVAILABLE",
+        "NOT_INDEXED"
+      ]
+    },
+    "pendingHumanGates": [
+      "G04",
+      "G05",
+      "G07",
+      "IGR_SOURCE_RIGHTS_REVIEW",
+      "STATUTORY_STAMP_DUTY_REVIEW",
+      "MAHARASHTRA_LEGAL_APPROVAL",
+      "MR_LINGUISTIC_REVIEW",
+      "TITLE_APPROVAL"
+    ],
+    "forbiddenResponseKeys": [
+      "askingPrice",
+      "registeredConsideration",
+      "price",
+      "dutyAmountNonZero",
+      "liveIgreAsr",
+      "officialValuation",
+      "paymentInstruction"
+    ],
+    "deterministicOutput": "No timestamps, randomness, request-derived echoes or network results; a validated request always yields the same object for the same synthetic fixture and locale.",
+    "noEcho": true
+  },
+  "exactExamples": [
+    {
+      "id": "asr-request-wakad-valid",
+      "op": "GET_ASR_VALUATION",
+      "direction": "request",
+      "title": "Wakad residential apartment request",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/valuation/asr",
+        "query": {
+          "listingId": "synthetic-wakad-apartment",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "stamp-duty-request-hinjawadi-valid",
+      "op": "GET_STAMP_DUTY_GUIDANCE",
+      "direction": "request",
+      "title": "Hinjawadi development plot stamp duty request in Marathi",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/valuation/stamp-duty",
+        "query": {
+          "listingId": "synthetic-hinjawadi-plot",
+          "lang": "mr"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "asr-request-missing-coverage-valid",
+      "op": "GET_ASR_VALUATION",
+      "direction": "request",
+      "title": "Missing coverage request returns UNAVAILABLE, never zero",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/valuation/asr",
+        "query": {
+          "listingId": "synthetic-missing-coverage",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "asr-response-wakad-available",
+      "op": "GET_ASR_VALUATION",
+      "direction": "response",
+      "title": "Wakad residential apartment AVAILABLE at 6850 INR per carpet square foot",
+      "payload": {
+        "operation": "GET_ASR_VALUATION",
+        "listingId": "synthetic-wakad-apartment",
+        "locale": "en",
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "sourceRightsStatus": "NOT_APPROVED",
+          "statement": "Synthetic local preview only; not an official IGR e-ASR lookup, official valuation, stamp-duty computation, title approval or legal advice."
+        },
+        "currency": "INR",
+        "units": {
+          "currency": "INR",
+          "asrGuidanceUnits": [
+            "INR_PER_CARPET_SQFT",
+            "INR_PER_LAND_SQM"
+          ],
+          "areaBasisNote": "Rates are per carpet square foot or per land square metre exactly as labelled; no area or rate is inferred."
+        },
+        "asr": {
+          "state": "AVAILABLE",
+          "ratePerUnit": 6850,
+          "unit": "INR_PER_CARPET_SQFT",
+          "effectiveDate": "2026-04-01",
+          "fiscalYear": "FY 2026–27 (Synthetic preview)",
+          "zoneLabel": "Synthetic ASR Zone · PCMC Wakad Sample",
+          "propertyCategory": "Residential Apartment",
+          "purpose": "Statutory stamp-duty reference guidance (synthetic informational preview only)"
+        },
+        "disclosures": {
+          "syntheticNotice": "Synthetic local preview only; not an official IGR e-ASR lookup, official valuation, stamp-duty computation, title approval or legal advice.",
+          "priceIndependence": {
+            "ld04": {
+              "id": "LD-04",
+              "jurisdiction": "Maharashtra, India",
+              "topic": "price independence",
+              "english": "Asking price, registered consideration and ASR guidance are independent measures. Absence of one does not imply absence, zero or equality of another. No registered value or title claim is inferred from asking price or ASR.",
+              "marathi": "मागणी केलेली किंमत, नोंदणीकृत व्यवहार मोबदला आणि एएसआर मार्गदर्शन ही स्वतंत्र मूल्यमापने आहेत. एकाचा अभाव दुसऱ्याचा अभाव, शून्य किंवा समानता दर्शवत नाही. मागणी किंमत किंवा एएसआर वरून कोणताही नोंदणीकृत व्यवहार किंवा मालकी दावा गृहीत धरला जात नाही."
+            },
+            "noAskingPriceInferenceNotice": "No asking price, registered consideration or other price input is accepted, inferred or used to derive an ASR rate, a stamp-duty amount or any title statement."
+          },
+          "noTitleApprovalNotice": "This preview does not approve, certify or attest title, ownership, encumbrance clearance or stamp-duty liability.",
+          "legalAdviceNotice": "This preview is informational and is not legal advice, a title report or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English canonical notices are committed here.",
+          "privacyNotice": "Owner phone numbers, email addresses, government identifiers and direct contact particulars are never collected, stored or returned by this preview. Any human-readable scope is redacted with [REDACTED].",
+          "entitlementNotice": "Paid intelligence and comparative valuation remain locked by server session and durable app grants. Client headers, URL parameters, local role selection and browser storage never grant access. Revocation clears all restricted preview cards immediately."
+        },
+        "pendingHumanGates": [
+          "G04",
+          "G05",
+          "G07",
+          "IGR_SOURCE_RIGHTS_REVIEW",
+          "STATUTORY_STAMP_DUTY_REVIEW",
+          "MAHARASHTRA_LEGAL_APPROVAL",
+          "MR_LINGUISTIC_REVIEW",
+          "TITLE_APPROVAL"
+        ]
+      },
+      "expect": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "fixtureId": "synthetic-wakad-apartment"
+      }
+    },
+    {
+      "id": "asr-response-hinjawadi-available",
+      "op": "GET_ASR_VALUATION",
+      "direction": "response",
+      "title": "Hinjawadi development plot AVAILABLE at 24500 INR per land square metre",
+      "payload": {
+        "operation": "GET_ASR_VALUATION",
+        "listingId": "synthetic-hinjawadi-plot",
+        "locale": "mr",
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "sourceRightsStatus": "NOT_APPROVED",
+          "statement": "Synthetic local preview only; not an official IGR e-ASR lookup, official valuation, stamp-duty computation, title approval or legal advice."
+        },
+        "currency": "INR",
+        "units": {
+          "currency": "INR",
+          "asrGuidanceUnits": [
+            "INR_PER_CARPET_SQFT",
+            "INR_PER_LAND_SQM"
+          ],
+          "areaBasisNote": "Rates are per carpet square foot or per land square metre exactly as labelled; no area or rate is inferred."
+        },
+        "asr": {
+          "state": "AVAILABLE",
+          "ratePerUnit": 24500,
+          "unit": "INR_PER_LAND_SQM",
+          "effectiveDate": "2026-04-01",
+          "fiscalYear": "FY 2026–27 (Synthetic preview)",
+          "zoneLabel": "Synthetic ASR Zone · Suburban Plot Sample",
+          "propertyCategory": "Development Plot",
+          "purpose": "Statutory stamp-duty reference guidance (synthetic informational preview only)"
+        },
+        "disclosures": {
+          "syntheticNotice": "Synthetic local preview only; not an official IGR e-ASR lookup, official valuation, stamp-duty computation, title approval or legal advice.",
+          "priceIndependence": {
+            "ld04": {
+              "id": "LD-04",
+              "jurisdiction": "Maharashtra, India",
+              "topic": "price independence",
+              "english": "Asking price, registered consideration and ASR guidance are independent measures. Absence of one does not imply absence, zero or equality of another. No registered value or title claim is inferred from asking price or ASR.",
+              "marathi": "मागणी केलेली किंमत, नोंदणीकृत व्यवहार मोबदला आणि एएसआर मार्गदर्शन ही स्वतंत्र मूल्यमापने आहेत. एकाचा अभाव दुसऱ्याचा अभाव, शून्य किंवा समानता दर्शवत नाही. मागणी किंमत किंवा एएसआर वरून कोणताही नोंदणीकृत व्यवहार किंवा मालकी दावा गृहीत धरला जात नाही."
+            },
+            "noAskingPriceInferenceNotice": "No asking price, registered consideration or other price input is accepted, inferred or used to derive an ASR rate, a stamp-duty amount or any title statement."
+          },
+          "noTitleApprovalNotice": "This preview does not approve, certify or attest title, ownership, encumbrance clearance or stamp-duty liability.",
+          "legalAdviceNotice": "This preview is informational and is not legal advice, a title report or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English canonical notices are committed here.",
+          "privacyNotice": "Owner phone numbers, email addresses, government identifiers and direct contact particulars are never collected, stored or returned by this preview. Any human-readable scope is redacted with [REDACTED].",
+          "entitlementNotice": "Paid intelligence and comparative valuation remain locked by server session and durable app grants. Client headers, URL parameters, local role selection and browser storage never grant access. Revocation clears all restricted preview cards immediately."
+        },
+        "pendingHumanGates": [
+          "G04",
+          "G05",
+          "G07",
+          "IGR_SOURCE_RIGHTS_REVIEW",
+          "STATUTORY_STAMP_DUTY_REVIEW",
+          "MAHARASHTRA_LEGAL_APPROVAL",
+          "MR_LINGUISTIC_REVIEW",
+          "TITLE_APPROVAL"
+        ]
+      },
+      "expect": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "fixtureId": "synthetic-hinjawadi-plot"
+      }
+    },
+    {
+      "id": "asr-response-missing-coverage-unavailable",
+      "op": "GET_ASR_VALUATION",
+      "direction": "response",
+      "title": "Missing coverage returns UNAVAILABLE with null rate, unit and effective date, never zero",
+      "payload": {
+        "operation": "GET_ASR_VALUATION",
+        "listingId": "synthetic-missing-coverage",
+        "locale": "en",
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "sourceRightsStatus": "NOT_APPROVED",
+          "statement": "Synthetic local preview only; not an official IGR e-ASR lookup, official valuation, stamp-duty computation, title approval or legal advice."
+        },
+        "currency": "INR",
+        "units": {
+          "currency": "INR",
+          "asrGuidanceUnits": [
+            "INR_PER_CARPET_SQFT",
+            "INR_PER_LAND_SQM"
+          ],
+          "areaBasisNote": "Rates are per carpet square foot or per land square metre exactly as labelled; no area or rate is inferred."
+        },
+        "asr": {
+          "state": "UNAVAILABLE",
+          "reason": "Missing synthetic ASR zone coverage for this preview fixture or locality",
+          "ratePerUnit": null,
+          "unit": null,
+          "effectiveDate": null
+        },
+        "disclosures": {
+          "syntheticNotice": "Synthetic local preview only; not an official IGR e-ASR lookup, official valuation, stamp-duty computation, title approval or legal advice.",
+          "priceIndependence": {
+            "ld04": {
+              "id": "LD-04",
+              "jurisdiction": "Maharashtra, India",
+              "topic": "price independence",
+              "english": "Asking price, registered consideration and ASR guidance are independent measures. Absence of one does not imply absence, zero or equality of another. No registered value or title claim is inferred from asking price or ASR.",
+              "marathi": "मागणी केलेली किंमत, नोंदणीकृत व्यवहार मोबदला आणि एएसआर मार्गदर्शन ही स्वतंत्र मूल्यमापने आहेत. एकाचा अभाव दुसऱ्याचा अभाव, शून्य किंवा समानता दर्शवत नाही. मागणी किंमत किंवा एएसआर वरून कोणताही नोंदणीकृत व्यवहार किंवा मालकी दावा गृहीत धरला जात नाही."
+            },
+            "noAskingPriceInferenceNotice": "No asking price, registered consideration or other price input is accepted, inferred or used to derive an ASR rate, a stamp-duty amount or any title statement."
+          },
+          "noTitleApprovalNotice": "This preview does not approve, certify or attest title, ownership, encumbrance clearance or stamp-duty liability.",
+          "legalAdviceNotice": "This preview is informational and is not legal advice, a title report or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English canonical notices are committed here.",
+          "privacyNotice": "Owner phone numbers, email addresses, government identifiers and direct contact particulars are never collected, stored or returned by this preview. Any human-readable scope is redacted with [REDACTED].",
+          "entitlementNotice": "Paid intelligence and comparative valuation remain locked by server session and durable app grants. Client headers, URL parameters, local role selection and browser storage never grant access. Revocation clears all restricted preview cards immediately."
+        },
+        "pendingHumanGates": [
+          "G04",
+          "G05",
+          "G07",
+          "IGR_SOURCE_RIGHTS_REVIEW",
+          "STATUTORY_STAMP_DUTY_REVIEW",
+          "MAHARASHTRA_LEGAL_APPROVAL",
+          "MR_LINGUISTIC_REVIEW",
+          "TITLE_APPROVAL"
+        ]
+      },
+      "expect": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "fixtureId": "synthetic-missing-coverage"
+      }
+    },
+    {
+      "id": "asr-response-not-indexed-shape",
+      "op": "GET_ASR_VALUATION",
+      "direction": "response",
+      "title": "NOT_INDEXED is a distinct closed state with null rate, unit and effective date (contract shape example)",
+      "payload": {
+        "operation": "GET_ASR_VALUATION",
+        "listingId": "synthetic-not-indexed-locality",
+        "locale": "en",
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "sourceRightsStatus": "NOT_APPROVED",
+          "statement": "Synthetic local preview only; not an official IGR e-ASR lookup, official valuation, stamp-duty computation, title approval or legal advice."
+        },
+        "currency": "INR",
+        "units": {
+          "currency": "INR",
+          "asrGuidanceUnits": [
+            "INR_PER_CARPET_SQFT",
+            "INR_PER_LAND_SQM"
+          ],
+          "areaBasisNote": "Rates are per carpet square foot or per land square metre exactly as labelled; no area or rate is inferred."
+        },
+        "asr": {
+          "state": "NOT_INDEXED",
+          "reason": "Synthetic registry index has no ASR zone row for this listing or locality; NOT_INDEXED is distinct from UNAVAILABLE and never zero.",
+          "ratePerUnit": null,
+          "unit": null,
+          "effectiveDate": null
+        },
+        "disclosures": {
+          "syntheticNotice": "Synthetic local preview only; not an official IGR e-ASR lookup, official valuation, stamp-duty computation, title approval or legal advice.",
+          "priceIndependence": {
+            "ld04": {
+              "id": "LD-04",
+              "jurisdiction": "Maharashtra, India",
+              "topic": "price independence",
+              "english": "Asking price, registered consideration and ASR guidance are independent measures. Absence of one does not imply absence, zero or equality of another. No registered value or title claim is inferred from asking price or ASR.",
+              "marathi": "मागणी केलेली किंमत, नोंदणीकृत व्यवहार मोबदला आणि एएसआर मार्गदर्शन ही स्वतंत्र मूल्यमापने आहेत. एकाचा अभाव दुसऱ्याचा अभाव, शून्य किंवा समानता दर्शवत नाही. मागणी किंमत किंवा एएसआर वरून कोणताही नोंदणीकृत व्यवहार किंवा मालकी दावा गृहीत धरला जात नाही."
+            },
+            "noAskingPriceInferenceNotice": "No asking price, registered consideration or other price input is accepted, inferred or used to derive an ASR rate, a stamp-duty amount or any title statement."
+          },
+          "noTitleApprovalNotice": "This preview does not approve, certify or attest title, ownership, encumbrance clearance or stamp-duty liability.",
+          "legalAdviceNotice": "This preview is informational and is not legal advice, a title report or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English canonical notices are committed here.",
+          "privacyNotice": "Owner phone numbers, email addresses, government identifiers and direct contact particulars are never collected, stored or returned by this preview. Any human-readable scope is redacted with [REDACTED].",
+          "entitlementNotice": "Paid intelligence and comparative valuation remain locked by server session and durable app grants. Client headers, URL parameters, local role selection and browser storage never grant access. Revocation clears all restricted preview cards immediately."
+        },
+        "pendingHumanGates": [
+          "G04",
+          "G05",
+          "G07",
+          "IGR_SOURCE_RIGHTS_REVIEW",
+          "STATUTORY_STAMP_DUTY_REVIEW",
+          "MAHARASHTRA_LEGAL_APPROVAL",
+          "MR_LINGUISTIC_REVIEW",
+          "TITLE_APPROVAL"
+        ]
+      },
+      "expect": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "fixtureId": "synthetic-not-indexed-locality"
+      }
+    },
+    {
+      "id": "stamp-duty-response-wakad-available",
+      "op": "GET_STAMP_DUTY_GUIDANCE",
+      "direction": "response",
+      "title": "Wakad stamp duty guidance: ASR basis available, dutyAmount null, no computation or payment",
+      "payload": {
+        "operation": "GET_STAMP_DUTY_GUIDANCE",
+        "listingId": "synthetic-wakad-apartment",
+        "locale": "en",
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "sourceRightsStatus": "NOT_APPROVED",
+          "statement": "Synthetic local preview only; not an official IGR e-ASR lookup, official valuation, stamp-duty computation, title approval or legal advice."
+        },
+        "currency": "INR",
+        "units": {
+          "currency": "INR",
+          "asrGuidanceUnits": [
+            "INR_PER_CARPET_SQFT",
+            "INR_PER_LAND_SQM"
+          ],
+          "areaBasisNote": "Rates are per carpet square foot or per land square metre exactly as labelled; no area or rate is inferred."
+        },
+        "asr": {
+          "state": "AVAILABLE",
+          "ratePerUnit": 6850,
+          "unit": "INR_PER_CARPET_SQFT",
+          "effectiveDate": "2026-04-01",
+          "fiscalYear": "FY 2026–27 (Synthetic preview)",
+          "zoneLabel": "Synthetic ASR Zone · PCMC Wakad Sample",
+          "propertyCategory": "Residential Apartment",
+          "purpose": "Statutory stamp-duty reference guidance (synthetic informational preview only)"
+        },
+        "disclosures": {
+          "syntheticNotice": "Synthetic local preview only; not an official IGR e-ASR lookup, official valuation, stamp-duty computation, title approval or legal advice.",
+          "priceIndependence": {
+            "ld04": {
+              "id": "LD-04",
+              "jurisdiction": "Maharashtra, India",
+              "topic": "price independence",
+              "english": "Asking price, registered consideration and ASR guidance are independent measures. Absence of one does not imply absence, zero or equality of another. No registered value or title claim is inferred from asking price or ASR.",
+              "marathi": "मागणी केलेली किंमत, नोंदणीकृत व्यवहार मोबदला आणि एएसआर मार्गदर्शन ही स्वतंत्र मूल्यमापने आहेत. एकाचा अभाव दुसऱ्याचा अभाव, शून्य किंवा समानता दर्शवत नाही. मागणी किंमत किंवा एएसआर वरून कोणताही नोंदणीकृत व्यवहार किंवा मालकी दावा गृहीत धरला जात नाही."
+            },
+            "noAskingPriceInferenceNotice": "No asking price, registered consideration or other price input is accepted, inferred or used to derive an ASR rate, a stamp-duty amount or any title statement."
+          },
+          "noTitleApprovalNotice": "This preview does not approve, certify or attest title, ownership, encumbrance clearance or stamp-duty liability.",
+          "legalAdviceNotice": "This preview is informational and is not legal advice, a title report or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English canonical notices are committed here.",
+          "privacyNotice": "Owner phone numbers, email addresses, government identifiers and direct contact particulars are never collected, stored or returned by this preview. Any human-readable scope is redacted with [REDACTED].",
+          "entitlementNotice": "Paid intelligence and comparative valuation remain locked by server session and durable app grants. Client headers, URL parameters, local role selection and browser storage never grant access. Revocation clears all restricted preview cards immediately.",
+          "stampDuty": {
+            "computationNotice": "Stamp duty is a statutory liability computed by the registering authority under the applicable Act, rules and tariff. This synthetic preview does not compute, estimate, certify or collect any amount.",
+            "paymentNotice": "No stamp-duty payment, challan, receipt or payment instruction is created, accepted or facilitated by this preview.",
+            "computationAuthority": "Registrar of Assurances / Government of Maharashtra"
+          }
+        },
+        "pendingHumanGates": [
+          "G04",
+          "G05",
+          "G07",
+          "IGR_SOURCE_RIGHTS_REVIEW",
+          "STATUTORY_STAMP_DUTY_REVIEW",
+          "MAHARASHTRA_LEGAL_APPROVAL",
+          "MR_LINGUISTIC_REVIEW",
+          "TITLE_APPROVAL"
+        ],
+        "stampDutyGuidance": {
+          "state": "AVAILABLE",
+          "dutyAmount": null,
+          "currency": "INR",
+          "computationPerformed": false,
+          "computationAuthority": "Registrar of Assurances / Government of Maharashtra",
+          "notice": "Synthetic ASR zone-rate reference only. Stamp duty is a statutory liability computed by the registering authority under the applicable Act, rules and tariff; this preview does not compute, estimate, certify or collect any amount and facilitates no payment."
+        }
+      },
+      "expect": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "fixtureId": "synthetic-wakad-apartment"
+      }
+    },
+    {
+      "id": "stamp-duty-response-missing-coverage-unavailable",
+      "op": "GET_STAMP_DUTY_GUIDANCE",
+      "direction": "response",
+      "title": "Missing coverage stamp duty guidance stays UNAVAILABLE with null duty amount",
+      "payload": {
+        "operation": "GET_STAMP_DUTY_GUIDANCE",
+        "listingId": "synthetic-missing-coverage",
+        "locale": "en",
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "sourceRightsStatus": "NOT_APPROVED",
+          "statement": "Synthetic local preview only; not an official IGR e-ASR lookup, official valuation, stamp-duty computation, title approval or legal advice."
+        },
+        "currency": "INR",
+        "units": {
+          "currency": "INR",
+          "asrGuidanceUnits": [
+            "INR_PER_CARPET_SQFT",
+            "INR_PER_LAND_SQM"
+          ],
+          "areaBasisNote": "Rates are per carpet square foot or per land square metre exactly as labelled; no area or rate is inferred."
+        },
+        "asr": {
+          "state": "UNAVAILABLE",
+          "reason": "Missing synthetic ASR zone coverage for this preview fixture or locality",
+          "ratePerUnit": null,
+          "unit": null,
+          "effectiveDate": null
+        },
+        "disclosures": {
+          "syntheticNotice": "Synthetic local preview only; not an official IGR e-ASR lookup, official valuation, stamp-duty computation, title approval or legal advice.",
+          "priceIndependence": {
+            "ld04": {
+              "id": "LD-04",
+              "jurisdiction": "Maharashtra, India",
+              "topic": "price independence",
+              "english": "Asking price, registered consideration and ASR guidance are independent measures. Absence of one does not imply absence, zero or equality of another. No registered value or title claim is inferred from asking price or ASR.",
+              "marathi": "मागणी केलेली किंमत, नोंदणीकृत व्यवहार मोबदला आणि एएसआर मार्गदर्शन ही स्वतंत्र मूल्यमापने आहेत. एकाचा अभाव दुसऱ्याचा अभाव, शून्य किंवा समानता दर्शवत नाही. मागणी किंमत किंवा एएसआर वरून कोणताही नोंदणीकृत व्यवहार किंवा मालकी दावा गृहीत धरला जात नाही."
+            },
+            "noAskingPriceInferenceNotice": "No asking price, registered consideration or other price input is accepted, inferred or used to derive an ASR rate, a stamp-duty amount or any title statement."
+          },
+          "noTitleApprovalNotice": "This preview does not approve, certify or attest title, ownership, encumbrance clearance or stamp-duty liability.",
+          "legalAdviceNotice": "This preview is informational and is not legal advice, a title report or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English canonical notices are committed here.",
+          "privacyNotice": "Owner phone numbers, email addresses, government identifiers and direct contact particulars are never collected, stored or returned by this preview. Any human-readable scope is redacted with [REDACTED].",
+          "entitlementNotice": "Paid intelligence and comparative valuation remain locked by server session and durable app grants. Client headers, URL parameters, local role selection and browser storage never grant access. Revocation clears all restricted preview cards immediately.",
+          "stampDuty": {
+            "computationNotice": "Stamp duty is a statutory liability computed by the registering authority under the applicable Act, rules and tariff. This synthetic preview does not compute, estimate, certify or collect any amount.",
+            "paymentNotice": "No stamp-duty payment, challan, receipt or payment instruction is created, accepted or facilitated by this preview.",
+            "computationAuthority": "Registrar of Assurances / Government of Maharashtra"
+          }
+        },
+        "pendingHumanGates": [
+          "G04",
+          "G05",
+          "G07",
+          "IGR_SOURCE_RIGHTS_REVIEW",
+          "STATUTORY_STAMP_DUTY_REVIEW",
+          "MAHARASHTRA_LEGAL_APPROVAL",
+          "MR_LINGUISTIC_REVIEW",
+          "TITLE_APPROVAL"
+        ],
+        "stampDutyGuidance": {
+          "state": "UNAVAILABLE",
+          "dutyAmount": null,
+          "currency": "INR",
+          "computationPerformed": false,
+          "computationAuthority": "Registrar of Assurances / Government of Maharashtra",
+          "notice": "Synthetic ASR zone-rate reference only. Stamp duty is a statutory liability computed by the registering authority under the applicable Act, rules and tariff; this preview does not compute, estimate, certify or collect any amount and facilitates no payment."
+        }
+      },
+      "expect": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "fixtureId": "synthetic-missing-coverage"
+      }
+    },
+    {
+      "id": "stamp-duty-response-not-indexed-shape",
+      "op": "GET_STAMP_DUTY_GUIDANCE",
+      "direction": "response",
+      "title": "NOT_INDEXED stamp duty guidance shape with null duty amount",
+      "payload": {
+        "operation": "GET_STAMP_DUTY_GUIDANCE",
+        "listingId": "synthetic-not-indexed-locality",
+        "locale": "mr",
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "sourceRightsStatus": "NOT_APPROVED",
+          "statement": "Synthetic local preview only; not an official IGR e-ASR lookup, official valuation, stamp-duty computation, title approval or legal advice."
+        },
+        "currency": "INR",
+        "units": {
+          "currency": "INR",
+          "asrGuidanceUnits": [
+            "INR_PER_CARPET_SQFT",
+            "INR_PER_LAND_SQM"
+          ],
+          "areaBasisNote": "Rates are per carpet square foot or per land square metre exactly as labelled; no area or rate is inferred."
+        },
+        "asr": {
+          "state": "NOT_INDEXED",
+          "reason": "Synthetic registry index has no ASR zone row for this listing or locality; NOT_INDEXED is distinct from UNAVAILABLE and never zero.",
+          "ratePerUnit": null,
+          "unit": null,
+          "effectiveDate": null
+        },
+        "disclosures": {
+          "syntheticNotice": "Synthetic local preview only; not an official IGR e-ASR lookup, official valuation, stamp-duty computation, title approval or legal advice.",
+          "priceIndependence": {
+            "ld04": {
+              "id": "LD-04",
+              "jurisdiction": "Maharashtra, India",
+              "topic": "price independence",
+              "english": "Asking price, registered consideration and ASR guidance are independent measures. Absence of one does not imply absence, zero or equality of another. No registered value or title claim is inferred from asking price or ASR.",
+              "marathi": "मागणी केलेली किंमत, नोंदणीकृत व्यवहार मोबदला आणि एएसआर मार्गदर्शन ही स्वतंत्र मूल्यमापने आहेत. एकाचा अभाव दुसऱ्याचा अभाव, शून्य किंवा समानता दर्शवत नाही. मागणी किंमत किंवा एएसआर वरून कोणताही नोंदणीकृत व्यवहार किंवा मालकी दावा गृहीत धरला जात नाही."
+            },
+            "noAskingPriceInferenceNotice": "No asking price, registered consideration or other price input is accepted, inferred or used to derive an ASR rate, a stamp-duty amount or any title statement."
+          },
+          "noTitleApprovalNotice": "This preview does not approve, certify or attest title, ownership, encumbrance clearance or stamp-duty liability.",
+          "legalAdviceNotice": "This preview is informational and is not legal advice, a title report or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English canonical notices are committed here.",
+          "privacyNotice": "Owner phone numbers, email addresses, government identifiers and direct contact particulars are never collected, stored or returned by this preview. Any human-readable scope is redacted with [REDACTED].",
+          "entitlementNotice": "Paid intelligence and comparative valuation remain locked by server session and durable app grants. Client headers, URL parameters, local role selection and browser storage never grant access. Revocation clears all restricted preview cards immediately.",
+          "stampDuty": {
+            "computationNotice": "Stamp duty is a statutory liability computed by the registering authority under the applicable Act, rules and tariff. This synthetic preview does not compute, estimate, certify or collect any amount.",
+            "paymentNotice": "No stamp-duty payment, challan, receipt or payment instruction is created, accepted or facilitated by this preview.",
+            "computationAuthority": "Registrar of Assurances / Government of Maharashtra"
+          }
+        },
+        "pendingHumanGates": [
+          "G04",
+          "G05",
+          "G07",
+          "IGR_SOURCE_RIGHTS_REVIEW",
+          "STATUTORY_STAMP_DUTY_REVIEW",
+          "MAHARASHTRA_LEGAL_APPROVAL",
+          "MR_LINGUISTIC_REVIEW",
+          "TITLE_APPROVAL"
+        ],
+        "stampDutyGuidance": {
+          "state": "NOT_INDEXED",
+          "dutyAmount": null,
+          "currency": "INR",
+          "computationPerformed": false,
+          "computationAuthority": "Registrar of Assurances / Government of Maharashtra",
+          "notice": "Synthetic ASR zone-rate reference only. Stamp duty is a statutory liability computed by the registering authority under the applicable Act, rules and tariff; this preview does not compute, estimate, certify or collect any amount and facilitates no payment."
+        }
+      },
+      "expect": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "fixtureId": "synthetic-not-indexed-locality"
+      }
+    },
+    {
+      "id": "reject-missing-listing-id",
+      "op": "GET_ASR_VALUATION",
+      "direction": "request",
+      "title": "Missing listingId is rejected with 400 and no echo",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/valuation/asr",
+        "query": {
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_QUERY",
+        "status": 400,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-malformed-listing-id",
+      "op": "GET_STAMP_DUTY_GUIDANCE",
+      "direction": "request",
+      "title": "Traversal/space listingId is rejected with 400 and no echo",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/valuation/stamp-duty",
+        "query": {
+          "listingId": "synthetic wakad!/../etc",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_LISTING_ID",
+        "status": 400,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-oversized-listing-id",
+      "op": "GET_ASR_VALUATION",
+      "direction": "request",
+      "title": "Oversized listingId is rejected with 400 and no echo",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/valuation/asr",
+        "query": {
+          "listingId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_LISTING_ID",
+        "status": 400,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-unknown-listing-id",
+      "op": "GET_STAMP_DUTY_GUIDANCE",
+      "direction": "request",
+      "title": "Well-formed but unrecognised listingId is rejected with 404",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/valuation/stamp-duty",
+        "query": {
+          "listingId": "synthetic-not-in-index",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "UNKNOWN_LISTING_ID",
+        "status": 404,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-invalid-locale",
+      "op": "GET_ASR_VALUATION",
+      "direction": "request",
+      "title": "hi-IN is rejected with 400; only en and mr are canonical",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/valuation/asr",
+        "query": {
+          "listingId": "synthetic-wakad-apartment",
+          "lang": "hi-IN"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_LOCALE",
+        "status": 400,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-unknown-field",
+      "op": "GET_STAMP_DUTY_GUIDANCE",
+      "direction": "request",
+      "title": "Unknown query field is rejected with 400 and no echo",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/valuation/stamp-duty",
+        "query": {
+          "listingId": "synthetic-wakad-apartment",
+          "lang": "en",
+          "foo": "bar"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "UNKNOWN_FIELDS_PRESENT",
+        "status": 400,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-private-field",
+      "op": "GET_ASR_VALUATION",
+      "direction": "request",
+      "title": "Identity-bearing private field is rejected with 400 and no echo",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/valuation/asr",
+        "query": {
+          "listingId": "synthetic-wakad-apartment",
+          "lang": "en",
+          "email": "buyer@example.com"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "PRIVATE_FIELDS_PRESENT",
+        "status": 400,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-mutation-field",
+      "op": "GET_STAMP_DUTY_GUIDANCE",
+      "direction": "request",
+      "title": "Mutation field is rejected with 400 and no echo",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/valuation/stamp-duty",
+        "query": {
+          "listingId": "synthetic-wakad-apartment",
+          "lang": "en",
+          "write": "true"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "MUTATION_FIELDS_PRESENT",
+        "status": 400,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-source-rights-assertion",
+      "op": "GET_ASR_VALUATION",
+      "direction": "request",
+      "title": "Asserted licensed/certified official IGR data is denied with 403 and no data",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/valuation/asr",
+        "query": {
+          "listingId": "synthetic-wakad-apartment",
+          "lang": "en",
+          "sourceRightsStatus": "APPROVED"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "SOURCE_RIGHTS_DENIED",
+        "status": 403,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-stamp-duty-source-rights-assertion",
+      "op": "GET_STAMP_DUTY_GUIDANCE",
+      "direction": "request",
+      "title": "Stamp duty source-rights assertion is denied with 403 and no data",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/valuation/stamp-duty",
+        "query": {
+          "listingId": "synthetic-hinjawadi-plot",
+          "lang": "en",
+          "certifiedOfficialRate": "true"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "SOURCE_RIGHTS_DENIED",
+        "status": 403,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-unsupported-method",
+      "op": "GET_ASR_VALUATION",
+      "direction": "request",
+      "title": "Non-GET request is rejected with 400 and no data",
+      "payload": {
+        "method": "POST",
+        "path": "/property/preview/valuation/asr",
+        "query": {
+          "listingId": "synthetic-wakad-apartment",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_QUERY",
+        "status": 400,
+        "noEcho": true,
+        "method": "POST"
+      }
+    }
+  ],
+  "goldens": [
+    {
+      "id": "unit-enum-closed",
+      "assertion": "AsrGuidanceUnit is exactly [INR_PER_CARPET_SQFT, INR_PER_LAND_SQM]; no third unit and no alias is accepted."
+    },
+    {
+      "id": "state-enum-closed",
+      "assertion": "AsrAvailabilityState is exactly [AVAILABLE, UNAVAILABLE, NOT_INDEXED]; UNAVAILABLE and NOT_INDEXED are distinct and neither maps to AVAILABLE."
+    },
+    {
+      "id": "wakad-fixture-fidelity",
+      "assertion": "synthetic-wakad-apartment is AVAILABLE at 6850 INR_PER_CARPET_SQFT with effectiveDate 2026-04-01, fiscalYear 'FY 2026–27 (Synthetic preview)', zoneLabel 'Synthetic ASR Zone · PCMC Wakad Sample', propertyCategory 'Residential Apartment' and the canonical purpose; rate is never 0."
+    },
+    {
+      "id": "hinjawadi-fixture-fidelity",
+      "assertion": "synthetic-hinjawadi-plot is AVAILABLE at 24500 INR_PER_LAND_SQM with the same effectiveDate, fiscalYear, zoneLabel 'Synthetic ASR Zone · Suburban Plot Sample', propertyCategory 'Development Plot' and canonical purpose."
+    },
+    {
+      "id": "missing-coverage-unavailable",
+      "assertion": "synthetic-missing-coverage is UNAVAILABLE with the exact missing-coverage reason and null ratePerUnit/unit/effectiveDate; it is never 0 and never inferred from asking price."
+    },
+    {
+      "id": "not-indexed-nulls",
+      "assertion": "NOT_INDEXED carries a reason and null ratePerUnit/unit/effectiveDate, is distinct from UNAVAILABLE, and never coerces to 0 or AVAILABLE."
+    },
+    {
+      "id": "ld04-verbatim-english",
+      "assertion": "The English LD-04 text is byte-identical to verification-trust.ts LEGAL_DISCLAIMERS_EN LD-04 and appears in every 200 disclosures.priceIndependence.ld04.english."
+    },
+    {
+      "id": "ld04-verbatim-marathi",
+      "assertion": "The Marathi LD-04 text is byte-identical to verification-trust.ts LEGAL_DISCLAIMERS_MR LD-04 and appears in every 200 disclosures.priceIndependence.ld04.marathi."
+    },
+    {
+      "id": "no-price-inference",
+      "assertion": "No request example accepts a price field, no response example contains askingPrice/registeredConsideration/price keys, and no UNAVAILABLE/NOT_INDEXED rate is 0 or derived from a price."
+    },
+    {
+      "id": "error-envelope-closed",
+      "assertion": "Every error example uses a closed error code, status 400/403/404, clientSafe true and noEcho true; no error envelope echoes the rejected value, stack, path or credential."
+    },
+    {
+      "id": "no-live-igr-claim",
+      "assertion": "boundary.noLiveIgreAsrClaim is true and every 200/disclosure statement containing an IGR/e-ASR/official/valuation term is negated or explicitly informational; no fixture or response asserts a live IGR e-ASR lookup, official valuation, stamp-duty computation, payment or title approval."
+    },
+    {
+      "id": "stamp-duty-no-amount",
+      "assertion": "Every stamp-duty response has stampDutyGuidance.dutyAmount null, computationPerformed false, state mirroring asr.state, and no payment instruction or receipt."
+    },
+    {
+      "id": "determinism",
+      "assertion": "No example contains timestamps, randomness or request-derived echoes; identical validated input and locale produce identical synthetic projections."
+    },
+    {
+      "id": "locale-enum",
+      "assertion": "Only en and mr are accepted; hi-IN is rejected with INVALID_LOCALE 400 and no echo."
+    },
+    {
+      "id": "unknown-private-mutation",
+      "assertion": "Unknown, private and mutation fields are rejected 400 with closed codes and no echo; source-rights assertions are rejected 403 with no data."
+    },
+    {
+      "id": "consumer-parity-gap",
+      "assertion": "Mobile lacks a NOT_INDEXED arm and maps it fail-closed to UNAVAILABLE; web exposes the guidance state and notice. NET095 records this parity gap; no mobile NOT_INDEXED build is claimed here."
+    }
+  ],
+  "consumerDifferences": [
+    {
+      "area": "ASR guidance shape",
+      "web": "buyer-intent.ts exposes asrGuidanceState and a plain-language unavailable notice; shortlist.ts exposes an ASR guidance row with AVAILABLE/UNAVAILABLE price state.",
+      "mobile": "mobile-view.adapter.ts exposes the strict discriminated union with state/ratePerUnit/unit/effectiveDate plus AVAILABLE-only metadata.",
+      "gapOrFollowUp": "Contract is the canonical shape; NET095 records exact mobile/web parity assertions. No client change is made in this slice."
+    },
+    {
+      "area": "NOT_INDEXED",
+      "web": "No dedicated NOT_INDEXED branch found in the inspected web sources; missing coverage is handled as unavailable.",
+      "mobile": "SyntheticAsrGuidanceSchema has only UNAVAILABLE and AVAILABLE arms; NOT_INDEXED would fail closed to UNAVAILABLE.",
+      "gapOrFollowUp": "Contract defines NOT_INDEXED for the .NET closed enum; mobile parity is a NET095 follow-up and no mobile build is claimed."
+    },
+    {
+      "area": "Stamp duty",
+      "web": "No computed stamp-duty amount or payment flow found; ASR guidance is shown as separate price disclosure.",
+      "mobile": "No computed stamp-duty amount or payment flow found; ASR guidance label is 'Informational ASR guidance'.",
+      "gapOrFollowUp": "Contract forbids computation/payment; any future amount or payment needs a separate legally reviewed story and source rights."
+    },
+    {
+      "area": "Locales",
+      "web": "en and mr copy are committed; Marathi is draft-pending human review.",
+      "mobile": "en and mr fixtures are used; hi-IN is not a canonical API locale.",
+      "gapOrFollowUp": "Contract canonicalizes en/mr only; no silent locale broadening."
+    }
+  ],
+  "reuseTable": [
+    {
+      "sharedCapability": "Mobile ASR closed unit enum and strict discriminated-union schema",
+      "reusedFrom": "apps/property-mobile/src/mobile-view.adapter.ts: AsrGuidanceUnitSchema, SyntheticAsrGuidanceSchema, ASR_GUIDANCE_PRESETS",
+      "howUsed": "Contract enums and AVAILABLE/UNAVAILABLE null rules mirror the real mobile Zod schemas; fixtures reuse the exact mobile values and labels. Read-only, no copy into .NET in this slice.",
+      "gapOrFollowUp": "No shared .NET ASR package exists; NET092 introduces .NET types under its own story. NET095 records parity."
+    },
+    {
+      "sharedCapability": "Mobile synthetic ASR fixtures",
+      "reusedFrom": "apps/property-mobile/src/mobile-view.adapter.ts: SYNTHETIC_ASR_RESIDENTIAL_WAKAD, SYNTHETIC_ASR_PLOT_HINJAWADI, SYNTHETIC_ASR_MISSING_COVERAGE",
+      "howUsed": "Contract fixtures carry the exact rates, units, dates, fiscal year, zone labels, categories and reasons; the invalid-payload preset is treated only as a negative fixture.",
+      "gapOrFollowUp": "Mobile lacks NOT_INDEXED; the contract marks that example contract-shape-only for NET093/NET095."
+    },
+    {
+      "sharedCapability": "Verbatim LD-04 price-independence notices",
+      "reusedFrom": "apps/property/src/app/verification-trust.ts LEGAL_DISCLAIMERS_EN/MR LD-04",
+      "howUsed": "Both language strings are copied verbatim into ld04 and every 200 disclosures.priceIndependence.ld04; the validator asserts byte equality against the source file.",
+      "gapOrFollowUp": "None for this slice; no legal review is claimed."
+    },
+    {
+      "sharedCapability": "Foundation non-coercion market-availability idiom",
+      "reusedFrom": "packages/property-foundation/src/index.ts: MarketAvailabilitySchema and the 'Numeric market output cannot be constructed from source absence or asking/ASR' comment",
+      "howUsed": "UNAVAILABLE/NOT_INDEXED carry reason plus null value/rate; AVAILABLE requires finite positive data. The contract follows that idiom without importing TypeScript into .NET.",
+      "gapOrFollowUp": "No shared .NET package change; the contract is the language-neutral source of truth for later .NET types."
+    },
+    {
+      "sharedCapability": "Accepted .NET preview contract envelope and rejection idioms",
+      "reusedFrom": "autopilot/projects/property/backend/MAHARERA_PREVIEW_CONTRACT.json and COURT_RECORD_PREVIEW_CONTRACT.json",
+      "howUsed": "Pattern reuse only for boundary, exactExamples, goldens, error envelope, status codes and no-echo structure. No business logic or fixtures were copied from those contracts.",
+      "gapOrFollowUp": "None; both predecessor contracts remain accepted and unchanged."
+    },
+    {
+      "sharedCapability": "Existing .NET asrGuidanceState string vocabulary",
+      "reusedFrom": "services/property-api/Property.Api/Application/LocalityGuidanceService.cs and IntentPreviewService.cs",
+      "howUsed": "Read-only confirmation that missing ASR is modeled as a state, not zero; the contract adds the closed enum and null rules for later .NET implementation.",
+      "gapOrFollowUp": "No production .NET file was changed by this contract-only slice; NET092 owns type/validator implementation."
+    }
+  ],
+  "gaps": [
+    "Synthetic/local preview only: no live IGR e-ASR feed, official valuation, stamp-duty computation, payment, title approval, legal advice, persistence, provider, deployment or production fallback.",
+    "No runtime endpoint exists in this slice; MHP-NET-092..095 implement domain/validators, synthetic service, loopback endpoints and parity separately.",
+    "No reviewed shared .NET ASR/stamp-duty package exists; adding one needs a separate shared-foundation story and must not be claimed as package presence.",
+    "Mobile lacks a NOT_INDEXED arm; it maps NOT_INDEXED fail-closed to UNAVAILABLE. NET095 records parity and no mobile build/device acceptance is claimed.",
+    "The NOT_INDEXED example is contract-shape-only; it is not one of the plan's three live fixtures and must be implemented explicitly by NET093 if the state is to be served.",
+    "Stamp duty is guidance only: no amount, computation, certificate, challan, receipt or payment instruction exists; any future statutory computation needs source-rights and legal review.",
+    "Original human gates G04/G05/G07, IGR source-rights review, statutory stamp-duty review, Maharashtra legal approval, title approval and MR linguistic/UX sign-off remain Pending and are not waived.",
+    "Marathi copy is canonical for this contract but remains draft-pending human linguistic and legal review; only English canonical notices are committed in the web legal-disclaimer list.",
+    "No client cutover, production deployment, migration, data store change or shared package edit is made or claimed."
+  ]
+}

@@ -1,0 +1,512 @@
+{
+  "contract": "property-discovery-preview",
+  "version": 1,
+  "story": "MHP-NET-026",
+  "languageNeutral": true,
+  "status": "accepted-planning-contract",
+  "title": "Language-neutral local discovery preview request/response contract for the Property .NET API",
+  "boundary": {
+    "runtimeEndpointInThisSlice": false,
+    "executionBoundary": "Internal synthetic local read-only preview, numeric loopback only when implemented in later slices. No HTTP registration, identity authority, persistence, live records, provider, payment, deployment or client cutover is authorized by this contract.",
+    "provenanceOnly": true,
+    "gatesUnwaived": "Original product gates, design/source-rights approvals and human gates remain in force for every referenced story."
+  },
+  "inspectionSources": [
+    "apps/property/src/app/search-filters.ts",
+    "apps/property/src/app/listing-detail.ts",
+    "apps/property/src/app/locale.ts",
+    "apps/property-mobile/src/section-navigation.ts",
+    "apps/property-mobile/src/mobile-view.adapter.ts",
+    "packages/property-foundation/src/index.ts",
+    "packages/property-foundation/src/public-status.ts",
+    "autopilot/projects/property/backend/DOTNET_BACKEND_DECISION.md",
+    "autopilot/projects/property/backend/DISCOVERY_PREVIEW_PLAN.json"
+  ],
+  "provenance": {
+    "kind": "SYNTHETIC_LOCAL_PREVIEW",
+    "notLive": true,
+    "noSourceRightsClaim": true,
+    "noTitleOrOwnershipClaim": true,
+    "noLitigationClearanceClaim": true,
+    "sourceFixtureIds": ["listing-1", "fixture-pune-flat-01", "fixture-pune-office-02", "fixture-pune-plot-03"],
+    "statement": "Every record returned by any later implementation of this contract must carry explicit synthetic provenance. Missing or unavailable coverage is reported as unavailable, never as zero."
+  },
+  "units": {
+    "currency": "INR",
+    "moneyBaseUnit": "RUPEES",
+    "moneyRepresentation": "integer rupees (no paise); absent value is JSON null, never 0",
+    "carpetAreaUnit": "CARPET_SQFT",
+    "landAreaUnit": "LAND_SQM",
+    "asrUnits": ["INR_PER_CARPET_SQFT", "INR_PER_LAND_SQM"],
+    "timestampFormat": "ISO-8601 UTC with milliseconds (e.g. 2026-11-04T09:00:00.000Z) or null when unassessed"
+  },
+  "fieldSemantics": {
+    "askingPrice": {
+      "type": "number|null",
+      "units": "INR rupees",
+      "meaning": "Advertised asking amount; unverified seller statement, independent of registered consideration and ASR.",
+      "absent": null,
+      "note": "Missing or unavailable asking amount is null and must be rendered 'Unavailable (not zero)'. A false zero is never treated as a present price."
+    },
+    "registrationConsideration": {
+      "type": "number|null",
+      "units": "INR rupees",
+      "meaning": "Registered consideration recorded for the synthetic fixture; independent source state from asking price.",
+      "absent": null
+    },
+    "asrGuidance": {
+      "type": "{state,amountInr,unit,effectiveDate}|null",
+      "units": "amountInr in INR rupees; unit distinguishes INR_PER_CARPET_SQFT from INR_PER_LAND_SQM",
+      "meaning": "Informational Annual Statement Rate guidance. Independent of asking price and registered consideration; never used to infer registered value or title.",
+      "absent": null,
+      "note": "Web listing-detail renders a scalar number|null; mobile renders a discriminated union (UNAVAILABLE|AVAILABLE) with unit and effectiveDate. See consumerDifferences."
+    },
+    "independence": "Asking price, registered consideration and ASR guidance are three independent values. Absence of one does not imply absence, zero or equality of another. No numeric market output is derived from their absence."
+  },
+  "constraints": {
+    "pagination": {
+      "pageDefault": 1,
+      "pageMin": 1,
+      "pageSizeDefault": 12,
+      "pageSizeMin": 1,
+      "pageSizeMax": 24,
+      "stableOrderBy": ["id"],
+      "note": "Oversized page requests are bounded, never silently expanded. Stable deterministic ordering required."
+    },
+    "money": {
+      "integerRupees": true,
+      "finiteRequired": true,
+      "minValue": 0,
+      "maxAbsolute": 1000000000000,
+      "falseZeroIsAbsent": true,
+      "absentRepresentation": null
+    },
+    "vocabularies": {
+      "canonical": {
+        "locality": ["pune", "pcmc", "wakad", "hinjawadi"],
+        "propertyType": ["apartment", "villa", "plot", "commercial"],
+        "propertyClass": ["Residential Apartment", "Commercial Office", "Development Plot"]
+      },
+      "web": {
+        "locality": ["pune", "pcmc"],
+        "propertyType": ["apartment", "villa", "plot", "commercial"]
+      },
+      "mobile": {
+        "locality": ["wakad", "hinjawadi", "all"],
+        "propertyClass": ["Residential Apartment", "Commercial Office", "Development Plot"]
+      }
+    },
+    "listingId": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+      "maxLength": 64,
+      "repeatedIdenticalSegmentsAreNotDistinct": true,
+      "unknownIdOutcome": "UNKNOWN_LISTING_ID"
+    },
+    "locale": {
+      "param": "lang",
+      "allowed": ["en", "mr"],
+      "default": "en",
+      "marathiCatalogStatus": "draft-pending-human-linguistic-and-legal-review"
+    },
+    "coverage": {
+      "states": ["available", "unavailable"],
+      "unavailableIsNeverZero": true,
+      "marketStates": ["UNAVAILABLE", "SUPPRESSED", "AVAILABLE"],
+      "minCohortSampleN": 10,
+      "note": "sampleN < 10 is SUPPRESSED with value null; unavailable or missing coverage is UNAVAILABLE with value null; no live source rights means even >=10 cohorts stay UNAVAILABLE."
+    },
+    "errorCodes": [
+      "INVALID_LOCALITY",
+      "INVALID_PROPERTY_TYPE",
+      "INVALID_PROPERTY_CLASS",
+      "INVALID_BUDGET_RANGE",
+      "INVALID_BUDGET_NON_FINITE",
+      "INVALID_BUDGET_NEGATIVE",
+      "INVALID_BUDGET_TOO_LARGE",
+      "INVALID_PAGE",
+      "INVALID_PAGE_SIZE",
+      "INVALID_LOCALE",
+      "INVALID_LISTING_ID",
+      "UNKNOWN_LISTING_ID"
+    ]
+  },
+  "invalidQueryOutcomes": {
+    "envelope": {
+      "error": {
+        "code": "string from constraints.errorCodes",
+        "message": "client-safe message with no private data",
+        "clientSafe": true
+      }
+    },
+    "rules": [
+      "Reject malformed, reversed, negative, non-finite or overflow budget values with a bounded client-safe error.",
+      "Reject unknown locality/propertyType/propertyClass values with INVALID_* codes; do not coerce to a wildcard.",
+      "Reject page < 1 and pageSize outside [1,24] with INVALID_PAGE / INVALID_PAGE_SIZE.",
+      "Reject unsupported lang values with INVALID_LOCALE.",
+      "Reject hostile or unknown listing identifiers without revealing another record or falling back to an arbitrary fixture."
+    ],
+    "noLeak": "Error outcomes never include owner contact, private records, title/litigation claims or internal stack detail."
+  },
+  "unavailableCoverage": {
+    "search": "When a locality has no live source rights, return items from the synthetic fixture catalogue only, with coverage=unavailable on records lacking verified coverage and a marketComparison.state of UNAVAILABLE or SUPPRESSED with value null.",
+    "detail": "Unknown/denied/stale identifiers return a safe projection with null money values, coverage=unavailable and evidenceLimitations explaining the boundary.",
+    "neverZero": "An absent or unassumed source is never rendered as 0 recorded transactions, 0 market value or 0 properties on the market."
+  },
+  "redaction": {
+    "marker": "[REDACTED]",
+    "piiPatterns": ["email", "indianMobile10Digit", "formattedGovernmentId12Digit"],
+    "forbiddenFields": [
+      "ownerPhone",
+      "ownerEmail",
+      "governmentId",
+      "directContactAddress",
+      "sellerContact",
+      "ownerName"
+    ],
+    "rule": "Any matching PII in a human-readable scope is replaced with [REDACTED]; forbidden fields are never present in any response. Staff research is synthetic and PII-redacted by construction; no live contact is harvested or transmitted."
+  },
+  "gatedProductStories": [
+    {
+      "id": "MHP-0061",
+      "title": "Define listing filter DTO",
+      "layer": "Backend",
+      "status": "Backlog",
+      "plannedArtifact": "services/api/Modules/Discovery/ListingFilters.cs",
+      "preservedRequirements": "Filter supports city, locality, price, type, area, status and verified-evidence indicator; reject invalid min/max; deny unauthorized actors; published-only/verified-evidence regression.",
+      "useHere": "provenance only",
+      "note": "Not implemented, renamed or waived by this planning contract. Its entry gate and tests remain required in its own lane."
+    },
+    {
+      "id": "MHP-0062",
+      "title": "Implement indexed search query",
+      "layer": "Backend",
+      "status": "Backlog",
+      "plannedArtifact": "services/api/Modules/Discovery/SearchListings.cs",
+      "preservedRequirements": "Return only public Published listings with stable ordering; reject draft/suspended records; bounded result counts; typed-consumer integration with unavailable and access-denied states; no unapproved government feed or verified/title/litigation claim.",
+      "useHere": "provenance only",
+      "note": "Requirements preserved. NET026 does not implement indexed or published-only search; the synthetic preview is local and read-only."
+    },
+    {
+      "id": "MHP-0215",
+      "title": "Build accessible web property detail sections",
+      "layer": "Web",
+      "status": "Backlog",
+      "plannedArtifact": "apps/web/src/features/property/PropertyDetail.tsx",
+      "preservedRequirements": "Overview, legal/evidence summary, map, photos, seller authority, price context and contact CTA; private evidence not embedded in public HTML/cache; authorization; source/permission/coverage metadata for external data; unavailable and access-denied states.",
+      "useHere": "provenance only",
+      "note": "Requirements preserved. No web client is changed here and no public HTML is produced by this contract."
+    }
+  ],
+  "consumerDifferences": [
+    {
+      "field": "locality identifier",
+      "web": "enum ids 'pune' and 'pcmc' (search-filters.ts LOCALITIES); all marked coverage=unavailable",
+      "mobile": "ids 'all'/'wakad'/'hinjawadi' with human labels 'PCMC · Wakad' and 'Pune · Hinjawadi' (section-navigation.ts FILTER_LOCALITY_OPTIONS)",
+      "reconciliation": "Contract lists both canonical vocabularies with a vocabulary discriminator; NO equivalence is invented between 'pcmc' and 'wakad'."
+    },
+    {
+      "field": "property classification",
+      "web": "propertyType enum apartment|villa|plot|commercial",
+      "mobile": "propertyClass strings 'Residential Apartment'|'Commercial Office'|'Development Plot'",
+      "reconciliation": "Distinct fields retained; the four web types and three mobile classes do not map 1:1 (villa has no mobile class, plot is 'Development Plot')."
+    },
+    {
+      "field": "asking amount representation",
+      "web": "askingPrice as number (rupees); formatMoney renders en-IN INR currency",
+      "mobile": "advertisedAskingAmount as a formatted string such as '₹75,00,000' plus askingPriceNote; parseNumericAskingAmount strips non-digits",
+      "reconciliation": "Canonical number in rupees; mobile keeps its string display form as a view concern, never as a second source of truth."
+    },
+    {
+      "field": "ASR guidance shape",
+      "web": "asrGuidance: number|null (single scalar, rupees)",
+      "mobile": "asrGuidance: SyntheticAsrGuidance discriminated union UNAVAILABLE{reason}|AVAILABLE{ratePerUnit, unit INR_PER_CARPET_SQFT|INR_PER_LAND_SQM, effectiveDate, fiscalYear, zoneLabel, propertyCategory, purpose}",
+      "reconciliation": "Canonical reconciles to {state,amountInr,unit,effectiveDate}; web drops unit/effectiveDate, mobile retains them. Recorded gap, not asserted equivalence."
+    },
+    {
+      "field": "detail evidence sections",
+      "web": "courtCheck, rorExtract, staffResearch, registryTransactions, evidenceLimitations, state, checkedAt (listing-detail.ts)",
+      "mobile": "single evidenceSummary (EvidenceSummarySchema state/scope/checkedAt/limitations) plus boundaryNote and observableAttributes (floor/possession/parking/roadFacing)",
+      "reconciliation": "No mobile equivalent for the web court/ror/registry split; observableAttributes have no web field. Contract carries both; neither is fabricated on the other side."
+    },
+    {
+      "field": "language parameter",
+      "web": "explicit 'lang' URL param, supported locales en|mr, Marathi catalog draft-pending human linguistic and legal review (locale.ts)",
+      "mobile": "no equivalent 'lang' param in section-navigation.ts; locale is not a browse filter on mobile",
+      "reconciliation": "Contract accepts lang only in the web vocabulary; mobile requests omit it. No universal locale field is claimed."
+    },
+    {
+      "field": "photos",
+      "web": "photos: string[] of asset URLs",
+      "mobile": "synthetic photo placeholders as objects with id/label/caption/syntheticBadge=SYNTHETIC_PREVIEW_ONLY",
+      "reconciliation": "Canonical carries string placeholders; mobile badge is a view-level concern retained in the mobile fixture, not a second server field."
+    }
+  ],
+  "reuseTable": [
+    {
+      "capability": "Evidence / market availability semantics",
+      "sourceExport": "packages/property-foundation/src/index.ts: EvidenceSummarySchema, MarketAvailabilitySchema, PropertyContextSchema, PROPERTY_APP_SLUG",
+      "consumingPath": "DISCOVERY_PREVIEW_CONTRACT.json fieldSemantics/constraints/unavailableCoverage",
+      "verification": "Consumer shapes reconciled by inspection; minCohortSampleN=10 and UNAVAILABLE/SUPPRESSED value:null reproduced in examples.",
+      "gap": "No shared DiscoveryPreview DTO exists in property-foundation; contract is the reconciling reference only."
+    },
+    {
+      "capability": "Web search filter units and validation",
+      "sourceExport": "apps/property/src/app/search-filters.ts: validateFilters, serializeFiltersToParams, PROPERTY_TYPES, LOCALITIES, COHORT_PRIVACY_MIN_SAMPLE_N",
+      "consumingPath": "constraints.money / constraints.vocabularies.web / constraints.coverage",
+      "verification": "Finite/nonnegative min<=max rules and locale/web locality sets reproduced; cohort threshold 10 recorded.",
+      "gap": "Web uses locality ids pune/pcmc with coverage=unavailable, not the mobile ids."
+    },
+    {
+      "capability": "Web listing detail projection and redaction",
+      "sourceExport": "apps/property/src/app/listing-detail.ts: ListingDetail, getListingFixture, sanitizeResearchScope, formatRegistryTransactionSummary, describeCourtCheckBoundary",
+      "consumingPath": "fieldSemantics / redaction / constraints.listingId",
+      "verification": "Nullable independent money fields, safe identifier regex, PII redaction marker and never-zero coverage reproduced in example detail responses.",
+      "gap": "Scalar web ASR cannot express the mobile unit/effectiveDate without a view extension."
+    },
+    {
+      "capability": "Mobile preview fixtures and asking range",
+      "sourceExport": "apps/property-mobile/src/section-navigation.ts: SyntheticPropertyFixture, validateAskingRange, filterSyntheticFixtures, BrowseFilterState",
+      "consumingPath": "constraints.vocabularies.mobile / examples search-req-mobile-*",
+      "verification": "Digits-only positive asking range and mobile locality/class vocabularies reproduced; missing asking amount stays null/unavailable.",
+      "gap": "Mobile min/max are parsed from strings, not numbers; canonical contract uses numeric rupees."
+    },
+    {
+      "capability": "Mobile ASR units",
+      "sourceExport": "apps/property-mobile/src/mobile-view.adapter.ts: SyntheticAsrGuidanceSchema, AsrGuidanceUnitSchema",
+      "consumingPath": "units.asrUnits / fieldSemantics.asrGuidance",
+      "verification": "INR_PER_CARPET_SQFT and INR_PER_LAND_SQM units and UNAVAILABLE/AVAILABLE states reproduced in example detail response.",
+      "gap": "Web has no unit-bearing ASR type; needs a separate shared-foundation follow-up to unify."
+    },
+    {
+      "capability": "Language parameter",
+      "sourceExport": "apps/property/src/app/locale.ts: DISCOVERY_LANG_PARAM='lang', SUPPORTED_DISCOVERY_LOCALES, MARATHI_CATALOG_REVIEW_STATUS",
+      "consumingPath": "constraints.locale",
+      "verification": "lang param, allowed en|mr and draft Marathi review status reproduced; invalid locale example rejects.",
+      "gap": "Mobile has no equivalent lang parameter; catalog is not human-approved for release."
+    }
+  ],
+  "examples": [
+    {
+      "id": "search-req-default-web",
+      "op": "search",
+      "direction": "request",
+      "title": "Empty web search applies bounded defaults",
+      "payload": { "vocabulary": "web", "locality": null, "propertyType": null, "budgetMin": null, "budgetMax": null, "page": 1, "pageSize": 12, "lang": "en" },
+      "expect": { "valid": true, "errorCode": null }
+    },
+    {
+      "id": "search-req-valid-web",
+      "op": "search",
+      "direction": "request",
+      "title": "Valid bounded web locality/type/budget search",
+      "payload": { "vocabulary": "web", "locality": "pune", "propertyType": "apartment", "budgetMin": 1000000, "budgetMax": 9000000, "page": 1, "pageSize": 12, "lang": "en" },
+      "expect": { "valid": true, "errorCode": null }
+    },
+    {
+      "id": "search-req-valid-mobile",
+      "op": "search",
+      "direction": "request",
+      "title": "Valid mobile vocabulary search (no lang param)",
+      "payload": { "vocabulary": "mobile", "locality": "wakad", "propertyClass": "Residential Apartment", "budgetMin": 0, "budgetMax": 10000000, "page": 1, "pageSize": 12 },
+      "expect": { "valid": true, "errorCode": null }
+    },
+    {
+      "id": "search-req-reversed-budget",
+      "op": "search",
+      "direction": "request",
+      "title": "Reversed budget range is rejected",
+      "payload": { "vocabulary": "web", "locality": "pune", "budgetMin": 9000000, "budgetMax": 1000000, "page": 1, "pageSize": 12, "lang": "en" },
+      "expect": { "valid": false, "errorCode": "INVALID_BUDGET_RANGE" }
+    },
+    {
+      "id": "search-req-negative-budget",
+      "op": "search",
+      "direction": "request",
+      "title": "Negative budget is rejected",
+      "payload": { "vocabulary": "web", "budgetMin": -1, "budgetMax": null, "page": 1, "pageSize": 12, "lang": "en" },
+      "expect": { "valid": false, "errorCode": "INVALID_BUDGET_NEGATIVE" }
+    },
+    {
+      "id": "search-req-unknown-locality",
+      "op": "search",
+      "direction": "request",
+      "title": "Unknown web locality is rejected, not wildcarded",
+      "payload": { "vocabulary": "web", "locality": "mumbai", "propertyType": null, "page": 1, "pageSize": 12, "lang": "en" },
+      "expect": { "valid": false, "errorCode": "INVALID_LOCALITY" }
+    },
+    {
+      "id": "search-req-oversized-page",
+      "op": "search",
+      "direction": "request",
+      "title": "Oversized page is bounded and rejected",
+      "payload": { "vocabulary": "web", "page": 1, "pageSize": 100, "lang": "en" },
+      "expect": { "valid": false, "errorCode": "INVALID_PAGE_SIZE" }
+    },
+    {
+      "id": "search-req-zero-page",
+      "op": "search",
+      "direction": "request",
+      "title": "Page below minimum is rejected",
+      "payload": { "vocabulary": "web", "page": 0, "pageSize": 12, "lang": "en" },
+      "expect": { "valid": false, "errorCode": "INVALID_PAGE" }
+    },
+    {
+      "id": "search-req-invalid-locale",
+      "op": "search",
+      "direction": "request",
+      "title": "Unsupported language is rejected",
+      "payload": { "vocabulary": "web", "page": 1, "pageSize": 12, "lang": "hi" },
+      "expect": { "valid": false, "errorCode": "INVALID_LOCALE" }
+    },
+    {
+      "id": "search-resp-available",
+      "op": "search",
+      "direction": "response",
+      "title": "Available synthetic search page with explicit provenance",
+      "payload": {
+        "items": [
+          {
+            "id": "listing-1",
+            "title": "Synthetic Pune apartment listing",
+            "locality": "pune",
+            "propertyClass": "Residential Apartment",
+            "askingPrice": 7500000,
+            "registrationConsideration": 7200000,
+            "asrGuidance": { "state": "AVAILABLE", "amountInr": 6800000, "unit": "INR_PER_CARPET_SQFT", "effectiveDate": "2026-04-01T00:00:00.000Z" },
+            "coverage": "available",
+            "provenance": { "kind": "SYNTHETIC_LOCAL_PREVIEW", "notLive": true, "noSourceRightsClaim": true, "sourceFixtureId": "listing-1" }
+          }
+        ],
+        "pagination": { "page": 1, "pageSize": 12, "total": 1 },
+        "marketComparison": { "state": "UNAVAILABLE", "value": null, "reason": "Live source rights not approved" }
+      },
+      "expect": { "valid": true }
+    },
+    {
+      "id": "search-resp-unavailable-not-zero",
+      "op": "search",
+      "direction": "response",
+      "title": "Unavailable coverage is never coerced to zero",
+      "payload": {
+        "items": [
+          {
+            "id": "fixture-pune-office-02",
+            "title": "Simulated Commercial Office (Fixture)",
+            "locality": "hinjawadi",
+            "propertyClass": "Commercial Office",
+            "askingPrice": null,
+            "registrationConsideration": null,
+            "asrGuidance": null,
+            "coverage": "unavailable",
+            "provenance": { "kind": "SYNTHETIC_LOCAL_PREVIEW", "notLive": true, "noSourceRightsClaim": true, "sourceFixtureId": "fixture-pune-office-02" }
+          }
+        ],
+        "pagination": { "page": 1, "pageSize": 12, "total": 1 },
+        "marketComparison": { "state": "SUPPRESSED", "value": null, "sampleN": 4, "reason": "Cohort below minimum sample size 10" }
+      },
+      "expect": { "valid": true }
+    },
+    {
+      "id": "search-resp-invalid",
+      "op": "search",
+      "direction": "response",
+      "title": "Bounded client-safe invalid query response",
+      "payload": { "error": { "code": "INVALID_BUDGET_RANGE", "message": "Budget minimum cannot exceed maximum.", "clientSafe": true } },
+      "expect": { "valid": true }
+    },
+    {
+      "id": "detail-req-known",
+      "op": "details",
+      "direction": "request",
+      "title": "Well-formed known listing identifier",
+      "payload": { "vocabulary": "web", "listingId": "listing-1", "lang": "en" },
+      "expect": { "valid": true, "errorCode": null }
+    },
+    {
+      "id": "detail-req-hostile-id",
+      "op": "details",
+      "direction": "request",
+      "title": "Hostile identifier is rejected without fallback",
+      "payload": { "vocabulary": "web", "listingId": "../../etc/passwd", "lang": "en" },
+      "expect": { "valid": false, "errorCode": "INVALID_LISTING_ID" }
+    },
+    {
+      "id": "detail-req-unknown-id",
+      "op": "details",
+      "direction": "request",
+      "title": "Unknown well-formed identifier yields UNKNOWN_LISTING_ID outcome",
+      "payload": { "vocabulary": "web", "listingId": "does-not-exist", "lang": "en" },
+      "expect": { "valid": false, "errorCode": "UNKNOWN_LISTING_ID" }
+    },
+    {
+      "id": "detail-resp-available",
+      "op": "details",
+      "direction": "response",
+      "title": "Safe detail projection with independent nullable money and redaction",
+      "payload": {
+        "id": "listing-1",
+        "title": "Synthetic Pune apartment listing",
+        "locality": "pune",
+        "propertyClass": "Residential Apartment",
+        "askingPrice": 7500000,
+        "registrationConsideration": 7200000,
+        "asrGuidance": { "state": "AVAILABLE", "amountInr": 6800000, "unit": "INR_PER_CARPET_SQFT", "effectiveDate": "2026-04-01T00:00:00.000Z" },
+        "coverage": "available",
+        "evidenceLimitations": ["Synthetic fixture data; not a verified title or ownership record."],
+        "staffResearchScope": "Synthetic parcel check for [REDACTED] (contact redacted)",
+        "registryTransactions": { "state": "ZERO_RECORDED", "recordedTransactions": 0, "coveredPeriod": "Synthetic Q3 window" },
+        "state": "available",
+        "checkedAt": "2026-11-04T09:00:00.000Z",
+        "provenance": { "kind": "SYNTHETIC_LOCAL_PREVIEW", "notLive": true, "noSourceRightsClaim": true, "sourceFixtureId": "listing-1" }
+      },
+      "expect": { "valid": true }
+    },
+    {
+      "id": "detail-resp-unavailable",
+      "op": "details",
+      "direction": "response",
+      "title": "Unavailable/denied detail with null money and no private fields",
+      "payload": {
+        "id": "denied",
+        "title": "Listing unavailable",
+        "locality": null,
+        "propertyClass": null,
+        "askingPrice": null,
+        "registrationConsideration": null,
+        "asrGuidance": null,
+        "coverage": "unavailable",
+        "evidenceLimitations": ["Access to this listing detail is denied."],
+        "staffResearchScope": "Access denied",
+        "registryTransactions": { "state": "UNAVAILABLE", "recordedTransactions": null },
+        "state": "denied",
+        "checkedAt": null,
+        "provenance": { "kind": "SYNTHETIC_LOCAL_PREVIEW", "notLive": true, "noSourceRightsClaim": true, "sourceFixtureId": "denied" }
+      },
+      "expect": { "valid": true }
+    },
+    {
+      "id": "detail-resp-forged-privates",
+      "op": "details",
+      "direction": "response",
+      "title": "Negative serialization check: forged private fields must be rejected by validator",
+      "payload": {
+        "id": "listing-1",
+        "title": "Synthetic Pune apartment listing",
+        "askingPrice": 7500000,
+        "coverage": "available",
+        "ownerPhone": "9876543210",
+        "governmentId": "1234-5678-9012",
+        "provenance": { "kind": "SYNTHETIC_LOCAL_PREVIEW", "notLive": true, "noSourceRightsClaim": true, "sourceFixtureId": "listing-1" }
+      },
+      "expect": { "valid": false, "errorCode": "PRIVATE_FIELDS_PRESENT" }
+    }
+  ],
+  "gaps": [
+    "No shared DiscoveryPreview DTO exists in packages/property-foundation; a separate scoped shared-foundation story is required before either client can import a canonical type.",
+    "Web locality ids (pune/pcmc) and mobile ids (wakad/hinjawadi) have no approved equivalence mapping; this contract records both without inventing one.",
+    "Web scalar ASR and mobile unit-bearing ASR are not equivalent; unifying them needs a shared package change outside this app-local scope.",
+    "Marathi catalog is draft-pending human linguistic and legal review; no localized response values are committed here.",
+    "No live source rights, identity authority, persistence, provider, payment or deployment is granted; all later implementation stays synthetic and loopback-only until separate gates pass.",
+    "No HTTP endpoint exists in this slice; NET027/NET028/NET029 must implement and exercise it separately against this accepted contract."
+  ]
+}

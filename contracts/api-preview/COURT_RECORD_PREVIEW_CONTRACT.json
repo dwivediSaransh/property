@@ -1,0 +1,1097 @@
+{
+  "contract": "property-court-record-preview",
+  "version": 1,
+  "story": "MHP-NET-071",
+  "languageNeutral": true,
+  "status": "planning-contract-candidate-pending-independent-review",
+  "title": "Court Record, pending litigation and revenue tribunal preview contract for the Property .NET API",
+  "boundary": {
+    "runtimeEndpointInThisSlice": false,
+    "executionBoundary": "Internal synthetic local read-only/stateless preview over numeric loopback only when implemented in later slices (MHP-NET-072..075). This document defines request/response examples, Pune/PCMC civil-court and DRT mock fixtures, closed code catalogs and mandatory disclosures only. No HTTP registration, identity authority, persistence, live eCourts/CIS connection, certified-copy review, provider, payment, deployment or client cutover is authorized by this contract.",
+    "provenanceOnly": true,
+    "gatesUnwaived": "Original product gates (including G04/G05/G07), eCourts source-rights and certified-copy review, advocate title-certificate review, Maharashtra legal approval and human linguistic/UX sign-off remain in force for every cited story. Nothing here implements, accepts or waives them.",
+    "timeboxMinutes": 45,
+    "predecessor": "MHP-NET-070",
+    "acceptanceState": "Submitted as Done Candidate for independent matching-source review. Downstream slices must treat this document as accepted only after that review records Done.",
+    "noLitigationClearanceClaim": true,
+    "noLiveCourtSearchClaim": true,
+    "noCleanLitigationBadge": true
+  },
+  "inspectionSources": [
+    {
+      "path": "apps/property-mobile/test/court-record-boundary.screen.test.ts",
+      "usedFor": "Mobile court-record boundary view model and exact literals (MHP-MOB-053): DEFAULT_SYNTHETIC_COURT_RECORD_BOUNDARY_LIMITS, indexed/unindexed tribunals, covered/excluded jurisdictions and dates, 'NO CLEAN-LITIGATION BADGE', zero-match explanation, network-denying fixture."
+    },
+    {
+      "path": "apps/property-mobile/src/mobile-view.adapter.ts",
+      "usedFor": "Mobile synthetic court-record boundary adapter field names and panel construction; read-only vocabulary provenance."
+    },
+    {
+      "path": "apps/property/src/app/verification-trust.ts",
+      "usedFor": "Web LegalDisclaimer LD-02/LD-05/LD-06/LD-07, MAHARASHTRA_LEGAL_BOUNDARY_DISCLOSURES.COURT_LITIGATION_NON_CLEARANCE, FORBIDDEN_VERIFICATION_PROMISES and provenance notices; read-only provenance."
+    },
+    {
+      "path": "apps/property/src/app/listing-detail.ts",
+      "usedFor": "CourtCheckState tri-state ('NoMatchesFound'|'NotAssessed'|'Unavailable'), CourtEvidenceSummary and describeCourtCheckBoundary notices; read-only provenance."
+    },
+    {
+      "path": "autopilot/projects/property/backend/RECORD_OF_RIGHTS_PREVIEW_CONTRACT.json",
+      "usedFor": "Accepted language-neutral contract envelope, strict listingId/locale rejection, non-color indicator, legal-disclosure, exactExamples and golden idioms (MHP-NET-066, Done); pattern reuse only."
+    },
+    {
+      "path": "eCourts / CIS CNR case-index schema (public case-number semantics only)",
+      "usedFor": "Field semantics only: CNR, filing year, court complex, suit/appeal classification, party role, interim stay. No official eCourts access, source right, certification or live query is claimed; the exact official schema remains a live-integration gate."
+    }
+  ],
+  "inspectedFindings": [
+    "Mobile MHP-MOB-053 renders a dedicated boundary panel only for the zero-court-match fixture: title 'Court-Record Boundary & Scope Limits (0 Matches)', badge 'COURT-RECORD BOUNDARY DISCLOSURE', and 'NO CLEAN-LITIGATION BADGE' with no positive clean-litigation badge anywhere in the tree.",
+    "Mobile indexed tribunals contain 'Pune District Court'; unindexed tribunals include 'High Court of Bombay', 'NCLT', 'Debt Recovery Tribunal', 'Revenue Tribunal', 'MahaRERA', 'Consumer Disputes' and 'Arbitration'. DRT and Revenue Tribunal are therefore outside the indexed preview scope, not silently promoted to indexed records.",
+    "Mobile covered jurisdiction is 'PMC'; excluded jurisdictions include 'PCMC', 'Pune Rural', 'Cantonment' and 'Haveli'. Covered date window is '2024-01-01 to 2026-09-30'; entries prior to or after it are excluded.",
+    "Web listing-detail.ts keeps an explicit tri-state CourtCheckState ('NoMatchesFound'|'NotAssessed'|'Unavailable') and states that zero matches do not confirm absence of litigation, pending disputes or unindexed filings; unavailability is never coerced to a clean result.",
+    "Web verification-trust.ts LD-02 supplies the canonical zero-match non-clearance notice and LD-07 states this is not legal advice, a title report or a litigation certificate; FORBIDDEN_VERIFICATION_PROMISES excludes litigationFree/courtClearance style claims.",
+    "No CNR fixture, DRT record, court complex or stay flag in this contract is sourced from eCourts; all are bounded synthetic fixtures with sourceRightsStatus NOT_APPROVED."
+  ],
+  "provenance": {
+    "kind": "SYNTHETIC_LOCAL_PREVIEW",
+    "notLive": true,
+    "noSourceRightsClaim": true,
+    "noTitleOrOwnershipClaim": true,
+    "noLitigationClearanceClaim": true,
+    "noCourtSearchExhaustivenessClaim": true,
+    "noGovernmentCertificationClaim": true,
+    "statement": "Every CNR number, filing year, court complex, case classification, anonymized party role, interim-stay flag and tribunal scope value returned by a later implementation must carry explicit synthetic provenance and a visible informational-only notice. No fixture represents a real eCourts record, certified court copy, DRT filing, tribunal order, litigation clearance or title opinion.",
+    "citedProductStories": [
+      {
+        "id": "EP-21",
+        "title": "Registration index, encumbrance and deed evidence",
+        "canonicalStatus": "Backlog",
+        "entryGate": "G07 - not explicitly reviewed",
+        "useHere": "provenance only",
+        "note": "Epic acceptance and its source-rights/IGR-access gates are untouched. This contract neither satisfies nor waives them."
+      },
+      {
+        "id": "EP-41",
+        "title": "Buyer-facing verification answers and trust UX",
+        "canonicalStatus": "Backlog",
+        "entryGate": "G07 - not approved",
+        "useHere": "provenance only",
+        "note": "No buyer-facing court badge, UX cutover, litigation assurance or human legal approval is granted here."
+      },
+      {
+        "id": "MHP-MOB-053",
+        "title": "Explain no court matches without implying litigation clearance",
+        "canonicalStatus": "Done (separate mobile slice)",
+        "useHere": "read-only boundary-model provenance",
+        "note": "Mobile screen/test vocabulary was inspected, not modified or re-accepted."
+      },
+      {
+        "id": "MHP-FE-052",
+        "title": "Enforce legal boundary disclosures for court litigation non-clearance",
+        "canonicalStatus": "Done (separate web slice)",
+        "useHere": "read-only legal-disclaimer provenance",
+        "note": "Web verification-trust notices were inspected, not modified or re-accepted."
+      },
+      {
+        "id": "MHP-NET-070",
+        "title": "Prove RoR preview contract parity against web badges and mobile models",
+        "canonicalStatus": "Done (accepted predecessor)",
+        "useHere": "accepted contract/idom provenance",
+        "note": "Envelope and rejection idioms are reused; no predecessor file was edited."
+      }
+    ]
+  },
+  "operations": [
+    {
+      "id": "GET_COURT_RECORDS",
+      "method": "GET",
+      "path": "/property/preview/court/records",
+      "summary": "Return a bounded synthetic civil-court / DRT record preview for one listing and supported locale: CNR, filing year, court complex, suit/appeal classification, anonymized party role and interim-stay flag with mandatory zero-match and litigation non-clearance disclosures.",
+      "queryParameters": {
+        "listingId": {
+          "type": "string",
+          "required": true,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "maxLength": 64
+        },
+        "lang": {
+          "type": "string",
+          "required": false,
+          "default": "en",
+          "allowedAfterNormalization": [
+            "en",
+            "mr"
+          ]
+        }
+      },
+      "requestShape": {
+        "listingId": "string (required, strict pattern)",
+        "lang": "string|optional"
+      },
+      "responseEnvelope": {
+        "listingId": "string, echoed only from validated allow-list",
+        "locale": "'en'|'mr'",
+        "provenance": "synthetic preview marker object",
+        "coverage": {
+          "state": "'RECORDED_MATCHES'|'ZERO_MATCHES'|'UNAVAILABLE'",
+          "countLabel": "string",
+          "notice": "bounded client-safe notice"
+        },
+        "records": "array of synthetic court record objects from courtRecordFixtures; empty only for ZERO_MATCHES or UNAVAILABLE",
+        "disclosures": "legal boundary disclosure object (always present)",
+        "pendingHumanGates": "array of stable gate ids"
+      },
+      "validation": [
+        "Reject missing, malformed, non-string, encoded-traversal, oversized (>64 chars) or character-set-violating listingId with INVALID_LISTING_ID (HTTP 400); never echo the offending value.",
+        "Reject well-formed but unrecognised listingId with UNKNOWN_LISTING_ID (HTTP 404).",
+        "Reject a lang whose primary subtag is not 'en' or 'mr' with INVALID_LOCALE (HTTP 400); hi-IN remains mobile preview-locale only and this API does not silently broaden it.",
+        "Reject unknown, private or mutation fields with UNKNOWN_FIELDS_PRESENT / PRIVATE_FIELDS_PRESENT / MUTATION_FIELDS_PRESENT (HTTP 400) without echoing them."
+      ]
+    },
+    {
+      "id": "GET_COURT_TRIBUNALS",
+      "method": "GET",
+      "path": "/property/preview/court/tribunals",
+      "summary": "Return the bounded synthetic tribunal/court scope-limit preview for one listing: indexed versus unindexed tribunals, covered versus excluded jurisdictions and covered date window, with the mandatory no-clean-litigation disclosure.",
+      "queryParameters": {
+        "listingId": {
+          "type": "string",
+          "required": true,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "maxLength": 64
+        },
+        "lang": {
+          "type": "string",
+          "required": false,
+          "default": "en",
+          "allowedAfterNormalization": [
+            "en",
+            "mr"
+          ]
+        }
+      },
+      "requestShape": {
+        "listingId": "string (required, strict pattern)",
+        "lang": "string|optional"
+      },
+      "responseEnvelope": {
+        "listingId": "string, echoed only from validated allow-list",
+        "locale": "'en'|'mr'",
+        "provenance": "synthetic preview marker object",
+        "tribunalScope": "indexedTribunals and unindexedTribunals arrays from tribunalScopeLimits",
+        "jurisdictionScope": "coveredJurisdictions and excludedJurisdictions from jurisdictionScopeLimits",
+        "dateScope": "coveredDateWindow and excludedDateBoundaries from dateScopeLimits",
+        "noCleanLitigationBadge": {
+          "symbol": "hollow-ban-circle",
+          "shape": "circle",
+          "textLabel": "NO CLEAN-LITIGATION BADGE",
+          "ariaLabel": "No clean-litigation badge appears; zero matches never certifies clean litigation",
+          "colorAlone": false
+        },
+        "disclosures": "legal boundary disclosure object (always present)",
+        "pendingHumanGates": "array of stable gate ids"
+      },
+      "validation": [
+        "Same strict listingId, locale and unknown/private/mutation-field rejection as GET_COURT_RECORDS.",
+        "Unindexed tribunals must never be promoted into indexedTribunals; the DRT and Revenue Tribunal stay in unindexedTribunals with an explicit scope notice.",
+        "Scope limits are informational only and do not assert exhaustive court coverage."
+      ]
+    }
+  ],
+  "listingId": {
+    "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+    "maxLength": 64,
+    "strictRejection": "Reject non-string, empty, whitespace, leading non-alphanumeric, traversal ('..', '/', '\\\\', percent-encoded variants), SQL/JS metacharacters, NUL/control characters and any value over 64 characters with INVALID_LISTING_ID (HTTP 400). A well-formed value absent from fixtures returns UNKNOWN_LISTING_ID (HTTP 404). The API never normalises a hostile identifier into a fixture and never echoes rejected input.",
+    "allowedFixtureIds": [
+      "court-pune-civil-142",
+      "court-pcmc-civil-88",
+      "court-pune-drt-27",
+      "court-pcmc-zero-matches"
+    ]
+  },
+  "locales": {
+    "supported": [
+      "en",
+      "mr"
+    ],
+    "normalization": "Trim, require a BCP-47-shaped /^[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]{2,8}){0,2}$/ tag, lowercase and take the primary subtag before '-' or '_'. 'en', 'en-IN', 'en_IN' resolve to 'en'; 'mr', 'mr-IN', 'mr_IN' resolve to 'mr'.",
+    "strictRejection": "Reject any value whose primary subtag is not 'en' or 'mr' with INVALID_LOCALE (HTTP 400). Mobile preview-locale also supports hi-IN; this API deliberately does not, and the divergence is documented rather than silently broadened.",
+    "defaultWhenAbsent": "en",
+    "reviewStatusByLocale": {
+      "en": "canonical-english",
+      "mr": "draft-pending-human-linguistic-and-legal-review"
+    }
+  },
+  "cnrShape": {
+    "pattern": "^[A-Z]{2}[A-Z0-9]{4}[0-9]{7}[0-9]{4}$",
+    "length": 17,
+    "example": "MHPN0000123452024",
+    "syntheticOnly": true,
+    "notice": "CNR values here are bounded synthetic stand-ins with filing-year suffix semantics. The official eCourts CNR schema and validation belong to a separate live source-rights/integration gate; this contract does not claim to reproduce it exhaustively."
+  },
+  "caseClassificationCatalog": [
+    {
+      "code": "CIVIL_SUIT",
+      "labelEn": "Civil Suit",
+      "labelMr": "दीवाणी वाद"
+    },
+    {
+      "code": "CIVIL_APPEAL",
+      "labelEn": "Civil Appeal",
+      "labelMr": "दीवाणी अपील"
+    },
+    {
+      "code": "EXECUTION_PROCEEDING",
+      "labelEn": "Execution Proceeding",
+      "labelMr": "अंमलबजावणी कार्यवाही"
+    },
+    {
+      "code": "DRT_ORIGINAL_APPLICATION",
+      "labelEn": "DRT Original Application",
+      "labelMr": "डीआरटी मूळ अर्ज"
+    },
+    {
+      "code": "DRT_APPEAL",
+      "labelEn": "DRT Appeal",
+      "labelMr": "डीआरटी अपील"
+    }
+  ],
+  "partyRoleCatalog": {
+    "anonymizedOnly": true,
+    "roles": [
+      {
+        "code": "PLAINTIFF_ROLE",
+        "labelEn": "Plaintiff (role only)",
+        "labelMr": "वादी (केवळ भूमिका)"
+      },
+      {
+        "code": "DEFENDANT_ROLE",
+        "labelEn": "Defendant (role only)",
+        "labelMr": "प्रतिवादी (केवळ भूमिका)"
+      },
+      {
+        "code": "APPLICANT_ROLE",
+        "labelEn": "Applicant (role only)",
+        "labelMr": "अर्जदार (केवळ भूमिका)"
+      },
+      {
+        "code": "RESPONDENT_ROLE",
+        "labelEn": "Respondent (role only)",
+        "labelMr": "प्रत्युत्तरवादी (केवळ भूमिका)"
+      }
+    ],
+    "forbiddenFields": [
+      "partyName",
+      "partyFatherName",
+      "partyAddress",
+      "phone",
+      "email",
+      "aadhaar",
+      "pan",
+      "advocateName",
+      "advocateRegistrationNumber",
+      "documentImage",
+      "casePdf"
+    ],
+    "anonymizationNotice": "Party identity is reduced to a closed anonymized role code. No name, relation, address, contact detail, government identifier, advocate identity or document image is returned, logged or inferred; DPDP Act 2023 data-minimisation applies."
+  },
+  "interimStayCatalog": [
+    {
+      "code": "ACTIVE_STAY",
+      "textLabel": "Interim stay reported",
+      "symbol": "solid-exclamation-in-triangle",
+      "shape": "triangle",
+      "ariaLabel": "Interim stay reported - procedural case status only",
+      "colorAlone": false
+    },
+    {
+      "code": "NO_STAY_REPORTED",
+      "textLabel": "No interim stay reported",
+      "symbol": "solid-dash-in-circle",
+      "shape": "circle",
+      "ariaLabel": "No interim stay reported - not litigation clearance",
+      "colorAlone": false
+    },
+    {
+      "code": "STAY_STATUS_UNAVAILABLE",
+      "textLabel": "Interim stay status unavailable",
+      "symbol": "hollow-question-in-circle",
+      "shape": "circle",
+      "ariaLabel": "Interim stay status unavailable - no conclusion inferred",
+      "colorAlone": false
+    }
+  ],
+  "interimStayNotice": "An interim stay is a procedural case status. Its presence, absence or unavailability is not litigation clearance, title evidence, a conclusion on merits or a clean-litigation badge.",
+  "coverageStates": {
+    "RECORDED_MATCHES": "At least one synthetic record matched the declared fixture scope; records[] contains only catalogued synthetic records.",
+    "ZERO_MATCHES": "No synthetic record matched the declared fixture scope. Mandatory zeroMatchesNotice applies; records[] is empty and this is never clean litigation.",
+    "UNAVAILABLE": "Coverage or source rights are unavailable/unindexed. records[] is empty, no record is fabricated, and unavailability is never coerced to zero matches or clean litigation."
+  },
+  "courtRecordFixtures": [
+    {
+      "listingId": "court-pune-civil-142",
+      "coverageState": "RECORDED_MATCHES",
+      "district": "Pune",
+      "courtComplex": "Pune District Court",
+      "indexed": true,
+      "records": [
+        {
+          "cnr": "MHPN0000123452024",
+          "filingYear": 2024,
+          "courtComplex": "Pune District Court",
+          "caseClassification": "CIVIL_SUIT",
+          "partyRole": "PLAINTIFF_ROLE",
+          "interimStay": "ACTIVE_STAY",
+          "hearingStage": "PLEADINGS",
+          "sourceRightsStatus": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "listingId": "court-pcmc-civil-88",
+      "coverageState": "RECORDED_MATCHES",
+      "district": "Pune (PCMC)",
+      "courtComplex": "Pimpri-Chinchwad (PCMC) Civil Court",
+      "indexed": true,
+      "records": [
+        {
+          "cnr": "MHPC0000088002025",
+          "filingYear": 2025,
+          "courtComplex": "Pimpri-Chinchwad (PCMC) Civil Court",
+          "caseClassification": "CIVIL_APPEAL",
+          "partyRole": "RESPONDENT_ROLE",
+          "interimStay": "NO_STAY_REPORTED",
+          "hearingStage": "APPEAL_ADMISSION",
+          "sourceRightsStatus": "NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "listingId": "court-pune-drt-27",
+      "coverageState": "UNAVAILABLE",
+      "district": "Pune",
+      "courtComplex": "Debt Recovery Tribunal (DRT)",
+      "indexed": false,
+      "records": [],
+      "unavailableReason": "Debt Recovery Tribunal is unindexed in the declared mobile boundary scope. The CNR/case metadata below is a synthetic exemplar only and is never projected as an indexed or certified record.",
+      "drtExemplar": {
+        "cnr": "MHDRT000002722024",
+        "filingYear": 2024,
+        "courtComplex": "Debt Recovery Tribunal (DRT)",
+        "caseClassification": "DRT_ORIGINAL_APPLICATION",
+        "partyRole": "APPLICANT_ROLE",
+        "interimStay": "STAY_STATUS_UNAVAILABLE",
+        "hearingStage": "NOT_ASSESSED",
+        "sourceRightsStatus": "NOT_APPROVED"
+      }
+    },
+    {
+      "listingId": "court-pcmc-zero-matches",
+      "coverageState": "ZERO_MATCHES",
+      "district": "Pune (PCMC)",
+      "courtComplex": "Pimpri-Chinchwad (PCMC) Civil Court",
+      "indexed": true,
+      "records": [],
+      "zeroMatchesNotice": "No court records matched this synthetic query scope. Zero matches does not confirm absence of litigation, pending disputes, or unindexed filings."
+    }
+  ],
+  "tribunalScopeLimits": {
+    "indexedTribunals": [
+      "Pune District Court"
+    ],
+    "unindexedTribunals": [
+      "High Court of Bombay",
+      "NCLT",
+      "Debt Recovery Tribunal",
+      "Revenue Tribunal",
+      "MahaRERA",
+      "Consumer Disputes",
+      "Arbitration"
+    ]
+  },
+  "jurisdictionScopeLimits": {
+    "coveredJurisdictions": [
+      "PMC"
+    ],
+    "excludedJurisdictions": [
+      "PCMC",
+      "Pune Rural",
+      "Cantonment",
+      "Haveli"
+    ]
+  },
+  "dateScopeLimits": {
+    "coveredDateWindow": "2024-01-01 to 2026-09-30",
+    "excludedDateBoundaries": [
+      "prior to 2024-01-01",
+      "after 2026-09-30"
+    ]
+  },
+  "legalBoundaryDisclosures": {
+    "alwaysPresent": true,
+    "zeroMatchesNotice": "A synthetic court-index search returning zero matches means only that no record matched the declared query scope. It does not confirm absence of litigation, pending disputes, unindexed filings or clean litigation history. Unassessed or unavailable coverage is not litigation clearance.",
+    "courtNonClearanceNotice": "Zero court dispute matches does not guarantee litigation clearance. A search of civil court records yielding no matches confirms only that no proceedings matched the declared query scope, and does not guarantee freedom from disputes, pending litigation, or unindexed filings.",
+    "noCleanLitigationBadgeNotice": "NO CLEAN-LITIGATION BADGE: no clean-litigation badge appears; this preview never certifies clean litigation.",
+    "nonExhaustiveScopeNotice": "The declared civil-court fixture scope is narrow and non-exhaustive. Unindexed courts, tribunals and pending filings remain unverified.",
+    "legalAdviceNotice": "This preview is informational and is not legal advice, a title report or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English canonical notices are committed here.",
+    "privacyNotice": "Owner phone numbers, email addresses, government identifiers and direct contact particulars are never collected, stored or returned by this preview. Any human-readable scope is redacted with [REDACTED].",
+    "entitlementNotice": "Paid intelligence and comparative valuation remain locked by server session and durable app grants. Client headers, URL parameters, local role selection and browser storage never grant access. Revocation clears all restricted preview cards immediately.",
+    "unavailableNotice": "Unavailable, unindexed or source-rights-denied coverage fails closed to UNAVAILABLE with an empty record list and is never represented as zero matches, clean litigation or a certified record.",
+    "syntheticOnlyNotice": "All CNR numbers, filing years, court complexes, classifications, anonymized roles, stay flags and scope values in this contract are synthetic fixtures with no live eCourts, CIS or DRT connection.",
+    "provenanceOnlyNotice": "Citations to EP-21 and EP-41 are provenance only. They do not satisfy, modify or waive any original product gate, source-rights review or human approval.",
+    "marathiDraftNotice": "Marathi labels and notices are draft-pending human linguistic and legal review; only English canonical notices are approved here."
+  },
+  "constraints": {
+    "errorCodes": [
+      "INVALID_LISTING_ID",
+      "UNKNOWN_LISTING_ID",
+      "INVALID_LOCALE",
+      "INVALID_QUERY",
+      "INVALID_JSON",
+      "INVALID_PAYLOAD_SIZE",
+      "UNKNOWN_FIELDS_PRESENT",
+      "PRIVATE_FIELDS_PRESENT",
+      "MUTATION_FIELDS_PRESENT",
+      "SOURCE_RIGHTS_DENIED"
+    ],
+    "statusCodes": {
+      "200": "Successful bounded synthetic preview with provenance and disclosures.",
+      "400": "Malformed, unsupported-locale, oversized, unknown/private/mutation-field or wrong-type request. Body is {error:{code,message,clientSafe:true}} with no echoed input.",
+      "403": "SOURCE_RIGHTS_DENIED when a caller asserts licensed, certified or verified government court data. No data is returned.",
+      "404": "UNKNOWN_LISTING_ID for a well-formed but unrecognised identifier."
+    },
+    "errorEnvelope": {
+      "required": [
+        "error"
+      ],
+      "error": {
+        "required": [
+          "code",
+          "message",
+          "clientSafe"
+        ],
+        "code": "string from constraints.errorCodes",
+        "message": "bounded client-safe text without the rejected value",
+        "clientSafe": true
+      },
+      "forbidden": [
+        "echoedInput",
+        "stackTrace",
+        "connectionString",
+        "serverPath",
+        "credential",
+        "identityNumber",
+        "partyName",
+        "cnrEcho"
+      ]
+    },
+    "nonCoercion": [
+      "ZERO_MATCHES is not clean litigation and never implies absence of unindexed filings; the zeroMatchesNotice is mandatory on every ZERO_MATCHES response.",
+      "UNAVAILABLE coverage emits an empty records[] and never zero, clean, indexed or certified records.",
+      "A DRT exemplar is never projected as an indexed record; DRT remains in unindexedTribunals with a scope notice.",
+      "An anonymized partyRole is a closed role code only; no personal identifier, contact field, advocate identity or document image is ever returned or logged.",
+      "An ACTIVE_STAY or NO_STAY_REPORTED flag is a procedural status only and is never promoted to litigation clearance or title evidence."
+    ],
+    "pendingHumanGates": [
+      "G04",
+      "G05",
+      "G07",
+      "ECOURTS_SOURCE_RIGHTS_REVIEW",
+      "CERTIFIED_COURT_COPY_REVIEW",
+      "ADVOCATE_TITLE_CERTIFICATE_REVIEW",
+      "LEGAL_TITLE_REVIEW",
+      "MR_LINGUISTIC_REVIEW"
+    ]
+  },
+  "exactExamples": [
+    {
+      "id": "records-request-recorded",
+      "op": "GET_COURT_RECORDS",
+      "direction": "request",
+      "title": "records request recorded",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/court/records",
+        "query": {
+          "listingId": "court-pune-civil-142",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "records-response-recorded",
+      "op": "GET_COURT_RECORDS",
+      "direction": "response",
+      "title": "Bounded synthetic civil-suit record with disclosures",
+      "payload": {
+        "listingId": "court-pune-civil-142",
+        "locale": "en",
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "sourceRightsStatus": "NOT_APPROVED"
+        },
+        "coverage": {
+          "state": "RECORDED_MATCHES",
+          "countLabel": "1 synthetic record matched",
+          "notice": "Synthetic civil-court fixture scope only"
+        },
+        "records": [
+          {
+            "cnr": "MHPN0000123452024",
+            "filingYear": 2024,
+            "courtComplex": "Pune District Court",
+            "caseClassification": "CIVIL_SUIT",
+            "partyRole": "PLAINTIFF_ROLE",
+            "interimStay": "ACTIVE_STAY",
+            "hearingStage": "PLEADINGS",
+            "sourceRightsStatus": "NOT_APPROVED"
+          }
+        ],
+        "disclosures": {
+          "zeroMatchesNotice": "A synthetic court-index search returning zero matches means only that no record matched the declared query scope. It does not confirm absence of litigation, pending disputes, unindexed filings or clean litigation history. Unassessed or unavailable coverage is not litigation clearance.",
+          "courtNonClearanceNotice": "Zero court dispute matches does not guarantee litigation clearance. A search of civil court records yielding no matches confirms only that no proceedings matched the declared query scope, and does not guarantee freedom from disputes, pending litigation, or unindexed filings.",
+          "noCleanLitigationBadgeNotice": "NO CLEAN-LITIGATION BADGE: no clean-litigation badge appears; this preview never certifies clean litigation.",
+          "legalAdviceNotice": "This preview is informational and is not legal advice, a title report or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English canonical notices are committed here.",
+          "privacyNotice": "Owner phone numbers, email addresses, government identifiers and direct contact particulars are never collected, stored or returned by this preview. Any human-readable scope is redacted with [REDACTED].",
+          "syntheticOnlyNotice": "All CNR numbers, filing years, court complexes, classifications, anonymized roles, stay flags and scope values in this contract are synthetic fixtures with no live eCourts, CIS or DRT connection."
+        },
+        "pendingHumanGates": [
+          "G04",
+          "G05",
+          "G07",
+          "ECOURTS_SOURCE_RIGHTS_REVIEW",
+          "LEGAL_TITLE_REVIEW",
+          "MR_LINGUISTIC_REVIEW"
+        ]
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "records-request-zero-matches",
+      "op": "GET_COURT_RECORDS",
+      "direction": "request",
+      "title": "records request zero matches",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/court/records",
+        "query": {
+          "listingId": "court-pcmc-zero-matches",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "records-response-zero-matches",
+      "op": "GET_COURT_RECORDS",
+      "direction": "response",
+      "title": "Zero matches with mandatory non-clearance disclosure",
+      "payload": {
+        "listingId": "court-pcmc-zero-matches",
+        "locale": "en",
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "sourceRightsStatus": "NOT_APPROVED"
+        },
+        "coverage": {
+          "state": "ZERO_MATCHES",
+          "countLabel": "0 matching records in narrow fixture scope",
+          "notice": "No court records matched this synthetic query scope. Zero matches does not confirm absence of litigation, pending disputes, or unindexed filings."
+        },
+        "records": [],
+        "disclosures": {
+          "zeroMatchesNotice": "A synthetic court-index search returning zero matches means only that no record matched the declared query scope. It does not confirm absence of litigation, pending disputes, unindexed filings or clean litigation history. Unassessed or unavailable coverage is not litigation clearance.",
+          "courtNonClearanceNotice": "Zero court dispute matches does not guarantee litigation clearance. A search of civil court records yielding no matches confirms only that no proceedings matched the declared query scope, and does not guarantee freedom from disputes, pending litigation, or unindexed filings.",
+          "noCleanLitigationBadgeNotice": "NO CLEAN-LITIGATION BADGE: no clean-litigation badge appears; this preview never certifies clean litigation.",
+          "legalAdviceNotice": "This preview is informational and is not legal advice, a title report or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English canonical notices are committed here.",
+          "privacyNotice": "Owner phone numbers, email addresses, government identifiers and direct contact particulars are never collected, stored or returned by this preview. Any human-readable scope is redacted with [REDACTED].",
+          "syntheticOnlyNotice": "All CNR numbers, filing years, court complexes, classifications, anonymized roles, stay flags and scope values in this contract are synthetic fixtures with no live eCourts, CIS or DRT connection."
+        },
+        "pendingHumanGates": [
+          "G04",
+          "G05",
+          "G07",
+          "ECOURTS_SOURCE_RIGHTS_REVIEW",
+          "LEGAL_TITLE_REVIEW",
+          "MR_LINGUISTIC_REVIEW"
+        ]
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "records-request-unavailable-drt",
+      "op": "GET_COURT_RECORDS",
+      "direction": "request",
+      "title": "records request unavailable drt",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/court/records",
+        "query": {
+          "listingId": "court-pune-drt-27",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "records-response-unavailable-drt",
+      "op": "GET_COURT_RECORDS",
+      "direction": "response",
+      "title": "Unindexed DRT fixture fails closed to UNAVAILABLE",
+      "payload": {
+        "listingId": "court-pune-drt-27",
+        "locale": "en",
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "sourceRightsStatus": "NOT_APPROVED"
+        },
+        "coverage": {
+          "state": "UNAVAILABLE",
+          "countLabel": "Coverage unavailable",
+          "notice": "Court record lookup is currently unavailable. Unavailable coverage does not imply absence of litigation."
+        },
+        "records": [],
+        "disclosures": {
+          "zeroMatchesNotice": "A synthetic court-index search returning zero matches means only that no record matched the declared query scope. It does not confirm absence of litigation, pending disputes, unindexed filings or clean litigation history. Unassessed or unavailable coverage is not litigation clearance.",
+          "courtNonClearanceNotice": "Zero court dispute matches does not guarantee litigation clearance. A search of civil court records yielding no matches confirms only that no proceedings matched the declared query scope, and does not guarantee freedom from disputes, pending litigation, or unindexed filings.",
+          "unavailableNotice": "Unavailable, unindexed or source-rights-denied coverage fails closed to UNAVAILABLE with an empty record list and is never represented as zero matches, clean litigation or a certified record.",
+          "noCleanLitigationBadgeNotice": "NO CLEAN-LITIGATION BADGE: no clean-litigation badge appears; this preview never certifies clean litigation.",
+          "legalAdviceNotice": "This preview is informational and is not legal advice, a title report or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English canonical notices are committed here.",
+          "syntheticOnlyNotice": "All CNR numbers, filing years, court complexes, classifications, anonymized roles, stay flags and scope values in this contract are synthetic fixtures with no live eCourts, CIS or DRT connection."
+        },
+        "pendingHumanGates": [
+          "G04",
+          "G05",
+          "G07",
+          "ECOURTS_SOURCE_RIGHTS_REVIEW",
+          "CERTIFIED_COURT_COPY_REVIEW",
+          "LEGAL_TITLE_REVIEW",
+          "MR_LINGUISTIC_REVIEW"
+        ]
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "tribunals-request-pcmc",
+      "op": "GET_COURT_TRIBUNALS",
+      "direction": "request",
+      "title": "tribunals request pcmc",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/court/tribunals",
+        "query": {
+          "listingId": "court-pcmc-zero-matches",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "tribunals-response-pcmc",
+      "op": "GET_COURT_TRIBUNALS",
+      "direction": "response",
+      "title": "Tribunal and jurisdiction scope limits with no clean-litigation badge",
+      "payload": {
+        "listingId": "court-pcmc-zero-matches",
+        "locale": "en",
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "sourceRightsStatus": "NOT_APPROVED"
+        },
+        "tribunalScope": {
+          "indexedTribunals": [
+            "Pune District Court"
+          ],
+          "unindexedTribunals": [
+            "High Court of Bombay",
+            "NCLT",
+            "Debt Recovery Tribunal",
+            "Revenue Tribunal",
+            "MahaRERA",
+            "Consumer Disputes",
+            "Arbitration"
+          ]
+        },
+        "jurisdictionScope": {
+          "coveredJurisdictions": [
+            "PMC"
+          ],
+          "excludedJurisdictions": [
+            "PCMC",
+            "Pune Rural",
+            "Cantonment",
+            "Haveli"
+          ]
+        },
+        "dateScope": {
+          "coveredDateWindow": "2024-01-01 to 2026-09-30",
+          "excludedDateBoundaries": [
+            "prior to 2024-01-01",
+            "after 2026-09-30"
+          ]
+        },
+        "noCleanLitigationBadge": {
+          "symbol": "hollow-ban-circle",
+          "shape": "circle",
+          "textLabel": "NO CLEAN-LITIGATION BADGE",
+          "ariaLabel": "No clean-litigation badge appears; zero matches never certifies clean litigation",
+          "colorAlone": false
+        },
+        "disclosures": {
+          "zeroMatchesNotice": "A synthetic court-index search returning zero matches means only that no record matched the declared query scope. It does not confirm absence of litigation, pending disputes, unindexed filings or clean litigation history. Unassessed or unavailable coverage is not litigation clearance.",
+          "courtNonClearanceNotice": "Zero court dispute matches does not guarantee litigation clearance. A search of civil court records yielding no matches confirms only that no proceedings matched the declared query scope, and does not guarantee freedom from disputes, pending litigation, or unindexed filings.",
+          "nonExhaustiveScopeNotice": "The declared civil-court fixture scope is narrow and non-exhaustive. Unindexed courts, tribunals and pending filings remain unverified.",
+          "legalAdviceNotice": "This preview is informational and is not legal advice, a title report or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English canonical notices are committed here.",
+          "privacyNotice": "Owner phone numbers, email addresses, government identifiers and direct contact particulars are never collected, stored or returned by this preview. Any human-readable scope is redacted with [REDACTED].",
+          "syntheticOnlyNotice": "All CNR numbers, filing years, court complexes, classifications, anonymized roles, stay flags and scope values in this contract are synthetic fixtures with no live eCourts, CIS or DRT connection."
+        },
+        "pendingHumanGates": [
+          "G04",
+          "G05",
+          "G07",
+          "ECOURTS_SOURCE_RIGHTS_REVIEW",
+          "LEGAL_TITLE_REVIEW",
+          "MR_LINGUISTIC_REVIEW"
+        ]
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "records-request-mr",
+      "op": "GET_COURT_RECORDS",
+      "direction": "request",
+      "title": "records request mr",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/court/records",
+        "query": {
+          "listingId": "court-pune-civil-142",
+          "lang": "mr-IN"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "records-response-mr",
+      "op": "GET_COURT_RECORDS",
+      "direction": "response",
+      "title": "Marathi locale normalizes to mr with draft label and canonical notices",
+      "payload": {
+        "listingId": "court-pune-civil-142",
+        "locale": "mr",
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "sourceRightsStatus": "NOT_APPROVED"
+        },
+        "coverage": {
+          "state": "RECORDED_MATCHES",
+          "countLabel": "1 सिंथेटिक नोंद",
+          "notice": "केवळ सिंथेटिक दिवाणी न्यायालय कक्ष"
+        },
+        "records": [
+          {
+            "cnr": "MHPN0000123452024",
+            "filingYear": 2024,
+            "courtComplex": "पुणे जिल्हा न्यायालय",
+            "caseClassification": "CIVIL_SUIT",
+            "caseClassificationLabel": "दीवाणी वाद",
+            "partyRole": "PLAINTIFF_ROLE",
+            "partyRoleLabel": "वादी (केवळ भूमिका)",
+            "interimStay": "ACTIVE_STAY",
+            "interimStayLabel": "तात्पुरता स्थगिती अहवाल",
+            "hearingStage": "PLEADINGS",
+            "sourceRightsStatus": "NOT_APPROVED"
+          }
+        ],
+        "disclosures": {
+          "zeroMatchesNotice": "A synthetic court-index search returning zero matches means only that no record matched the declared query scope. It does not confirm absence of litigation, pending disputes, unindexed filings or clean litigation history. Unassessed or unavailable coverage is not litigation clearance.",
+          "courtNonClearanceNotice": "Zero court dispute matches does not guarantee litigation clearance. A search of civil court records yielding no matches confirms only that no proceedings matched the declared query scope, and does not guarantee freedom from disputes, pending litigation, or unindexed filings.",
+          "noCleanLitigationBadgeNotice": "NO CLEAN-LITIGATION BADGE: no clean-litigation badge appears; this preview never certifies clean litigation.",
+          "legalAdviceNotice": "This preview is informational and is not legal advice, a title report or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English canonical notices are committed here.",
+          "marathiDraftNotice": "Marathi labels and notices are draft-pending human linguistic and legal review; only English canonical notices are approved here.",
+          "syntheticOnlyNotice": "All CNR numbers, filing years, court complexes, classifications, anonymized roles, stay flags and scope values in this contract are synthetic fixtures with no live eCourts, CIS or DRT connection."
+        },
+        "pendingHumanGates": [
+          "G04",
+          "G05",
+          "G07",
+          "ECOURTS_SOURCE_RIGHTS_REVIEW",
+          "LEGAL_TITLE_REVIEW",
+          "MR_LINGUISTIC_REVIEW"
+        ]
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "reject-malformed-listing-id",
+      "op": "GET_COURT_RECORDS",
+      "direction": "request",
+      "title": "Traversal listingId is rejected without echo",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/court/records",
+        "query": {
+          "listingId": "../../etc/passwd",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_LISTING_ID",
+        "status": 400,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-unsupported-locale",
+      "op": "GET_COURT_RECORDS",
+      "direction": "request",
+      "title": "Unsupported hi-IN locale is rejected",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/court/records",
+        "query": {
+          "listingId": "court-pune-civil-142",
+          "lang": "hi-IN"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_LOCALE",
+        "status": 400,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-unknown-listing-id",
+      "op": "GET_COURT_RECORDS",
+      "direction": "request",
+      "title": "Well-formed unknown listingId is rejected",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/court/records",
+        "query": {
+          "listingId": "court-not-in-fixtures",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "UNKNOWN_LISTING_ID",
+        "status": 404,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-private-field",
+      "op": "GET_COURT_RECORDS",
+      "direction": "request",
+      "title": "Party identity field is rejected without echo",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/court/records",
+        "query": {
+          "listingId": "court-pune-civil-142",
+          "lang": "en",
+          "partyName": "A Real Person"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "PRIVATE_FIELDS_PRESENT",
+        "status": 400,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-wrong-type-listing-id",
+      "op": "GET_COURT_RECORDS",
+      "direction": "request",
+      "title": "Non-string listingId is rejected",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/court/records",
+        "query": {
+          "listingId": 142,
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_LISTING_ID",
+        "status": 400,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-source-rights-assertion",
+      "op": "GET_COURT_RECORDS",
+      "direction": "request",
+      "title": "Asserted certified copy is denied without data",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/court/records",
+        "query": {
+          "listingId": "court-pune-civil-142",
+          "lang": "en",
+          "certifiedCourtCopy": "true"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "SOURCE_RIGHTS_DENIED",
+        "status": 403,
+        "noEcho": true
+      }
+    }
+  ],
+  "goldens": [
+    {
+      "id": "cnr-shape-and-filing-year",
+      "assertion": "Every projected record CNR matches ^[A-Z]{2}[A-Z0-9]{4}[0-9]{7}[0-9]{4}$ (length 17) and its filingYear is the final four digits; the DRT exemplar is not projected."
+    },
+    {
+      "id": "recorded-civil-suit-fidelity",
+      "assertion": "court-pune-civil-142 projects exactly one CIVIL_SUIT record with ACTIVE_STAY, PLAINTIFF_ROLE, Pune District Court and filingYear 2024."
+    },
+    {
+      "id": "zero-matches-disclosure",
+      "assertion": "court-pcmc-zero-matches yields coverage ZERO_MATCHES, empty records[] and the canonical zeroMatchesNotice; no clean-litigation badge is present."
+    },
+    {
+      "id": "drt-unindexed-unavailable",
+      "assertion": "court-pune-drt-27 yields UNAVAILABLE with empty records[], keeps DRT in unindexedTribunals and never projects the DRT exemplar as indexed."
+    },
+    {
+      "id": "tribunal-scope-limits",
+      "assertion": "Tribunal response lists exactly 'Pune District Court' as indexed and includes DRT, NCLT, Revenue Tribunal, MahaRERA, Consumer Disputes and Arbitration as unindexed; PMC covered and PCMC/Haveli excluded; date window 2024-01-01 to 2026-09-30."
+    },
+    {
+      "id": "non-color-stay-indicators",
+      "assertion": "Every interim stay entry carries symbol, shape, textLabel, ariaLabel and colorAlone=false; no color-only indicator exists."
+    },
+    {
+      "id": "no-private-fields",
+      "assertion": "No response contains any partyRoleCatalog.forbiddenFields key at any depth; private-field requests are bounded 400 with no echo."
+    }
+  ],
+  "consumerDifferences": {
+    "web": "apps/property/src/app/listing-detail.ts exposes CourtCheckState ('NoMatchesFound'|'NotAssessed'|'Unavailable') and describeCourtCheckBoundary; this contract maps RECORDED_MATCHES->NoMatchesFound-with-records where a match exists, ZERO_MATCHES->NoMatchesFound and UNAVAILABLE->Unavailable. apps/property/src/app/verification-trust.ts supplies LD-02/LD-05/LD-06/LD-07. Read-only provenance; no web file is edited or cut over.",
+    "mobile": "apps/property-mobile/test/court-record-boundary.screen.test.ts and mobile-view.adapter.ts use DEFAULT_SYNTHETIC_COURT_RECORD_BOUNDARY_LIMITS and buildSyntheticCourtRecordBoundaryPanel with tribunal/jurisdiction/date scope limits and 'NO CLEAN-LITIGATION BADGE'. The wire emits structured equivalents. Read-only provenance; no Expo/native build or device evidence is claimed.",
+    "locale": "Mobile preview-locale supports hi-IN; this API supports only en/mr and rejects hi-IN as INVALID_LOCALE. Documented divergence, not silently broadened."
+  },
+  "reuseTable": [
+    {
+      "capability": "Accepted numeric-loopback contract envelope and rejection idioms",
+      "sourceExport": "RECORD_OF_RIGHTS_PREVIEW_CONTRACT.json (MHP-NET-066, Done) and REGISTRY_TRANSACTION_PREVIEW_CONTRACT.json (MHP-NET-061, Done)",
+      "consumingPath": "operations, listingId, locales, constraints, exactExamples, goldens",
+      "executedTest": "Structural parity with the two accepted contracts; strict listingId/locale/private-field examples included and validated by the focused offline checker.",
+      "gap": "Pattern reuse only; no accepted source or client file was copied or modified."
+    },
+    {
+      "capability": "Mobile court-record boundary vocabulary and scope limits",
+      "sourceExport": "apps/property-mobile/test/court-record-boundary.screen.test.ts; apps/property-mobile/src/mobile-view.adapter.ts (MHP-MOB-053, Done)",
+      "consumingPath": "tribunalScopeLimits, jurisdictionScopeLimits, dateScopeLimits, legalBoundaryDisclosures, exactExamples",
+      "executedTest": "Exact indexed/unindexed tribunal, jurisdiction, date-window and no-clean-litigation literals read from the named test and reused verbatim.",
+      "gap": "Read-only provenance; no Expo build, device or release evidence and no shared mobile package import in this contract-only slice."
+    },
+    {
+      "capability": "Web court non-clearance and legal disclaimer copy",
+      "sourceExport": "apps/property/src/app/verification-trust.ts (MHP-FE-052, Done) and apps/property/src/app/listing-detail.ts (MHP-FE-051, Done)",
+      "consumingPath": "legalBoundaryDisclosures zeroMatchesNotice/courtNonClearanceNotice/legalAdviceNotice and consumerDifferences.web",
+      "executedTest": "LD-02, LD-05, LD-06, LD-07 and COURT_LITIGATION_NON_CLEARANCE strings transcribed verbatim from the named source.",
+      "gap": "Read-only provenance; no Angular/Jest, SSR render or client cutover evidence."
+    },
+    {
+      "capability": "Property public status and .NET backend boundary",
+      "sourceExport": "DOTNET_BACKEND_DECISION.md, SHARED_REUSE.md, BACKEND_REUSE_INVENTORY.md, packages/property-foundation/src/public-status.ts, core/README.md",
+      "consumingPath": "boundary, provenance and the two-file scope decision",
+      "executedTest": "Baseline API build exit 0 and 10217-check contract suite exit 0 re-run before authoring; no shared package, identity or client file edited.",
+      "gap": "SHARED_REUSE.md and BACKEND_REUSE_INVENTORY.md still describe the historical NestJS Property target; outside this exact two-file scope, not edited."
+    },
+    {
+      "capability": "Non-color status indicator idioms",
+      "sourceExport": "RECORD_OF_RIGHTS_PREVIEW_CONTRACT.json mutationStatusCatalog (MHP-NET-066, Done); mobile boundary panel indicators (MHP-MOB-053)",
+      "consumingPath": "interimStayCatalog and tribunal noCleanLitigationBadge",
+      "executedTest": "symbol/shape/textLabel/ariaLabel/colorAlone=false shape reconciled by the focused checker.",
+      "gap": "Pattern reuse only; no UI component was rendered in this contract slice."
+    }
+  ],
+  "gaps": [
+    "No live eCourts/CIS, DRT or revenue-tribunal connection exists; all CNR, filing-year, court-complex, classification, role, stay and scope values are synthetic fixtures with sourceRightsStatus NOT_APPROVED.",
+    "Zero court matches never establish clear litigation; unindexed courts, tribunals and pending filings remain unverified and no clean-litigation badge is permitted.",
+    "No clean title, ownership chain, litigation clearance, marketable-title conclusion or government certification is established; EP-21/EP-41 and G04/G05/G07 plus source-rights/certified-copy/advocate-title gates remain pending and unwaived.",
+    "Marathi copy is draft-pending human linguistic and legal review; reviewStatus is a discriminator, not an approval.",
+    "Runtime slices MHP-NET-072..075 (domain/validator, synthetic service, loopback endpoints, parity checks) are separate gated stories; no endpoint exists in this slice.",
+    "No reviewed shared .NET court-record/eCourts package exists in the backend inventory; adding one needs a separate shared-foundation story."
+  ]
+}

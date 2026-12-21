@@ -25,3 +25,8 @@ Current handoffs: `backlog/Screen_API_Contracts.csv`, `backlog/UI_API_Field_Bind
 Run `python scripts/validate_project.py`. This checks planning integrity and refreshes the issue views, dependency diagram and static report. It does not approve gates, validate official source rights or prove runtime behavior.
 
 See [consolidation record](docs/CONSOLIDATION_REVIEW.md) and `validation/FILE_CHANGES.csv` for removed/renamed files and rollback details. Version information stays inside documentation; current filenames and directories are unversioned.
+
+
+## Standalone Property API
+
+See [API development runbook](docs/api/STANDALONE_RUNBOOK.md) for local API and contract-test setup. Existing planning remains intact.

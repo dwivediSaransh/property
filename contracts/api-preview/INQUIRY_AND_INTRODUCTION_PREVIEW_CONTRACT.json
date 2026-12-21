@@ -1,0 +1,1460 @@
+{
+  "contract": "property-inquiry-and-introduction-preview",
+  "version": 1,
+  "story": "MHP-NET-041",
+  "languageNeutral": true,
+  "status": "candidate-planning-contract",
+  "acceptanceState": "Done Candidate pending independent matching-commit review; this document is not an accepted contract yet.",
+  "title": "Language-neutral local synthetic inquiry-draft validation and reciprocal-introduction preview request/response contract for the Property .NET API",
+  "boundary": {
+    "runtimeEndpointInThisSlice": false,
+    "noRuntimeEndpoint": true,
+    "executionBoundary": "Internal synthetic local stateless preview over numeric loopback when implemented by later slices. No HTTP registration, identity authority, persistence, message queue, telephony/provider call, live seller contact, deployment or client cutover is authorized by this contract.",
+    "provenanceOnly": true,
+    "gatesUnwaived": "Original product gates, human localization/linguistic/legal review, source rights, identity, entitlement, persistence, live-data and release gates remain in force and are unwaived. This contract cites MHP-0235/0474/0597 for provenance only and waives none of their gates.",
+    "noPersistence": true,
+    "noContactHarvesting": true
+  },
+  "inspectionSources": [
+    "apps/property/src/app/inquiry-draft.ts (accepted MHP-FE-041/042: InquiryDraft, validateInquiryDraft, INQUIRY_MAX_MESSAGE_LENGTH=1000, ReciprocalIntroductionState, describeReciprocalIntroductionBoundary, submitInquiry -> unavailable)",
+    "apps/property/src/app/listing-detail.ts (accepted fixture catalog listing-1..listing-5, isShortlistableListingId, getListingFixture, formatMoney en-IN/INR)",
+    "apps/property/src/app/locale.ts (inquiry.* validation, reciprocal and unavailable message keys)",
+    "apps/property-mobile/src/section-navigation.ts (SyntheticInquiryDraft, ReciprocalConsentStateId, buildReciprocalIntroductionBanner, INQUIRY_DELIVERY_UNAVAILABLE_REASON)",
+    "apps/property-mobile/src/mobile-view.adapter.ts (evidence/ASR provenance, no-harvesting notices, INR units)",
+    "autopilot/projects/property/backend/DISCOVERY_PREVIEW_CONTRACT.json (accepted MHP-NET-026 INR/units/provenance pattern)",
+    "packages/property-foundation/src/public-status.ts (foundationStatus: UNAVAILABLE/NotAssessed/FOUNDATION_ONLY)",
+    "autopilot/projects/property/backend/INQUIRY_AND_INTRODUCTION_PREVIEW_PLAN.json"
+  ],
+  "provenance": {
+    "kind": "SYNTHETIC_LOCAL_PREVIEW",
+    "notLive": true,
+    "noSourceRightsClaim": true,
+    "noTitleOrOwnershipClaim": true,
+    "noContactHarvesting": true,
+    "sourceFixtureIds": [
+      "listing-1",
+      "listing-2",
+      "listing-3",
+      "listing-4",
+      "listing-5"
+    ],
+    "statement": "Synthetic local preview only. Every response carries this provenance; no live listing, identity, registry, contact, title or ownership source is queried. Missing or unavailable data is reported as unavailable, never as zero.",
+    "requiredOnEveryResponse": true
+  },
+  "units": {
+    "currency": "INR",
+    "moneyBaseUnit": "RUPEES",
+    "moneyRepresentation": "integer rupees (no paise); absent value is JSON null, never 0",
+    "moneyNote": "Inquiry validation does not compute, transmit or persist money. Any listing money referenced by a later implementation stays in INR integer rupees with null-as-unavailable semantics from the accepted DISCOVERY_PREVIEW_CONTRACT.json; no ₹0, no inferred value and no unit-less amount is introduced here.",
+    "messageLengthUnit": "CHARACTERS",
+    "maxMessageLengthCharacters": 1000,
+    "messageLengthRule": "Both raw message.length and message.trim().length are measured in UTF-16 code units as in the accepted web validator; either exceeding 1000 is rejected.",
+    "timestampFormat": "ISO-8601 UTC with milliseconds or null when unassessed",
+    "booleanRepresentation": "JSON true/false; consent is valid only when exactly true"
+  },
+  "operation": {
+    "id": "validate-inquiry-draft",
+    "method": "POST",
+    "path": "/property/preview/inquiries/validate",
+    "contentType": "application/json",
+    "runtimeEndpointInThisSlice": false,
+    "noRuntimeEndpoint": true,
+    "stateless": true,
+    "requestEnvelope": {
+      "type": "object",
+      "closed": true,
+      "requiredFields": [
+        "listingId",
+        "message",
+        "consentToShareContact"
+      ],
+      "fields": {
+        "listingId": {
+          "type": "string",
+          "required": true,
+          "trimRequired": true,
+          "catalog": [
+            "listing-1",
+            "listing-2",
+            "listing-3",
+            "listing-4",
+            "listing-5"
+          ],
+          "note": "Must match a synthetic catalog fixture id; hostile or unknown id is rejected with a bounded code."
+        },
+        "message": {
+          "type": "string",
+          "required": true,
+          "trimmedNonEmpty": true,
+          "maxLengthCharacters": 1000,
+          "contentRules": "No script/markup, SQL control tokens, control characters or injection payloads."
+        },
+        "consentToShareContact": {
+          "type": "boolean",
+          "required": true,
+          "mustEqual": true,
+          "note": "Canonical web field name. Plan alias buyerConsentToShareContact and mobile alias contactConsentGranted are documented in consumerDifferences but are not accepted as extra request keys."
+        }
+      }
+    },
+    "responseEnvelope": {
+      "type": "object",
+      "requiredFields": [
+        "provenance",
+        "outcome",
+        "listingCheck",
+        "validation",
+        "messageEvaluation",
+        "liveSubmission",
+        "reciprocalIntroduction",
+        "boundary"
+      ],
+      "outcomes": [
+        "PREVIEW_VALIDATED",
+        "REJECTED"
+      ],
+      "note": "Envelope is deterministic and stateless: no random ids, timestamps or server-generated PII. Same request bytes produce the same response."
+    },
+    "validation": {
+      "listingId": {
+        "missing": "LISTING_REQUIRED",
+        "blank": "LISTING_REQUIRED",
+        "unknown": "UNKNOWN_LISTING_ID",
+        "hostile": "INVALID_LISTING_ID"
+      },
+      "message": {
+        "missing": "MESSAGE_REQUIRED",
+        "blank": "MESSAGE_REQUIRED",
+        "tooLong": "MESSAGE_TOO_LONG",
+        "hostileContent": "MESSAGE_CONTENT_REJECTED"
+      },
+      "consent": {
+        "missingOrFalse": "CONSENT_REQUIRED",
+        "nonBoolean": "CONSENT_REQUIRED"
+      },
+      "allErrorsReturned": true,
+      "clientSafeMessagesOnly": true
+    },
+    "rejectedRequestFields": {
+      "contactAndPrivate": {
+        "fields": [
+          "buyerName",
+          "buyerPhone",
+          "buyerEmail",
+          "buyerContact",
+          "phone",
+          "email",
+          "address",
+          "contactDetails",
+          "aadhaar",
+          "aadhaarNumber",
+          "pan",
+          "panNumber",
+          "sellerContact",
+          "sellerPhone",
+          "sellerEmail"
+        ],
+        "code": "PRIVATE_FIELDS_PRESENT",
+        "rule": "Contact, identity and private detail fields are never accepted, echoed, logged or stored. A request carrying them is rejected before any evaluation."
+      },
+      "mutation": {
+        "fields": [
+          "persist",
+          "save",
+          "send",
+          "submit",
+          "notify",
+          "publish",
+          "store",
+          "write",
+          "queue",
+          "transmit",
+          "deliver"
+        ],
+        "code": "MUTATION_FIELDS_REJECTED",
+        "rule": "No request field may request persistence, transmission, queueing, notification or provider delivery."
+      },
+      "unknown": {
+        "code": "UNKNOWN_FIELD",
+        "rule": "The request object is closed; any key other than listingId, message and consentToShareContact is rejected."
+      },
+      "harvestingBoundary": "The endpoint never returns seller contact details, accepts no buyer contact details, and discloses no party PII. Buyer opt-in alone never initiates an introduction."
+    },
+    "errorCodes": {
+      "LISTING_REQUIRED": "Listing is required.",
+      "UNKNOWN_LISTING_ID": "Listing is not part of the synthetic preview catalog.",
+      "INVALID_LISTING_ID": "Listing identifier is invalid.",
+      "MESSAGE_REQUIRED": "Message is required.",
+      "MESSAGE_TOO_LONG": "Message must be 1000 characters or fewer.",
+      "MESSAGE_CONTENT_REJECTED": "Message contains disallowed content and was rejected.",
+      "CONSENT_REQUIRED": "Consent to share contact details is required.",
+      "PRIVATE_FIELDS_PRESENT": "Contact or private fields are not accepted in local preview.",
+      "MUTATION_FIELDS_REJECTED": "Mutation or delivery fields are not accepted in local preview.",
+      "UNKNOWN_FIELD": "Unknown request field.",
+      "MALFORMED_JSON": "Malformed JSON request.",
+      "PAYLOAD_TOO_LARGE": "Payload exceeds the bounded preview limit."
+    },
+    "exampleIndex": [
+      {
+        "id": "inquiry-req-valid-consent",
+        "valid": true,
+        "codes": []
+      },
+      {
+        "id": "inquiry-req-valid-no-consent",
+        "valid": true,
+        "codes": []
+      },
+      {
+        "id": "inquiry-req-missing-listing",
+        "valid": false,
+        "codes": [
+          "LISTING_REQUIRED"
+        ]
+      },
+      {
+        "id": "inquiry-req-empty-message",
+        "valid": false,
+        "codes": [
+          "MESSAGE_REQUIRED"
+        ]
+      },
+      {
+        "id": "inquiry-req-message-too-long",
+        "valid": false,
+        "codes": [
+          "MESSAGE_TOO_LONG"
+        ]
+      },
+      {
+        "id": "inquiry-req-message-too-long-trailing-space",
+        "valid": false,
+        "codes": [
+          "MESSAGE_TOO_LONG"
+        ]
+      },
+      {
+        "id": "inquiry-req-hostile-message",
+        "valid": false,
+        "codes": [
+          "MESSAGE_CONTENT_REJECTED"
+        ]
+      },
+      {
+        "id": "inquiry-req-unknown-listing",
+        "valid": false,
+        "codes": [
+          "UNKNOWN_LISTING_ID"
+        ]
+      },
+      {
+        "id": "inquiry-req-hostile-listing",
+        "valid": false,
+        "codes": [
+          "INVALID_LISTING_ID"
+        ]
+      },
+      {
+        "id": "inquiry-req-false-consent",
+        "valid": false,
+        "codes": [
+          "CONSENT_REQUIRED"
+        ]
+      },
+      {
+        "id": "inquiry-req-contact-fields",
+        "valid": false,
+        "codes": [
+          "PRIVATE_FIELDS_PRESENT"
+        ]
+      },
+      {
+        "id": "inquiry-req-mutation-fields",
+        "valid": false,
+        "codes": [
+          "MUTATION_FIELDS_REJECTED"
+        ]
+      },
+      {
+        "id": "inquiry-req-unknown-field",
+        "valid": false,
+        "codes": [
+          "UNKNOWN_FIELD"
+        ]
+      },
+      {
+        "id": "inquiry-req-multiple-errors",
+        "valid": false,
+        "codes": [
+          "LISTING_REQUIRED",
+          "MESSAGE_REQUIRED",
+          "CONSENT_REQUIRED"
+        ]
+      }
+    ]
+  },
+  "reciprocalIntroduction": {
+    "canonicalStates": [
+      "consent-required",
+      "awaiting-seller-reciprocal-opt-in"
+    ],
+    "stateRule": "state is consent-required unless consentToShareContact is exactly true, in which case it is awaiting-seller-reciprocal-opt-in. Buyer opt-in never reveals seller contact and never creates a live introduction.",
+    "notices": {
+      "consent-required": "Introductions require explicit buyer opt-in and reciprocal seller consent. No contact details are shared without mutual consent, and no title, identity, or property documents are required.",
+      "awaiting-seller-reciprocal-opt-in": "Buyer opt-in selected in memory only. Contact details are never disclosed unilaterally; an introduction occurs only if the seller also grants reciprocal consent once live service opens."
+    },
+    "invariants": [
+      "mutualConsentRequired=true",
+      "sellerContactDisclosed=false",
+      "introductionInitiated=false",
+      "sellerResponseGuaranteed=false"
+    ],
+    "mobileFixtureStates": [
+      "not_requested",
+      "pending",
+      "declined",
+      "revoked"
+    ],
+    "mobileMapping": "Mobile fixture states are preview-only refinements: not_requested maps to consent-required; pending maps to awaiting-seller-reciprocal-opt-in; declined and revoked remain concealed refinements and must never be reported as a successful introduction. The canonical wire vocabulary is the two web states above."
+  },
+  "liveSubmissionDisclosure": {
+    "status": "UNAVAILABLE",
+    "reason": "Inquiry submission is not available yet. No message was sent and no contact details were shared.",
+    "mobilePreviewReason": "Inquiry submission is unavailable in local preview until verified reciprocal-consent and backend wiring exist. No network call occurred, no message was sent, and no seller contact is disclosed.",
+    "invariants": [
+      "networkCallMade=false",
+      "messageSent=false",
+      "contactDetailsShared=false",
+      "sellerContactDisclosed=false",
+      "localeSelectionUnlocksDelivery=false"
+    ],
+    "note": "Even a fully valid draft yields UNAVAILABLE. There is no mock success, fake delivery or seller-response claim in this slice."
+  },
+  "consumerDifferences": [
+    {
+      "capability": "Consent field name",
+      "web": "consentToShareContact (InquiryDraft)",
+      "mobile": "contactConsentGranted (SyntheticInquiryDraft)",
+      "canonical": "consentToShareContact",
+      "note": "Plan alias buyerConsentToShareContact is documentation only."
+    },
+    {
+      "capability": "Reciprocal status",
+      "web": "consent-required | awaiting-seller-reciprocal-opt-in",
+      "mobile": "not_requested | pending | declined | revoked (fixture refinement)",
+      "canonical": "the two web states",
+      "note": "See reciprocalIntroduction.mobileMapping."
+    },
+    {
+      "capability": "Unavailable reason copy",
+      "web": "Inquiry submission is not available yet. No message was sent and no contact details were shared.",
+      "mobile": "Inquiry submission is unavailable in local preview until verified reciprocal-consent and backend wiring exist. No network call occurred, no message was sent, and no seller contact is disclosed.",
+      "canonical": "web reason with mobilePreviewReason retained",
+      "note": "Both state no message sent and no contact shared."
+    },
+    {
+      "capability": "Message limit",
+      "web": "INQUIRY_MAX_MESSAGE_LENGTH=1000, raw and trimmed length",
+      "mobile": "no numeric cap in screen fixtures; fictional prefilled message",
+      "canonical": "1000 characters raw and trimmed",
+      "note": "Defensive .NET validation is declared here and implemented in MHP-NET-042."
+    }
+  ],
+  "gatedProductStories": [
+    {
+      "id": "MHP-0235",
+      "title": "Add property inquiry composer web",
+      "useHere": "provenance only",
+      "statusAtCitation": "Backlog (planning artifact, not implemented)",
+      "gateHandling": "Original product, privacy-safe error and authorization gates remain open and unwaived."
+    },
+    {
+      "id": "MHP-0474",
+      "title": "Design property overview and sticky inquiry CTA",
+      "useHere": "provenance only",
+      "statusAtCitation": "Backlog (brand not approved, static plan only)",
+      "gateHandling": "Brand/design approval and accessibility gates remain open and unwaived."
+    },
+    {
+      "id": "MHP-0597",
+      "title": "Buyer discovery and reciprocal inquiry vertical slice",
+      "useHere": "provenance only",
+      "statusAtCitation": "Blocked (independent review and live rights/release gates pending)",
+      "gateHandling": "Opt-in consent, idempotency, ownership/withdrawal E2E, live rights and release gates remain open and unwaived."
+    }
+  ],
+  "reuseTable": [
+    {
+      "capability": "Inquiry draft validation and honest unavailable adapter",
+      "sourceExport": "apps/property/src/app/inquiry-draft.ts: InquiryDraft, validateInquiryDraft, INQUIRY_MAX_MESSAGE_LENGTH, describeReciprocalIntroductionBoundary, submitInquiry",
+      "consumingPath": "operation.validation, messageEvaluation, reciprocalIntroduction, liveSubmission",
+      "executedTest": "Focused acceptance validator verified the 1000-character limit (raw and trimmed), consent-required rejection, both reciprocal notices and UNAVAILABLE disclosure across examples.",
+      "gap": "Web validator does not reject hostile content; the .NET-side hostile-content rule is a declared defensive boundary for MHP-NET-042, not a client change."
+    },
+    {
+      "capability": "Synthetic listing catalog and INR money formatting",
+      "sourceExport": "apps/property/src/app/listing-detail.ts: getListingFixture, isShortlistableListingId, SYNTHETIC_SHORTLIST_CATALOG_IDS, formatMoney (en-IN/INR)",
+      "consumingPath": "units.currency=INR, provenance.sourceFixtureIds, listingCheck, rejectedRequestFields.unknown",
+      "executedTest": "Validator confirmed all five fixture ids, INR unit declaration and no money computation in the inquiry contract.",
+      "gap": "No money is transmitted by this operation; the INR declaration preserves DISCOVERY contract units without inventing a price."
+    },
+    {
+      "capability": "Mobile reciprocal-introduction boundary and no-contact disclosure",
+      "sourceExport": "apps/property-mobile/src/section-navigation.ts: ReciprocalConsentStateId, buildReciprocalIntroductionBanner, getReciprocalIntroductionSummary, INQUIRY_DELIVERY_UNAVAILABLE_REASON",
+      "consumingPath": "reciprocalIntroduction.canonicalStates/mobileMapping, liveSubmission.mobilePreviewReason",
+      "executedTest": "Validator confirmed concealed-contact invariants on every example and the canonical two-state mapping from mobile fixture states.",
+      "gap": "No shared reciprocal DTO exists in packages/property-foundation; a separately scoped shared-foundation story is required before a client imports a canonical type."
+    },
+    {
+      "capability": "Foundation unavailable/evidence status",
+      "sourceExport": "packages/property-foundation/src/public-status.ts: FoundationStatus, foundationStatus; apps/property-mobile/src/mobile-view.adapter.ts: resolveEvidenceProvenance, HARVESTING_BOUNDARY_NOTICE",
+      "consumingPath": "boundary, provenance, liveSubmission, gatesUnwaived",
+      "executedTest": "Validator confirmed synthetic provenance on every response, gates unwaived and no-harvesting boundary.",
+      "gap": "No admitted Coefficiant.Core .NET package is consumed; neutral JSON is the reconciliation reference only."
+    },
+    {
+      "capability": "Established .NET planning-contract pattern",
+      "sourceExport": "autopilot/projects/property/backend/DISCOVERY_PREVIEW_CONTRACT.json (MHP-NET-026), INTENT_AND_GUIDANCE_PREVIEW_CONTRACT.json (MHP-NET-031), SHORTLIST_AND_COMPARE_PREVIEW_CONTRACT.json (MHP-NET-036)",
+      "consumingPath": "Whole document structure: boundary, provenance, units, operation, reciprocalIntroduction, liveSubmission, consumerDifferences, gatedProductStories, reuseTable, examples, gaps",
+      "executedTest": "Focused validator executed against this JSON file; json.load parses cleanly; baseline and final build/test executables stayed green.",
+      "gap": "Planning artifact only; MHP-NET-042..045 implement and verify behavior. No TypeScript runtime import into .NET."
+    }
+  ],
+  "examples": [
+    {
+      "id": "inquiry-req-valid-consent",
+      "description": "Valid draft with explicit buyer consent; must validate and report awaiting-seller-reciprocal-opt-in with UNAVAILABLE submission.",
+      "valid": true,
+      "request": {
+        "listingId": "listing-1",
+        "message": "I am interested in this synthetic fixture. Please share the preview availability details.",
+        "consentToShareContact": true
+      },
+      "response": {
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noTitleOrOwnershipClaim": true,
+          "noContactHarvesting": true,
+          "sourceFixtureId": "listing-1",
+          "statement": "Synthetic local preview only. Every response carries this provenance; no live listing, identity, registry, contact, title or ownership source is queried. Missing or unavailable data is reported as unavailable, never as zero."
+        },
+        "outcome": "PREVIEW_VALIDATED",
+        "listingCheck": {
+          "listingId": "listing-1",
+          "inSyntheticCatalog": true,
+          "sourceFixtureId": "listing-1"
+        },
+        "validation": {
+          "valid": true,
+          "errors": []
+        },
+        "messageEvaluation": {
+          "lengthUnit": "CHARACTERS",
+          "lengthCharacters": 89,
+          "trimmedLengthCharacters": 89,
+          "maxLengthCharacters": 1000,
+          "remainingCharacters": 911,
+          "trimmedNonEmpty": true,
+          "contentRejected": false
+        },
+        "liveSubmission": {
+          "status": "UNAVAILABLE",
+          "reason": "Inquiry submission is not available yet. No message was sent and no contact details were shared.",
+          "mobilePreviewReason": "Inquiry submission is unavailable in local preview until verified reciprocal-consent and backend wiring exist. No network call occurred, no message was sent, and no seller contact is disclosed.",
+          "networkCallMade": false,
+          "messageSent": false,
+          "contactDetailsShared": false,
+          "sellerContactDisclosed": false,
+          "localeSelectionUnlocksDelivery": false
+        },
+        "reciprocalIntroduction": {
+          "state": "awaiting-seller-reciprocal-opt-in",
+          "notice": "Buyer opt-in selected in memory only. Contact details are never disclosed unilaterally; an introduction occurs only if the seller also grants reciprocal consent once live service opens.",
+          "mutualConsentRequired": true,
+          "sellerContactDisclosed": false,
+          "sellerResponseGuaranteed": false,
+          "introductionInitiated": false
+        },
+        "boundary": {
+          "stateless": true,
+          "persisted": false,
+          "messageQueueWrite": false,
+          "telephonyOrProviderCall": false,
+          "piiLogged": false,
+          "contactHarvested": false,
+          "runtimeEndpointInThisSlice": false
+        }
+      }
+    },
+    {
+      "id": "inquiry-req-valid-no-consent",
+      "description": "Valid message but no buyer consent; must validate and report consent-required with UNAVAILABLE submission.",
+      "valid": true,
+      "request": {
+        "listingId": "listing-2",
+        "message": "Please describe the carpet area and local amenities for this preview listing.",
+        "consentToShareContact": false
+      },
+      "response": {
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noTitleOrOwnershipClaim": true,
+          "noContactHarvesting": true,
+          "sourceFixtureId": "listing-2",
+          "statement": "Synthetic local preview only. Every response carries this provenance; no live listing, identity, registry, contact, title or ownership source is queried. Missing or unavailable data is reported as unavailable, never as zero."
+        },
+        "outcome": "PREVIEW_VALIDATED",
+        "listingCheck": {
+          "listingId": "listing-2",
+          "inSyntheticCatalog": true,
+          "sourceFixtureId": "listing-2"
+        },
+        "validation": {
+          "valid": true,
+          "errors": []
+        },
+        "messageEvaluation": {
+          "lengthUnit": "CHARACTERS",
+          "lengthCharacters": 77,
+          "trimmedLengthCharacters": 77,
+          "maxLengthCharacters": 1000,
+          "remainingCharacters": 923,
+          "trimmedNonEmpty": true,
+          "contentRejected": false
+        },
+        "liveSubmission": {
+          "status": "UNAVAILABLE",
+          "reason": "Inquiry submission is not available yet. No message was sent and no contact details were shared.",
+          "mobilePreviewReason": "Inquiry submission is unavailable in local preview until verified reciprocal-consent and backend wiring exist. No network call occurred, no message was sent, and no seller contact is disclosed.",
+          "networkCallMade": false,
+          "messageSent": false,
+          "contactDetailsShared": false,
+          "sellerContactDisclosed": false,
+          "localeSelectionUnlocksDelivery": false
+        },
+        "reciprocalIntroduction": {
+          "state": "consent-required",
+          "notice": "Introductions require explicit buyer opt-in and reciprocal seller consent. No contact details are shared without mutual consent, and no title, identity, or property documents are required.",
+          "mutualConsentRequired": true,
+          "sellerContactDisclosed": false,
+          "sellerResponseGuaranteed": false,
+          "introductionInitiated": false
+        },
+        "boundary": {
+          "stateless": true,
+          "persisted": false,
+          "messageQueueWrite": false,
+          "telephonyOrProviderCall": false,
+          "piiLogged": false,
+          "contactHarvested": false,
+          "runtimeEndpointInThisSlice": false
+        }
+      }
+    },
+    {
+      "id": "inquiry-req-missing-listing",
+      "description": "Missing listingId is rejected with LISTING_REQUIRED.",
+      "valid": false,
+      "request": {
+        "message": "A valid message body for the preview.",
+        "consentToShareContact": true
+      },
+      "response": {
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noTitleOrOwnershipClaim": true,
+          "noContactHarvesting": true,
+          "sourceFixtureId": null,
+          "statement": "Synthetic local preview only. Every response carries this provenance; no live listing, identity, registry, contact, title or ownership source is queried. Missing or unavailable data is reported as unavailable, never as zero."
+        },
+        "outcome": "REJECTED",
+        "listingCheck": {
+          "listingId": "",
+          "inSyntheticCatalog": false,
+          "sourceFixtureId": null
+        },
+        "validation": {
+          "valid": false,
+          "errors": [
+            {
+              "code": "LISTING_REQUIRED",
+              "field": "listingId",
+              "message": "Listing is required."
+            }
+          ]
+        },
+        "messageEvaluation": {
+          "lengthUnit": "CHARACTERS",
+          "lengthCharacters": 37,
+          "trimmedLengthCharacters": 37,
+          "maxLengthCharacters": 1000,
+          "remainingCharacters": 963,
+          "trimmedNonEmpty": true,
+          "contentRejected": false
+        },
+        "liveSubmission": {
+          "status": "UNAVAILABLE",
+          "reason": "Inquiry submission is not available yet. No message was sent and no contact details were shared.",
+          "mobilePreviewReason": "Inquiry submission is unavailable in local preview until verified reciprocal-consent and backend wiring exist. No network call occurred, no message was sent, and no seller contact is disclosed.",
+          "networkCallMade": false,
+          "messageSent": false,
+          "contactDetailsShared": false,
+          "sellerContactDisclosed": false,
+          "localeSelectionUnlocksDelivery": false
+        },
+        "reciprocalIntroduction": {
+          "state": "consent-required",
+          "notice": "Introductions require explicit buyer opt-in and reciprocal seller consent. No contact details are shared without mutual consent, and no title, identity, or property documents are required.",
+          "mutualConsentRequired": true,
+          "sellerContactDisclosed": false,
+          "sellerResponseGuaranteed": false,
+          "introductionInitiated": false
+        },
+        "boundary": {
+          "stateless": true,
+          "persisted": false,
+          "messageQueueWrite": false,
+          "telephonyOrProviderCall": false,
+          "piiLogged": false,
+          "contactHarvested": false,
+          "runtimeEndpointInThisSlice": false
+        }
+      }
+    },
+    {
+      "id": "inquiry-req-empty-message",
+      "description": "Whitespace-only message is rejected with MESSAGE_REQUIRED.",
+      "valid": false,
+      "request": {
+        "listingId": "listing-1",
+        "message": "   ",
+        "consentToShareContact": true
+      },
+      "response": {
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noTitleOrOwnershipClaim": true,
+          "noContactHarvesting": true,
+          "sourceFixtureId": "listing-1",
+          "statement": "Synthetic local preview only. Every response carries this provenance; no live listing, identity, registry, contact, title or ownership source is queried. Missing or unavailable data is reported as unavailable, never as zero."
+        },
+        "outcome": "REJECTED",
+        "listingCheck": {
+          "listingId": "listing-1",
+          "inSyntheticCatalog": true,
+          "sourceFixtureId": "listing-1"
+        },
+        "validation": {
+          "valid": false,
+          "errors": [
+            {
+              "code": "MESSAGE_REQUIRED",
+              "field": "message",
+              "message": "Message is required."
+            }
+          ]
+        },
+        "messageEvaluation": {
+          "lengthUnit": "CHARACTERS",
+          "lengthCharacters": 3,
+          "trimmedLengthCharacters": 0,
+          "maxLengthCharacters": 1000,
+          "remainingCharacters": 997,
+          "trimmedNonEmpty": false,
+          "contentRejected": false
+        },
+        "liveSubmission": {
+          "status": "UNAVAILABLE",
+          "reason": "Inquiry submission is not available yet. No message was sent and no contact details were shared.",
+          "mobilePreviewReason": "Inquiry submission is unavailable in local preview until verified reciprocal-consent and backend wiring exist. No network call occurred, no message was sent, and no seller contact is disclosed.",
+          "networkCallMade": false,
+          "messageSent": false,
+          "contactDetailsShared": false,
+          "sellerContactDisclosed": false,
+          "localeSelectionUnlocksDelivery": false
+        },
+        "reciprocalIntroduction": {
+          "state": "consent-required",
+          "notice": "Introductions require explicit buyer opt-in and reciprocal seller consent. No contact details are shared without mutual consent, and no title, identity, or property documents are required.",
+          "mutualConsentRequired": true,
+          "sellerContactDisclosed": false,
+          "sellerResponseGuaranteed": false,
+          "introductionInitiated": false
+        },
+        "boundary": {
+          "stateless": true,
+          "persisted": false,
+          "messageQueueWrite": false,
+          "telephonyOrProviderCall": false,
+          "piiLogged": false,
+          "contactHarvested": false,
+          "runtimeEndpointInThisSlice": false
+        }
+      }
+    },
+    {
+      "id": "inquiry-req-message-too-long",
+      "description": "Exactly 1001 characters is rejected with MESSAGE_TOO_LONG; message is synthetic filler 'x' repeated 1001 times.",
+      "valid": false,
+      "request": {
+        "listingId": "listing-1",
+        "message": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "consentToShareContact": true
+      },
+      "response": {
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noTitleOrOwnershipClaim": true,
+          "noContactHarvesting": true,
+          "sourceFixtureId": "listing-1",
+          "statement": "Synthetic local preview only. Every response carries this provenance; no live listing, identity, registry, contact, title or ownership source is queried. Missing or unavailable data is reported as unavailable, never as zero."
+        },
+        "outcome": "REJECTED",
+        "listingCheck": {
+          "listingId": "listing-1",
+          "inSyntheticCatalog": true,
+          "sourceFixtureId": "listing-1"
+        },
+        "validation": {
+          "valid": false,
+          "errors": [
+            {
+              "code": "MESSAGE_TOO_LONG",
+              "field": "message",
+              "message": "Message must be 1000 characters or fewer."
+            }
+          ]
+        },
+        "messageEvaluation": {
+          "lengthUnit": "CHARACTERS",
+          "lengthCharacters": 1001,
+          "trimmedLengthCharacters": 1001,
+          "maxLengthCharacters": 1000,
+          "remainingCharacters": -1,
+          "trimmedNonEmpty": true,
+          "contentRejected": false
+        },
+        "liveSubmission": {
+          "status": "UNAVAILABLE",
+          "reason": "Inquiry submission is not available yet. No message was sent and no contact details were shared.",
+          "mobilePreviewReason": "Inquiry submission is unavailable in local preview until verified reciprocal-consent and backend wiring exist. No network call occurred, no message was sent, and no seller contact is disclosed.",
+          "networkCallMade": false,
+          "messageSent": false,
+          "contactDetailsShared": false,
+          "sellerContactDisclosed": false,
+          "localeSelectionUnlocksDelivery": false
+        },
+        "reciprocalIntroduction": {
+          "state": "consent-required",
+          "notice": "Introductions require explicit buyer opt-in and reciprocal seller consent. No contact details are shared without mutual consent, and no title, identity, or property documents are required.",
+          "mutualConsentRequired": true,
+          "sellerContactDisclosed": false,
+          "sellerResponseGuaranteed": false,
+          "introductionInitiated": false
+        },
+        "boundary": {
+          "stateless": true,
+          "persisted": false,
+          "messageQueueWrite": false,
+          "telephonyOrProviderCall": false,
+          "piiLogged": false,
+          "contactHarvested": false,
+          "runtimeEndpointInThisSlice": false
+        }
+      },
+      "note": "The message string is exactly 1001 ASCII characters."
+    },
+    {
+      "id": "inquiry-req-message-too-long-trailing-space",
+      "description": "Raw length 1001 with trimmed length 999 is still rejected, matching the web rule that checks raw and trimmed length.",
+      "valid": false,
+      "request": {
+        "listingId": "listing-1",
+        "message": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  ",
+        "consentToShareContact": true
+      },
+      "response": {
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noTitleOrOwnershipClaim": true,
+          "noContactHarvesting": true,
+          "sourceFixtureId": "listing-1",
+          "statement": "Synthetic local preview only. Every response carries this provenance; no live listing, identity, registry, contact, title or ownership source is queried. Missing or unavailable data is reported as unavailable, never as zero."
+        },
+        "outcome": "REJECTED",
+        "listingCheck": {
+          "listingId": "listing-1",
+          "inSyntheticCatalog": true,
+          "sourceFixtureId": "listing-1"
+        },
+        "validation": {
+          "valid": false,
+          "errors": [
+            {
+              "code": "MESSAGE_TOO_LONG",
+              "field": "message",
+              "message": "Message must be 1000 characters or fewer."
+            }
+          ]
+        },
+        "messageEvaluation": {
+          "lengthUnit": "CHARACTERS",
+          "lengthCharacters": 1001,
+          "trimmedLengthCharacters": 999,
+          "maxLengthCharacters": 1000,
+          "remainingCharacters": -1,
+          "trimmedNonEmpty": true,
+          "contentRejected": false
+        },
+        "liveSubmission": {
+          "status": "UNAVAILABLE",
+          "reason": "Inquiry submission is not available yet. No message was sent and no contact details were shared.",
+          "mobilePreviewReason": "Inquiry submission is unavailable in local preview until verified reciprocal-consent and backend wiring exist. No network call occurred, no message was sent, and no seller contact is disclosed.",
+          "networkCallMade": false,
+          "messageSent": false,
+          "contactDetailsShared": false,
+          "sellerContactDisclosed": false,
+          "localeSelectionUnlocksDelivery": false
+        },
+        "reciprocalIntroduction": {
+          "state": "consent-required",
+          "notice": "Introductions require explicit buyer opt-in and reciprocal seller consent. No contact details are shared without mutual consent, and no title, identity, or property documents are required.",
+          "mutualConsentRequired": true,
+          "sellerContactDisclosed": false,
+          "sellerResponseGuaranteed": false,
+          "introductionInitiated": false
+        },
+        "boundary": {
+          "stateless": true,
+          "persisted": false,
+          "messageQueueWrite": false,
+          "telephonyOrProviderCall": false,
+          "piiLogged": false,
+          "contactHarvested": false,
+          "runtimeEndpointInThisSlice": false
+        }
+      },
+      "note": "Raw string is 999 'x' characters followed by two spaces."
+    },
+    {
+      "id": "inquiry-req-hostile-message",
+      "description": "Script/SQL injection payload is rejected with bounded MESSAGE_CONTENT_REJECTED; no payload echo in the error.",
+      "valid": false,
+      "request": {
+        "listingId": "listing-1",
+        "message": "<script>alert('x')</script> OR 1=1; DROP TABLE listings;",
+        "consentToShareContact": true
+      },
+      "response": {
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noTitleOrOwnershipClaim": true,
+          "noContactHarvesting": true,
+          "sourceFixtureId": "listing-1",
+          "statement": "Synthetic local preview only. Every response carries this provenance; no live listing, identity, registry, contact, title or ownership source is queried. Missing or unavailable data is reported as unavailable, never as zero."
+        },
+        "outcome": "REJECTED",
+        "listingCheck": {
+          "listingId": "listing-1",
+          "inSyntheticCatalog": true,
+          "sourceFixtureId": "listing-1"
+        },
+        "validation": {
+          "valid": false,
+          "errors": [
+            {
+              "code": "MESSAGE_CONTENT_REJECTED",
+              "field": "message",
+              "message": "Message contains disallowed content and was rejected."
+            }
+          ]
+        },
+        "messageEvaluation": {
+          "lengthUnit": "CHARACTERS",
+          "lengthCharacters": 56,
+          "trimmedLengthCharacters": 56,
+          "maxLengthCharacters": 1000,
+          "remainingCharacters": 944,
+          "trimmedNonEmpty": true,
+          "contentRejected": true
+        },
+        "liveSubmission": {
+          "status": "UNAVAILABLE",
+          "reason": "Inquiry submission is not available yet. No message was sent and no contact details were shared.",
+          "mobilePreviewReason": "Inquiry submission is unavailable in local preview until verified reciprocal-consent and backend wiring exist. No network call occurred, no message was sent, and no seller contact is disclosed.",
+          "networkCallMade": false,
+          "messageSent": false,
+          "contactDetailsShared": false,
+          "sellerContactDisclosed": false,
+          "localeSelectionUnlocksDelivery": false
+        },
+        "reciprocalIntroduction": {
+          "state": "consent-required",
+          "notice": "Introductions require explicit buyer opt-in and reciprocal seller consent. No contact details are shared without mutual consent, and no title, identity, or property documents are required.",
+          "mutualConsentRequired": true,
+          "sellerContactDisclosed": false,
+          "sellerResponseGuaranteed": false,
+          "introductionInitiated": false
+        },
+        "boundary": {
+          "stateless": true,
+          "persisted": false,
+          "messageQueueWrite": false,
+          "telephonyOrProviderCall": false,
+          "piiLogged": false,
+          "contactHarvested": false,
+          "runtimeEndpointInThisSlice": false
+        }
+      }
+    },
+    {
+      "id": "inquiry-req-unknown-listing",
+      "description": "Known-shape but absent catalog id is rejected with UNKNOWN_LISTING_ID.",
+      "valid": false,
+      "request": {
+        "listingId": "listing-99",
+        "message": "A valid message body for the preview.",
+        "consentToShareContact": true
+      },
+      "response": {
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noTitleOrOwnershipClaim": true,
+          "noContactHarvesting": true,
+          "sourceFixtureId": null,
+          "statement": "Synthetic local preview only. Every response carries this provenance; no live listing, identity, registry, contact, title or ownership source is queried. Missing or unavailable data is reported as unavailable, never as zero."
+        },
+        "outcome": "REJECTED",
+        "listingCheck": {
+          "listingId": "listing-99",
+          "inSyntheticCatalog": false,
+          "sourceFixtureId": null
+        },
+        "validation": {
+          "valid": false,
+          "errors": [
+            {
+              "code": "UNKNOWN_LISTING_ID",
+              "field": "listingId",
+              "message": "Listing is not part of the synthetic preview catalog."
+            }
+          ]
+        },
+        "messageEvaluation": {
+          "lengthUnit": "CHARACTERS",
+          "lengthCharacters": 37,
+          "trimmedLengthCharacters": 37,
+          "maxLengthCharacters": 1000,
+          "remainingCharacters": 963,
+          "trimmedNonEmpty": true,
+          "contentRejected": false
+        },
+        "liveSubmission": {
+          "status": "UNAVAILABLE",
+          "reason": "Inquiry submission is not available yet. No message was sent and no contact details were shared.",
+          "mobilePreviewReason": "Inquiry submission is unavailable in local preview until verified reciprocal-consent and backend wiring exist. No network call occurred, no message was sent, and no seller contact is disclosed.",
+          "networkCallMade": false,
+          "messageSent": false,
+          "contactDetailsShared": false,
+          "sellerContactDisclosed": false,
+          "localeSelectionUnlocksDelivery": false
+        },
+        "reciprocalIntroduction": {
+          "state": "consent-required",
+          "notice": "Introductions require explicit buyer opt-in and reciprocal seller consent. No contact details are shared without mutual consent, and no title, identity, or property documents are required.",
+          "mutualConsentRequired": true,
+          "sellerContactDisclosed": false,
+          "sellerResponseGuaranteed": false,
+          "introductionInitiated": false
+        },
+        "boundary": {
+          "stateless": true,
+          "persisted": false,
+          "messageQueueWrite": false,
+          "telephonyOrProviderCall": false,
+          "piiLogged": false,
+          "contactHarvested": false,
+          "runtimeEndpointInThisSlice": false
+        }
+      }
+    },
+    {
+      "id": "inquiry-req-hostile-listing",
+      "description": "Hostile listing id is rejected with INVALID_LISTING_ID and is not echoed beyond the safe code.",
+      "valid": false,
+      "request": {
+        "listingId": "listing-1' OR 1=1--",
+        "message": "A valid message body for the preview.",
+        "consentToShareContact": true
+      },
+      "response": {
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noTitleOrOwnershipClaim": true,
+          "noContactHarvesting": true,
+          "sourceFixtureId": null,
+          "statement": "Synthetic local preview only. Every response carries this provenance; no live listing, identity, registry, contact, title or ownership source is queried. Missing or unavailable data is reported as unavailable, never as zero."
+        },
+        "outcome": "REJECTED",
+        "listingCheck": {
+          "listingId": "listing-1' OR 1=1--",
+          "inSyntheticCatalog": false,
+          "sourceFixtureId": null
+        },
+        "validation": {
+          "valid": false,
+          "errors": [
+            {
+              "code": "INVALID_LISTING_ID",
+              "field": "listingId",
+              "message": "Listing identifier is invalid."
+            }
+          ]
+        },
+        "messageEvaluation": {
+          "lengthUnit": "CHARACTERS",
+          "lengthCharacters": 37,
+          "trimmedLengthCharacters": 37,
+          "maxLengthCharacters": 1000,
+          "remainingCharacters": 963,
+          "trimmedNonEmpty": true,
+          "contentRejected": false
+        },
+        "liveSubmission": {
+          "status": "UNAVAILABLE",
+          "reason": "Inquiry submission is not available yet. No message was sent and no contact details were shared.",
+          "mobilePreviewReason": "Inquiry submission is unavailable in local preview until verified reciprocal-consent and backend wiring exist. No network call occurred, no message was sent, and no seller contact is disclosed.",
+          "networkCallMade": false,
+          "messageSent": false,
+          "contactDetailsShared": false,
+          "sellerContactDisclosed": false,
+          "localeSelectionUnlocksDelivery": false
+        },
+        "reciprocalIntroduction": {
+          "state": "consent-required",
+          "notice": "Introductions require explicit buyer opt-in and reciprocal seller consent. No contact details are shared without mutual consent, and no title, identity, or property documents are required.",
+          "mutualConsentRequired": true,
+          "sellerContactDisclosed": false,
+          "sellerResponseGuaranteed": false,
+          "introductionInitiated": false
+        },
+        "boundary": {
+          "stateless": true,
+          "persisted": false,
+          "messageQueueWrite": false,
+          "telephonyOrProviderCall": false,
+          "piiLogged": false,
+          "contactHarvested": false,
+          "runtimeEndpointInThisSlice": false
+        }
+      }
+    },
+    {
+      "id": "inquiry-req-false-consent",
+      "description": "Explicit false consent is rejected with CONSENT_REQUIRED; no introduction is initiated.",
+      "valid": false,
+      "request": {
+        "listingId": "listing-1",
+        "message": "A valid message body for the preview.",
+        "consentToShareContact": false
+      },
+      "response": {
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noTitleOrOwnershipClaim": true,
+          "noContactHarvesting": true,
+          "sourceFixtureId": "listing-1",
+          "statement": "Synthetic local preview only. Every response carries this provenance; no live listing, identity, registry, contact, title or ownership source is queried. Missing or unavailable data is reported as unavailable, never as zero."
+        },
+        "outcome": "REJECTED",
+        "listingCheck": {
+          "listingId": "listing-1",
+          "inSyntheticCatalog": true,
+          "sourceFixtureId": "listing-1"
+        },
+        "validation": {
+          "valid": false,
+          "errors": [
+            {
+              "code": "CONSENT_REQUIRED",
+              "field": "consentToShareContact",
+              "message": "Consent to share contact details is required."
+            }
+          ]
+        },
+        "messageEvaluation": {
+          "lengthUnit": "CHARACTERS",
+          "lengthCharacters": 37,
+          "trimmedLengthCharacters": 37,
+          "maxLengthCharacters": 1000,
+          "remainingCharacters": 963,
+          "trimmedNonEmpty": true,
+          "contentRejected": false
+        },
+        "liveSubmission": {
+          "status": "UNAVAILABLE",
+          "reason": "Inquiry submission is not available yet. No message was sent and no contact details were shared.",
+          "mobilePreviewReason": "Inquiry submission is unavailable in local preview until verified reciprocal-consent and backend wiring exist. No network call occurred, no message was sent, and no seller contact is disclosed.",
+          "networkCallMade": false,
+          "messageSent": false,
+          "contactDetailsShared": false,
+          "sellerContactDisclosed": false,
+          "localeSelectionUnlocksDelivery": false
+        },
+        "reciprocalIntroduction": {
+          "state": "consent-required",
+          "notice": "Introductions require explicit buyer opt-in and reciprocal seller consent. No contact details are shared without mutual consent, and no title, identity, or property documents are required.",
+          "mutualConsentRequired": true,
+          "sellerContactDisclosed": false,
+          "sellerResponseGuaranteed": false,
+          "introductionInitiated": false
+        },
+        "boundary": {
+          "stateless": true,
+          "persisted": false,
+          "messageQueueWrite": false,
+          "telephonyOrProviderCall": false,
+          "piiLogged": false,
+          "contactHarvested": false,
+          "runtimeEndpointInThisSlice": false
+        }
+      }
+    },
+    {
+      "id": "inquiry-req-contact-fields",
+      "description": "Contact/identity fields are rejected with PRIVATE_FIELDS_PRESENT; values are never echoed, logged or stored.",
+      "valid": false,
+      "request": {
+        "listingId": "listing-1",
+        "message": "A valid message body for the preview.",
+        "consentToShareContact": true,
+        "buyerPhone": "+91 99999 99999",
+        "aadhaar": "0000 0000 0000"
+      },
+      "response": {
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noTitleOrOwnershipClaim": true,
+          "noContactHarvesting": true,
+          "sourceFixtureId": "listing-1",
+          "statement": "Synthetic local preview only. Every response carries this provenance; no live listing, identity, registry, contact, title or ownership source is queried. Missing or unavailable data is reported as unavailable, never as zero."
+        },
+        "outcome": "REJECTED",
+        "listingCheck": {
+          "listingId": "listing-1",
+          "inSyntheticCatalog": true,
+          "sourceFixtureId": "listing-1"
+        },
+        "validation": {
+          "valid": false,
+          "errors": [
+            {
+              "code": "PRIVATE_FIELDS_PRESENT",
+              "field": "request",
+              "message": "Contact or private fields are not accepted in local preview."
+            }
+          ]
+        },
+        "messageEvaluation": {
+          "lengthUnit": "CHARACTERS",
+          "lengthCharacters": 37,
+          "trimmedLengthCharacters": 37,
+          "maxLengthCharacters": 1000,
+          "remainingCharacters": 963,
+          "trimmedNonEmpty": true,
+          "contentRejected": false
+        },
+        "liveSubmission": {
+          "status": "UNAVAILABLE",
+          "reason": "Inquiry submission is not available yet. No message was sent and no contact details were shared.",
+          "mobilePreviewReason": "Inquiry submission is unavailable in local preview until verified reciprocal-consent and backend wiring exist. No network call occurred, no message was sent, and no seller contact is disclosed.",
+          "networkCallMade": false,
+          "messageSent": false,
+          "contactDetailsShared": false,
+          "sellerContactDisclosed": false,
+          "localeSelectionUnlocksDelivery": false
+        },
+        "reciprocalIntroduction": {
+          "state": "consent-required",
+          "notice": "Introductions require explicit buyer opt-in and reciprocal seller consent. No contact details are shared without mutual consent, and no title, identity, or property documents are required.",
+          "mutualConsentRequired": true,
+          "sellerContactDisclosed": false,
+          "sellerResponseGuaranteed": false,
+          "introductionInitiated": false
+        },
+        "boundary": {
+          "stateless": true,
+          "persisted": false,
+          "messageQueueWrite": false,
+          "telephonyOrProviderCall": false,
+          "piiLogged": false,
+          "contactHarvested": false,
+          "runtimeEndpointInThisSlice": false
+        }
+      }
+    },
+    {
+      "id": "inquiry-req-mutation-fields",
+      "description": "Mutation/delivery fields are rejected with MUTATION_FIELDS_REJECTED; nothing is written or transmitted.",
+      "valid": false,
+      "request": {
+        "listingId": "listing-1",
+        "message": "A valid message body for the preview.",
+        "consentToShareContact": true,
+        "persist": true,
+        "send": true,
+        "notifySeller": true
+      },
+      "response": {
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noTitleOrOwnershipClaim": true,
+          "noContactHarvesting": true,
+          "sourceFixtureId": "listing-1",
+          "statement": "Synthetic local preview only. Every response carries this provenance; no live listing, identity, registry, contact, title or ownership source is queried. Missing or unavailable data is reported as unavailable, never as zero."
+        },
+        "outcome": "REJECTED",
+        "listingCheck": {
+          "listingId": "listing-1",
+          "inSyntheticCatalog": true,
+          "sourceFixtureId": "listing-1"
+        },
+        "validation": {
+          "valid": false,
+          "errors": [
+            {
+              "code": "MUTATION_FIELDS_REJECTED",
+              "field": "request",
+              "message": "Mutation or delivery fields are not accepted in local preview."
+            }
+          ]
+        },
+        "messageEvaluation": {
+          "lengthUnit": "CHARACTERS",
+          "lengthCharacters": 37,
+          "trimmedLengthCharacters": 37,
+          "maxLengthCharacters": 1000,
+          "remainingCharacters": 963,
+          "trimmedNonEmpty": true,
+          "contentRejected": false
+        },
+        "liveSubmission": {
+          "status": "UNAVAILABLE",
+          "reason": "Inquiry submission is not available yet. No message was sent and no contact details were shared.",
+          "mobilePreviewReason": "Inquiry submission is unavailable in local preview until verified reciprocal-consent and backend wiring exist. No network call occurred, no message was sent, and no seller contact is disclosed.",
+          "networkCallMade": false,
+          "messageSent": false,
+          "contactDetailsShared": false,
+          "sellerContactDisclosed": false,
+          "localeSelectionUnlocksDelivery": false
+        },
+        "reciprocalIntroduction": {
+          "state": "consent-required",
+          "notice": "Introductions require explicit buyer opt-in and reciprocal seller consent. No contact details are shared without mutual consent, and no title, identity, or property documents are required.",
+          "mutualConsentRequired": true,
+          "sellerContactDisclosed": false,
+          "sellerResponseGuaranteed": false,
+          "introductionInitiated": false
+        },
+        "boundary": {
+          "stateless": true,
+          "persisted": false,
+          "messageQueueWrite": false,
+          "telephonyOrProviderCall": false,
+          "piiLogged": false,
+          "contactHarvested": false,
+          "runtimeEndpointInThisSlice": false
+        }
+      }
+    },
+    {
+      "id": "inquiry-req-unknown-field",
+      "description": "Closed request object rejects an unknown key with UNKNOWN_FIELD.",
+      "valid": false,
+      "request": {
+        "listingId": "listing-1",
+        "message": "A valid message body for the preview.",
+        "consentToShareContact": true,
+        "debug": true
+      },
+      "response": {
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noTitleOrOwnershipClaim": true,
+          "noContactHarvesting": true,
+          "sourceFixtureId": "listing-1",
+          "statement": "Synthetic local preview only. Every response carries this provenance; no live listing, identity, registry, contact, title or ownership source is queried. Missing or unavailable data is reported as unavailable, never as zero."
+        },
+        "outcome": "REJECTED",
+        "listingCheck": {
+          "listingId": "listing-1",
+          "inSyntheticCatalog": true,
+          "sourceFixtureId": "listing-1"
+        },
+        "validation": {
+          "valid": false,
+          "errors": [
+            {
+              "code": "UNKNOWN_FIELD",
+              "field": "debug",
+              "message": "Unknown request field."
+            }
+          ]
+        },
+        "messageEvaluation": {
+          "lengthUnit": "CHARACTERS",
+          "lengthCharacters": 37,
+          "trimmedLengthCharacters": 37,
+          "maxLengthCharacters": 1000,
+          "remainingCharacters": 963,
+          "trimmedNonEmpty": true,
+          "contentRejected": false
+        },
+        "liveSubmission": {
+          "status": "UNAVAILABLE",
+          "reason": "Inquiry submission is not available yet. No message was sent and no contact details were shared.",
+          "mobilePreviewReason": "Inquiry submission is unavailable in local preview until verified reciprocal-consent and backend wiring exist. No network call occurred, no message was sent, and no seller contact is disclosed.",
+          "networkCallMade": false,
+          "messageSent": false,
+          "contactDetailsShared": false,
+          "sellerContactDisclosed": false,
+          "localeSelectionUnlocksDelivery": false
+        },
+        "reciprocalIntroduction": {
+          "state": "consent-required",
+          "notice": "Introductions require explicit buyer opt-in and reciprocal seller consent. No contact details are shared without mutual consent, and no title, identity, or property documents are required.",
+          "mutualConsentRequired": true,
+          "sellerContactDisclosed": false,
+          "sellerResponseGuaranteed": false,
+          "introductionInitiated": false
+        },
+        "boundary": {
+          "stateless": true,
+          "persisted": false,
+          "messageQueueWrite": false,
+          "telephonyOrProviderCall": false,
+          "piiLogged": false,
+          "contactHarvested": false,
+          "runtimeEndpointInThisSlice": false
+        }
+      }
+    },
+    {
+      "id": "inquiry-req-multiple-errors",
+      "description": "All present validation errors are returned together with client-safe messages.",
+      "valid": false,
+      "request": {
+        "listingId": "",
+        "message": "",
+        "consentToShareContact": false
+      },
+      "response": {
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noTitleOrOwnershipClaim": true,
+          "noContactHarvesting": true,
+          "sourceFixtureId": null,
+          "statement": "Synthetic local preview only. Every response carries this provenance; no live listing, identity, registry, contact, title or ownership source is queried. Missing or unavailable data is reported as unavailable, never as zero."
+        },
+        "outcome": "REJECTED",
+        "listingCheck": {
+          "listingId": "",
+          "inSyntheticCatalog": false,
+          "sourceFixtureId": null
+        },
+        "validation": {
+          "valid": false,
+          "errors": [
+            {
+              "code": "LISTING_REQUIRED",
+              "field": "listingId",
+              "message": "Listing is required."
+            },
+            {
+              "code": "MESSAGE_REQUIRED",
+              "field": "message",
+              "message": "Message is required."
+            },
+            {
+              "code": "CONSENT_REQUIRED",
+              "field": "consentToShareContact",
+              "message": "Consent to share contact details is required."
+            }
+          ]
+        },
+        "messageEvaluation": {
+          "lengthUnit": "CHARACTERS",
+          "lengthCharacters": 0,
+          "trimmedLengthCharacters": 0,
+          "maxLengthCharacters": 1000,
+          "remainingCharacters": 1000,
+          "trimmedNonEmpty": false,
+          "contentRejected": false
+        },
+        "liveSubmission": {
+          "status": "UNAVAILABLE",
+          "reason": "Inquiry submission is not available yet. No message was sent and no contact details were shared.",
+          "mobilePreviewReason": "Inquiry submission is unavailable in local preview until verified reciprocal-consent and backend wiring exist. No network call occurred, no message was sent, and no seller contact is disclosed.",
+          "networkCallMade": false,
+          "messageSent": false,
+          "contactDetailsShared": false,
+          "sellerContactDisclosed": false,
+          "localeSelectionUnlocksDelivery": false
+        },
+        "reciprocalIntroduction": {
+          "state": "consent-required",
+          "notice": "Introductions require explicit buyer opt-in and reciprocal seller consent. No contact details are shared without mutual consent, and no title, identity, or property documents are required.",
+          "mutualConsentRequired": true,
+          "sellerContactDisclosed": false,
+          "sellerResponseGuaranteed": false,
+          "introductionInitiated": false
+        },
+        "boundary": {
+          "stateless": true,
+          "persisted": false,
+          "messageQueueWrite": false,
+          "telephonyOrProviderCall": false,
+          "piiLogged": false,
+          "contactHarvested": false,
+          "runtimeEndpointInThisSlice": false
+        }
+      }
+    }
+  ],
+  "gaps": [
+    "No runtime endpoint is registered by this slice; MHP-NET-044 serves POST /property/preview/inquiries/validate over numeric loopback.",
+    "No .NET domain types, validators, service, persistence, identity, entitlement or provider integration are implemented here.",
+    "No shared inquiry/reciprocal DTO exists in packages/property-foundation; adoption requires a separately scoped shared-foundation story.",
+    "Marathi strings remain draft pending human linguistic and legal review; this contract uses the accepted English canonical copy only.",
+    "Live seller contact, reciprocal consent propagation, idempotency and withdrawal E2E remain gated by MHP-0597 and original product gates.",
+    "Independent matching-commit review has not yet happened; focused checks and a green test executable are not acceptance."
+  ]
+}

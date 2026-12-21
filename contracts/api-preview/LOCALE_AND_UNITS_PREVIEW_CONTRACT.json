@@ -1,0 +1,753 @@
+{
+  "contract": "property-locale-and-units-preview",
+  "version": 1,
+  "story": "MHP-NET-056",
+  "languageNeutral": true,
+  "status": "accepted-planning-contract",
+  "title": "Bilingual Marathi/English locale catalog, numeral normalization and Maharashtra land-unit preview contract for the Property .NET API",
+  "boundary": {
+    "runtimeEndpointInThisSlice": false,
+    "executionBoundary": "Internal synthetic local read-only/stateless preview over numeric loopback only when implemented in later slices (MHP-NET-057..060). No HTTP registration, identity authority, persistence, live record, provider, payment, deployment or client cutover is authorized by this contract.",
+    "provenanceOnly": true,
+    "gatesUnwaived": "Original product gates, Maharashtra legal/source-rights review, human linguistic and design approvals (including G05) remain in force for every cited story. Nothing here implements, accepts or waives them.",
+    "timeboxMinutes": 45,
+    "predecessor": "MHP-NET-055"
+  },
+  "inspectionSources": [
+    "apps/property/src/app/locale.ts",
+    "apps/property/src/app/search-filters.ts",
+    "packages/platform-core/src/platform-context-normalizer.ts",
+    "autopilot/projects/property/backend/DISCOVERY_PREVIEW_CONTRACT.json",
+    "autopilot/projects/property/backend/LOCALE_AND_UNITS_PREVIEW_PLAN.json"
+  ],
+  "inspectedFindings": {
+    "locale.ts": "Exports SupportedDiscoveryLocale='en'|'mr', SUPPORTED_DISCOVERY_LOCALES, MARATHI_CATALOG_REVIEW_STATUS='draft-pending-human-linguistic-and-legal-review', ENGLISH_DISCOVERY_MESSAGES (147 keys) and DRAFT_MARATHI_DISCOVERY_MESSAGES (147 keys). resolveDiscoveryLocale(raw) calls shared normalizeLocale(raw), takes the lowercased primary subtag and maps 'mr'->'mr', anything else (including unsupported and malformed) ->'en'. getDiscoveryCatalogView and auditDiscoveryCatalogCoverage mark Marathi as draft with pending human gates. No land-unit or numeral-conversion function exists in this file.",
+    "search-filters.ts": "Imports DISCOVERY_LANG_PARAM='lang' and resolveDiscoveryLocale from locale.ts; serializeFiltersToParams sets the lang parameter from the resolved locale. No area-unit conversion or Guntha/SqFt/Acre/Hectare constant is present in this file.",
+    "platform-context-normalizer.ts": "normalizeLocale(value) returns undefined for non-string, empty/whitespace, or anything failing /^[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]{2,8}){0,2}$/; otherwise returns the trimmed raw tag. This is the shared BCP-47-shaped validation the web locale resolver builds on.",
+    "gap": "No existing web or shared-package implementation of Devanagari digit conversion or Maharashtra land-unit ratios was found in the named sources. Ratios below are specified by this contract for the first time as a synthetic preview, not copied from an existing runtime."
+  },
+  "provenance": {
+    "kind": "SYNTHETIC_LOCAL_PREVIEW",
+    "notLive": true,
+    "noSourceRightsClaim": true,
+    "noTitleOrOwnershipClaim": true,
+    "noLitigationClearanceClaim": true,
+    "statement": "Every catalog or formatted value returned by a later implementation must carry explicit synthetic provenance. Draft Marathi strings are never presented as human-approved translations.",
+    "citedProductStories": [
+      {
+        "id": "MHP-0146",
+        "title": "Define locale translation keys",
+        "canonicalStatus": "Backlog",
+        "entryGate": "G05 — not approved",
+        "useHere": "provenance only",
+        "note": "Original key-definition story and its planned apps/web/src/i18n/en.json gate are untouched; key names here are reconciled read-only from the existing locale.ts."
+      },
+      {
+        "id": "MHP-0147",
+        "title": "Add Marathi translation baseline",
+        "canonicalStatus": "Backlog",
+        "entryGate": "G05 — not approved",
+        "useHere": "provenance only",
+        "note": "Marathi strings remain draft-pending human linguistic and legal review; this contract does not approve or publish them."
+      },
+      {
+        "id": "MHP-0150",
+        "title": "Add translation completeness audit",
+        "canonicalStatus": "Backlog",
+        "entryGate": "G05 — not approved",
+        "useHere": "provenance only",
+        "note": "Completeness audit requirements are not satisfied or waived here; NET060 records client parity only."
+      }
+    ],
+    "noGateWaiver": true
+  },
+  "operations": [
+    {
+      "id": "GET_LOCALE_CATALOG",
+      "method": "GET",
+      "path": "/property/preview/locale/catalog",
+      "summary": "Return the bounded synthetic message catalog for one supported locale.",
+      "queryParameters": {
+        "lang": {
+          "type": "string",
+          "required": false,
+          "default": "en",
+          "allowedAfterNormalization": [
+            "en",
+            "mr"
+          ]
+        }
+      },
+      "requestShape": {
+        "lang": "string|optional"
+      },
+      "responseEnvelope": {
+        "locale": "'en'|'mr'",
+        "resolvedLocale": "'en'|'mr'",
+        "usedEnglishFallback": "boolean",
+        "reviewStatus": "'canonical-english'|'draft-pending-human-linguistic-and-legal-review'",
+        "messages": "object keyed by DiscoveryMessageKey",
+        "pendingHumanGates": "array of stable gate ids",
+        "provenance": "synthetic preview marker"
+      },
+      "validation": [
+        "Reject unsupported or malformed lang with INVALID_LOCALE; never silently default an unsupported value to 'en' on this API.",
+        "Unknown query keys are ignored but never echoed.",
+        "No PII or private field is accepted or returned."
+      ]
+    },
+    {
+      "id": "POST_FORMAT_UNITS",
+      "method": "POST",
+      "path": "/property/preview/locale/format-units",
+      "summary": "Normalize a numeric area and format an exact Maharashtra land-unit conversion in the requested locale/numeral system.",
+      "contentType": "application/json",
+      "requestShape": {
+        "locale": "'en'|'mr' (required)",
+        "value": "number|string (required); string form accepted only for Devanagari digits ०-९ plus optional '.'",
+        "fromUnit": "'Guntha'|'SqFt'|'Acre'|'Hectare' (required, case-sensitive)",
+        "toUnit": "'Guntha'|'SqFt'|'Acre'|'Hectare' (required, case-sensitive)",
+        "numeralSystem": "'latin'|'devanagari' (optional, default 'latin')"
+      },
+      "responseEnvelope": {
+        "locale": "'en'|'mr'",
+        "normalizedValue": "finite non-negative number in the source unit",
+        "fromUnit": "one of the four supported units",
+        "toUnit": "one of the four supported units",
+        "result": "exact value in the target unit using integer/rational arithmetic",
+        "resultRepresentation": "integer when the exact result is an integer, otherwise {numerator,denominator,decimalAt6Scale}",
+        "display": "locale- and numeral-system-formatted string with unit label",
+        "provenance": "synthetic preview marker"
+      },
+      "validation": [
+        "Reject locale not in ['en','mr'] with INVALID_LOCALE.",
+        "Reject negative value with INVALID_NEGATIVE_VALUE.",
+        "Reject non-numeric, NaN, Infinity, oversized (>1e12) or missing value with INVALID_NUMERIC_VALUE; a missing value is never coerced to 0.",
+        "Reject unknown unit or case-variant such as 'guntha'/'sqft': INVALID_UNIT.",
+        "Reject missing fromUnit/toUnit with INVALID_UNIT_PAIR.",
+        "Reject malformed JSON, duplicate keys, unknown private fields and oversized bodies with a bounded client-safe 400; never echo the offending value."
+      ]
+    }
+  ],
+  "locales": {
+    "supported": [
+      "en",
+      "mr"
+    ],
+    "normalization": "Apply shared normalizeLocale(value) semantics (trim, BCP-47-shaped tag, reject whitespace/non-string/malformed), then lowercase and take the primary subtag before '-' or '_'. 'en', 'en-IN', 'en_IN' resolve to 'en'; 'mr', 'mr-IN', 'mr_IN' resolve to 'mr'.",
+    "strictRejection": "Unlike the web resolveDiscoveryLocale (which defaults unsupported input to 'en'), this API rejects any value whose primary subtag is not 'en' or 'mr' with INVALID_LOCALE. It never invents a locale and never falls back to an arbitrary fixture.",
+    "defaultWhenAbsent": "en (absent lang on GET only; POST locale is required)",
+    "reviewStatusByLocale": {
+      "en": "canonical-english",
+      "mr": "draft-pending-human-linguistic-and-legal-review"
+    }
+  },
+  "catalogDictionaries": {
+    "keySource": "DiscoveryMessageKey / DISCOVERY_MESSAGE_KEYS in apps/property/src/app/locale.ts (147 keys observed on inspection). Only the shell/discovery/locale subset below is embedded as an exact, source-verified preview dictionary; downstream slices must reconcile the full key set from that source, not from this subset.",
+    "subsetSelection": "All 23 keys in the 'locale.' and 'discovery.' namespaces with exact source strings.",
+    "englishCanonical": {
+      "discovery.budgetMaxLabel": "Budget maximum",
+      "discovery.budgetMinLabel": "Budget minimum",
+      "discovery.catalogDraftNotice": "English default active; Marathi preview catalog is a draft pending human linguistic and legal review.",
+      "discovery.checkMeaningBody": "A seller declaration does not prove ownership. Record research and optional field observations have a defined scope.",
+      "discovery.checkMeaningHeading": "Know what a check means",
+      "discovery.eyebrow": "Pune & PCMC",
+      "discovery.formAriaLabel": "Property search filters",
+      "discovery.heading": "Property discovery",
+      "discovery.intro": "Explore properties with a clear view of what has been checked.",
+      "discovery.localityAny": "Any locality",
+      "discovery.localityComparisonHeading": "Locality market comparison preview",
+      "discovery.localityLabel": "Locality",
+      "discovery.marketSeparationBody": "Market insights are unavailable. Advertised asking prices, registered consideration and ASR guidance will be shown separately.",
+      "discovery.propertyTypeAny": "Any type",
+      "discovery.propertyTypeLabel": "Property type",
+      "discovery.resetFilters": "Reset filters",
+      "discovery.unavailableBody": "Search and seller inquiries will open after the service is ready.",
+      "discovery.unavailableHeading": "Listings are not available yet",
+      "locale.optionEn": "English",
+      "locale.optionMr": "मराठी (Draft)",
+      "locale.selectorAriaLabel": "Discovery language",
+      "locale.switchedToEn": "Discovery language set to English.",
+      "locale.switchedToMr": "Discovery language set to Marathi draft preview (pending human linguistic and legal review)."
+    },
+    "marathiDraft": {
+      "discovery.budgetMaxLabel": "कमाल बजेट",
+      "discovery.budgetMinLabel": "किमान बजेट",
+      "discovery.catalogDraftNotice": "मसुदा मराठी अनुवाद (मानवी भाषिक आणि कायदेशीर पुनरावलोकन प्रलंबित — Draft Marathi pending human linguistic/legal review).",
+      "discovery.checkMeaningBody": "विक्रेत्याचे प्रतिज्ञापत्र मालकी सिद्ध करत नाही. दस्तऐवज संशोधन आणि ऐच्छिक क्षेत्र निरीक्षणांची निश्चित व्याप्ती आहे.",
+      "discovery.checkMeaningHeading": "तपासणीचा अर्थ समजून घ्या",
+      "discovery.eyebrow": "पुणे आणि पिंपरी-चिंचवड (PCMC)",
+      "discovery.formAriaLabel": "प्रॉपर्टी शोध फिल्टर्स",
+      "discovery.heading": "प्रॉपर्टी शोध",
+      "discovery.intro": "काय तपासले गेले आहे याच्या स्पष्ट व्याप्तीसह मालमत्ता पहा.",
+      "discovery.localityAny": "कोणताही परिसर",
+      "discovery.localityComparisonHeading": "परिसर बाजार तुलना पूर्वावलोकन",
+      "discovery.localityLabel": "परिसर",
+      "discovery.marketSeparationBody": "बाजार माहिती उपलब्ध नाही. जाहिरात केलेली किंमत, नोंदणीकृत मोबदला आणि ASR मार्गदर्शन स्वतंत्रपणे दाखवले जाईल.",
+      "discovery.propertyTypeAny": "कोणताही प्रकार",
+      "discovery.propertyTypeLabel": "मालमत्तेचा प्रकार",
+      "discovery.resetFilters": "फिल्टर्स रीसेट करा",
+      "discovery.unavailableBody": "सेवा तयार झाल्यानंतर शोध आणि विक्रेता चौकशी सुरू होईल.",
+      "discovery.unavailableHeading": "याद्या अद्याप उपलब्ध नाहीत",
+      "locale.optionEn": "English",
+      "locale.optionMr": "मराठी (मसुदा)",
+      "locale.selectorAriaLabel": "शोध भाषा",
+      "locale.switchedToEn": "शोध भाषा इंग्रजीवर सेट केली आहे.",
+      "locale.switchedToMr": "शोध भाषा मसुदा मराठी पूर्वावलोकनावर सेट केली आहे (मानवी भाषिक आणि कायदेशीर पुनरावलोकन प्रलंबित)."
+    },
+    "reviewStatus": "draft-pending-human-linguistic-and-legal-review",
+    "fallbackRule": "A missing Marathi key resolves to the English string with usedEnglishFallback=true and resolvedLocale='en'; it is never rendered as an empty string, a false zero, or an English claim presented as translated.",
+    "extraKeyRule": "Unknown keys supplied by a client are rejected/ignored and never echoed; the catalog is a closed dictionary."
+  },
+  "numerals": {
+    "marathiDevanagariDigits": {
+      "०": "0",
+      "१": "1",
+      "२": "2",
+      "३": "3",
+      "४": "4",
+      "५": "5",
+      "६": "6",
+      "७": "7",
+      "८": "8",
+      "९": "9"
+    },
+    "unicodeRange": {
+      "start": "U+0966",
+      "end": "U+096F",
+      "label": "DEVANAGARI DIGIT ZERO..NINE"
+    },
+    "conversionExamples": [
+      {
+        "latin": "1250",
+        "devanagari": "१२५०"
+      },
+      {
+        "latin": "0",
+        "devanagari": "०"
+      },
+      {
+        "latin": "40",
+        "devanagari": "४०"
+      },
+      {
+        "latin": "1089",
+        "devanagari": "१०८९"
+      }
+    ],
+    "rules": [
+      "Digit mapping is one-to-one and deterministic; character-for-character in both directions, no transliteration of letters.",
+      "Devanagari input strings are accepted only when every digit is U+0966..U+096F and at most one '.' separator is present; anything else is INVALID_NUMERIC_VALUE.",
+      "Formatting with numeralSystem='devanagari' renders the result digits with the Marathi mapping; the canonical numeric value remains a finite number."
+    ]
+  },
+  "landUnits": {
+    "supported": [
+      "Guntha",
+      "SqFt",
+      "Acre",
+      "Hectare"
+    ],
+    "unitNames": {
+      "Guntha": {
+        "labels": {
+          "en": "Guntha",
+          "mr": "गुंठा"
+        },
+        "kind": "Maharashtra land area"
+      },
+      "SqFt": {
+        "labels": {
+          "en": "SqFt",
+          "mr": "चौरस फूट"
+        },
+        "kind": "area"
+      },
+      "Acre": {
+        "labels": {
+          "en": "Acre",
+          "mr": "एकर"
+        },
+        "kind": "land area"
+      },
+      "Hectare": {
+        "labels": {
+          "en": "Hectare",
+          "mr": "हेक्टर"
+        },
+        "kind": "metric area"
+      }
+    },
+    "canonicalBaseUnit": "SqFt",
+    "exactIntegerConversions": {
+      "Guntha_to_SqFt": 1089,
+      "SqFt_to_Guntha": "value / 1089",
+      "Guntha_to_Acre": "value / 40",
+      "Acre_to_Guntha": 40,
+      "Acre_to_SqFt": 43560,
+      "SqFt_to_Acre": "value / 43560"
+    },
+    "exactConversionStatements": [
+      "1 Guntha = 1089 SqFt exactly (integer).",
+      "40 Gunthas = 1 Acre exactly (integer).",
+      "1 Acre = 43560 SqFt exactly (1089 x 40, integer)."
+    ],
+    "hectare": {
+      "definition": "1 Hectare = 10000 square metres (exact SI); 1 international foot = 0.3048 metres (exact), so 1 SqFt = 145161/1562500 square metres.",
+      "sqFtPerHectare": {
+        "numerator": 15625000000,
+        "denominator": 145161,
+        "note": "exact rational; approximately 107639.104167 SqFt"
+      },
+      "representation": "Exact rational only. When a decimal display is required, derive it from the rational with a fixed 6-decimal half-up scale; never use a binary floating-point intermediate and never round a Guntha/SqFt/Acre integer result.",
+      "gated": "SI-derived synthetic conversion only. No Maharashtra revenue-office Hectare rule is asserted; authoritative legal/revenue equivalence remains a separate gated review."
+    },
+    "arithmeticRule": "Use integer or exact rational arithmetic (e.g. .NET decimal or BigInteger numerator/denominator) for every conversion. No IEEE-754 double, no silent truncation, no false zero for a missing or unavailable value, and no coercion between units that are not exactly related.",
+    "rejection": [
+      "Negative value: INVALID_NEGATIVE_VALUE.",
+      "Non-numeric, NaN, Infinity, malformed Devanagari or value > 1e12: INVALID_NUMERIC_VALUE.",
+      "Unknown unit or case-variant such as 'guntha'/'sqft': INVALID_UNIT.",
+      "Missing fromUnit/toUnit or unsupported pair semantics: INVALID_UNIT_PAIR."
+    ]
+  },
+  "validation": {
+    "httpStatus": 400,
+    "errorEnvelope": {
+      "error": {
+        "code": "string from errorCodes",
+        "message": "client-safe message with no private data",
+        "clientSafe": true
+      }
+    },
+    "errorCodes": [
+      "INVALID_LOCALE",
+      "INVALID_NEGATIVE_VALUE",
+      "INVALID_NUMERIC_VALUE",
+      "INVALID_UNIT",
+      "INVALID_UNIT_PAIR",
+      "MALFORMED_REQUEST",
+      "OVERSIZED_REQUEST"
+    ],
+    "noLeak": "Error outcomes never include owner data, private records, stack detail, raw rejected payloads or any title/litigation/ownership claim."
+  },
+  "examples": [
+    {
+      "id": "catalog-req-en",
+      "op": "GET_LOCALE_CATALOG",
+      "direction": "request",
+      "title": "Default English catalog",
+      "payload": {
+        "lang": "en"
+      },
+      "expect": {
+        "valid": true,
+        "errorCode": null
+      }
+    },
+    {
+      "id": "catalog-req-mr",
+      "op": "GET_LOCALE_CATALOG",
+      "direction": "request",
+      "title": "Draft Marathi catalog",
+      "payload": {
+        "lang": "mr"
+      },
+      "expect": {
+        "valid": true,
+        "errorCode": null
+      }
+    },
+    {
+      "id": "catalog-req-regional-mr",
+      "op": "GET_LOCALE_CATALOG",
+      "direction": "request",
+      "title": "Regional Marathi tag resolves to mr primary",
+      "payload": {
+        "lang": "mr-IN"
+      },
+      "expect": {
+        "valid": true,
+        "errorCode": null
+      }
+    },
+    {
+      "id": "catalog-req-unsupported",
+      "op": "GET_LOCALE_CATALOG",
+      "direction": "request",
+      "title": "Unsupported locale is strictly rejected",
+      "payload": {
+        "lang": "hi"
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_LOCALE"
+      }
+    },
+    {
+      "id": "catalog-req-malformed",
+      "op": "GET_LOCALE_CATALOG",
+      "direction": "request",
+      "title": "Malformed locale is rejected",
+      "payload": {
+        "lang": "en-!!"
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_LOCALE"
+      }
+    },
+    {
+      "id": "catalog-resp-en",
+      "op": "GET_LOCALE_CATALOG",
+      "direction": "response",
+      "title": "English catalog response",
+      "payload": {
+        "locale": "en",
+        "resolvedLocale": "en",
+        "usedEnglishFallback": false,
+        "reviewStatus": "canonical-english",
+        "messages": {
+          "locale.selectorAriaLabel": "Discovery language",
+          "locale.optionEn": "English",
+          "locale.optionMr": "मराठी (Draft)",
+          "discovery.heading": "Property discovery"
+        },
+        "pendingHumanGates": [],
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "catalog-resp-mr",
+      "op": "GET_LOCALE_CATALOG",
+      "direction": "response",
+      "title": "Draft Marathi catalog response",
+      "payload": {
+        "locale": "mr",
+        "resolvedLocale": "mr",
+        "usedEnglishFallback": false,
+        "reviewStatus": "draft-pending-human-linguistic-and-legal-review",
+        "messages": {
+          "locale.selectorAriaLabel": "शोध भाषा",
+          "locale.optionEn": "English",
+          "locale.optionMr": "मराठी (मसुदा)",
+          "discovery.heading": "प्रॉपर्टी शोध"
+        },
+        "pendingHumanGates": [
+          "human-marathi-linguistic-review",
+          "human-legal-review"
+        ],
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "format-req-guntha-sqft",
+      "op": "POST_FORMAT_UNITS",
+      "direction": "request",
+      "title": "Two Guntha to SqFt",
+      "payload": {
+        "locale": "en",
+        "value": 2,
+        "fromUnit": "Guntha",
+        "toUnit": "SqFt",
+        "numeralSystem": "latin"
+      },
+      "expect": {
+        "valid": true,
+        "errorCode": null
+      }
+    },
+    {
+      "id": "format-resp-guntha-sqft",
+      "op": "POST_FORMAT_UNITS",
+      "direction": "response",
+      "title": "Two Guntha is exactly 2178 SqFt",
+      "payload": {
+        "locale": "en",
+        "normalizedValue": 2,
+        "fromUnit": "Guntha",
+        "toUnit": "SqFt",
+        "result": 2178,
+        "resultRepresentation": 2178,
+        "display": "2178 SqFt",
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "format-req-guntha-acre",
+      "op": "POST_FORMAT_UNITS",
+      "direction": "request",
+      "title": "Forty Guntha to Acre",
+      "payload": {
+        "locale": "mr",
+        "value": 40,
+        "fromUnit": "Guntha",
+        "toUnit": "Acre",
+        "numeralSystem": "devanagari"
+      },
+      "expect": {
+        "valid": true,
+        "errorCode": null
+      }
+    },
+    {
+      "id": "format-resp-guntha-acre",
+      "op": "POST_FORMAT_UNITS",
+      "direction": "response",
+      "title": "Forty Guntha is exactly one Acre in Marathi numerals",
+      "payload": {
+        "locale": "mr",
+        "normalizedValue": 40,
+        "fromUnit": "Guntha",
+        "toUnit": "Acre",
+        "result": 1,
+        "resultRepresentation": 1,
+        "display": "१ एकर",
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "format-req-devanagari-normalize",
+      "op": "POST_FORMAT_UNITS",
+      "direction": "request",
+      "title": "Devanagari numeral input to SqFt identity",
+      "payload": {
+        "locale": "mr",
+        "value": "१२५०",
+        "fromUnit": "SqFt",
+        "toUnit": "SqFt",
+        "numeralSystem": "devanagari"
+      },
+      "expect": {
+        "valid": true,
+        "errorCode": null
+      }
+    },
+    {
+      "id": "format-resp-devanagari-normalize",
+      "op": "POST_FORMAT_UNITS",
+      "direction": "response",
+      "title": "Numerals normalized deterministically",
+      "payload": {
+        "locale": "mr",
+        "normalizedValue": 1250,
+        "fromUnit": "SqFt",
+        "toUnit": "SqFt",
+        "result": 1250,
+        "resultRepresentation": 1250,
+        "display": "१२५० चौरस फूट",
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "format-req-negative",
+      "op": "POST_FORMAT_UNITS",
+      "direction": "request",
+      "title": "Negative area rejected",
+      "payload": {
+        "locale": "en",
+        "value": -1,
+        "fromUnit": "Guntha",
+        "toUnit": "SqFt"
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_NEGATIVE_VALUE"
+      }
+    },
+    {
+      "id": "format-req-unsupported-locale",
+      "op": "POST_FORMAT_UNITS",
+      "direction": "request",
+      "title": "Unsupported locale rejected",
+      "payload": {
+        "locale": "hi",
+        "value": 1,
+        "fromUnit": "Guntha",
+        "toUnit": "SqFt"
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_LOCALE"
+      }
+    },
+    {
+      "id": "format-req-unsupported-unit",
+      "op": "POST_FORMAT_UNITS",
+      "direction": "request",
+      "title": "Unsupported unit rejected",
+      "payload": {
+        "locale": "en",
+        "value": 1,
+        "fromUnit": "Bigha",
+        "toUnit": "SqFt"
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_UNIT"
+      }
+    },
+    {
+      "id": "format-req-non-numeric",
+      "op": "POST_FORMAT_UNITS",
+      "direction": "request",
+      "title": "Non-numeric string rejected",
+      "payload": {
+        "locale": "en",
+        "value": "twelve",
+        "fromUnit": "Guntha",
+        "toUnit": "SqFt"
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_NUMERIC_VALUE"
+      }
+    },
+    {
+      "id": "format-req-missing-value",
+      "op": "POST_FORMAT_UNITS",
+      "direction": "request",
+      "title": "Missing value is never treated as zero",
+      "payload": {
+        "locale": "en",
+        "fromUnit": "Guntha",
+        "toUnit": "SqFt"
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_NUMERIC_VALUE"
+      }
+    },
+    {
+      "id": "format-resp-error",
+      "op": "POST_FORMAT_UNITS",
+      "direction": "response",
+      "title": "Bounded client-safe error",
+      "payload": {
+        "error": {
+          "code": "INVALID_NEGATIVE_VALUE",
+          "message": "Area must be a non-negative finite number.",
+          "clientSafe": true
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_NEGATIVE_VALUE"
+      }
+    }
+  ],
+  "goldens": [
+    {
+      "id": "exact-guntha-sqft",
+      "assertion": "2 Guntha -> 2178 SqFt exactly; 1 Guntha -> 1089 SqFt exactly; 0 Guntha -> 0 SqFt (exact zero, not unavailable)."
+    },
+    {
+      "id": "exact-acre-guntha",
+      "assertion": "40 Guntha -> 1 Acre exactly; 1 Acre -> 40 Guntha exactly; 1 Acre -> 43560 SqFt exactly."
+    },
+    {
+      "id": "exact-numeral",
+      "assertion": "1250 <-> १२५०, 0 <-> ०, 40 <-> ४०, 1089 <-> १०८९; round-trip is identity."
+    },
+    {
+      "id": "error-shape",
+      "assertion": "Every rejected example returns only {error:{code,message,clientSafe}} with HTTP 400 and no echoed input."
+    }
+  ],
+  "consumerDifferences": [
+    {
+      "field": "unsupported lang",
+      "web": "resolveDiscoveryLocale defaults unsupported/malformed tags to 'en'.",
+      "mobile": "Uses the same web resolver semantics through search-filters.ts.",
+      "reconciliation": "This API is deliberately stricter: unsupported lang is INVALID_LOCALE, never a silent English default."
+    },
+    {
+      "field": "Marathi completeness",
+      "web": "ENGLISH_DISCOVERY_MESSAGES is canonical (147 keys); DRAFT_MARATHI_DISCOVERY_MESSAGES is partial and review-pending.",
+      "mobile": "Consumes the same web catalog through the shared resolver.",
+      "reconciliation": "Catalog response exposes reviewStatus and usedEnglishFallback; no draft string is presented as approved."
+    },
+    {
+      "field": "land units",
+      "web": "No Guntha/SqFt/Acre/Hectare conversion exists in locale.ts or search-filters.ts.",
+      "mobile": "No existing conversion found in the named shared sources.",
+      "reconciliation": "Contract introduces exact ratios as a synthetic preview only; no client cutover or claim of existing runtime behavior."
+    }
+  ],
+  "reuseTable": [
+    {
+      "capability": "BCP-47-shaped locale validation",
+      "sourceExport": "packages/platform-core/src/platform-context-normalizer.ts:normalizeLocale (trim + /^[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]{2,8}){0,2}$/)",
+      "consumingPath": "apps/property/src/app/locale.ts:resolveDiscoveryLocale and this contract's locales.normalization",
+      "executedTest": "Read-only source inspection of both functions; exact 147-key catalog set extracted from locale.ts and embedded as the source-verified subset.",
+      "gap": "No reviewed .NET shared locale normalizer exists; MHP-NET-057 must implement the same semantics in Property.Api and prove parity. No runtime import occurs in this contract-only slice."
+    },
+    {
+      "capability": "Web discovery message catalog and review status",
+      "sourceExport": "apps/property/src/app/locale.ts:ENGLISH_DISCOVERY_MESSAGES, DRAFT_MARATHI_DISCOVERY_MESSAGES, DiscoveryMessageKey, MARATHI_CATALOG_REVIEW_STATUS, auditDiscoveryCatalogCoverage",
+      "consumingPath": "catalogDictionaries.englishCanonical / marathiDraft / reviewStatus / fallbackRule",
+      "executedTest": "All 23 embedded en/mr strings parsed directly from the current locale.ts object literals, not invented; review status copied verbatim.",
+      "gap": "Full 147-key parity is deferred to NET057/NET060; no shared catalog DTO package is imported here."
+    },
+    {
+      "capability": "lang query parameter contract",
+      "sourceExport": "apps/property/src/app/locale.ts:DISCOVERY_LANG_PARAM='lang'; apps/property/src/app/search-filters.ts:serializeFiltersToParams",
+      "consumingPath": "operations.GET_LOCALE_CATALOG.queryParameters.lang and locales.defaultWhenAbsent",
+      "executedTest": "Read-only inspection confirmed 'lang' is the canonical query key and 'en' is the web default.",
+      "gap": "Web's default-to-en on invalid input is intentionally not reproduced; see consumerDifferences."
+    },
+    {
+      "capability": "Sibling accepted preview-contract structure",
+      "sourceExport": "autopilot/projects/property/backend/DISCOVERY_PREVIEW_CONTRACT.json (contract/boundary/provenance/constraints/examples/gaps)",
+      "consumingPath": "This document's section layout, request/response example idiom and synthetic provenance markers",
+      "executedTest": "Structural comparison against the accepted NET026 contract; no byte-copy of its domain content.",
+      "gap": "Pattern reuse only; this contract has its own identity and vocabulary."
+    },
+    {
+      "capability": ".NET backend boundary and shared-core inventory",
+      "sourceExport": "autopilot/projects/property/backend/DOTNET_BACKEND_DECISION.md; autopilot/projects/saas-foundation/backend/BACKEND_REUSE_INVENTORY.md; core/README.md; packages/property-foundation/src/public-status.ts",
+      "consumingPath": "boundary.executionBoundary and gaps",
+      "executedTest": "Read-only inspection confirms Property target is services/property-api .NET only and foundation paidEnabled=false remains unchanged.",
+      "gap": "No common .NET locale/unit package is consumed; core workspace is not admitted for unattended coding in this lane."
+    }
+  ],
+  "gaps": [
+    "No HTTP endpoint exists in this slice; MHP-NET-057..060 must implement, serve and prove parity separately against this accepted contract.",
+    "No reviewed shared .NET locale/numeral/unit package is available; a separately scoped shared-foundation story is required before a canonical DTO can be imported.",
+    "Marathi strings remain draft-pending human linguistic and legal review; no approved translation is claimed or published here.",
+    "Hectare uses an SI-derived exact rational with a gated legal/revenue note; authoritative Maharashtra revenue equivalence remains a separate gated decision.",
+    "No live identity, data authority, source rights, persistence, provider, payment, deployment or client cutover is granted; all later work stays synthetic and loopback-only until its own gates pass.",
+    "The embedded dictionary is a 23-key source-verified subset of the 147-key web catalog; full parity must be proven by NET060, not assumed from this document."
+  ]
+}

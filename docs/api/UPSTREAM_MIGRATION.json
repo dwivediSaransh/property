@@ -1,0 +1,1525 @@
+{
+  "upstreamRevision": "6f4a6ee399fb4b5732447850d22a994d7f6d4589",
+  "source": "Coefficiant canonical backend ledger and reviewed Property .NET source",
+  "storyStatus": [
+    {
+      "story": "MHP-NET-001",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-002",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-003",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-004",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-005",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-006",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-007",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-008",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-009",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-010",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-011",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-012",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-013",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-014",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-015",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-016",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-017",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-018",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-019",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-020",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-021",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-022",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-023",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-024",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-025",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-026",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-027",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-028",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-029",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-030",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-031",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-032",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-033",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-034",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-035",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-036",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-037",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-038",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-039",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-040",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-041",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-042",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-043",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-044",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-045",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-046",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-047",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-048",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-049",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-050",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-051",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-052",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-053",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-054",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-055",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-056",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-057",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-058",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-059",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-060",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-061",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-062",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-063",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-064",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-065",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-066",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-067",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-068",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-069",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-070",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-071",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-072",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-073",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-074",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-075",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-076",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-077",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-078",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-079",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-080",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-081",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-082",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-083",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-084",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-085",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-086",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-087",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-088",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-089",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-090",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-091",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-092",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-093",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-094",
+      "status": "Done"
+    },
+    {
+      "story": "MHP-NET-095",
+      "status": "Done"
+    }
+  ],
+  "statusAuthority": "Canonical shared autopilot ledger stays in Coefficiant. Static migration evidence; never a second mutable backlog.",
+  "sourceFiles": [
+    {
+      "upstreamPath": "services/property-api/AGENTS.md",
+      "destination": "docs/api/AGENTS.md",
+      "sha256": "98e2a68f3a491a12d939de103864929aaf2c1b9f202156653be9bc23520b9543",
+      "relocatedSha256": "ff7e0dca2ed43f08050473fb86546998eced54905864fa551825fd9fea49e867"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/AsrEndpointChecks.cs",
+      "destination": "Property.Api.ContractTests/AsrEndpointChecks.cs",
+      "sha256": "2a9f3991a30309beb6efc9baf95fc34c0ad5f60734f0560e6d2d7c17d97b4645",
+      "relocatedSha256": "c52f5a75890fc2bb1e38a28bdfb50737d45ed296eae868f7111522fae80c3494"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/AsrParityChecks.cs",
+      "destination": "Property.Api.ContractTests/AsrParityChecks.cs",
+      "sha256": "8077dfae6843dbf173330e3f30f0d7dcc141b050a704606f313efa3ca821fae7",
+      "relocatedSha256": "75b234e7996a6ab22cc982c631d685a7e9fd83132ea328464354873f2df680e4"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/AsrServiceChecks.cs",
+      "destination": "Property.Api.ContractTests/AsrServiceChecks.cs",
+      "sha256": "d17618e4ebb699bf4119e26e4f005157282737d74e27f1cd2d6758e721157f1f",
+      "relocatedSha256": "5b32ee18193f91d4ad315f4d52874a03921c607311c0d7e0173ac80dc3e5afec"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/AsrValidatorChecks.cs",
+      "destination": "Property.Api.ContractTests/AsrValidatorChecks.cs",
+      "sha256": "1fb27527b94e318f782217341d609102bae07c637a9cf8c9f906023ef7d6456e",
+      "relocatedSha256": "565256c1a55cf8f11965e5ea5623e47c96dfc863a6b2b39df88b9226242308e9"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/CersaiEndpointChecks.cs",
+      "destination": "Property.Api.ContractTests/CersaiEndpointChecks.cs",
+      "sha256": "0afa10082d1805f59d5f46a9fdc61513339fa99e48ca3ed1c1ae9c9d4ecd812b",
+      "relocatedSha256": "e93a08d7e9862aa7163aa8abc47b0aca049b97ea6ea355849802e459cbbf9c32"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/CersaiParityChecks.cs",
+      "destination": "Property.Api.ContractTests/CersaiParityChecks.cs",
+      "sha256": "1913f4aeeb78b15258aedcab4220bc365ce046245d5e2046dc81b4e06c596eda",
+      "relocatedSha256": "15d42b5ae5fc98763a7c3b668ae87834754eee695fd67935df9493f32d81c56c"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/CersaiServiceChecks.cs",
+      "destination": "Property.Api.ContractTests/CersaiServiceChecks.cs",
+      "sha256": "5917e6ea8bbe6e0f9a18109b969621486397bdcc05d87163058d3f39a545c0af",
+      "relocatedSha256": "5485791f403a5d0bdff9924cf8b393abf02ee97e91aa150bafe1ba2cb119da7e"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/CersaiValidatorChecks.cs",
+      "destination": "Property.Api.ContractTests/CersaiValidatorChecks.cs",
+      "sha256": "56adb002d11f572b5b0df542edbfce50ee0c338920bdf3d90b48499a2193cf85",
+      "relocatedSha256": "af9da0a7e5c81155957628068c4bdfb39c9a74b65f9eff64393a5efe13dff51a"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/ConcurrentMetadataChecks.cs",
+      "destination": "Property.Api.ContractTests/ConcurrentMetadataChecks.cs",
+      "sha256": "f6f2d1d2b7712669e324f54a95a06375691192c5b97e31deaf436638330b804f",
+      "relocatedSha256": "f6f2d1d2b7712669e324f54a95a06375691192c5b97e31deaf436638330b804f"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/ConfigurationIsolationChecks.cs",
+      "destination": "Property.Api.ContractTests/ConfigurationIsolationChecks.cs",
+      "sha256": "426ee7cbde28c80f9dbbd81373de0edf4928a1aeae8a1a3ae2d9849dbad5c6b1",
+      "relocatedSha256": "426ee7cbde28c80f9dbbd81373de0edf4928a1aeae8a1a3ae2d9849dbad5c6b1"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/CourtRecordEndpointChecks.cs",
+      "destination": "Property.Api.ContractTests/CourtRecordEndpointChecks.cs",
+      "sha256": "2375a009730fea17f76da0e901dafc309103e61384ef9e7f8528aa115aa44c14",
+      "relocatedSha256": "e186a6d7b2e04dfaa363a1d7b6cddfe730a182da1a6779f08c8e035d65ac67a3"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/CourtRecordPreviewCompatibilityChecks.cs",
+      "destination": "Property.Api.ContractTests/CourtRecordPreviewCompatibilityChecks.cs",
+      "sha256": "2ba8e45d30f3bdb873ce426a16c0348acabef9b3c06bf42dc0c8cc3d48a709c5",
+      "relocatedSha256": "aa217392925282b81781e4c8cc90a047f0c2bf0c2e490b69dfd2a58c98cf3f2a"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/CourtRecordPreviewServiceChecks.cs",
+      "destination": "Property.Api.ContractTests/CourtRecordPreviewServiceChecks.cs",
+      "sha256": "1cb94844682798c821f7b5a99eeb089c4dd5c93a8efb0a4d9bf14578b23e14d8",
+      "relocatedSha256": "7aa79022d032fcead9bdffa4a42ce09cf8337a67bf00706f98fe4aa1494f5438"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/CourtRecordValidatorChecks.cs",
+      "destination": "Property.Api.ContractTests/CourtRecordValidatorChecks.cs",
+      "sha256": "16173fa937a182b82e11980f51dab9bc2b951d3b441c9ef73e3a2b46b3815fab",
+      "relocatedSha256": "bb2f3ffe7984f22c5236439f131a735db5a4c9067273bd23fe08f83b6924bf03"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/DisconnectRecoveryChecks.cs",
+      "destination": "Property.Api.ContractTests/DisconnectRecoveryChecks.cs",
+      "sha256": "0d5c194962d20378606fa884939430faf6fd85b54d49004b959f87c728166051",
+      "relocatedSha256": "0d5c194962d20378606fa884939430faf6fd85b54d49004b959f87c728166051"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/DiscoveryPreviewCompatibilityChecks.cs",
+      "destination": "Property.Api.ContractTests/DiscoveryPreviewCompatibilityChecks.cs",
+      "sha256": "ae616dd2b23f8d0cdc95762030a7517aea44389589c340d474124c9814fa3428",
+      "relocatedSha256": "816e379860afc5c0658f6f63242ec61c9e5542d85a60233c11bc169df3cf860b"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/DiscoveryPreviewDetailChecks.cs",
+      "destination": "Property.Api.ContractTests/DiscoveryPreviewDetailChecks.cs",
+      "sha256": "70ca26941331388340fd28fa32d8e9a939f4a86c0bc3a3fe4dc512b54c5253c7",
+      "relocatedSha256": "df9ac08aac5d85481ecea1e3a53afeeeab70cc53ac8113c88466667766de285b"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/DiscoveryPreviewQueryChecks.cs",
+      "destination": "Property.Api.ContractTests/DiscoveryPreviewQueryChecks.cs",
+      "sha256": "7f069cfb0190310c2b25e9d61d1cae98ccbbd289d4c66cafdcdbdf43f9892afc",
+      "relocatedSha256": "04c9dd56fc6fe110d34809bc2fd1fa7193ffabfbb2495977ef14181ab313f149"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/DiscoveryPreviewSearchChecks.cs",
+      "destination": "Property.Api.ContractTests/DiscoveryPreviewSearchChecks.cs",
+      "sha256": "62d004484c516700115a348bfc2382d9ff345e225020f5c0c5ec72e3acaf9674",
+      "relocatedSha256": "62d004484c516700115a348bfc2382d9ff345e225020f5c0c5ec72e3acaf9674"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/InquiryAndIntroductionValidatorChecks.cs",
+      "destination": "Property.Api.ContractTests/InquiryAndIntroductionValidatorChecks.cs",
+      "sha256": "95622096d024b914276f4c30bd7a3e99483f49150a8c171f1736dd4859860e34",
+      "relocatedSha256": "bc1a1b4b142e48bf7e8ea84a3c3dbe6efec5b4087be411054b606694206aafc2"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/InquiryPreviewCompatibilityChecks.cs",
+      "destination": "Property.Api.ContractTests/InquiryPreviewCompatibilityChecks.cs",
+      "sha256": "af264dde2950a4ac2a51789a2d357b7171fa592dc68891f4c00022c7606cf8ee",
+      "relocatedSha256": "0646c0d39fea8c2891672016368576bcf1190542155427b05331a2077f4d0f61"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/InquiryPreviewEndpointChecks.cs",
+      "destination": "Property.Api.ContractTests/InquiryPreviewEndpointChecks.cs",
+      "sha256": "85b2d59ba4a23afa5a054740caaa8c54b054479c48d86c04305a429510895c9f",
+      "relocatedSha256": "0ebe215dffb07113b23f2fe81a83342b2f285f5f6cbdf8d091ec8e39b5e8fe2e"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/InquiryPreviewServiceChecks.cs",
+      "destination": "Property.Api.ContractTests/InquiryPreviewServiceChecks.cs",
+      "sha256": "c2795286f82398d3f314cce67e65f89f50327d7f9275979f151d51345edda832",
+      "relocatedSha256": "d44a312a1d31c2e1874840a7717f882568d45133d8d9d5c53a2ae0324729fca0"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/IntentAndGuidanceCompatibilityChecks.cs",
+      "destination": "Property.Api.ContractTests/IntentAndGuidanceCompatibilityChecks.cs",
+      "sha256": "48a7e0382bd785b290527f680f71a2d53506212d47591d877c298344aa800586",
+      "relocatedSha256": "92563593f77f343691948aa43aaf3da64aeb9c478a19f5b6fb58f092ba5335ad"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/IntentAndGuidanceValidatorChecks.cs",
+      "destination": "Property.Api.ContractTests/IntentAndGuidanceValidatorChecks.cs",
+      "sha256": "726d9045d614b934d700102e280419d6862cd1ea20a2c2c1d2fd7c42d1bc3c2e",
+      "relocatedSha256": "8f7a46ad5afe4655ed938a6af93ce780fbf32094880065366753e5ba65979527"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/IntentPreviewEndpointChecks.cs",
+      "destination": "Property.Api.ContractTests/IntentPreviewEndpointChecks.cs",
+      "sha256": "465553c45f439fbece0c5df82f8830ca71c7622fb2cfc4bf44a7c1ae52a19e5a",
+      "relocatedSha256": "a5f3cd22b20d5ba0a8d39164861866893427eb7b427f36b27b7097347cd9e112"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/LateGrantCancellationChecks.cs",
+      "destination": "Property.Api.ContractTests/LateGrantCancellationChecks.cs",
+      "sha256": "78b0691cafef1c0f877c90b50842b72888adaef6d7e8d625568c3e1dc8a858c9",
+      "relocatedSha256": "78b0691cafef1c0f877c90b50842b72888adaef6d7e8d625568c3e1dc8a858c9"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/LocaleAndUnitsEndpointChecks.cs",
+      "destination": "Property.Api.ContractTests/LocaleAndUnitsEndpointChecks.cs",
+      "sha256": "0ab39a3a2674f06e526f7b7ab6773067702d3a7f0c357fb394cbb968850d5ea9",
+      "relocatedSha256": "51e88eb1872c2138e1756b74600992b97e13382555def854e6299dda43528892"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/LocaleAndUnitsPreviewCompatibilityChecks.cs",
+      "destination": "Property.Api.ContractTests/LocaleAndUnitsPreviewCompatibilityChecks.cs",
+      "sha256": "18f65779fccefb63776a558c4c55e08c0e3db7dc165d62900a123540d31b9193",
+      "relocatedSha256": "854cdfe098d88905d111e53391aad1a6ab6c45a853f946f5267d64c0c9cd8a6a"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/LocaleAndUnitsPreviewServiceChecks.cs",
+      "destination": "Property.Api.ContractTests/LocaleAndUnitsPreviewServiceChecks.cs",
+      "sha256": "201974b5f3837c8a3a7c96ebea6ada54d1beca55c3126afec4aa2a48c630b2b0",
+      "relocatedSha256": "8f28fed5f5a036cceec05bf846ac67e52b98cb95f722d5ff0b74799c4c0a2950"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/LocaleAndUnitsValidatorChecks.cs",
+      "destination": "Property.Api.ContractTests/LocaleAndUnitsValidatorChecks.cs",
+      "sha256": "fe9407189aad65c3cfc6093b0385a3459cd8d8a3d48d558845948fe0c39356ee",
+      "relocatedSha256": "165788bed4c37d0645420c189570c82b7c98fa59550252496ebf7782a853ced9"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/LocalityGuidanceEndpointChecks.cs",
+      "destination": "Property.Api.ContractTests/LocalityGuidanceEndpointChecks.cs",
+      "sha256": "ebcf966ff86e53e2d4ba02fc8077f4ee6872a0ef5a3b9daf66ede43f80a15386",
+      "relocatedSha256": "43a70d9396b14781a6b7fa10a839d0e6fec326cc17df228cb9b04e381eef5e61"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/MahaReraEndpointChecks.cs",
+      "destination": "Property.Api.ContractTests/MahaReraEndpointChecks.cs",
+      "sha256": "030bc3f5fa72967885b3ae335bdc337125957e0f598284048370e2949e3343c7",
+      "relocatedSha256": "b6db4f5b31273209995aeba8e7f8a7d9722a6ae2449e8528a87f8de3b5941dfb"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/MahaReraPreviewCompatibilityChecks.cs",
+      "destination": "Property.Api.ContractTests/MahaReraPreviewCompatibilityChecks.cs",
+      "sha256": "1ce8196f435a07b04457a330b3b611e446dd5d2356064c21d2ff80cb15268425",
+      "relocatedSha256": "1442d4e32091263151848bd28ba1a7b7f370ac9c49e24f1e3d11b46646529b1e"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/MahaReraPreviewServiceChecks.cs",
+      "destination": "Property.Api.ContractTests/MahaReraPreviewServiceChecks.cs",
+      "sha256": "c7c5e3c3a34ebfb0ce8b225d8447f847ac438d5d01195136b6076c0e153d7e9e",
+      "relocatedSha256": "7e651d7e6a5ed04ebec04202b11257e735a0cdb7518eea3ea4e1b3fcb3b81626"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/MahaReraValidatorChecks.cs",
+      "destination": "Property.Api.ContractTests/MahaReraValidatorChecks.cs",
+      "sha256": "66735668684b14fa9e5a1b2dae7f8dd6b60f96c8b12a5b7b1c1ec544a37cb19a",
+      "relocatedSha256": "5cb83ff3fb4efe503228d7f047aa2c3dc9e2c3ec71dc2142a2332a745f85f987"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/MalformedHttpChecks.cs",
+      "destination": "Property.Api.ContractTests/MalformedHttpChecks.cs",
+      "sha256": "f1235ab51c8a732c2ab7279247b13505648706014bec88a01f679ee107ccd2f2",
+      "relocatedSha256": "f1235ab51c8a732c2ab7279247b13505648706014bec88a01f679ee107ccd2f2"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/MunicipalTaxEndpointChecks.cs",
+      "destination": "Property.Api.ContractTests/MunicipalTaxEndpointChecks.cs",
+      "sha256": "64496b3cd3cd5d29d39a2d22626efe5061f061fb12eb386b439979033a14a1eb",
+      "relocatedSha256": "1f12986e6ffac7695b184cffb9b222fa8c96818457e5d1fa5f8b6a48ddeb9f23"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/MunicipalTaxPreviewCompatibilityChecks.cs",
+      "destination": "Property.Api.ContractTests/MunicipalTaxPreviewCompatibilityChecks.cs",
+      "sha256": "e2c6afa2574460026ee7fe1743b9efb8e55f11347db0b5cb518e01cce9b55c53",
+      "relocatedSha256": "36e019daa3fdc9c260c11bad0403c0dbcb648f48eeb203bf788762f2f2c7d465"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/MunicipalTaxPreviewServiceChecks.cs",
+      "destination": "Property.Api.ContractTests/MunicipalTaxPreviewServiceChecks.cs",
+      "sha256": "949ad0312168d49b84c67bcba7b17501d3598d3e45cbb03c721f23a8814b55ec",
+      "relocatedSha256": "a500b8b2bda7861d2207892ca6c496d79caad841d123c7a237acb23924af634c"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/MunicipalTaxValidatorChecks.cs",
+      "destination": "Property.Api.ContractTests/MunicipalTaxValidatorChecks.cs",
+      "sha256": "450c239c66a8efd628128a10773c5a3b2877acadaf225b0887a931e0a81a5a8c",
+      "relocatedSha256": "366ef7b4088ba82da8229d4f08aad6ae94c7fe36c1443ae4451f9799897174a8"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/OriginBoundaryChecks.cs",
+      "destination": "Property.Api.ContractTests/OriginBoundaryChecks.cs",
+      "sha256": "8725d079a039d0c560e2c59b7c02b3fd9fe3e0e86a3aa3508cc02cfc2c01e6b3",
+      "relocatedSha256": "8725d079a039d0c560e2c59b7c02b3fd9fe3e0e86a3aa3508cc02cfc2c01e6b3"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/ParityArtifactChecks.cs",
+      "destination": "Property.Api.ContractTests/ParityArtifactChecks.cs",
+      "sha256": "5f414207d9dcb30b30d9239ecc3a9d1dec3edaa7d67ba9f228777ba647e58a65",
+      "relocatedSha256": "57d5bb753082f9b3f3615931b3e5d1c30eb9766bc1adae43199a720aa343feab"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/PipeDrainDeadlineChecks.cs",
+      "destination": "Property.Api.ContractTests/PipeDrainDeadlineChecks.cs",
+      "sha256": "97d26179d76aa87aa749e0b0dab3563a813211b34a8ac873164f4750e0bf0b3e",
+      "relocatedSha256": "97d26179d76aa87aa749e0b0dab3563a813211b34a8ac873164f4750e0bf0b3e"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/PreCancelledLaunchChecks.cs",
+      "destination": "Property.Api.ContractTests/PreCancelledLaunchChecks.cs",
+      "sha256": "c0a82884ac77a4d7f1c62da4c8ef3e3cadfc6992aec6e7764017bae23e5a3d3f",
+      "relocatedSha256": "c0a82884ac77a4d7f1c62da4c8ef3e3cadfc6992aec6e7764017bae23e5a3d3f"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/ProcessRunner.cs",
+      "destination": "Property.Api.ContractTests/ProcessRunner.cs",
+      "sha256": "5233fd02ced9ac9626a9b5aba4f7867317eb67f685da77373330fb8d39aca979",
+      "relocatedSha256": "5233fd02ced9ac9626a9b5aba4f7867317eb67f685da77373330fb8d39aca979"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/Program.cs",
+      "destination": "Property.Api.ContractTests/Program.cs",
+      "sha256": "2c776a93f2a1503a8b668507883e58fa6617f881c37ddf3c7c4660ac185ff44d",
+      "relocatedSha256": "06b089dcfe7dc7deffac316163436a49e429c3d6553902aacb2199eb70ebb0bc"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/Property.Api.ContractTests.csproj",
+      "destination": "Property.Api.ContractTests/Property.Api.ContractTests.csproj",
+      "sha256": "5cc88ed4b2786ea6194d252a8111498d2942a98d745a7466623ad3c32a8fb022",
+      "relocatedSha256": "5cc88ed4b2786ea6194d252a8111498d2942a98d745a7466623ad3c32a8fb022"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/RecordOfRightsEndpointChecks.cs",
+      "destination": "Property.Api.ContractTests/RecordOfRightsEndpointChecks.cs",
+      "sha256": "74ff51380135fb632d8c51bcb7023e8a18820780436eef979fc118dc48d1b17b",
+      "relocatedSha256": "31bbac5e48138fcdaefb23ea579318711a1db4669d0257bb5a0962e142c5bfbc"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/RecordOfRightsPreviewCompatibilityChecks.cs",
+      "destination": "Property.Api.ContractTests/RecordOfRightsPreviewCompatibilityChecks.cs",
+      "sha256": "44dfa2547b4b7eeb7b7abb6107bb36a0b06c28208089ca0fb2d0d319d71c79d8",
+      "relocatedSha256": "7335b531c33922a455d4c5fd0f0120ed94809ae49d7529c34599dcd5b805696f"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/RecordOfRightsPreviewServiceChecks.cs",
+      "destination": "Property.Api.ContractTests/RecordOfRightsPreviewServiceChecks.cs",
+      "sha256": "3c8b6dc173821bc9b628c47524c020ef82155e1f0496093a77e5353d5cf54cbb",
+      "relocatedSha256": "2271d3bd5876eebd8f63266f749de30452f8a67cf9ee88a165f6179c4a5c87ae"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/RecordOfRightsValidatorChecks.cs",
+      "destination": "Property.Api.ContractTests/RecordOfRightsValidatorChecks.cs",
+      "sha256": "8c5c2fb8adead0f3b499d2b164ee79061bc1ec9c477b279c17bb022895f3ddc8",
+      "relocatedSha256": "ed98181bb9bab77943694d19e8def1385217f9b340560fbbcd84df1456f714ed"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/RegistryTransactionEndpointChecks.cs",
+      "destination": "Property.Api.ContractTests/RegistryTransactionEndpointChecks.cs",
+      "sha256": "06263f113cebac479af4e390c520a01da38a1f26e2d78e78e762829234e2a43e",
+      "relocatedSha256": "69efe1c94511443d794eb4d6242c35695f0cc27bdac323fdc04022d8d6947ce7"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/RegistryTransactionPreviewCompatibilityChecks.cs",
+      "destination": "Property.Api.ContractTests/RegistryTransactionPreviewCompatibilityChecks.cs",
+      "sha256": "ae959af12c9abfd2412217520ca4933c3c901b1c49c8852a0e894d4b29139007",
+      "relocatedSha256": "6cd294b292e08c909b1aa76282356eb6a367873006235ee4919c58f99ff6a147"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/RegistryTransactionPreviewServiceChecks.cs",
+      "destination": "Property.Api.ContractTests/RegistryTransactionPreviewServiceChecks.cs",
+      "sha256": "21bba72706b9dda09251e5bcdb6d4a677438a85ff8b5822b46a3ec4927dc6349",
+      "relocatedSha256": "1d1e07a79323f7e5e51784214451038734be47c5d3620ea29e942f4f5974c06c"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/RegistryTransactionValidatorChecks.cs",
+      "destination": "Property.Api.ContractTests/RegistryTransactionValidatorChecks.cs",
+      "sha256": "84f3d325425cd9c8389d037be1469875a7f4e3ac75b37aa939bf2b731fc7b0c8",
+      "relocatedSha256": "0cb2652fd5522f349cdb4541a15a2ac730a88f735d61542b3a2f74364d40ba59"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/SellerDraftPreviewCompatibilityChecks.cs",
+      "destination": "Property.Api.ContractTests/SellerDraftPreviewCompatibilityChecks.cs",
+      "sha256": "c450cf5a772bf814242c52bd58e08fb99084b605194619a0dcf98ef5f1d328b7",
+      "relocatedSha256": "20ecd54477acfa65dbd0dfdb21e665534a264672ad9df8dc54e46edbe809f471"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/SellerDraftPreviewEndpointChecks.cs",
+      "destination": "Property.Api.ContractTests/SellerDraftPreviewEndpointChecks.cs",
+      "sha256": "764abe6839d1993f91fa30f1715498d86695685f82700bbe48abd8f3c956a6b9",
+      "relocatedSha256": "5e7894cfc255cd241518c24d2c6579b6fb872237074fc7d40dc95cc155fe63a5"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/SellerDraftPreviewServiceChecks.cs",
+      "destination": "Property.Api.ContractTests/SellerDraftPreviewServiceChecks.cs",
+      "sha256": "42ac567bef50bbd4870d5bea46d8300859c8c619bc3d886396762376326aa46b",
+      "relocatedSha256": "73c0bf53bf8dccd4cd44c4b6f061f301d1ac36cbaa4012424c466148036a2938"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/SellerDraftValidatorChecks.cs",
+      "destination": "Property.Api.ContractTests/SellerDraftValidatorChecks.cs",
+      "sha256": "85dcb1e8e3471530da31813412e5470a873dfe0c8ffaf47ce03d51b683930d6e",
+      "relocatedSha256": "798167b3e023b1f8125fa8b7f544591dda28a0cb863714111e77cb63ffbdf294"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/ShortlistAndCompareValidatorChecks.cs",
+      "destination": "Property.Api.ContractTests/ShortlistAndCompareValidatorChecks.cs",
+      "sha256": "b356a3c387ab2570e2b430915ff726ae6690b062aa78bde88cd6f931dd53c724",
+      "relocatedSha256": "153ecda92b87fc16f6c76f5b26da1767c7469805904b96cbe4c2eebba8232ffd"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/ShortlistCompareCompatibilityChecks.cs",
+      "destination": "Property.Api.ContractTests/ShortlistCompareCompatibilityChecks.cs",
+      "sha256": "9878fc4ddcbd45d33f444fa3012e2a646420147e6e4993a0105bd19eb4cac023",
+      "relocatedSha256": "d00a1c900e443407254446189cbf2432212550a92a14648936c142bfa334691d"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/ShortlistCompareEndpointChecks.cs",
+      "destination": "Property.Api.ContractTests/ShortlistCompareEndpointChecks.cs",
+      "sha256": "0cc17de2acd5f32be82350e6d72eb9d07cc0fd6f3f9b0016bc8112e7ed91e1ab",
+      "relocatedSha256": "081603fd32b15dd0d2d6fb721abd27f99e37c082f438967b1d878514b809b525"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/ShortlistCompareServiceChecks.cs",
+      "destination": "Property.Api.ContractTests/ShortlistCompareServiceChecks.cs",
+      "sha256": "95baf22a13678fa2f92d5a05bcccc547ea5676dd7639b363651895236af6a3a6",
+      "relocatedSha256": "2905b8629c7b2c86749fa56c5abba1025647bd34555bdf20a45895aa4774f315"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/SplitUnicodeOutputChecks.cs",
+      "destination": "Property.Api.ContractTests/SplitUnicodeOutputChecks.cs",
+      "sha256": "51b15cdc40a2b3756c08b9b3adf8ec1d55d1606bcbf99f10640a07ae7e7d9418",
+      "relocatedSha256": "51b15cdc40a2b3756c08b9b3adf8ec1d55d1606bcbf99f10640a07ae7e7d9418"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/ToolCancellationChecks.cs",
+      "destination": "Property.Api.ContractTests/ToolCancellationChecks.cs",
+      "sha256": "8ee83fdcb0ff1ed0d87803dfe83b94e597d8720080e5eb470de95d9b00249db7",
+      "relocatedSha256": "8ee83fdcb0ff1ed0d87803dfe83b94e597d8720080e5eb470de95d9b00249db7"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/ToolOutputChecks.cs",
+      "destination": "Property.Api.ContractTests/ToolOutputChecks.cs",
+      "sha256": "e41696b68572357eb10fa762d72a91b1cdd7449a34e9422064c14f5d1ff60397",
+      "relocatedSha256": "e41696b68572357eb10fa762d72a91b1cdd7449a34e9422064c14f5d1ff60397"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/VerificationTrustEndpointChecks.cs",
+      "destination": "Property.Api.ContractTests/VerificationTrustEndpointChecks.cs",
+      "sha256": "9edbf8ffac08598a4998f95d325cda9f1567e903fecb95135cffcba0857e0159",
+      "relocatedSha256": "98ba9644f96c8b2e881b4db7842c0c0772bd680483526562f86dbe1eddc56359"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/VerificationTrustPreviewCompatibilityChecks.cs",
+      "destination": "Property.Api.ContractTests/VerificationTrustPreviewCompatibilityChecks.cs",
+      "sha256": "ccb9d3b63c52210de7b3993c041a85fe2d425655f230256669e43d346a5311f9",
+      "relocatedSha256": "de9a983beea0f20adb45b223ab4f98527bfbcf3c8dc0e34831ef6f1f85e53159"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/VerificationTrustPreviewServiceChecks.cs",
+      "destination": "Property.Api.ContractTests/VerificationTrustPreviewServiceChecks.cs",
+      "sha256": "89fce04d04e5de2b2c5f54d3e0fac330a30d35c03a0f722fc39c3fe6dc14fe8d",
+      "relocatedSha256": "83eef2f1aa4f1f40331a336fee7043897b25192798a15ac0119018ac95197f0e"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api.ContractTests/VerificationTrustValidatorChecks.cs",
+      "destination": "Property.Api.ContractTests/VerificationTrustValidatorChecks.cs",
+      "sha256": "e9f287bdca0476022e9491b79ccacc4eea020b5f25ac8b06f64dbe93ffa15a92",
+      "relocatedSha256": "9ebc7a48ea81f3971a41196b5aaf6e92dbb5cf1d14a1d1cff99051286fe47eaf"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/AsrValuationPreviewService.cs",
+      "destination": "Property.Api/Application/AsrValuationPreviewService.cs",
+      "sha256": "4292ad7f79f4824943520e1c0f22679e71772d24f80b6fb4973b70a41b561f97",
+      "relocatedSha256": "4292ad7f79f4824943520e1c0f22679e71772d24f80b6fb4973b70a41b561f97"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/AsrValuationValidator.cs",
+      "destination": "Property.Api/Application/AsrValuationValidator.cs",
+      "sha256": "30196cbf797e9eeee921c8fb8ec33f0a712bd538dcd7f11a7e99ac7126437627",
+      "relocatedSha256": "30196cbf797e9eeee921c8fb8ec33f0a712bd538dcd7f11a7e99ac7126437627"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/CersaiPreviewService.cs",
+      "destination": "Property.Api/Application/CersaiPreviewService.cs",
+      "sha256": "b1116357ac7bafe7e4a108577078f5cffccf377e0277353e9b6c693468d7826c",
+      "relocatedSha256": "b1116357ac7bafe7e4a108577078f5cffccf377e0277353e9b6c693468d7826c"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/CersaiValidator.cs",
+      "destination": "Property.Api/Application/CersaiValidator.cs",
+      "sha256": "720fd5dd44757ef9f30545b6fcd2e7711c2cfc36a9ea5c4b9443fdfdd565e080",
+      "relocatedSha256": "720fd5dd44757ef9f30545b6fcd2e7711c2cfc36a9ea5c4b9443fdfdd565e080"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/CourtRecordPreviewService.cs",
+      "destination": "Property.Api/Application/CourtRecordPreviewService.cs",
+      "sha256": "70841fd7656e35e56064c25a6bb80cc66291e51d8b1dbfccf47d6756b9e38de5",
+      "relocatedSha256": "70841fd7656e35e56064c25a6bb80cc66291e51d8b1dbfccf47d6756b9e38de5"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/CourtRecordValidator.cs",
+      "destination": "Property.Api/Application/CourtRecordValidator.cs",
+      "sha256": "0fca6cba3985ed02a54a9781585f35ed71f7a4db858705e31537eedf1d946387",
+      "relocatedSha256": "0fca6cba3985ed02a54a9781585f35ed71f7a4db858705e31537eedf1d946387"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/DiscoveryPreviewQuery.cs",
+      "destination": "Property.Api/Application/DiscoveryPreviewQuery.cs",
+      "sha256": "9d46edbc9ec3b6e32d7a36b87c671af907c1b6a2049948b30085be72476a9c2b",
+      "relocatedSha256": "9d46edbc9ec3b6e32d7a36b87c671af907c1b6a2049948b30085be72476a9c2b"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/DiscoveryPreviewService.cs",
+      "destination": "Property.Api/Application/DiscoveryPreviewService.cs",
+      "sha256": "4217263ad96fcd6f4a45197c64b219610885bf35063597b78f97cc022d00392b",
+      "relocatedSha256": "4217263ad96fcd6f4a45197c64b219610885bf35063597b78f97cc022d00392b"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/IAsrValuationPreviewRead.cs",
+      "destination": "Property.Api/Application/IAsrValuationPreviewRead.cs",
+      "sha256": "aba34cb052275e81c6da0a87049480d38e93219007b5595b5d202983860d3b72",
+      "relocatedSha256": "aba34cb052275e81c6da0a87049480d38e93219007b5595b5d202983860d3b72"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/ICersaiPreviewRead.cs",
+      "destination": "Property.Api/Application/ICersaiPreviewRead.cs",
+      "sha256": "dd8dd28344b0af37fc4de038c9f84de24dd14ebc175ad9d2402b82ed4d801126",
+      "relocatedSha256": "dd8dd28344b0af37fc4de038c9f84de24dd14ebc175ad9d2402b82ed4d801126"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/ICourtRecordPreviewRead.cs",
+      "destination": "Property.Api/Application/ICourtRecordPreviewRead.cs",
+      "sha256": "7cc6f68e95214ec98f24f13c747852e1fa18ab64f08c040955197683ed581bab",
+      "relocatedSha256": "7cc6f68e95214ec98f24f13c747852e1fa18ab64f08c040955197683ed581bab"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/IDiscoveryPreviewRead.cs",
+      "destination": "Property.Api/Application/IDiscoveryPreviewRead.cs",
+      "sha256": "a49bf0972b88dcd666554ac29953427f8f2f6ebdffbc471b56b482b79de7bd4e",
+      "relocatedSha256": "a49bf0972b88dcd666554ac29953427f8f2f6ebdffbc471b56b482b79de7bd4e"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/IInquiryPreviewRead.cs",
+      "destination": "Property.Api/Application/IInquiryPreviewRead.cs",
+      "sha256": "707579725d56ddc3b63d32bad57b1abebd4cd493e0dbcf66c431f242ff2a1be0",
+      "relocatedSha256": "707579725d56ddc3b63d32bad57b1abebd4cd493e0dbcf66c431f242ff2a1be0"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/ILocaleAndUnitsPreviewRead.cs",
+      "destination": "Property.Api/Application/ILocaleAndUnitsPreviewRead.cs",
+      "sha256": "7070a9de497daeacc32aa194f46788ab7af995f39f4d3ec3da597f71036899f1",
+      "relocatedSha256": "7070a9de497daeacc32aa194f46788ab7af995f39f4d3ec3da597f71036899f1"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/ILocalityGuidanceRead.cs",
+      "destination": "Property.Api/Application/ILocalityGuidanceRead.cs",
+      "sha256": "3e52a8ab1dd074def2351a02b1de3eb67bc0065bf3e15bf2dfbfb3010a1a5a90",
+      "relocatedSha256": "3e52a8ab1dd074def2351a02b1de3eb67bc0065bf3e15bf2dfbfb3010a1a5a90"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/IMahaReraPreviewRead.cs",
+      "destination": "Property.Api/Application/IMahaReraPreviewRead.cs",
+      "sha256": "48f3c2da91a6f002e3120ae47506aa39ed445ae2b0d37898da224297d4b6b27d",
+      "relocatedSha256": "48f3c2da91a6f002e3120ae47506aa39ed445ae2b0d37898da224297d4b6b27d"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/IMunicipalTaxPreviewRead.cs",
+      "destination": "Property.Api/Application/IMunicipalTaxPreviewRead.cs",
+      "sha256": "9e06bac98068e71f61defd672d6737c2b5d66d2d8b99a51f8f78b3ad6db8a2c0",
+      "relocatedSha256": "9e06bac98068e71f61defd672d6737c2b5d66d2d8b99a51f8f78b3ad6db8a2c0"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/IPropertyAccess.cs",
+      "destination": "Property.Api/Application/IPropertyAccess.cs",
+      "sha256": "0f4cdf71b8d369bdf7df1b49661aae66c05966aef9eb2267c515d8278415c8a9",
+      "relocatedSha256": "0f4cdf71b8d369bdf7df1b49661aae66c05966aef9eb2267c515d8278415c8a9"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/IRecordOfRightsPreviewRead.cs",
+      "destination": "Property.Api/Application/IRecordOfRightsPreviewRead.cs",
+      "sha256": "406f679abc30452eca9ae98adfc4d82cd4ea652372c9a94a19f74aa7e703bf63",
+      "relocatedSha256": "406f679abc30452eca9ae98adfc4d82cd4ea652372c9a94a19f74aa7e703bf63"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/IRegistryTransactionPreviewRead.cs",
+      "destination": "Property.Api/Application/IRegistryTransactionPreviewRead.cs",
+      "sha256": "a23de34a1950c0b80e599788770ca79fc3a2b980d5e5e07f30b548db14e67ec8",
+      "relocatedSha256": "a23de34a1950c0b80e599788770ca79fc3a2b980d5e5e07f30b548db14e67ec8"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/ISellerDraftPreviewRead.cs",
+      "destination": "Property.Api/Application/ISellerDraftPreviewRead.cs",
+      "sha256": "2df0a080b71de1fb3f16a65719ee8257c9ce7f43374e77ffad82e6388873741a",
+      "relocatedSha256": "2df0a080b71de1fb3f16a65719ee8257c9ce7f43374e77ffad82e6388873741a"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/IShortlistCompareRead.cs",
+      "destination": "Property.Api/Application/IShortlistCompareRead.cs",
+      "sha256": "e897dfd68ec42f83f7774f12f8e0eac8bbebd5b6bc9e5df618b39142d96f9e0a",
+      "relocatedSha256": "e897dfd68ec42f83f7774f12f8e0eac8bbebd5b6bc9e5df618b39142d96f9e0a"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/IVerificationTrustPreviewRead.cs",
+      "destination": "Property.Api/Application/IVerificationTrustPreviewRead.cs",
+      "sha256": "b6f2adffcaaab2c64ff65151b79cd5a4e47c1bc93ed94a1417d2a5acbf7b7ab7",
+      "relocatedSha256": "b6f2adffcaaab2c64ff65151b79cd5a4e47c1bc93ed94a1417d2a5acbf7b7ab7"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/InquiryAndIntroductionValidator.cs",
+      "destination": "Property.Api/Application/InquiryAndIntroductionValidator.cs",
+      "sha256": "cfbe8bf5894cfefc5b72f25e3cc35fc88cd2147d136d8c3305d965bb5c1ea9ab",
+      "relocatedSha256": "cfbe8bf5894cfefc5b72f25e3cc35fc88cd2147d136d8c3305d965bb5c1ea9ab"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/InquiryPreviewService.cs",
+      "destination": "Property.Api/Application/InquiryPreviewService.cs",
+      "sha256": "82f3a131c10a95e0c3a8f4f4dc826d6f41f46a1cae62782cc582360aef1d26b9",
+      "relocatedSha256": "82f3a131c10a95e0c3a8f4f4dc826d6f41f46a1cae62782cc582360aef1d26b9"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/IntentAndGuidanceValidator.cs",
+      "destination": "Property.Api/Application/IntentAndGuidanceValidator.cs",
+      "sha256": "fbc272faab8d820d8f8f10d1c2360ac56474eacc9e13e2e70f612675accc88e5",
+      "relocatedSha256": "fbc272faab8d820d8f8f10d1c2360ac56474eacc9e13e2e70f612675accc88e5"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/IntentPreviewService.cs",
+      "destination": "Property.Api/Application/IntentPreviewService.cs",
+      "sha256": "3637b5666fdeb83375b1ec1068619a0589044269a40aaebca378bd8be7795752",
+      "relocatedSha256": "3637b5666fdeb83375b1ec1068619a0589044269a40aaebca378bd8be7795752"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/LocaleAndUnitsPreviewService.cs",
+      "destination": "Property.Api/Application/LocaleAndUnitsPreviewService.cs",
+      "sha256": "03006d0869627100f9875d7437f7f58742750a03864ae78854e40e689b6fb263",
+      "relocatedSha256": "03006d0869627100f9875d7437f7f58742750a03864ae78854e40e689b6fb263"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/LocaleAndUnitsValidator.cs",
+      "destination": "Property.Api/Application/LocaleAndUnitsValidator.cs",
+      "sha256": "63df77acaa5bb84a854c6bd524439c268d05dadbfb20f5f900912b8d05b15837",
+      "relocatedSha256": "63df77acaa5bb84a854c6bd524439c268d05dadbfb20f5f900912b8d05b15837"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/LocalityGuidanceService.cs",
+      "destination": "Property.Api/Application/LocalityGuidanceService.cs",
+      "sha256": "feb4fbc603ec03cfa9be63c7a524d30cd5ad150015f6f17485b7d1f5681cf135",
+      "relocatedSha256": "feb4fbc603ec03cfa9be63c7a524d30cd5ad150015f6f17485b7d1f5681cf135"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/MahaReraPreviewService.cs",
+      "destination": "Property.Api/Application/MahaReraPreviewService.cs",
+      "sha256": "618a52f3e04c00cafd05bb2a8ea5f0d25bd507dee10f0ae65d66561c18153b3d",
+      "relocatedSha256": "618a52f3e04c00cafd05bb2a8ea5f0d25bd507dee10f0ae65d66561c18153b3d"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/MahaReraValidator.cs",
+      "destination": "Property.Api/Application/MahaReraValidator.cs",
+      "sha256": "ff515340902548ff7664d397e14a8d7ee235bdb864370bc09653b582cde3196c",
+      "relocatedSha256": "ff515340902548ff7664d397e14a8d7ee235bdb864370bc09653b582cde3196c"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/MunicipalTaxPreviewService.cs",
+      "destination": "Property.Api/Application/MunicipalTaxPreviewService.cs",
+      "sha256": "0e0b138dfc74b11299fc065347b606518e5aabe153cf77fd70b495aad7cb7bff",
+      "relocatedSha256": "0e0b138dfc74b11299fc065347b606518e5aabe153cf77fd70b495aad7cb7bff"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/MunicipalTaxValidator.cs",
+      "destination": "Property.Api/Application/MunicipalTaxValidator.cs",
+      "sha256": "af77c3b2a9921e1c745ae772f6911fa245e2509ec5b50cd0f1f43f8255004a3d",
+      "relocatedSha256": "af77c3b2a9921e1c745ae772f6911fa245e2509ec5b50cd0f1f43f8255004a3d"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/PropertyFoundationService.cs",
+      "destination": "Property.Api/Application/PropertyFoundationService.cs",
+      "sha256": "b3a57c6d694525e3e466ebe2f9ba71ca1e56c57f5adfb09e0e2aa1eec571a081",
+      "relocatedSha256": "b3a57c6d694525e3e466ebe2f9ba71ca1e56c57f5adfb09e0e2aa1eec571a081"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/RecordOfRightsPreviewService.cs",
+      "destination": "Property.Api/Application/RecordOfRightsPreviewService.cs",
+      "sha256": "3381af6ad0d5e067646d6ee23e849d9b8a59f8f9387b659dee1d840f1964ed23",
+      "relocatedSha256": "3381af6ad0d5e067646d6ee23e849d9b8a59f8f9387b659dee1d840f1964ed23"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/RecordOfRightsValidator.cs",
+      "destination": "Property.Api/Application/RecordOfRightsValidator.cs",
+      "sha256": "39c79481b800becc2cdbe2ea64f9951c0bfd15db9eac7ede29f0510b13926787",
+      "relocatedSha256": "39c79481b800becc2cdbe2ea64f9951c0bfd15db9eac7ede29f0510b13926787"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/RegistryTransactionPreviewService.cs",
+      "destination": "Property.Api/Application/RegistryTransactionPreviewService.cs",
+      "sha256": "09d9aefb4ed582564fd057358df7aa338c3d61c3a2de8037036a57161c4cc34b",
+      "relocatedSha256": "09d9aefb4ed582564fd057358df7aa338c3d61c3a2de8037036a57161c4cc34b"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/RegistryTransactionValidator.cs",
+      "destination": "Property.Api/Application/RegistryTransactionValidator.cs",
+      "sha256": "7f55157cfcc75dae4ee1241f02b5c7643e525bbba9d0b6042cde4af0071561b5",
+      "relocatedSha256": "7f55157cfcc75dae4ee1241f02b5c7643e525bbba9d0b6042cde4af0071561b5"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/SellerDraftPreviewService.cs",
+      "destination": "Property.Api/Application/SellerDraftPreviewService.cs",
+      "sha256": "c1a347e2d7e3c84dc62cc667b60dce3648ff22ec390ccf8ad97011c3f70829fb",
+      "relocatedSha256": "c1a347e2d7e3c84dc62cc667b60dce3648ff22ec390ccf8ad97011c3f70829fb"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/SellerDraftValidator.cs",
+      "destination": "Property.Api/Application/SellerDraftValidator.cs",
+      "sha256": "f565809303a0ebae9fd747702ce6400eb08809cab160153ece8748d098a3efd7",
+      "relocatedSha256": "f565809303a0ebae9fd747702ce6400eb08809cab160153ece8748d098a3efd7"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/ShortlistAndCompareValidator.cs",
+      "destination": "Property.Api/Application/ShortlistAndCompareValidator.cs",
+      "sha256": "fa4ac3cdfcc13a9ac3624931539026b93f1fc914050f7ac02142888ae5f936cf",
+      "relocatedSha256": "fa4ac3cdfcc13a9ac3624931539026b93f1fc914050f7ac02142888ae5f936cf"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/ShortlistCompareService.cs",
+      "destination": "Property.Api/Application/ShortlistCompareService.cs",
+      "sha256": "f85e45efe6321d5afbdee423aeb86617e28076ca1c0be0d22ee944ad52ed6b1b",
+      "relocatedSha256": "f85e45efe6321d5afbdee423aeb86617e28076ca1c0be0d22ee944ad52ed6b1b"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/VerificationTrustPreviewService.cs",
+      "destination": "Property.Api/Application/VerificationTrustPreviewService.cs",
+      "sha256": "97961468053ea781468b07c9d85ea20037f73bb2c2d055dd996052cc70ec00c4",
+      "relocatedSha256": "97961468053ea781468b07c9d85ea20037f73bb2c2d055dd996052cc70ec00c4"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Application/VerificationTrustValidator.cs",
+      "destination": "Property.Api/Application/VerificationTrustValidator.cs",
+      "sha256": "5baebd46bcf74fd675440b78677c26980a9a5d69bfef4f5cc47e58083386b1b8",
+      "relocatedSha256": "5baebd46bcf74fd675440b78677c26980a9a5d69bfef4f5cc47e58083386b1b8"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Domain/AsrValuationPreview.cs",
+      "destination": "Property.Api/Domain/AsrValuationPreview.cs",
+      "sha256": "40c87ed844194f4408f37012e95478b68a3e27adf5334d126e576d0da7c198de",
+      "relocatedSha256": "40c87ed844194f4408f37012e95478b68a3e27adf5334d126e576d0da7c198de"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Domain/CersaiSecurityInterest.cs",
+      "destination": "Property.Api/Domain/CersaiSecurityInterest.cs",
+      "sha256": "7fcf868289250aaecb64991c0a88029f166ea4c16d3a0b53d3bdb7f782c1a666",
+      "relocatedSha256": "7fcf868289250aaecb64991c0a88029f166ea4c16d3a0b53d3bdb7f782c1a666"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Domain/CourtRecordPreview.cs",
+      "destination": "Property.Api/Domain/CourtRecordPreview.cs",
+      "sha256": "8a2e11d0c2fa655ba9e4a6c6bf8e5ae8d6b36e33898691e5fae54ba658c71fc3",
+      "relocatedSha256": "8a2e11d0c2fa655ba9e4a6c6bf8e5ae8d6b36e33898691e5fae54ba658c71fc3"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Domain/DiscoveryPreview.cs",
+      "destination": "Property.Api/Domain/DiscoveryPreview.cs",
+      "sha256": "6591e34aa323a76b7d04831bc4c3eceafeebcfcc1a6e68875b0c997b3641cb1b",
+      "relocatedSha256": "6591e34aa323a76b7d04831bc4c3eceafeebcfcc1a6e68875b0c997b3641cb1b"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Domain/FoundationStatus.cs",
+      "destination": "Property.Api/Domain/FoundationStatus.cs",
+      "sha256": "c0284303fb0e2e26bdac7ae12bc2a4271139d93bbb626c09af0b4b9adc5165db",
+      "relocatedSha256": "c0284303fb0e2e26bdac7ae12bc2a4271139d93bbb626c09af0b4b9adc5165db"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Domain/InquiryAndIntroductionPreview.cs",
+      "destination": "Property.Api/Domain/InquiryAndIntroductionPreview.cs",
+      "sha256": "d42383c8f22ef5c54af71db6dbfd6f2cb9a8a51604ac4f16caf36623ad11f03b",
+      "relocatedSha256": "d42383c8f22ef5c54af71db6dbfd6f2cb9a8a51604ac4f16caf36623ad11f03b"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Domain/IntentAndGuidancePreview.cs",
+      "destination": "Property.Api/Domain/IntentAndGuidancePreview.cs",
+      "sha256": "05276f4a419ba03b76e4f2431fcaf01edc76f0e86082706665582087a3a94c5e",
+      "relocatedSha256": "05276f4a419ba03b76e4f2431fcaf01edc76f0e86082706665582087a3a94c5e"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Domain/LocaleAndUnitsPreview.cs",
+      "destination": "Property.Api/Domain/LocaleAndUnitsPreview.cs",
+      "sha256": "e7b7cd24d5806f59ab45219da2d768d0b753b7ba2ff127bd240ead75693ef1ac",
+      "relocatedSha256": "e7b7cd24d5806f59ab45219da2d768d0b753b7ba2ff127bd240ead75693ef1ac"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Domain/MahaReraPreview.cs",
+      "destination": "Property.Api/Domain/MahaReraPreview.cs",
+      "sha256": "8b220e5878fad1a519943d4f14bdb02cd257cc19fae6726c6169948bc96f7ea8",
+      "relocatedSha256": "8b220e5878fad1a519943d4f14bdb02cd257cc19fae6726c6169948bc96f7ea8"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Domain/MunicipalTaxPreview.cs",
+      "destination": "Property.Api/Domain/MunicipalTaxPreview.cs",
+      "sha256": "fc151fe565a051c94cf9fd640cb06bafeb3acfc204223f5d52afea96748999ea",
+      "relocatedSha256": "fc151fe565a051c94cf9fd640cb06bafeb3acfc204223f5d52afea96748999ea"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Domain/RecordOfRightsPreview.cs",
+      "destination": "Property.Api/Domain/RecordOfRightsPreview.cs",
+      "sha256": "564711380e35607072594778338b142443dd680f6a08193bec7ba8ce0f4e1ef8",
+      "relocatedSha256": "564711380e35607072594778338b142443dd680f6a08193bec7ba8ce0f4e1ef8"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Domain/RegistryTransactionPreview.cs",
+      "destination": "Property.Api/Domain/RegistryTransactionPreview.cs",
+      "sha256": "15254accd8cf2fa7a1953479e9cd0ce1fae175ac60cfd9da873373f32d8b1308",
+      "relocatedSha256": "15254accd8cf2fa7a1953479e9cd0ce1fae175ac60cfd9da873373f32d8b1308"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Domain/SellerDraftPreview.cs",
+      "destination": "Property.Api/Domain/SellerDraftPreview.cs",
+      "sha256": "28ecd7c808cbb175a203c6b3ea048ae8861535d0cd8f21b969ee906890268767",
+      "relocatedSha256": "28ecd7c808cbb175a203c6b3ea048ae8861535d0cd8f21b969ee906890268767"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Domain/ShortlistAndComparePreview.cs",
+      "destination": "Property.Api/Domain/ShortlistAndComparePreview.cs",
+      "sha256": "d4114ee56d83199e5d0a7a0ad15273340223d5cd8c2a780a266270ac055a8f76",
+      "relocatedSha256": "d4114ee56d83199e5d0a7a0ad15273340223d5cd8c2a780a266270ac055a8f76"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Domain/VerificationTrustPreview.cs",
+      "destination": "Property.Api/Domain/VerificationTrustPreview.cs",
+      "sha256": "a94f2f4ac574325c44922b245dcccce441263aafc597ea49bea1a71faaf9eefe",
+      "relocatedSha256": "a94f2f4ac574325c44922b245dcccce441263aafc597ea49bea1a71faaf9eefe"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Infrastructure/DenyPropertyAccess.cs",
+      "destination": "Property.Api/Infrastructure/DenyPropertyAccess.cs",
+      "sha256": "21f99b80190d90d1af19039ba1190295961e4b0ecd27a9c0c5fb6e3ad80b7c41",
+      "relocatedSha256": "21f99b80190d90d1af19039ba1190295961e4b0ecd27a9c0c5fb6e3ad80b7c41"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Infrastructure/SyntheticAsrValuationPreviewRead.cs",
+      "destination": "Property.Api/Infrastructure/SyntheticAsrValuationPreviewRead.cs",
+      "sha256": "79eb378732b528038dc921b428d7c6c26717c2ac3ca2507f2e54b43248f789ef",
+      "relocatedSha256": "79eb378732b528038dc921b428d7c6c26717c2ac3ca2507f2e54b43248f789ef"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Infrastructure/SyntheticCersaiPreviewRead.cs",
+      "destination": "Property.Api/Infrastructure/SyntheticCersaiPreviewRead.cs",
+      "sha256": "cdf4c51f27fd1d622eb9b00ac752aa5c3977aa4595df556df7e73f2265f28750",
+      "relocatedSha256": "cdf4c51f27fd1d622eb9b00ac752aa5c3977aa4595df556df7e73f2265f28750"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Infrastructure/SyntheticCourtRecordPreviewRead.cs",
+      "destination": "Property.Api/Infrastructure/SyntheticCourtRecordPreviewRead.cs",
+      "sha256": "93d2a9321844ec6f6c13c2856af6f058d34ddd3d42c8387cc7d48b49b85cb7de",
+      "relocatedSha256": "93d2a9321844ec6f6c13c2856af6f058d34ddd3d42c8387cc7d48b49b85cb7de"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Infrastructure/SyntheticDiscoveryPreviewRead.cs",
+      "destination": "Property.Api/Infrastructure/SyntheticDiscoveryPreviewRead.cs",
+      "sha256": "b2533e06dd21d8477df96dc7d40ce94b41ab28c9b084d9d7b02e8ed2f9f44d5a",
+      "relocatedSha256": "b2533e06dd21d8477df96dc7d40ce94b41ab28c9b084d9d7b02e8ed2f9f44d5a"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Infrastructure/SyntheticInquiryPreviewRead.cs",
+      "destination": "Property.Api/Infrastructure/SyntheticInquiryPreviewRead.cs",
+      "sha256": "bc83aae6b36fbf912fde411ca2d5d80d447d6282b729afe38a0bc02c210afc13",
+      "relocatedSha256": "bc83aae6b36fbf912fde411ca2d5d80d447d6282b729afe38a0bc02c210afc13"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Infrastructure/SyntheticLocaleAndUnitsPreviewRead.cs",
+      "destination": "Property.Api/Infrastructure/SyntheticLocaleAndUnitsPreviewRead.cs",
+      "sha256": "4fee9fb88baa9521990d6b27f412c554e4bfd1b418c7f2777d1756ae3e25f3bc",
+      "relocatedSha256": "4fee9fb88baa9521990d6b27f412c554e4bfd1b418c7f2777d1756ae3e25f3bc"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Infrastructure/SyntheticLocalityGuidanceRead.cs",
+      "destination": "Property.Api/Infrastructure/SyntheticLocalityGuidanceRead.cs",
+      "sha256": "9cd90bdaf0aba463e821bda3ee27c10d3426ee41ef4ce0b6eeb1737abe2a323e",
+      "relocatedSha256": "9cd90bdaf0aba463e821bda3ee27c10d3426ee41ef4ce0b6eeb1737abe2a323e"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Infrastructure/SyntheticMahaReraPreviewRead.cs",
+      "destination": "Property.Api/Infrastructure/SyntheticMahaReraPreviewRead.cs",
+      "sha256": "912f491bc6b2541e60a3295690a40cbfd64b4ef11a8c1ae0d488ce79017b124c",
+      "relocatedSha256": "912f491bc6b2541e60a3295690a40cbfd64b4ef11a8c1ae0d488ce79017b124c"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Infrastructure/SyntheticMunicipalTaxPreviewRead.cs",
+      "destination": "Property.Api/Infrastructure/SyntheticMunicipalTaxPreviewRead.cs",
+      "sha256": "b766cc653a6f663542143eabfd50cd6759a7f07872aee5d3f9c46d0a7f70d2b4",
+      "relocatedSha256": "b766cc653a6f663542143eabfd50cd6759a7f07872aee5d3f9c46d0a7f70d2b4"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Infrastructure/SyntheticRecordOfRightsPreviewRead.cs",
+      "destination": "Property.Api/Infrastructure/SyntheticRecordOfRightsPreviewRead.cs",
+      "sha256": "1744e1c003be2dc6e90d39573c857ebc5e6ca2ee279b9a1065befdde070310c1",
+      "relocatedSha256": "1744e1c003be2dc6e90d39573c857ebc5e6ca2ee279b9a1065befdde070310c1"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Infrastructure/SyntheticRegistryTransactionPreviewRead.cs",
+      "destination": "Property.Api/Infrastructure/SyntheticRegistryTransactionPreviewRead.cs",
+      "sha256": "4833f1ef014f713d65c1500d02bc4fcb6ba1009be4c06c60f295583308e113ac",
+      "relocatedSha256": "4833f1ef014f713d65c1500d02bc4fcb6ba1009be4c06c60f295583308e113ac"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Infrastructure/SyntheticSellerDraftPreviewRead.cs",
+      "destination": "Property.Api/Infrastructure/SyntheticSellerDraftPreviewRead.cs",
+      "sha256": "2e3798efcd1a5d1cf541180eb5be58013d6ccc987db2ab43210e1cb652a7990d",
+      "relocatedSha256": "2e3798efcd1a5d1cf541180eb5be58013d6ccc987db2ab43210e1cb652a7990d"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Infrastructure/SyntheticShortlistCompareRead.cs",
+      "destination": "Property.Api/Infrastructure/SyntheticShortlistCompareRead.cs",
+      "sha256": "fccc514c1239122cc8f43ef115361e0291e2821060beda8b8c0c81c66237566b",
+      "relocatedSha256": "fccc514c1239122cc8f43ef115361e0291e2821060beda8b8c0c81c66237566b"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Infrastructure/SyntheticVerificationTrustPreviewRead.cs",
+      "destination": "Property.Api/Infrastructure/SyntheticVerificationTrustPreviewRead.cs",
+      "sha256": "256d1e943d19fa1382608c5a52ee9fcd909f146ef60dd7b73c2d895f79fb169b",
+      "relocatedSha256": "256d1e943d19fa1382608c5a52ee9fcd909f146ef60dd7b73c2d895f79fb169b"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Program.cs",
+      "destination": "Property.Api/Program.cs",
+      "sha256": "54a0b5b4735bd35fdcc102631905571392c56458c10e80bc4d94506adf379e87",
+      "relocatedSha256": "54a0b5b4735bd35fdcc102631905571392c56458c10e80bc4d94506adf379e87"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/Property.Api.csproj",
+      "destination": "Property.Api/Property.Api.csproj",
+      "sha256": "94dcde676387f2fceb3e467ea3c2c380211b3ee95cacb6b768fd52a774901548",
+      "relocatedSha256": "94dcde676387f2fceb3e467ea3c2c380211b3ee95cacb6b768fd52a774901548"
+    },
+    {
+      "upstreamPath": "services/property-api/Property.Api/PropertyApplication.cs",
+      "destination": "Property.Api/PropertyApplication.cs",
+      "sha256": "4c89fbf844821b1ec3ffb9d13191f23e48aee44556b703c4913051fc453601c2",
+      "relocatedSha256": "4c89fbf844821b1ec3ffb9d13191f23e48aee44556b703c4913051fc453601c2"
+    },
+    {
+      "upstreamPath": "services/property-api/README.md",
+      "destination": "docs/api/DEVELOPMENT.md",
+      "sha256": "bf37acdabb8606d5c2ec79a0f8a85b5a0e31de26a7f18bd988b2b60b49eb4dc8",
+      "relocatedSha256": "45162c0a8eb61fc657b2f4075481509776cfdfb2be159eb4bacbd4f4ba22ce28"
+    },
+    {
+      "upstreamPath": "services/property-api/docs/README.md",
+      "destination": "docs/api/README.md",
+      "sha256": "73798af9b087857a0d6ff0c2e02920d5edf36df4ae2d4f5f37d7e2252a22da01",
+      "relocatedSha256": "13067b014c3aa4cf6dfc8d7c4d777ca0325a8e35795a7bfeee937241de0c8318"
+    },
+    {
+      "upstreamPath": "services/property-api/docs/architecture.md",
+      "destination": "docs/api/architecture.md",
+      "sha256": "76837d09a8ef7bb7e726cbee0cebd0b3f6efb84d0176b0018c3ef103db394b0f",
+      "relocatedSha256": "dc2e2573b6b35f3457e1b7fcb80aa5ab73d2efdc1bf947d6f57e2ebd671fc95d"
+    },
+    {
+      "upstreamPath": "services/property-api/docs/backlog-and-traceability.md",
+      "destination": "docs/api/backlog-and-traceability.md",
+      "sha256": "0010ad489f290ce9a509397657d142f03aa47f2f8bbdd46aeed115cb9099f79c",
+      "relocatedSha256": "92d1ba8b8c0ce7f55e821b18129671dffb05ebad51e08a2a10337c0f41646fec"
+    },
+    {
+      "upstreamPath": "services/property-api/docs/contracts-and-api.md",
+      "destination": "docs/api/contracts-and-api.md",
+      "sha256": "cbcc3ffbfe9ba9659948f9974781e42914178ff706ed6e4593c23a64040dec21",
+      "relocatedSha256": "65d8005dbc6f75b10cc66ffd136dc27fdc5b334d4860b96ef8110b3132a10cf9"
+    },
+    {
+      "upstreamPath": "services/property-api/docs/runbook.md",
+      "destination": "docs/api/runbook.md",
+      "sha256": "9e0b7c7a0ac6271a1b6e8c2ac99328f1879fb8844098d589936cfaa008f6dc76",
+      "relocatedSha256": "42bad81fe723419709d94946f26386ad47ec6aaf33881f0fb7a3ad72641bd648"
+    },
+    {
+      "upstreamPath": "autopilot/projects/property/backend/ASR_VALUATION_PREVIEW_CONTRACT.json",
+      "destination": "contracts/api-preview/ASR_VALUATION_PREVIEW_CONTRACT.json",
+      "sha256": "52e130ca85ffc03c50fc9a628c052010b763d2f16b6294f08487cc78614711c0",
+      "relocatedSha256": "52e130ca85ffc03c50fc9a628c052010b763d2f16b6294f08487cc78614711c0"
+    },
+    {
+      "upstreamPath": "autopilot/projects/property/backend/CERSAI_SECURITY_INTEREST_PREVIEW_CONTRACT.json",
+      "destination": "contracts/api-preview/CERSAI_SECURITY_INTEREST_PREVIEW_CONTRACT.json",
+      "sha256": "4563b81b9acb85ca96c832d08c0e101e05a6e7b06d84ff970358ff56f07e8dc0",
+      "relocatedSha256": "4563b81b9acb85ca96c832d08c0e101e05a6e7b06d84ff970358ff56f07e8dc0"
+    },
+    {
+      "upstreamPath": "autopilot/projects/property/backend/COURT_RECORD_PREVIEW_CONTRACT.json",
+      "destination": "contracts/api-preview/COURT_RECORD_PREVIEW_CONTRACT.json",
+      "sha256": "1414c657a767a8ab5f55fc42834b300d999ace12caaf5323310ff0cd3a5e1cf9",
+      "relocatedSha256": "1414c657a767a8ab5f55fc42834b300d999ace12caaf5323310ff0cd3a5e1cf9"
+    },
+    {
+      "upstreamPath": "autopilot/projects/property/backend/DISCOVERY_PREVIEW_CONTRACT.json",
+      "destination": "contracts/api-preview/DISCOVERY_PREVIEW_CONTRACT.json",
+      "sha256": "3c45a22b0dd183cd70cf65a99c3b882751fd074a40ba0338681b2dde2bc34724",
+      "relocatedSha256": "3c45a22b0dd183cd70cf65a99c3b882751fd074a40ba0338681b2dde2bc34724"
+    },
+    {
+      "upstreamPath": "autopilot/projects/property/backend/INQUIRY_AND_INTRODUCTION_PREVIEW_CONTRACT.json",
+      "destination": "contracts/api-preview/INQUIRY_AND_INTRODUCTION_PREVIEW_CONTRACT.json",
+      "sha256": "b6ddc20f11c5ab0dd273b748e5fc361a8b1ab3a7ece2531c91832cfaf6f77a8d",
+      "relocatedSha256": "b6ddc20f11c5ab0dd273b748e5fc361a8b1ab3a7ece2531c91832cfaf6f77a8d"
+    },
+    {
+      "upstreamPath": "autopilot/projects/property/backend/INTENT_AND_GUIDANCE_PREVIEW_CONTRACT.json",
+      "destination": "contracts/api-preview/INTENT_AND_GUIDANCE_PREVIEW_CONTRACT.json",
+      "sha256": "5ca85ffb56e21e5153d9855b746591136399647cda7a4157534193dd24bab84a",
+      "relocatedSha256": "5ca85ffb56e21e5153d9855b746591136399647cda7a4157534193dd24bab84a"
+    },
+    {
+      "upstreamPath": "autopilot/projects/property/backend/LOCALE_AND_UNITS_PREVIEW_CONTRACT.json",
+      "destination": "contracts/api-preview/LOCALE_AND_UNITS_PREVIEW_CONTRACT.json",
+      "sha256": "9c87d9b9429bd47ae49e761aff845f1ec112d7e604c738ea84f3c227882a7d02",
+      "relocatedSha256": "9c87d9b9429bd47ae49e761aff845f1ec112d7e604c738ea84f3c227882a7d02"
+    },
+    {
+      "upstreamPath": "autopilot/projects/property/backend/MAHARERA_PREVIEW_CONTRACT.json",
+      "destination": "contracts/api-preview/MAHARERA_PREVIEW_CONTRACT.json",
+      "sha256": "7f844fa93052f7f6ee09d50f6cab0f357ece0a972ae862e0d020484d1be6c66d",
+      "relocatedSha256": "7f844fa93052f7f6ee09d50f6cab0f357ece0a972ae862e0d020484d1be6c66d"
+    },
+    {
+      "upstreamPath": "autopilot/projects/property/backend/MUNICIPAL_TAX_PREVIEW_CONTRACT.json",
+      "destination": "contracts/api-preview/MUNICIPAL_TAX_PREVIEW_CONTRACT.json",
+      "sha256": "783526646b22eb860d8adfdde0f1add3a42ae60f11d0d45ae54481b7768195f0",
+      "relocatedSha256": "783526646b22eb860d8adfdde0f1add3a42ae60f11d0d45ae54481b7768195f0"
+    },
+    {
+      "upstreamPath": "autopilot/projects/property/backend/RECORD_OF_RIGHTS_PREVIEW_CONTRACT.json",
+      "destination": "contracts/api-preview/RECORD_OF_RIGHTS_PREVIEW_CONTRACT.json",
+      "sha256": "caabf0cda6a5d321aab7bda8620f1180593100f2772a217d841610c8d97dc55d",
+      "relocatedSha256": "caabf0cda6a5d321aab7bda8620f1180593100f2772a217d841610c8d97dc55d"
+    },
+    {
+      "upstreamPath": "autopilot/projects/property/backend/REGISTRY_TRANSACTION_PREVIEW_CONTRACT.json",
+      "destination": "contracts/api-preview/REGISTRY_TRANSACTION_PREVIEW_CONTRACT.json",
+      "sha256": "b908f9598e29dd57f5f1afcbea7cb05a3562ec396355c94b9993093446032704",
+      "relocatedSha256": "b908f9598e29dd57f5f1afcbea7cb05a3562ec396355c94b9993093446032704"
+    },
+    {
+      "upstreamPath": "autopilot/projects/property/backend/SELLER_DRAFT_PREVIEW_CONTRACT.json",
+      "destination": "contracts/api-preview/SELLER_DRAFT_PREVIEW_CONTRACT.json",
+      "sha256": "d0f505eb165d627f06150ad738826250fca4ca05a4834c19bfe01ca20503211e",
+      "relocatedSha256": "d0f505eb165d627f06150ad738826250fca4ca05a4834c19bfe01ca20503211e"
+    },
+    {
+      "upstreamPath": "autopilot/projects/property/backend/SHORTLIST_AND_COMPARE_PREVIEW_CONTRACT.json",
+      "destination": "contracts/api-preview/SHORTLIST_AND_COMPARE_PREVIEW_CONTRACT.json",
+      "sha256": "9cbaa44802e25e121255311a9029a558d77249852390c5b5f147fdd686533807",
+      "relocatedSha256": "9cbaa44802e25e121255311a9029a558d77249852390c5b5f147fdd686533807"
+    },
+    {
+      "upstreamPath": "autopilot/projects/property/backend/VERIFICATION_TRUST_PREVIEW_CONTRACT.json",
+      "destination": "contracts/api-preview/VERIFICATION_TRUST_PREVIEW_CONTRACT.json",
+      "sha256": "9e2490274b8f2af76b01b2f98e270306ba3b916b3daf8fbb1eeb189837190a0a",
+      "relocatedSha256": "9e2490274b8f2af76b01b2f98e270306ba3b916b3daf8fbb1eeb189837190a0a"
+    }
+  ],
+  "knownGaps": [
+    "Synthetic numeric-loopback preview only. No live provider, title/valuation approval, auth, persistence, payment or production/release gate waived.",
+    "Current full cross-layer test gate MHP-NET-065 has pre-existing web presentation drift; report actual tests and do not waive."
+  ],
+  "verification": {
+    "sdk": "11.0.101 targeting net10.0",
+    "restore": "Passed, no external NuGet packages",
+    "build": "Passed, zero warnings/errors",
+    "fullContractSuite": {
+      "passesBeforeFailure": 16218,
+      "result": "Known pre-existing MHP-NET-065 cross-layer assertion failure, no new failure or process residue",
+      "assertion": "web verification badge carries an aria label and never coerces missing coverage to zero"
+    },
+    "focusedSuiteCount": 16,
+    "focusedPasses": 13668,
+    "focusedResults": [
+      {
+        "flag": "--maharera-validator",
+        "exit": 0,
+        "passes": 566,
+        "summary": "566 MahaRera validator checks passed (focused)"
+      },
+      {
+        "flag": "--maharera-preview",
+        "exit": 0,
+        "passes": 120,
+        "summary": "120 MahaRera preview-service checks passed (focused)"
+      },
+      {
+        "flag": "--maharera-endpoints",
+        "exit": 0,
+        "passes": 1041,
+        "summary": "1041 MahaRera endpoint checks passed (focused)"
+      },
+      {
+        "flag": "--maharera-compatibility",
+        "exit": 0,
+        "passes": 274,
+        "summary": "274 MahaRERA compatibility checks passed (focused)"
+      },
+      {
+        "flag": "--asr-validator",
+        "exit": 0,
+        "passes": 1225,
+        "summary": "1225 ASR validator/domain checks passed (focused)"
+      },
+      {
+        "flag": "--asr-service",
+        "exit": 0,
+        "passes": 205,
+        "summary": "205 ASR service checks passed (focused)"
+      },
+      {
+        "flag": "--asr-endpoints",
+        "exit": 0,
+        "passes": 1309,
+        "summary": "1309 ASR endpoint checks passed (focused)"
+      },
+      {
+        "flag": "--asr-parity",
+        "exit": 0,
+        "passes": 1848,
+        "summary": "1848 ASR cross-layer parity checks passed (focused)"
+      },
+      {
+        "flag": "--municipal-tax-validator",
+        "exit": 0,
+        "passes": 658,
+        "summary": "658 Municipal Tax validator checks passed (focused)"
+      },
+      {
+        "flag": "--municipal-tax-preview",
+        "exit": 0,
+        "passes": 274,
+        "summary": "274 Municipal Tax preview-service checks passed (focused)"
+      },
+      {
+        "flag": "--municipal-tax-endpoints",
+        "exit": 0,
+        "passes": 1688,
+        "summary": "1688 Municipal Tax endpoint checks passed (focused)"
+      },
+      {
+        "flag": "--municipal-tax-compatibility",
+        "exit": 0,
+        "passes": 358,
+        "summary": "358 Municipal Tax compatibility checks passed (focused)"
+      },
+      {
+        "flag": "--cersai-validator",
+        "exit": 0,
+        "passes": 484,
+        "summary": "484 Cersai validator checks passed (focused)"
+      },
+      {
+        "flag": "--cersai-preview",
+        "exit": 0,
+        "passes": 96,
+        "summary": "96 Cersai preview-service checks passed (focused)"
+      },
+      {
+        "flag": "--cersai-endpoints",
+        "exit": 0,
+        "passes": 690,
+        "summary": "690 CERSAI endpoint checks passed (focused)"
+      },
+      {
+        "flag": "--cersai-parity",
+        "exit": 0,
+        "passes": 2832,
+        "summary": "2832 CERSAI parity checks passed (focused)"
+      }
+    ],
+    "localClientInputsCommitted": false,
+    "notes": "Cross-layer parity input files were generated from exact authorized client revision, ignored local-only. Synthetic numeric-loopback tests, no database/provider calls."
+  }
+}

@@ -1,0 +1,1595 @@
+{
+  "contract": "property-municipal-tax-preview",
+  "version": 1,
+  "story": "MHP-NET-081",
+  "languageNeutral": true,
+  "status": "planning-contract-candidate-pending-independent-review",
+  "title": "Municipal Property Tax (PMC/PCMC) assessment and dues clearance preview contract for the Property .NET API",
+  "boundary": {
+    "runtimeEndpointInThisSlice": false,
+    "executionBoundary": "Internal synthetic local read-only/stateless preview over numeric loopback only when implemented in later slices (MHP-NET-082..085). This document defines exact JSON request/response examples, Pune/PCMC assessment and dues fixtures (cleared, overdue, disputed, unindexed), strict PTIN/locale/authority rejection and statutory boundary disclosures only. No HTTP registration, identity authority, persistence, live municipal portal connection, certified bill or receipt, legal approval, provider, payment, deployment or client cutover is authorized here.",
+    "provenanceOnly": true,
+    "gatesUnwaived": "Original product gates (including G04/G05/G07), municipal source-rights and certified bill/receipt review, advocate/title review, Maharashtra legal approval and human linguistic/UX sign-off remain in force for every cited story. Nothing here implements, accepts or waives them.",
+    "timeboxMinutes": 45,
+    "predecessor": "MHP-NET-080",
+    "acceptanceState": "Submitted as Done Candidate for independent matching-source review. Downstream slices MHP-NET-082..085 must treat this document as accepted only after that review records Done.",
+    "noTitleClaim": true,
+    "noTitleClearanceClaim": true,
+    "noBuildingRegularisationClaim": true,
+    "noLiveMunicipalPortalClaim": true
+  },
+  "inspectionSources": [
+    {
+      "path": "apps/property/src/app/verification-trust.ts",
+      "usedFor": "Web legal-disclaimer and revenue-record non-title boundary vocabulary (read-only provenance)."
+    },
+    {
+      "path": "apps/property-mobile/src/mobile-view.adapter.ts",
+      "usedFor": "Mobile synthetic boundary vocabulary and missing-document caveat (read-only provenance)."
+    },
+    {
+      "path": "packages/property-foundation/src/public-status.ts",
+      "usedFor": "Foundation-only safe projection: listingState UNAVAILABLE, marketState UNAVAILABLE, paidEnabled false, reason FOUNDATION_ONLY (read-only)."
+    },
+    {
+      "path": "autopilot/projects/property/backend/MAHARERA_PREVIEW_CONTRACT.json",
+      "usedFor": "Accepted language-neutral contract envelope, strict rejection, non-color indicator, legal-disclosure, exactExamples and golden idioms (MHP-NET-076, Done); pattern reuse only."
+    },
+    {
+      "path": "autopilot/projects/property/backend/MUNICIPAL_TAX_PREVIEW_PLAN.json",
+      "usedFor": "Owner-authorized planning provenance for the NET081..085 municipal-tax slice split (MHP-0689); read only, not edited."
+    }
+  ],
+  "inspectedFindings": [
+    "Web verification-trust copy treats revenue-record and statutory-status results as non-title evidence; no paid-receipt or nil-dues statement is a title document.",
+    "Mobile synthetic boundary copy keeps missing documents and unindexed records explicitly caveated instead of coercing them to zero or to a clean finding.",
+    "packages/property-foundation/src/public-status.ts exposes a frozen FOUNDATION_ONLY projection with paidEnabled false; this contract does not imply an entitlement or payment cutover.",
+    "The accepted MAHARERA_PREVIEW_CONTRACT.json fixes the envelope, strict rejection, non-color indicator, disclosure and golden idioms reused here; no accepted file was copied or modified.",
+    "No PTIN, assessment year, rateable value, challan, receipt date or dues amount here is sourced from a live municipal portal; all are bounded synthetic fixtures with sourceRightsStatus NOT_APPROVED."
+  ],
+  "provenance": {
+    "kind": "SYNTHETIC_LOCAL_PREVIEW",
+    "notLive": true,
+    "noSourceRightsClaim": true,
+    "noTitleOrOwnershipClaim": true,
+    "noTitleClearanceClaim": true,
+    "noBuildingRegularisationClaim": true,
+    "statement": "Every PTIN, assessment year, annual rateable value, challan number, receipt date and dues amount returned by a later implementation must carry explicit synthetic provenance and a visible informational-only notice. No fixture represents a real municipal assessment, tax bill, receipt, dues clearance, title opinion or building regularisation.",
+    "citedProductStories": [
+      {
+        "id": "EP-PROPERTY-FOUNDATION",
+        "title": "Property foundation build and automation bootstrap",
+        "canonicalStatus": "Backlog/Active epic",
+        "entryGate": "G04/G05/G07 - not waived",
+        "useHere": "provenance only",
+        "note": "Epic acceptance and its original delivery/source-rights gates are untouched. This contract neither satisfies nor waives them."
+      },
+      {
+        "id": "MHP-NET-080",
+        "title": "Accepted predecessor contract parity slice",
+        "canonicalStatus": "Done (accepted predecessor)",
+        "useHere": "dependency provenance",
+        "note": "Predecessor verified Done before edits; no predecessor file was edited."
+      },
+      {
+        "id": "MHP-NET-076",
+        "title": "MahaRERA preview contract",
+        "canonicalStatus": "Done (accepted contract)",
+        "useHere": "accepted envelope/idom provenance",
+        "note": "Envelope and rejection idioms reused; no predecessor file was edited."
+      }
+    ]
+  },
+  "operations": [
+    {
+      "id": "GET_TAX_ASSESSMENT",
+      "method": "GET",
+      "path": "/property/preview/tax/assessment",
+      "summary": "Return a bounded synthetic municipal tax assessment preview for one PTIN, authority, assessment year and supported locale: PTIN, municipal corporation, assessment year, annual rateable value, assessment status, last bill/receipt dates, receipt history and mandatory statutory boundary disclosures.",
+      "queryParameters": {
+        "ptin": {
+          "type": "string",
+          "required": true,
+          "pattern": "^PTIN[0-9]{8}$",
+          "minLength": 12,
+          "maxLength": 12
+        },
+        "authority": {
+          "type": "string",
+          "required": true,
+          "enum": [
+            "PMC",
+            "PCMC"
+          ]
+        },
+        "assessmentYear": {
+          "type": "string",
+          "required": true,
+          "pattern": "^20[0-9]{2}-[0-9]{2}$",
+          "allowedRange": [
+            "2020-21",
+            "2026-27"
+          ]
+        },
+        "lang": {
+          "type": "string",
+          "required": false,
+          "default": "en",
+          "allowedAfterNormalization": [
+            "en",
+            "mr"
+          ]
+        }
+      },
+      "success": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8"
+      },
+      "errors": [
+        "INVALID_PTIN",
+        "INVALID_LOCALE",
+        "UNSUPPORTED_AUTHORITY",
+        "INVALID_ASSESSMENT_YEAR",
+        "UNKNOWN_PTIN",
+        "PRIVATE_FIELDS_PRESENT",
+        "SOURCE_RIGHTS_DENIED"
+      ]
+    },
+    {
+      "id": "GET_TAX_DUES",
+      "method": "GET",
+      "path": "/property/preview/tax/dues",
+      "summary": "Return a bounded synthetic municipal tax dues and clearance preview for one PTIN, authority, assessment year and supported locale: PTIN, assessment status, objection flag, outstanding dues breakdown and mandatory statutory boundary disclosures. No payment, clearance certificate or challan generation occurs.",
+      "queryParameters": {
+        "ptin": {
+          "type": "string",
+          "required": true,
+          "pattern": "^PTIN[0-9]{8}$",
+          "minLength": 12,
+          "maxLength": 12
+        },
+        "authority": {
+          "type": "string",
+          "required": true,
+          "enum": [
+            "PMC",
+            "PCMC"
+          ]
+        },
+        "assessmentYear": {
+          "type": "string",
+          "required": true,
+          "pattern": "^20[0-9]{2}-[0-9]{2}$",
+          "allowedRange": [
+            "2020-21",
+            "2026-27"
+          ]
+        },
+        "lang": {
+          "type": "string",
+          "required": false,
+          "default": "en",
+          "allowedAfterNormalization": [
+            "en",
+            "mr"
+          ]
+        }
+      },
+      "success": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8"
+      },
+      "errors": [
+        "INVALID_PTIN",
+        "INVALID_LOCALE",
+        "UNSUPPORTED_AUTHORITY",
+        "INVALID_ASSESSMENT_YEAR",
+        "UNKNOWN_PTIN",
+        "PRIVATE_FIELDS_PRESENT",
+        "SOURCE_RIGHTS_DENIED"
+      ]
+    }
+  ],
+  "ptin": {
+    "pattern": "^PTIN[0-9]{8}$",
+    "length": 12,
+    "description": "Bounded synthetic stand-in: uppercase PTIN prefix followed by exactly eight digits. The official municipal PTIN schema remains a live-integration gate.",
+    "allowedFixtureIds": [
+      "PTIN00000001",
+      "PTIN00000002",
+      "PTIN00000003",
+      "PTIN00000004"
+    ],
+    "strictRejection": {
+      "errorCode": "INVALID_PTIN",
+      "status": 400,
+      "noEcho": true,
+      "reject": [
+        "wrong or lowercase prefix",
+        "wrong length",
+        "non-digit suffix",
+        "path traversal",
+        "query/metacharacters",
+        "control characters",
+        "whitespace padding",
+        "non-string input"
+      ],
+      "unknownWellFormed": {
+        "errorCode": "UNKNOWN_PTIN",
+        "status": 404,
+        "noEcho": true
+      }
+    }
+  },
+  "authorities": {
+    "enum": [
+      "PMC",
+      "PCMC"
+    ],
+    "names": {
+      "PMC": "Pune Municipal Corporation",
+      "PCMC": "Pimpri-Chinchwad Municipal Corporation"
+    },
+    "strictRejection": {
+      "errorCode": "UNSUPPORTED_AUTHORITY",
+      "status": 400,
+      "noEcho": true
+    }
+  },
+  "assessmentYear": {
+    "pattern": "^20[0-9]{2}-[0-9]{2}$",
+    "allowedRange": [
+      "2020-21",
+      "2026-27"
+    ],
+    "strictRejection": {
+      "errorCode": "INVALID_ASSESSMENT_YEAR",
+      "status": 400,
+      "noEcho": true
+    }
+  },
+  "locales": {
+    "allowedAfterNormalization": [
+      "en",
+      "mr"
+    ],
+    "normalization": {
+      "en": "en",
+      "en-IN": "en",
+      "en_IN": "en",
+      "mr": "mr",
+      "mr-IN": "mr",
+      "mr_IN": "mr"
+    },
+    "strictRejection": {
+      "errorCode": "INVALID_LOCALE",
+      "status": 400,
+      "noEcho": true,
+      "examples": [
+        "hi-IN",
+        "hi",
+        "ta-IN",
+        "malformed tag"
+      ]
+    }
+  },
+  "assessmentStatusCatalog": [
+    {
+      "code": "CLEARED",
+      "symbol": "CHECK",
+      "shape": "circle-check",
+      "ariaLabel": "Cleared: no outstanding dues",
+      "colorAlone": false,
+      "meaning": "All billed instalments are paid and no dues remain in the local synthetic index."
+    },
+    {
+      "code": "OVERDUE",
+      "symbol": "ALERT",
+      "shape": "triangle-exclamation",
+      "ariaLabel": "Overdue: dues past due date",
+      "colorAlone": false,
+      "meaning": "One or more billed instalments are past their due date in the local synthetic index."
+    },
+    {
+      "code": "DISPUTED",
+      "symbol": "QUESTION",
+      "shape": "square-question",
+      "ariaLabel": "Disputed: assessment under objection",
+      "colorAlone": false,
+      "meaning": "An objection is recorded; the disputed assessment is not a final adjudication."
+    },
+    {
+      "code": "UNINDEXED",
+      "symbol": "DASH",
+      "shape": "circle-dashed",
+      "ariaLabel": "Unindexed: no local index match",
+      "colorAlone": false,
+      "meaning": "No local synthetic index match was found; this is not proof of nil liability."
+    }
+  ],
+  "duesBreakdownFields": [
+    "arrearsPrincipalInr",
+    "penaltyInr",
+    "interestInr",
+    "rebateAppliedInr",
+    "totalOutstandingInr",
+    "currency"
+  ],
+  "receiptHistoryFields": [
+    "challanNumber",
+    "receiptDate",
+    "amountPaidInr",
+    "paymentMode",
+    "status",
+    "sourceRightsStatus"
+  ],
+  "forbiddenFields": [
+    "ownerName",
+    "ownerPhone",
+    "ownerEmail",
+    "aadhaar",
+    "pan",
+    "bankAccount",
+    "propertyDeed",
+    "certifiedMunicipalRecord"
+  ],
+  "municipalTaxFixtures": [
+    {
+      "ptin": "PTIN00000001",
+      "authority": "PMC",
+      "authorityName": "Pune Municipal Corporation",
+      "city": "Pune",
+      "locality": "Shivajinagar",
+      "assessmentYear": "2025-26",
+      "annualRateableValueInr": 480000,
+      "assessmentStatus": "CLEARED",
+      "objectionFiled": false,
+      "objectionReference": null,
+      "lastBillDate": "2025-04-10",
+      "lastReceiptDate": "2025-09-18",
+      "receiptHistory": [
+        {
+          "challanNumber": "CH-PMC-2025-000111",
+          "receiptDate": "2025-09-18",
+          "amountPaidInr": 24000,
+          "paymentMode": "UPI",
+          "status": "PAID",
+          "sourceRightsStatus": "NOT_APPROVED"
+        },
+        {
+          "challanNumber": "CH-PMC-2025-000112",
+          "receiptDate": "2025-05-06",
+          "amountPaidInr": 24000,
+          "paymentMode": "ONLINE_COUNTER",
+          "status": "PAID",
+          "sourceRightsStatus": "NOT_APPROVED"
+        }
+      ],
+      "dues": {
+        "arrearsPrincipalInr": 0,
+        "penaltyInr": 0,
+        "interestInr": 0,
+        "rebateAppliedInr": 0,
+        "totalOutstandingInr": 0,
+        "currency": "INR"
+      },
+      "sourceRightsStatus": "NOT_APPROVED",
+      "provenance": "SYNTHETIC_LOCAL_PREVIEW"
+    },
+    {
+      "ptin": "PTIN00000002",
+      "authority": "PCMC",
+      "authorityName": "Pimpri-Chinchwad Municipal Corporation",
+      "city": "Pune",
+      "locality": "Pimpri",
+      "assessmentYear": "2024-25",
+      "annualRateableValueInr": 360000,
+      "assessmentStatus": "OVERDUE",
+      "objectionFiled": false,
+      "objectionReference": null,
+      "lastBillDate": "2024-04-08",
+      "lastReceiptDate": "2023-10-04",
+      "receiptHistory": [
+        {
+          "challanNumber": "CH-PCMC-2023-000044",
+          "receiptDate": "2023-10-04",
+          "amountPaidInr": 18000,
+          "paymentMode": "ONLINE_COUNTER",
+          "status": "PAID",
+          "sourceRightsStatus": "NOT_APPROVED"
+        }
+      ],
+      "dues": {
+        "arrearsPrincipalInr": 24000,
+        "penaltyInr": 2400,
+        "interestInr": 1800,
+        "rebateAppliedInr": 0,
+        "totalOutstandingInr": 28200,
+        "currency": "INR"
+      },
+      "sourceRightsStatus": "NOT_APPROVED",
+      "provenance": "SYNTHETIC_LOCAL_PREVIEW"
+    },
+    {
+      "ptin": "PTIN00000003",
+      "authority": "PMC",
+      "authorityName": "Pune Municipal Corporation",
+      "city": "Pune",
+      "locality": "Koregaon Park",
+      "assessmentYear": "2025-26",
+      "annualRateableValueInr": 720000,
+      "assessmentStatus": "DISPUTED",
+      "objectionFiled": true,
+      "objectionReference": "OBJ-PMC-2025-000317",
+      "lastBillDate": "2025-04-14",
+      "lastReceiptDate": "2025-08-21",
+      "receiptHistory": [
+        {
+          "challanNumber": "CH-PMC-2025-000233",
+          "receiptDate": "2025-08-21",
+          "amountPaidInr": 18000,
+          "paymentMode": "UPI",
+          "status": "PAID",
+          "sourceRightsStatus": "NOT_APPROVED"
+        }
+      ],
+      "dues": {
+        "arrearsPrincipalInr": 18000,
+        "penaltyInr": 0,
+        "interestInr": 0,
+        "rebateAppliedInr": 0,
+        "totalOutstandingInr": 18000,
+        "currency": "INR"
+      },
+      "sourceRightsStatus": "NOT_APPROVED",
+      "provenance": "SYNTHETIC_LOCAL_PREVIEW"
+    },
+    {
+      "ptin": "PTIN00000004",
+      "authority": "PCMC",
+      "authorityName": "Pimpri-Chinchwad Municipal Corporation",
+      "city": "Pune",
+      "locality": "Chinchwad",
+      "assessmentYear": "2025-26",
+      "annualRateableValueInr": null,
+      "assessmentStatus": "UNINDEXED",
+      "objectionFiled": false,
+      "objectionReference": null,
+      "lastBillDate": null,
+      "lastReceiptDate": null,
+      "receiptHistory": [],
+      "dues": null,
+      "sourceRightsStatus": "NOT_APPROVED",
+      "provenance": "SYNTHETIC_LOCAL_PREVIEW"
+    }
+  ],
+  "legalBoundaryDisclosures": {
+    "statutoryReceiptNotice": "Property tax payment is a municipal revenue receipt only; it does not confer legal ownership, title clearance, or building regularisation under the Maharashtra Municipal Corporations Act 1949.",
+    "titleNonCertificationNotice": "A paid tax receipt or a nil-dues statement is not a title document, an ownership record, or a mutation entry; it does not clear encumbrances or establish a marketable title.",
+    "buildingRegularisationNotice": "Payment of property tax or compounding of dues does not regularise unauthorised construction, illegal layouts or non-compliant land use under the Maharashtra Municipal Corporations Act 1949 or the Maharashtra Regional and Town Planning Act 1966.",
+    "unindexedNotice": "UNINDEXED means no local synthetic index match was found; it is not a statement that no property tax is due or that the property is legally compliant.",
+    "disputedNotice": "A disputed assessment is not a final adjudication; objection, appellate and tribunal outcomes stay outside this local synthetic preview.",
+    "legalAdviceNotice": "This preview is informational and is not legal advice, a title report, a dues-clearance certificate or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English canonical notices are committed here.",
+    "privacyNotice": "Owner names, phone numbers, email addresses, government identifiers, bank details and direct contact particulars are never collected, stored or returned by this preview. Any human-readable scope is redacted with [REDACTED].",
+    "entitlementNotice": "Paid intelligence and comparative valuation remain locked by server session and durable app grants. Client headers, URL parameters, local role selection and browser storage never grant access. Revocation clears all restricted preview cards immediately.",
+    "syntheticOnlyNotice": "All PTINs, assessment years, rateable values, challan numbers, receipt dates and dues amounts in this contract are synthetic fixtures with no live municipal portal connection, certified bill or receipt.",
+    "provenanceOnlyNotice": "Citation to EP-PROPERTY-FOUNDATION is provenance only. It does not satisfy, modify or waive any original product gate, source-rights review or human approval.",
+    "marathiDraftNotice": "Marathi labels and notices are draft-pending human linguistic and legal review; only English canonical notices are approved here."
+  },
+  "constraints": {
+    "pendingHumanGates": [
+      "G04",
+      "G05",
+      "G07",
+      "MUNICIPAL_SOURCE_RIGHTS_REVIEW",
+      "LEGAL_TITLE_REVIEW",
+      "MR_LINGUISTIC_REVIEW"
+    ],
+    "noPaymentOrClearanceCertificate": true,
+    "noTitleClearance": true,
+    "noBuildingRegularisation": true,
+    "noColorOnlyIndicator": true
+  },
+  "exactExamples": [
+    {
+      "id": "assessment-cleared",
+      "op": "GET_TAX_ASSESSMENT",
+      "direction": "response",
+      "title": "Assessment preview for cleared fixture",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/tax/assessment",
+        "query": {
+          "ptin": "PTIN00000001",
+          "authority": "PMC",
+          "assessmentYear": "2025-26",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "body": {
+          "ptin": "PTIN00000001",
+          "authority": "PMC",
+          "authorityName": "Pune Municipal Corporation",
+          "city": "Pune",
+          "locality": "Shivajinagar",
+          "assessmentYear": "2025-26",
+          "assessmentStatus": "CLEARED",
+          "statusIndicator": {
+            "code": "CLEARED",
+            "symbol": "CHECK",
+            "shape": "circle-check",
+            "ariaLabel": "Cleared: no outstanding dues",
+            "colorAlone": false,
+            "meaning": "All billed instalments are paid and no dues remain in the local synthetic index."
+          },
+          "sourceRightsStatus": "NOT_APPROVED",
+          "provenance": "SYNTHETIC_LOCAL_PREVIEW",
+          "legalBoundaryDisclosures": {
+            "statutoryReceiptNotice": "Property tax payment is a municipal revenue receipt only; it does not confer legal ownership, title clearance, or building regularisation under the Maharashtra Municipal Corporations Act 1949.",
+            "titleNonCertificationNotice": "A paid tax receipt or a nil-dues statement is not a title document, an ownership record, or a mutation entry; it does not clear encumbrances or establish a marketable title.",
+            "buildingRegularisationNotice": "Payment of property tax or compounding of dues does not regularise unauthorised construction, illegal layouts or non-compliant land use under the Maharashtra Municipal Corporations Act 1949 or the Maharashtra Regional and Town Planning Act 1966.",
+            "unindexedNotice": "UNINDEXED means no local synthetic index match was found; it is not a statement that no property tax is due or that the property is legally compliant.",
+            "disputedNotice": "A disputed assessment is not a final adjudication; objection, appellate and tribunal outcomes stay outside this local synthetic preview.",
+            "legalAdviceNotice": "This preview is informational and is not legal advice, a title report, a dues-clearance certificate or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English canonical notices are committed here.",
+            "privacyNotice": "Owner names, phone numbers, email addresses, government identifiers, bank details and direct contact particulars are never collected, stored or returned by this preview. Any human-readable scope is redacted with [REDACTED].",
+            "entitlementNotice": "Paid intelligence and comparative valuation remain locked by server session and durable app grants. Client headers, URL parameters, local role selection and browser storage never grant access. Revocation clears all restricted preview cards immediately.",
+            "syntheticOnlyNotice": "All PTINs, assessment years, rateable values, challan numbers, receipt dates and dues amounts in this contract are synthetic fixtures with no live municipal portal connection, certified bill or receipt.",
+            "provenanceOnlyNotice": "Citation to EP-PROPERTY-FOUNDATION is provenance only. It does not satisfy, modify or waive any original product gate, source-rights review or human approval.",
+            "marathiDraftNotice": "Marathi labels and notices are draft-pending human linguistic and legal review; only English canonical notices are approved here."
+          },
+          "annualRateableValueInr": 480000,
+          "currency": "INR",
+          "lastBillDate": "2025-04-10",
+          "lastReceiptDate": "2025-09-18",
+          "receiptHistory": [
+            {
+              "challanNumber": "CH-PMC-2025-000111",
+              "receiptDate": "2025-09-18",
+              "amountPaidInr": 24000,
+              "paymentMode": "UPI",
+              "status": "PAID",
+              "sourceRightsStatus": "NOT_APPROVED"
+            },
+            {
+              "challanNumber": "CH-PMC-2025-000112",
+              "receiptDate": "2025-05-06",
+              "amountPaidInr": 24000,
+              "paymentMode": "ONLINE_COUNTER",
+              "status": "PAID",
+              "sourceRightsStatus": "NOT_APPROVED"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "dues-cleared",
+      "op": "GET_TAX_DUES",
+      "direction": "response",
+      "title": "Dues preview for cleared fixture (mobile client)",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/tax/dues",
+        "query": {
+          "ptin": "PTIN00000001",
+          "authority": "PMC",
+          "assessmentYear": "2025-26",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "mobile_app",
+          "x-device-id": "synthetic-device-0001",
+          "x-device-name": "Synthetic Test Device",
+          "x-app-version": "0.0.0-local"
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "body": {
+          "ptin": "PTIN00000001",
+          "authority": "PMC",
+          "authorityName": "Pune Municipal Corporation",
+          "city": "Pune",
+          "locality": "Shivajinagar",
+          "assessmentYear": "2025-26",
+          "assessmentStatus": "CLEARED",
+          "statusIndicator": {
+            "code": "CLEARED",
+            "symbol": "CHECK",
+            "shape": "circle-check",
+            "ariaLabel": "Cleared: no outstanding dues",
+            "colorAlone": false,
+            "meaning": "All billed instalments are paid and no dues remain in the local synthetic index."
+          },
+          "sourceRightsStatus": "NOT_APPROVED",
+          "provenance": "SYNTHETIC_LOCAL_PREVIEW",
+          "legalBoundaryDisclosures": {
+            "statutoryReceiptNotice": "Property tax payment is a municipal revenue receipt only; it does not confer legal ownership, title clearance, or building regularisation under the Maharashtra Municipal Corporations Act 1949.",
+            "titleNonCertificationNotice": "A paid tax receipt or a nil-dues statement is not a title document, an ownership record, or a mutation entry; it does not clear encumbrances or establish a marketable title.",
+            "buildingRegularisationNotice": "Payment of property tax or compounding of dues does not regularise unauthorised construction, illegal layouts or non-compliant land use under the Maharashtra Municipal Corporations Act 1949 or the Maharashtra Regional and Town Planning Act 1966.",
+            "unindexedNotice": "UNINDEXED means no local synthetic index match was found; it is not a statement that no property tax is due or that the property is legally compliant.",
+            "disputedNotice": "A disputed assessment is not a final adjudication; objection, appellate and tribunal outcomes stay outside this local synthetic preview.",
+            "legalAdviceNotice": "This preview is informational and is not legal advice, a title report, a dues-clearance certificate or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English canonical notices are committed here.",
+            "privacyNotice": "Owner names, phone numbers, email addresses, government identifiers, bank details and direct contact particulars are never collected, stored or returned by this preview. Any human-readable scope is redacted with [REDACTED].",
+            "entitlementNotice": "Paid intelligence and comparative valuation remain locked by server session and durable app grants. Client headers, URL parameters, local role selection and browser storage never grant access. Revocation clears all restricted preview cards immediately.",
+            "syntheticOnlyNotice": "All PTINs, assessment years, rateable values, challan numbers, receipt dates and dues amounts in this contract are synthetic fixtures with no live municipal portal connection, certified bill or receipt.",
+            "provenanceOnlyNotice": "Citation to EP-PROPERTY-FOUNDATION is provenance only. It does not satisfy, modify or waive any original product gate, source-rights review or human approval.",
+            "marathiDraftNotice": "Marathi labels and notices are draft-pending human linguistic and legal review; only English canonical notices are approved here."
+          },
+          "objectionFiled": false,
+          "objectionReference": null,
+          "duesBreakdown": {
+            "arrearsPrincipalInr": 0,
+            "penaltyInr": 0,
+            "interestInr": 0,
+            "rebateAppliedInr": 0,
+            "totalOutstandingInr": 0,
+            "currency": "INR"
+          }
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "assessment-overdue",
+      "op": "GET_TAX_ASSESSMENT",
+      "direction": "response",
+      "title": "Assessment preview for overdue fixture",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/tax/assessment",
+        "query": {
+          "ptin": "PTIN00000002",
+          "authority": "PCMC",
+          "assessmentYear": "2024-25",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "body": {
+          "ptin": "PTIN00000002",
+          "authority": "PCMC",
+          "authorityName": "Pimpri-Chinchwad Municipal Corporation",
+          "city": "Pune",
+          "locality": "Pimpri",
+          "assessmentYear": "2024-25",
+          "assessmentStatus": "OVERDUE",
+          "statusIndicator": {
+            "code": "OVERDUE",
+            "symbol": "ALERT",
+            "shape": "triangle-exclamation",
+            "ariaLabel": "Overdue: dues past due date",
+            "colorAlone": false,
+            "meaning": "One or more billed instalments are past their due date in the local synthetic index."
+          },
+          "sourceRightsStatus": "NOT_APPROVED",
+          "provenance": "SYNTHETIC_LOCAL_PREVIEW",
+          "legalBoundaryDisclosures": {
+            "statutoryReceiptNotice": "Property tax payment is a municipal revenue receipt only; it does not confer legal ownership, title clearance, or building regularisation under the Maharashtra Municipal Corporations Act 1949.",
+            "titleNonCertificationNotice": "A paid tax receipt or a nil-dues statement is not a title document, an ownership record, or a mutation entry; it does not clear encumbrances or establish a marketable title.",
+            "buildingRegularisationNotice": "Payment of property tax or compounding of dues does not regularise unauthorised construction, illegal layouts or non-compliant land use under the Maharashtra Municipal Corporations Act 1949 or the Maharashtra Regional and Town Planning Act 1966.",
+            "unindexedNotice": "UNINDEXED means no local synthetic index match was found; it is not a statement that no property tax is due or that the property is legally compliant.",
+            "disputedNotice": "A disputed assessment is not a final adjudication; objection, appellate and tribunal outcomes stay outside this local synthetic preview.",
+            "legalAdviceNotice": "This preview is informational and is not legal advice, a title report, a dues-clearance certificate or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English canonical notices are committed here.",
+            "privacyNotice": "Owner names, phone numbers, email addresses, government identifiers, bank details and direct contact particulars are never collected, stored or returned by this preview. Any human-readable scope is redacted with [REDACTED].",
+            "entitlementNotice": "Paid intelligence and comparative valuation remain locked by server session and durable app grants. Client headers, URL parameters, local role selection and browser storage never grant access. Revocation clears all restricted preview cards immediately.",
+            "syntheticOnlyNotice": "All PTINs, assessment years, rateable values, challan numbers, receipt dates and dues amounts in this contract are synthetic fixtures with no live municipal portal connection, certified bill or receipt.",
+            "provenanceOnlyNotice": "Citation to EP-PROPERTY-FOUNDATION is provenance only. It does not satisfy, modify or waive any original product gate, source-rights review or human approval.",
+            "marathiDraftNotice": "Marathi labels and notices are draft-pending human linguistic and legal review; only English canonical notices are approved here."
+          },
+          "annualRateableValueInr": 360000,
+          "currency": "INR",
+          "lastBillDate": "2024-04-08",
+          "lastReceiptDate": "2023-10-04",
+          "receiptHistory": [
+            {
+              "challanNumber": "CH-PCMC-2023-000044",
+              "receiptDate": "2023-10-04",
+              "amountPaidInr": 18000,
+              "paymentMode": "ONLINE_COUNTER",
+              "status": "PAID",
+              "sourceRightsStatus": "NOT_APPROVED"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "dues-overdue",
+      "op": "GET_TAX_DUES",
+      "direction": "response",
+      "title": "Dues preview for overdue fixture (mobile client)",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/tax/dues",
+        "query": {
+          "ptin": "PTIN00000002",
+          "authority": "PCMC",
+          "assessmentYear": "2024-25",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "mobile_app",
+          "x-device-id": "synthetic-device-0001",
+          "x-device-name": "Synthetic Test Device",
+          "x-app-version": "0.0.0-local"
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "body": {
+          "ptin": "PTIN00000002",
+          "authority": "PCMC",
+          "authorityName": "Pimpri-Chinchwad Municipal Corporation",
+          "city": "Pune",
+          "locality": "Pimpri",
+          "assessmentYear": "2024-25",
+          "assessmentStatus": "OVERDUE",
+          "statusIndicator": {
+            "code": "OVERDUE",
+            "symbol": "ALERT",
+            "shape": "triangle-exclamation",
+            "ariaLabel": "Overdue: dues past due date",
+            "colorAlone": false,
+            "meaning": "One or more billed instalments are past their due date in the local synthetic index."
+          },
+          "sourceRightsStatus": "NOT_APPROVED",
+          "provenance": "SYNTHETIC_LOCAL_PREVIEW",
+          "legalBoundaryDisclosures": {
+            "statutoryReceiptNotice": "Property tax payment is a municipal revenue receipt only; it does not confer legal ownership, title clearance, or building regularisation under the Maharashtra Municipal Corporations Act 1949.",
+            "titleNonCertificationNotice": "A paid tax receipt or a nil-dues statement is not a title document, an ownership record, or a mutation entry; it does not clear encumbrances or establish a marketable title.",
+            "buildingRegularisationNotice": "Payment of property tax or compounding of dues does not regularise unauthorised construction, illegal layouts or non-compliant land use under the Maharashtra Municipal Corporations Act 1949 or the Maharashtra Regional and Town Planning Act 1966.",
+            "unindexedNotice": "UNINDEXED means no local synthetic index match was found; it is not a statement that no property tax is due or that the property is legally compliant.",
+            "disputedNotice": "A disputed assessment is not a final adjudication; objection, appellate and tribunal outcomes stay outside this local synthetic preview.",
+            "legalAdviceNotice": "This preview is informational and is not legal advice, a title report, a dues-clearance certificate or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English canonical notices are committed here.",
+            "privacyNotice": "Owner names, phone numbers, email addresses, government identifiers, bank details and direct contact particulars are never collected, stored or returned by this preview. Any human-readable scope is redacted with [REDACTED].",
+            "entitlementNotice": "Paid intelligence and comparative valuation remain locked by server session and durable app grants. Client headers, URL parameters, local role selection and browser storage never grant access. Revocation clears all restricted preview cards immediately.",
+            "syntheticOnlyNotice": "All PTINs, assessment years, rateable values, challan numbers, receipt dates and dues amounts in this contract are synthetic fixtures with no live municipal portal connection, certified bill or receipt.",
+            "provenanceOnlyNotice": "Citation to EP-PROPERTY-FOUNDATION is provenance only. It does not satisfy, modify or waive any original product gate, source-rights review or human approval.",
+            "marathiDraftNotice": "Marathi labels and notices are draft-pending human linguistic and legal review; only English canonical notices are approved here."
+          },
+          "objectionFiled": false,
+          "objectionReference": null,
+          "duesBreakdown": {
+            "arrearsPrincipalInr": 24000,
+            "penaltyInr": 2400,
+            "interestInr": 1800,
+            "rebateAppliedInr": 0,
+            "totalOutstandingInr": 28200,
+            "currency": "INR"
+          }
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "assessment-disputed",
+      "op": "GET_TAX_ASSESSMENT",
+      "direction": "response",
+      "title": "Assessment preview for disputed fixture",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/tax/assessment",
+        "query": {
+          "ptin": "PTIN00000003",
+          "authority": "PMC",
+          "assessmentYear": "2025-26",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "body": {
+          "ptin": "PTIN00000003",
+          "authority": "PMC",
+          "authorityName": "Pune Municipal Corporation",
+          "city": "Pune",
+          "locality": "Koregaon Park",
+          "assessmentYear": "2025-26",
+          "assessmentStatus": "DISPUTED",
+          "statusIndicator": {
+            "code": "DISPUTED",
+            "symbol": "QUESTION",
+            "shape": "square-question",
+            "ariaLabel": "Disputed: assessment under objection",
+            "colorAlone": false,
+            "meaning": "An objection is recorded; the disputed assessment is not a final adjudication."
+          },
+          "sourceRightsStatus": "NOT_APPROVED",
+          "provenance": "SYNTHETIC_LOCAL_PREVIEW",
+          "legalBoundaryDisclosures": {
+            "statutoryReceiptNotice": "Property tax payment is a municipal revenue receipt only; it does not confer legal ownership, title clearance, or building regularisation under the Maharashtra Municipal Corporations Act 1949.",
+            "titleNonCertificationNotice": "A paid tax receipt or a nil-dues statement is not a title document, an ownership record, or a mutation entry; it does not clear encumbrances or establish a marketable title.",
+            "buildingRegularisationNotice": "Payment of property tax or compounding of dues does not regularise unauthorised construction, illegal layouts or non-compliant land use under the Maharashtra Municipal Corporations Act 1949 or the Maharashtra Regional and Town Planning Act 1966.",
+            "unindexedNotice": "UNINDEXED means no local synthetic index match was found; it is not a statement that no property tax is due or that the property is legally compliant.",
+            "disputedNotice": "A disputed assessment is not a final adjudication; objection, appellate and tribunal outcomes stay outside this local synthetic preview.",
+            "legalAdviceNotice": "This preview is informational and is not legal advice, a title report, a dues-clearance certificate or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English canonical notices are committed here.",
+            "privacyNotice": "Owner names, phone numbers, email addresses, government identifiers, bank details and direct contact particulars are never collected, stored or returned by this preview. Any human-readable scope is redacted with [REDACTED].",
+            "entitlementNotice": "Paid intelligence and comparative valuation remain locked by server session and durable app grants. Client headers, URL parameters, local role selection and browser storage never grant access. Revocation clears all restricted preview cards immediately.",
+            "syntheticOnlyNotice": "All PTINs, assessment years, rateable values, challan numbers, receipt dates and dues amounts in this contract are synthetic fixtures with no live municipal portal connection, certified bill or receipt.",
+            "provenanceOnlyNotice": "Citation to EP-PROPERTY-FOUNDATION is provenance only. It does not satisfy, modify or waive any original product gate, source-rights review or human approval.",
+            "marathiDraftNotice": "Marathi labels and notices are draft-pending human linguistic and legal review; only English canonical notices are approved here."
+          },
+          "annualRateableValueInr": 720000,
+          "currency": "INR",
+          "lastBillDate": "2025-04-14",
+          "lastReceiptDate": "2025-08-21",
+          "receiptHistory": [
+            {
+              "challanNumber": "CH-PMC-2025-000233",
+              "receiptDate": "2025-08-21",
+              "amountPaidInr": 18000,
+              "paymentMode": "UPI",
+              "status": "PAID",
+              "sourceRightsStatus": "NOT_APPROVED"
+            }
+          ],
+          "disputedNotice": "A disputed assessment is not a final adjudication; objection, appellate and tribunal outcomes stay outside this local synthetic preview."
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "dues-disputed",
+      "op": "GET_TAX_DUES",
+      "direction": "response",
+      "title": "Dues preview for disputed fixture (mobile client)",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/tax/dues",
+        "query": {
+          "ptin": "PTIN00000003",
+          "authority": "PMC",
+          "assessmentYear": "2025-26",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "mobile_app",
+          "x-device-id": "synthetic-device-0001",
+          "x-device-name": "Synthetic Test Device",
+          "x-app-version": "0.0.0-local"
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "body": {
+          "ptin": "PTIN00000003",
+          "authority": "PMC",
+          "authorityName": "Pune Municipal Corporation",
+          "city": "Pune",
+          "locality": "Koregaon Park",
+          "assessmentYear": "2025-26",
+          "assessmentStatus": "DISPUTED",
+          "statusIndicator": {
+            "code": "DISPUTED",
+            "symbol": "QUESTION",
+            "shape": "square-question",
+            "ariaLabel": "Disputed: assessment under objection",
+            "colorAlone": false,
+            "meaning": "An objection is recorded; the disputed assessment is not a final adjudication."
+          },
+          "sourceRightsStatus": "NOT_APPROVED",
+          "provenance": "SYNTHETIC_LOCAL_PREVIEW",
+          "legalBoundaryDisclosures": {
+            "statutoryReceiptNotice": "Property tax payment is a municipal revenue receipt only; it does not confer legal ownership, title clearance, or building regularisation under the Maharashtra Municipal Corporations Act 1949.",
+            "titleNonCertificationNotice": "A paid tax receipt or a nil-dues statement is not a title document, an ownership record, or a mutation entry; it does not clear encumbrances or establish a marketable title.",
+            "buildingRegularisationNotice": "Payment of property tax or compounding of dues does not regularise unauthorised construction, illegal layouts or non-compliant land use under the Maharashtra Municipal Corporations Act 1949 or the Maharashtra Regional and Town Planning Act 1966.",
+            "unindexedNotice": "UNINDEXED means no local synthetic index match was found; it is not a statement that no property tax is due or that the property is legally compliant.",
+            "disputedNotice": "A disputed assessment is not a final adjudication; objection, appellate and tribunal outcomes stay outside this local synthetic preview.",
+            "legalAdviceNotice": "This preview is informational and is not legal advice, a title report, a dues-clearance certificate or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English canonical notices are committed here.",
+            "privacyNotice": "Owner names, phone numbers, email addresses, government identifiers, bank details and direct contact particulars are never collected, stored or returned by this preview. Any human-readable scope is redacted with [REDACTED].",
+            "entitlementNotice": "Paid intelligence and comparative valuation remain locked by server session and durable app grants. Client headers, URL parameters, local role selection and browser storage never grant access. Revocation clears all restricted preview cards immediately.",
+            "syntheticOnlyNotice": "All PTINs, assessment years, rateable values, challan numbers, receipt dates and dues amounts in this contract are synthetic fixtures with no live municipal portal connection, certified bill or receipt.",
+            "provenanceOnlyNotice": "Citation to EP-PROPERTY-FOUNDATION is provenance only. It does not satisfy, modify or waive any original product gate, source-rights review or human approval.",
+            "marathiDraftNotice": "Marathi labels and notices are draft-pending human linguistic and legal review; only English canonical notices are approved here."
+          },
+          "objectionFiled": true,
+          "objectionReference": "OBJ-PMC-2025-000317",
+          "duesBreakdown": {
+            "arrearsPrincipalInr": 18000,
+            "penaltyInr": 0,
+            "interestInr": 0,
+            "rebateAppliedInr": 0,
+            "totalOutstandingInr": 18000,
+            "currency": "INR"
+          },
+          "disputedNotice": "A disputed assessment is not a final adjudication; objection, appellate and tribunal outcomes stay outside this local synthetic preview."
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "assessment-unindexed",
+      "op": "GET_TAX_ASSESSMENT",
+      "direction": "response",
+      "title": "Assessment preview for unindexed fixture",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/tax/assessment",
+        "query": {
+          "ptin": "PTIN00000004",
+          "authority": "PCMC",
+          "assessmentYear": "2025-26",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "body": {
+          "ptin": "PTIN00000004",
+          "authority": "PCMC",
+          "authorityName": "Pimpri-Chinchwad Municipal Corporation",
+          "city": "Pune",
+          "locality": "Chinchwad",
+          "assessmentYear": "2025-26",
+          "assessmentStatus": "UNINDEXED",
+          "statusIndicator": {
+            "code": "UNINDEXED",
+            "symbol": "DASH",
+            "shape": "circle-dashed",
+            "ariaLabel": "Unindexed: no local index match",
+            "colorAlone": false,
+            "meaning": "No local synthetic index match was found; this is not proof of nil liability."
+          },
+          "sourceRightsStatus": "NOT_APPROVED",
+          "provenance": "SYNTHETIC_LOCAL_PREVIEW",
+          "legalBoundaryDisclosures": {
+            "statutoryReceiptNotice": "Property tax payment is a municipal revenue receipt only; it does not confer legal ownership, title clearance, or building regularisation under the Maharashtra Municipal Corporations Act 1949.",
+            "titleNonCertificationNotice": "A paid tax receipt or a nil-dues statement is not a title document, an ownership record, or a mutation entry; it does not clear encumbrances or establish a marketable title.",
+            "buildingRegularisationNotice": "Payment of property tax or compounding of dues does not regularise unauthorised construction, illegal layouts or non-compliant land use under the Maharashtra Municipal Corporations Act 1949 or the Maharashtra Regional and Town Planning Act 1966.",
+            "unindexedNotice": "UNINDEXED means no local synthetic index match was found; it is not a statement that no property tax is due or that the property is legally compliant.",
+            "disputedNotice": "A disputed assessment is not a final adjudication; objection, appellate and tribunal outcomes stay outside this local synthetic preview.",
+            "legalAdviceNotice": "This preview is informational and is not legal advice, a title report, a dues-clearance certificate or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English canonical notices are committed here.",
+            "privacyNotice": "Owner names, phone numbers, email addresses, government identifiers, bank details and direct contact particulars are never collected, stored or returned by this preview. Any human-readable scope is redacted with [REDACTED].",
+            "entitlementNotice": "Paid intelligence and comparative valuation remain locked by server session and durable app grants. Client headers, URL parameters, local role selection and browser storage never grant access. Revocation clears all restricted preview cards immediately.",
+            "syntheticOnlyNotice": "All PTINs, assessment years, rateable values, challan numbers, receipt dates and dues amounts in this contract are synthetic fixtures with no live municipal portal connection, certified bill or receipt.",
+            "provenanceOnlyNotice": "Citation to EP-PROPERTY-FOUNDATION is provenance only. It does not satisfy, modify or waive any original product gate, source-rights review or human approval.",
+            "marathiDraftNotice": "Marathi labels and notices are draft-pending human linguistic and legal review; only English canonical notices are approved here."
+          },
+          "annualRateableValueInr": null,
+          "currency": "INR",
+          "lastBillDate": null,
+          "lastReceiptDate": null,
+          "receiptHistory": [],
+          "unindexedNotice": "UNINDEXED means no local synthetic index match was found; it is not a statement that no property tax is due or that the property is legally compliant."
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "dues-unindexed",
+      "op": "GET_TAX_DUES",
+      "direction": "response",
+      "title": "Dues preview for unindexed fixture (mobile client)",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/tax/dues",
+        "query": {
+          "ptin": "PTIN00000004",
+          "authority": "PCMC",
+          "assessmentYear": "2025-26",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "mobile_app",
+          "x-device-id": "synthetic-device-0001",
+          "x-device-name": "Synthetic Test Device",
+          "x-app-version": "0.0.0-local"
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "body": {
+          "ptin": "PTIN00000004",
+          "authority": "PCMC",
+          "authorityName": "Pimpri-Chinchwad Municipal Corporation",
+          "city": "Pune",
+          "locality": "Chinchwad",
+          "assessmentYear": "2025-26",
+          "assessmentStatus": "UNINDEXED",
+          "statusIndicator": {
+            "code": "UNINDEXED",
+            "symbol": "DASH",
+            "shape": "circle-dashed",
+            "ariaLabel": "Unindexed: no local index match",
+            "colorAlone": false,
+            "meaning": "No local synthetic index match was found; this is not proof of nil liability."
+          },
+          "sourceRightsStatus": "NOT_APPROVED",
+          "provenance": "SYNTHETIC_LOCAL_PREVIEW",
+          "legalBoundaryDisclosures": {
+            "statutoryReceiptNotice": "Property tax payment is a municipal revenue receipt only; it does not confer legal ownership, title clearance, or building regularisation under the Maharashtra Municipal Corporations Act 1949.",
+            "titleNonCertificationNotice": "A paid tax receipt or a nil-dues statement is not a title document, an ownership record, or a mutation entry; it does not clear encumbrances or establish a marketable title.",
+            "buildingRegularisationNotice": "Payment of property tax or compounding of dues does not regularise unauthorised construction, illegal layouts or non-compliant land use under the Maharashtra Municipal Corporations Act 1949 or the Maharashtra Regional and Town Planning Act 1966.",
+            "unindexedNotice": "UNINDEXED means no local synthetic index match was found; it is not a statement that no property tax is due or that the property is legally compliant.",
+            "disputedNotice": "A disputed assessment is not a final adjudication; objection, appellate and tribunal outcomes stay outside this local synthetic preview.",
+            "legalAdviceNotice": "This preview is informational and is not legal advice, a title report, a dues-clearance certificate or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English canonical notices are committed here.",
+            "privacyNotice": "Owner names, phone numbers, email addresses, government identifiers, bank details and direct contact particulars are never collected, stored or returned by this preview. Any human-readable scope is redacted with [REDACTED].",
+            "entitlementNotice": "Paid intelligence and comparative valuation remain locked by server session and durable app grants. Client headers, URL parameters, local role selection and browser storage never grant access. Revocation clears all restricted preview cards immediately.",
+            "syntheticOnlyNotice": "All PTINs, assessment years, rateable values, challan numbers, receipt dates and dues amounts in this contract are synthetic fixtures with no live municipal portal connection, certified bill or receipt.",
+            "provenanceOnlyNotice": "Citation to EP-PROPERTY-FOUNDATION is provenance only. It does not satisfy, modify or waive any original product gate, source-rights review or human approval.",
+            "marathiDraftNotice": "Marathi labels and notices are draft-pending human linguistic and legal review; only English canonical notices are approved here."
+          },
+          "objectionFiled": false,
+          "objectionReference": null,
+          "duesBreakdown": null,
+          "unindexedNotice": "UNINDEXED means no local synthetic index match was found; it is not a statement that no property tax is due or that the property is legally compliant."
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "assessment-mr-locale",
+      "op": "GET_TAX_ASSESSMENT",
+      "direction": "response",
+      "title": "Marathi locale accepted after normalization",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/tax/assessment",
+        "query": {
+          "ptin": "PTIN00000001",
+          "authority": "PMC",
+          "assessmentYear": "2025-26",
+          "lang": "mr"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "body": {
+          "ptin": "PTIN00000001",
+          "authority": "PMC",
+          "authorityName": "Pune Municipal Corporation",
+          "city": "Pune",
+          "locality": "Shivajinagar",
+          "assessmentYear": "2025-26",
+          "assessmentStatus": "CLEARED",
+          "statusIndicator": {
+            "code": "CLEARED",
+            "symbol": "CHECK",
+            "shape": "circle-check",
+            "ariaLabel": "Cleared: no outstanding dues",
+            "colorAlone": false,
+            "meaning": "All billed instalments are paid and no dues remain in the local synthetic index."
+          },
+          "sourceRightsStatus": "NOT_APPROVED",
+          "provenance": "SYNTHETIC_LOCAL_PREVIEW",
+          "legalBoundaryDisclosures": {
+            "statutoryReceiptNotice": "Property tax payment is a municipal revenue receipt only; it does not confer legal ownership, title clearance, or building regularisation under the Maharashtra Municipal Corporations Act 1949.",
+            "titleNonCertificationNotice": "A paid tax receipt or a nil-dues statement is not a title document, an ownership record, or a mutation entry; it does not clear encumbrances or establish a marketable title.",
+            "buildingRegularisationNotice": "Payment of property tax or compounding of dues does not regularise unauthorised construction, illegal layouts or non-compliant land use under the Maharashtra Municipal Corporations Act 1949 or the Maharashtra Regional and Town Planning Act 1966.",
+            "unindexedNotice": "UNINDEXED means no local synthetic index match was found; it is not a statement that no property tax is due or that the property is legally compliant.",
+            "disputedNotice": "A disputed assessment is not a final adjudication; objection, appellate and tribunal outcomes stay outside this local synthetic preview.",
+            "legalAdviceNotice": "This preview is informational and is not legal advice, a title report, a dues-clearance certificate or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English canonical notices are committed here.",
+            "privacyNotice": "Owner names, phone numbers, email addresses, government identifiers, bank details and direct contact particulars are never collected, stored or returned by this preview. Any human-readable scope is redacted with [REDACTED].",
+            "entitlementNotice": "Paid intelligence and comparative valuation remain locked by server session and durable app grants. Client headers, URL parameters, local role selection and browser storage never grant access. Revocation clears all restricted preview cards immediately.",
+            "syntheticOnlyNotice": "All PTINs, assessment years, rateable values, challan numbers, receipt dates and dues amounts in this contract are synthetic fixtures with no live municipal portal connection, certified bill or receipt.",
+            "provenanceOnlyNotice": "Citation to EP-PROPERTY-FOUNDATION is provenance only. It does not satisfy, modify or waive any original product gate, source-rights review or human approval.",
+            "marathiDraftNotice": "Marathi labels and notices are draft-pending human linguistic and legal review; only English canonical notices are approved here."
+          },
+          "annualRateableValueInr": 480000,
+          "currency": "INR",
+          "lastBillDate": "2025-04-10",
+          "lastReceiptDate": "2025-09-18",
+          "receiptHistory": [
+            {
+              "challanNumber": "CH-PMC-2025-000111",
+              "receiptDate": "2025-09-18",
+              "amountPaidInr": 24000,
+              "paymentMode": "UPI",
+              "status": "PAID",
+              "sourceRightsStatus": "NOT_APPROVED"
+            },
+            {
+              "challanNumber": "CH-PMC-2025-000112",
+              "receiptDate": "2025-05-06",
+              "amountPaidInr": 24000,
+              "paymentMode": "ONLINE_COUNTER",
+              "status": "PAID",
+              "sourceRightsStatus": "NOT_APPROVED"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "assessment-en-in-normalized",
+      "op": "GET_TAX_ASSESSMENT",
+      "direction": "response",
+      "title": "BCP-47 en-IN normalized to en",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/tax/assessment",
+        "query": {
+          "ptin": "PTIN00000001",
+          "authority": "PMC",
+          "assessmentYear": "2025-26",
+          "lang": "en-IN"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "response": {
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "body": {
+          "ptin": "PTIN00000001",
+          "authority": "PMC",
+          "authorityName": "Pune Municipal Corporation",
+          "city": "Pune",
+          "locality": "Shivajinagar",
+          "assessmentYear": "2025-26",
+          "assessmentStatus": "CLEARED",
+          "statusIndicator": {
+            "code": "CLEARED",
+            "symbol": "CHECK",
+            "shape": "circle-check",
+            "ariaLabel": "Cleared: no outstanding dues",
+            "colorAlone": false,
+            "meaning": "All billed instalments are paid and no dues remain in the local synthetic index."
+          },
+          "sourceRightsStatus": "NOT_APPROVED",
+          "provenance": "SYNTHETIC_LOCAL_PREVIEW",
+          "legalBoundaryDisclosures": {
+            "statutoryReceiptNotice": "Property tax payment is a municipal revenue receipt only; it does not confer legal ownership, title clearance, or building regularisation under the Maharashtra Municipal Corporations Act 1949.",
+            "titleNonCertificationNotice": "A paid tax receipt or a nil-dues statement is not a title document, an ownership record, or a mutation entry; it does not clear encumbrances or establish a marketable title.",
+            "buildingRegularisationNotice": "Payment of property tax or compounding of dues does not regularise unauthorised construction, illegal layouts or non-compliant land use under the Maharashtra Municipal Corporations Act 1949 or the Maharashtra Regional and Town Planning Act 1966.",
+            "unindexedNotice": "UNINDEXED means no local synthetic index match was found; it is not a statement that no property tax is due or that the property is legally compliant.",
+            "disputedNotice": "A disputed assessment is not a final adjudication; objection, appellate and tribunal outcomes stay outside this local synthetic preview.",
+            "legalAdviceNotice": "This preview is informational and is not legal advice, a title report, a dues-clearance certificate or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English canonical notices are committed here.",
+            "privacyNotice": "Owner names, phone numbers, email addresses, government identifiers, bank details and direct contact particulars are never collected, stored or returned by this preview. Any human-readable scope is redacted with [REDACTED].",
+            "entitlementNotice": "Paid intelligence and comparative valuation remain locked by server session and durable app grants. Client headers, URL parameters, local role selection and browser storage never grant access. Revocation clears all restricted preview cards immediately.",
+            "syntheticOnlyNotice": "All PTINs, assessment years, rateable values, challan numbers, receipt dates and dues amounts in this contract are synthetic fixtures with no live municipal portal connection, certified bill or receipt.",
+            "provenanceOnlyNotice": "Citation to EP-PROPERTY-FOUNDATION is provenance only. It does not satisfy, modify or waive any original product gate, source-rights review or human approval.",
+            "marathiDraftNotice": "Marathi labels and notices are draft-pending human linguistic and legal review; only English canonical notices are approved here."
+          },
+          "annualRateableValueInr": 480000,
+          "currency": "INR",
+          "lastBillDate": "2025-04-10",
+          "lastReceiptDate": "2025-09-18",
+          "receiptHistory": [
+            {
+              "challanNumber": "CH-PMC-2025-000111",
+              "receiptDate": "2025-09-18",
+              "amountPaidInr": 24000,
+              "paymentMode": "UPI",
+              "status": "PAID",
+              "sourceRightsStatus": "NOT_APPROVED"
+            },
+            {
+              "challanNumber": "CH-PMC-2025-000112",
+              "receiptDate": "2025-05-06",
+              "amountPaidInr": 24000,
+              "paymentMode": "ONLINE_COUNTER",
+              "status": "PAID",
+              "sourceRightsStatus": "NOT_APPROVED"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "reject-wrong-prefix-ptin",
+      "op": "GET_TAX_ASSESSMENT",
+      "direction": "request",
+      "title": "Wrong PTIN prefix rejected without echo",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/tax/assessment",
+        "query": {
+          "ptin": "TAX00000001",
+          "authority": "PMC",
+          "assessmentYear": "2025-26",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_PTIN",
+        "status": 400,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-short-ptin",
+      "op": "GET_TAX_ASSESSMENT",
+      "direction": "request",
+      "title": "Short PTIN rejected without echo",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/tax/assessment",
+        "query": {
+          "ptin": "PTIN0000001",
+          "authority": "PMC",
+          "assessmentYear": "2025-26",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_PTIN",
+        "status": 400,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-traversal-ptin",
+      "op": "GET_TAX_ASSESSMENT",
+      "direction": "request",
+      "title": "Traversal PTIN rejected without echo",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/tax/assessment",
+        "query": {
+          "ptin": "PTIN0000001/../etc",
+          "authority": "PMC",
+          "assessmentYear": "2025-26",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_PTIN",
+        "status": 400,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-nonstring-ptin",
+      "op": "GET_TAX_DUES",
+      "direction": "request",
+      "title": "Non-string PTIN rejected without echo",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/tax/dues",
+        "query": {
+          "ptin": 12345678,
+          "authority": "PMC",
+          "assessmentYear": "2025-26",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_PTIN",
+        "status": 400,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-unsupported-locale",
+      "op": "GET_TAX_ASSESSMENT",
+      "direction": "request",
+      "title": "Unsupported hi-IN locale rejected",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/tax/assessment",
+        "query": {
+          "ptin": "PTIN00000001",
+          "authority": "PMC",
+          "assessmentYear": "2025-26",
+          "lang": "hi-IN"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_LOCALE",
+        "status": 400,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-unsupported-authority",
+      "op": "GET_TAX_ASSESSMENT",
+      "direction": "request",
+      "title": "Unsupported municipal authority rejected",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/tax/assessment",
+        "query": {
+          "ptin": "PTIN00000001",
+          "authority": "MUMBAI",
+          "assessmentYear": "2025-26",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "UNSUPPORTED_AUTHORITY",
+        "status": 400,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-invalid-assessment-year",
+      "op": "GET_TAX_DUES",
+      "direction": "request",
+      "title": "Out-of-range assessment year rejected",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/tax/dues",
+        "query": {
+          "ptin": "PTIN00000001",
+          "authority": "PMC",
+          "assessmentYear": "2025-99",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_ASSESSMENT_YEAR",
+        "status": 400,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-unknown-ptin",
+      "op": "GET_TAX_ASSESSMENT",
+      "direction": "request",
+      "title": "Well-formed unknown PTIN rejected without echo",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/tax/assessment",
+        "query": {
+          "ptin": "PTIN00000099",
+          "authority": "PMC",
+          "assessmentYear": "2025-26",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "UNKNOWN_PTIN",
+        "status": 404,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-private-field",
+      "op": "GET_TAX_DUES",
+      "direction": "request",
+      "title": "Owner identity field rejected without echo",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/tax/dues",
+        "query": {
+          "ptin": "PTIN00000001",
+          "authority": "PMC",
+          "assessmentYear": "2025-26",
+          "lang": "en",
+          "ownerName": "A Real Person"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "PRIVATE_FIELDS_PRESENT",
+        "status": 400,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-source-rights-assertion",
+      "op": "GET_TAX_ASSESSMENT",
+      "direction": "request",
+      "title": "Asserted certified municipal record is denied without data",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/tax/assessment",
+        "query": {
+          "ptin": "PTIN00000001",
+          "authority": "PMC",
+          "assessmentYear": "2025-26",
+          "lang": "en",
+          "certifiedMunicipalRecord": "true"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "SOURCE_RIGHTS_DENIED",
+        "status": 403,
+        "noEcho": true
+      }
+    }
+  ],
+  "goldens": [
+    {
+      "id": "ptin-shape",
+      "assertion": "Every fixture ptin matches ^PTIN[0-9]{8}$ (length 12) with the PTIN prefix; no malformed value is ever projected."
+    },
+    {
+      "id": "cleared-fixture-fidelity",
+      "assertion": "PTIN00000001 is a PMC Pune CLEARED assessment for 2025-26 with ARV 480000, two paid challan receipts and totalOutstandingInr 0."
+    },
+    {
+      "id": "overdue-fixture-fidelity",
+      "assertion": "PTIN00000002 is a PCMC OVERDUE assessment for 2024-25 with ARV 360000 and dues breakdown 24000+2400+1800-0 = 28200."
+    },
+    {
+      "id": "disputed-fixture-fidelity",
+      "assertion": "PTIN00000003 is a PMC DISPUTED assessment with objectionFiled true, objectionReference OBJ-PMC-2025-000317 and totalOutstandingInr 18000; no appellate adjudication is claimed."
+    },
+    {
+      "id": "unindexed-fixture-fidelity",
+      "assertion": "PTIN00000004 is a PCMC UNINDEXED fixture with null ARV, empty receiptHistory and null dues; the unindexed notice denies any nil-liability conclusion."
+    },
+    {
+      "id": "statutory-revenue-receipt-notice",
+      "assertion": "Every success response carries verbatim the statutory notice that property tax payment is a municipal revenue receipt only and does not confer legal ownership, title clearance or building regularisation under the Maharashtra Municipal Corporations Act 1949."
+    },
+    {
+      "id": "non-color-status-indicators",
+      "assertion": "Every assessmentStatusCatalog entry and projected statusIndicator carries symbol, shape, ariaLabel and colorAlone=false; no color-only or emoji indicator exists."
+    },
+    {
+      "id": "strict-rejection-and-no-echo",
+      "assertion": "Malformed PTINs, unsupported locales/authorities, invalid years, private fields and source-rights assertions are rejected with bounded client-safe codes and noEcho=true."
+    },
+    {
+      "id": "locale-normalization",
+      "assertion": "en/en-IN/en_IN normalize to en and mr/mr-IN/mr_IN to mr; hi-IN is rejected as INVALID_LOCALE, a documented mobile-preview divergence."
+    },
+    {
+      "id": "provenance-only-epic",
+      "assertion": "EP-PROPERTY-FOUNDATION is cited provenance only with G04/G05/G07 and municipal source-rights, title and linguistic gates unwaived; no live portal or payment claim is made."
+    }
+  ],
+  "consumerDifferences": {
+    "web": "apps/property/src/app/verification-trust.ts supplies non-title revenue-record and statutory-disclaimer vocabulary; this contract maps the statutory municipal boundary notices into legalBoundaryDisclosures. Read-only provenance; no web file is edited or cut over.",
+    "mobile": "apps/property-mobile/src/mobile-view.adapter.ts unindexed and missing-document caveats are read-only provenance; the wire emits structured equivalents. No Expo build, device or release evidence is claimed.",
+    "locale": "Mobile preview locale may support hi-IN; this API supports only en/mr and rejects hi-IN as INVALID_LOCALE. Documented divergence, not silently broadened."
+  },
+  "reuseTable": [
+    {
+      "capability": "Accepted numeric-loopback contract envelope and rejection idioms",
+      "sourceExport": "MAHARERA_PREVIEW_CONTRACT.json (MHP-NET-076, Done); COURT_RECORD_PREVIEW_CONTRACT.json (MHP-NET-071, Done)",
+      "consumingPath": "operations, ptin, locales, constraints, exactExamples, goldens",
+      "executedTest": "Structural parity asserted by the focused offline checker; strict PTIN/locale/private-field examples included.",
+      "gap": "Pattern reuse only; no accepted source or client file was copied or modified."
+    },
+    {
+      "capability": "Web statutory disclosure / non-title boundary copy",
+      "sourceExport": "apps/property/src/app/verification-trust.ts (read-only)",
+      "consumingPath": "legalBoundaryDisclosures.statutoryReceiptNotice/titleNonCertificationNotice/legalAdviceNotice",
+      "executedTest": "Verbatim statutory boundary notice asserted by the focused checker; provenance read-only.",
+      "gap": "No Angular/Jest, SSR render or client cutover evidence."
+    },
+    {
+      "capability": "Mobile unindexed and missing-document caveats",
+      "sourceExport": "apps/property-mobile/src/mobile-view.adapter.ts (read-only)",
+      "consumingPath": "legalBoundaryDisclosures.unindexedNotice and UNINDEXED fixture",
+      "executedTest": "Unindexed fixture carries an explicit notice denying nil-liability or compliance conclusions; asserted by the focused checker.",
+      "gap": "No Expo build, device or release evidence."
+    },
+    {
+      "capability": "Property foundation safe public projection",
+      "sourceExport": "packages/property-foundation/src/public-status.ts (FOUNDATION_ONLY, paidEnabled false)",
+      "consumingPath": "boundary, entitlementNotice and the two-file scope decision",
+      "executedTest": "Contract asserts no payment, clearance-certificate or entitlement grant; no shared package file edited.",
+      "gap": "Read-only provenance; no shared package change in this scope."
+    },
+    {
+      "capability": "Property .NET backend boundary and cross-repo reuse inventory",
+      "sourceExport": "DOTNET_BACKEND_DECISION.md, SHARED_REUSE.md, BACKEND_REUSE_INVENTORY.md, core/README.md",
+      "consumingPath": "boundary, provenance and two-file contract-only scope",
+      "executedTest": "Baseline/final API build exit 0; pre-existing red contract suite recorded with exact failure; no shared package, identity or client file edited.",
+      "gap": "SHARED_REUSE.md and BACKEND_REUSE_INVENTORY.md still describe the historical NestJS Property target; outside this exact two-file scope, not edited."
+    },
+    {
+      "capability": "Non-color status indicator idioms",
+      "sourceExport": "MAHARERA_PREVIEW_CONTRACT.json certificateStatusCatalog (MHP-NET-076, Done); RECORD_OF_RIGHTS_PREVIEW_CONTRACT.json mutationStatusCatalog (MHP-NET-066, Done)",
+      "consumingPath": "assessmentStatusCatalog and projected statusIndicator",
+      "executedTest": "symbol/shape/ariaLabel/colorAlone=false shape reconciled by the focused checker, including a color-alone non-vacuity probe.",
+      "gap": "Pattern reuse only; no UI component was rendered in this contract slice."
+    }
+  ],
+  "gaps": [
+    "No live municipal PMC/PCMC portal connection, certified bill or receipt exists; all PTINs, rateable values, challans and dues are synthetic fixtures with sourceRightsStatus NOT_APPROVED.",
+    "Property tax payment is a municipal revenue receipt only; it does not confer legal ownership, title clearance or building regularisation under the Maharashtra Municipal Corporations Act 1949.",
+    "No clean title, ownership chain, building regularisation or dues-clearance certificate is established; EP-PROPERTY-FOUNDATION and G04/G05/G07 plus municipal source-rights/certified-document/advocate-title gates remain pending and unwaived.",
+    "Unindexed results are not nil-liability findings; disputed assessments are not final adjudications; appellate and tribunal outcomes stay outside this preview.",
+    "Marathi copy is draft-pending human linguistic and legal review; reviewStatus is a discriminator, not an approval.",
+    "Runtime slices MHP-NET-082..085 (domain/validator, service, loopback endpoints, parity checks) are separate gated stories; no endpoint exists in this slice.",
+    "No reviewed shared .NET municipal-tax package exists in the backend inventory; adding one needs a separate shared-foundation story."
+  ]
+}

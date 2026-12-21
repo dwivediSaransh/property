@@ -29,3 +29,6 @@ obj/
 .env
 .env.*
 !.env.example
+
+# Local-only client parity projection; never publish frontend source snapshots.
+.property-parity/

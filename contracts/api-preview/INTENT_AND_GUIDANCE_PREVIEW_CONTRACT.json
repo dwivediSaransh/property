@@ -1,0 +1,1133 @@
+{
+  "contract": "property-intent-and-guidance-preview",
+  "version": 1,
+  "story": "MHP-NET-031",
+  "languageNeutral": true,
+  "status": "planning-contract-pending-independent-review",
+  "title": "Language-neutral local synthetic buyer-intent and locality-guidance preview contract for the Property .NET API",
+  "predecessorContract": "autopilot/projects/property/backend/DISCOVERY_PREVIEW_CONTRACT.json",
+  "boundary": {
+    "runtimeEndpointInThisSlice": false,
+    "noRuntimeEndpoint": true,
+    "stateless": true,
+    "executionBoundary": "Internal synthetic local read-only/stateless preview. Numeric loopback only when later slices implement it. No HTTP registration, identity authority, persistence, saved search, alerts, contact collection, live registry feed, provider, payment, deployment or client cutover is authorized by this contract.",
+    "provenanceOnly": true,
+    "gatesUnwaived": "Original product gates, source-rights/design approvals and human gates remain in force for every referenced story. This planning artifact changes no status and waives no gate.",
+    "downstreamConsumers": [
+      "MHP-NET-032 (domain types and pure validators)",
+      "MHP-NET-033 (locality guidance HTTP endpoint)",
+      "MHP-NET-034 (stateless intent evaluation HTTP endpoint)",
+      "MHP-NET-035 (web/mobile compatibility checks)"
+    ]
+  },
+  "inspectionSources": [
+    "apps/property/src/app/buyer-intent.ts",
+    "apps/property/src/app/locale.ts",
+    "apps/property/src/app/search-filters.ts",
+    "apps/property-mobile/src/preview-locale.ts",
+    "packages/property-foundation/src/public-status.ts",
+    "packages/property-foundation/src/index.ts",
+    "autopilot/projects/property/backend/DISCOVERY_PREVIEW_CONTRACT.json",
+    "autopilot/projects/property/backend/INTENT_AND_GUIDANCE_PREVIEW_PLAN.json",
+    "autopilot/projects/property/backend/DOTNET_BACKEND_DECISION.md"
+  ],
+  "provenance": {
+    "kind": "SYNTHETIC_LOCAL_PREVIEW",
+    "notLive": true,
+    "noSourceRightsClaim": true,
+    "noTitleOrOwnershipClaim": true,
+    "noLitigationClearanceClaim": true,
+    "noPersistence": true,
+    "noContactCollection": true,
+    "sourceFixtureIds": [
+      "pune",
+      "pcmc"
+    ],
+    "statement": "Every response produced by a later implementation of this contract must carry an explicit SYNTHETIC_LOCAL_PREVIEW provenance object. Missing or unapproved coverage is reported as UNAVAILABLE with null money, never as zero. No contact, document or consent field is collected, logged or returned by this preview."
+  },
+  "units": {
+    "currency": "INR",
+    "moneyBaseUnit": "RUPEES",
+    "moneyRepresentation": "integer rupees (no paise); absent value is JSON null, never 0",
+    "budgetUnit": "INR_RUPEES",
+    "medianUnit": "INR_RUPEES_PER_TRANSACTION",
+    "sampleNUnit": "COUNT_OF_SYNTHETIC_TRANSACTIONS",
+    "timestampFormat": "ISO-8601 UTC with milliseconds (e.g. 2026-11-22T09:00:00.000Z) or null when unassessed",
+    "explicitUnitRule": "Bare numeric money values in this contract are always integer INR rupees; the envelope declares currency INR and a units map so no consumer can read them as paise, dollars or a percentage."
+  },
+  "operations": [
+    {
+      "id": "intent-evaluate",
+      "method": "POST",
+      "path": "/property/preview/intent/evaluate",
+      "purpose": "Stateless validation and synthetic, non-matching buyer-intent evaluation for a guest. No record is created, saved or matched against live listings.",
+      "contentType": "application/json",
+      "requestFields": [
+        "intentKind",
+        "localityId",
+        "propertyType",
+        "configuration",
+        "timeline",
+        "budgetMin",
+        "budgetMax",
+        "lang"
+      ],
+      "responseEnvelope": {
+        "provenance": "SYNTHETIC_LOCAL_PREVIEW object (required)",
+        "currency": "INR",
+        "units": "money/sampleN unit map (required)",
+        "localeResolution": "requested/resolved/didFallback/fallbackReason/catalogReviewStatus",
+        "evaluation": "bounded non-matching evaluation with explicit unavailable states",
+        "boundary": "synthetic-guest-local boundary flags"
+      },
+      "rejects": "malformed JSON, oversized payloads, unknown fields, forbidden contact/document/consent fields, invalid vocabularies and invalid/zero/reversed/overflow budgets"
+    },
+    {
+      "id": "localities-list",
+      "method": "GET",
+      "path": "/property/preview/localities",
+      "purpose": "List approved synthetic locality ids with explicit coverage and cohort-suppressed guidance. No live registry data is implied.",
+      "queryParameters": [
+        "lang"
+      ],
+      "responseEnvelope": {
+        "provenance": "SYNTHETIC_LOCAL_PREVIEW object (required)",
+        "currency": "INR",
+        "units": "money/sampleN unit map (required)",
+        "localeResolution": "requested/resolved/didFallback/fallbackReason/catalogReviewStatus",
+        "vocabulary": "web",
+        "items": "approved synthetic locality rows; coverage is never coerced to available"
+      }
+    },
+    {
+      "id": "locality-by-id",
+      "method": "GET",
+      "path": "/property/preview/localities/{id}",
+      "purpose": "Return one synthetic locality with separately disclosed, null-preserving money fields and cohort-suppressed market guidance.",
+      "pathParameter": "id",
+      "queryParameters": [
+        "lang"
+      ],
+      "responseEnvelope": {
+        "provenance": "SYNTHETIC_LOCAL_PREVIEW object (required)",
+        "currency": "INR",
+        "units": "money/sampleN unit map (required)",
+        "localeResolution": "requested/resolved/didFallback/fallbackReason/catalogReviewStatus",
+        "locality": "id/label/coverage/marketGuidance and independent UNAVAILABLE money states"
+      }
+    }
+  ],
+  "constraints": {
+    "identifier": {
+      "localityIdPattern": "^[a-z][a-z0-9-]{0,63}$",
+      "localityIdMaxLength": 64,
+      "unknownLocalityIdOutcome": "UNKNOWN_LOCALITY_ID",
+      "hostileLocalityIdOutcome": "INVALID_LOCALITY_ID",
+      "repeatedIdenticalSegmentsAreNotDistinct": true
+    },
+    "intent": {
+      "intentKind": ["buy", "rent"],
+      "configuration": ["1-bhk", "2-bhk", "3-bhk-plus", "open-layout"],
+      "timeline": ["flexible", "0-3-months", "3-6-months", "6-plus-months"],
+      "propertyType": ["apartment", "villa", "plot", "commercial"],
+      "localityId": ["pune", "pcmc"],
+      "rejectUnknownAsWildcard": false
+    },
+    "budget": {
+      "unit": "INR_RUPEES",
+      "integerRupees": true,
+      "finiteRequired": true,
+      "zeroIsValid": false,
+      "minExclusive": 0,
+      "maxSafe": 10000000000,
+      "missingRepresentation": "JSON null or omitted key (state 'missing', valid, no affordability inference)",
+      "zeroRepresentation": "numeric 0 (state 'zero', rejected with INVALID_BUDGET_ZERO)",
+      "range": "min must not exceed max when both are valid, else INVALID_BUDGET_RANGE",
+      "missingVsZero": "missing means the guest did not state a budget and stays a valid null range; zero is an explicitly invalid property budget and never a synonym for missing or for an unspecified price"
+    },
+    "cohortPrivacy": {
+      "minSampleN": 10,
+      "suppressedState": "SUPPRESSED",
+      "suppressedValue": null,
+      "unavailableState": "UNAVAILABLE",
+      "unavailableValue": null,
+      "invalidSampleNState": "UNAVAILABLE",
+      "noLiveRightsState": "UNAVAILABLE",
+      "neverZero": true,
+      "neverZeroStatement": "An absent, invalid, suppressed or unapproved cohort is never rendered as 0 transactions, 0 median or 0 rupees.",
+      "rule": "sampleN < 10 => SUPPRESSED with medianInr null. sampleN >= 10 with no approved live source rights => UNAVAILABLE with medianInr null. sampleN null/non-finite/negative => UNAVAILABLE with medianInr null and sampleN null."
+    },
+    "locale": {
+      "param": "lang",
+      "allowed": ["en", "mr"],
+      "default": "en",
+      "marathiCatalogStatus": "draft-pending-human-linguistic-and-legal-review",
+      "fallbackRules": [
+        "Missing, empty or whitespace-only lang resolves to en with didFallback=false and explicit=false.",
+        "Exact en or mr (including BCP-47 primary tags such as en-IN and mr-IN) resolves to that locale with didFallback=false.",
+        "Unsupported or hostile lang (for example hi, fr-FR, ../../etc/passwd, control characters or non-string values) resolves to en with didFallback=true and a bounded client-safe fallbackReason; it never selects another locale, mutates persisted state or leaks the raw value beyond a sanitized requested tag.",
+        "A Marathi message key absent from the draft catalog falls back to the canonical English text with usedEnglishFallback=true; catalogReviewStatus remains draft-pending-human-linguistic-and-legal-review.",
+        "Locale never changes numeric values, coverage, provenance or authorization; it only selects presentation text."
+      ],
+      "noInvalidLocaleError": "These endpoints do not emit INVALID_LOCALE; unsupported lang degrades to en with explicit fallback metadata. This deliberately differs from DISCOVERY_PREVIEW_CONTRACT.json, where strict search/detail query validation rejects unsupported lang with INVALID_LOCALE."
+    },
+    "payload": {
+      "maxBytes": 16384,
+      "maxStringLength": 256,
+      "maxBudgetRawLength": 32,
+      "malformedJsonOutcome": "INVALID_JSON",
+      "oversizedOutcome": "INVALID_PAYLOAD_SIZE",
+      "nonObjectOutcome": "INVALID_JSON"
+    },
+    "errorCodes": [
+      "INVALID_JSON",
+      "INVALID_PAYLOAD_SIZE",
+      "UNKNOWN_FIELD",
+      "PRIVATE_FIELDS_PRESENT",
+      "INVALID_INTENT_KIND",
+      "INVALID_LOCALITY",
+      "INVALID_PROPERTY_TYPE",
+      "INVALID_CONFIGURATION",
+      "INVALID_TIMELINE",
+      "INVALID_BUDGET_NON_FINITE",
+      "INVALID_BUDGET_NEGATIVE",
+      "INVALID_BUDGET_ZERO",
+      "INVALID_BUDGET_TOO_LARGE",
+      "INVALID_BUDGET_RANGE",
+      "INVALID_LOCALITY_ID",
+      "UNKNOWN_LOCALITY_ID"
+    ]
+  },
+  "redaction": {
+    "marker": "[REDACTED]",
+    "forbiddenRequestFields": {
+      "contact": [
+        "ownerPhone",
+        "ownerEmail",
+        "email",
+        "phone",
+        "mobileNumber",
+        "contactNumber",
+        "contactConsent",
+        "contactConsentCollected",
+        "sellerContact",
+        "directContactAddress",
+        "ownerName"
+      ],
+      "document": [
+        "governmentId",
+        "documentNumber",
+        "documentType",
+        "aadhaar",
+        "pan",
+        "rorExtract",
+        "courtCheck"
+      ],
+      "extra": [
+        "savedSearchName",
+        "alertsEnabled",
+        "pushToken",
+        "userId",
+        "role",
+        "permissions"
+      ]
+    },
+    "rule": "Any request field outside requestFields is rejected before evaluation: contact/document/consent names yield PRIVATE_FIELDS_PRESENT, other unknown names yield UNKNOWN_FIELD. Values are never echoed, logged or persisted. Recursive key walking catches forbidden keys nested inside otherwise allowed objects such as provenance.",
+    "clientSafeErrors": "Every error envelope carries code from constraints.errorCodes, a bounded clientSafe message with no stack, private value, owner contact, title or litigation claim, and clientSafe=true."
+  },
+  "fieldSemantics": {
+    "budgetRange": {
+      "type": "{min:number|null, max:number|null}",
+      "units": "integer INR rupees",
+      "meaning": "Validated guest-stated bounds only. Null means not stated; it is never converted into an estimate or an affordability result.",
+      "absence": "missing state yields {min:null,max:null}",
+      "independence": "Budget bounds do not imply a listing price, a market median or a saved search."
+    },
+    "marketGuidance": {
+      "type": "{state:'UNAVAILABLE'|'SUPPRESSED', sampleN:number|null, medianInr:null, unit:'INR_RUPEES_PER_TRANSACTION', reason:string}",
+      "meaning": "Cohort-privacy-safe synthetic guidance. medianInr is always null in this slice: suppressed below threshold, unavailable without approved live source rights.",
+      "neverZero": true
+    },
+    "matchingState": {
+      "type": "'UNAVAILABLE'",
+      "availableListingsCount": null,
+      "meaning": "No live matching is performed; the count is null, not zero."
+    },
+    "moneyStates": {
+      "askingPrice": "UNAVAILABLE",
+      "registeredConsideration": "UNAVAILABLE",
+      "asrGuidance": "UNAVAILABLE",
+      "affordability": "UNAVAILABLE",
+      "rule": "Each state is independent. Absence of one never implies absence, zero or equality of another, and no numeric output is derived from any of them."
+    }
+  },
+  "consumerBinding": [
+    {
+      "capability": "Buyer-intent draft and budget state machine",
+      "sourceExport": "apps/property/src/app/buyer-intent.ts: BuyerIntentDraft, BuyerIntentBudgetBoundState ('missing'|'zero'|'invalid'|'valid'), MAX_SAFE_BUYER_INTENT_BUDGET=10000000000, validateBuyerIntentBudget, parseBuyerIntentBudgetBound, sanitizeBuyerIntentKind, sanitizeSafeLocalityId, sanitizeIntentPropertyType, sanitizeConfigurationPreference, sanitizeTimelinePreference, describeBuyerIntentPreviewBoundary, describeBuyerIntentReview, PENDING_BUYER_INTENT_HUMAN_GATES",
+      "consumingPath": "constraints.intent / constraints.budget / operations.intent-evaluate / fieldSemantics / examples intent-*",
+      "verification": "Bound vocabularies, budget state names, 10^10 bound and missing-vs-zero error text reconciled by inspection; examples assert the same states and codes.",
+      "gap": "Web keeps budgets as sanitized strings; this contract's JSON request uses integer INR numbers. Conversion is an app adapter concern, not a second source of truth."
+    },
+    {
+      "capability": "Shared search filter validation and cohort privacy",
+      "sourceExport": "apps/property/src/app/search-filters.ts: validateFilters, LOCALITIES (pune/pcmc, coverage unavailable), PROPERTY_TYPES, COHORT_PRIVACY_MIN_SAMPLE_N=10, evaluateLocalityMarketComparison, LocalityMarketComparisonState ('UNAVAILABLE'|'SUPPRESSED')",
+      "consumingPath": "constraints.cohortPrivacy / constraints.intent / fieldSemantics.marketGuidance / examples localities-* and locality-detail-*",
+      "verification": "Threshold 10, SUPPRESSED value null, UNAVAILABLE value null and no-live-rights behavior reproduced in examples.",
+      "gap": "Concurrency/duplicate-recording safety is absent in the web adapter and is not claimed by this contract."
+    },
+    {
+      "capability": "Web discovery locale negotiation",
+      "sourceExport": "apps/property/src/app/locale.ts: DISCOVERY_LANG_PARAM='lang', SUPPORTED_DISCOVERY_LOCALES=['en','mr'], resolveDiscoveryLocale, parseDiscoveryLocaleFromParams, resolveDiscoveryMessageDetail, MARATHI_CATALOG_REVIEW_STATUS, PENDING_LOCALE_HUMAN_GATES",
+      "consumingPath": "constraints.locale / localeResolution in every response example",
+      "verification": "BCP-47 primary-tag normalization, en default, graceful invalid fallback and per-key English fallback reconciled with locale.ts line 348 and line 582.",
+      "gap": "Marathi catalog is draft-pending human linguistic and legal review; no released localized copy is asserted."
+    },
+    {
+      "capability": "Mobile preview locale fallback",
+      "sourceExport": "apps/property-mobile/src/preview-locale.ts: SUPPORTED_PREVIEW_LOCALES, resolvePreviewLocaleSelection, tryMatchSupportedLocale, PREVIEW_LOCALE_REVIEW_STATUS, APP_DEFAULT_LOCALE_PREFERENCES.currency='INR'",
+      "consumingPath": "constraints.locale.fallbackRules / provenance / units.currency",
+      "verification": "Explicit fallback to English for unsupported user/device locale with didFallback and fallbackReason, and INR default currency, reproduced in localeResolution examples.",
+      "gap": "Mobile supports hi-IN as a third preview locale; this contract intentionally accepts only en/mr for the shared .NET API and does not invent a hi bundle."
+    },
+    {
+      "capability": "Safe foundation status and INR money semantics",
+      "sourceExport": "packages/property-foundation/src/public-status.ts: foundationStatus (listingState UNAVAILABLE, marketState UNAVAILABLE, paidEnabled false, reason FOUNDATION_ONLY); packages/property-foundation/src/index.ts: MarketAvailabilitySchema cohort threshold",
+      "consumingPath": "provenance / units / fieldSemantics / boundary flags in intent responses",
+      "verification": "UNAVAILABLE/null/paid-disabled semantics reconciled with the accepted DISCOVERY_PREVIEW_CONTRACT.json.",
+      "gap": "No shared IntentEvaluation DTO exists in property-foundation; a separate scoped shared-foundation story is required before clients can import one."
+    }
+  ],
+  "examples": [
+    {
+      "id": "intent-req-valid-buy",
+      "op": "intent-evaluate",
+      "method": "POST",
+      "path": "/property/preview/intent/evaluate",
+      "direction": "request",
+      "title": "Valid bounded buy intent with an INR budget range",
+      "payload": {
+        "intentKind": "buy",
+        "localityId": "pune",
+        "propertyType": "apartment",
+        "configuration": "2-bhk",
+        "timeline": "0-3-months",
+        "budgetMin": 2500000,
+        "budgetMax": 6000000,
+        "lang": "en"
+      },
+      "expect": { "valid": true, "errorCode": null }
+    },
+    {
+      "id": "intent-req-valid-rent-missing-budget",
+      "op": "intent-evaluate",
+      "method": "POST",
+      "path": "/property/preview/intent/evaluate",
+      "direction": "request",
+      "title": "Rent intent with an omitted budget is valid and stays missing, not zero",
+      "payload": {
+        "intentKind": "rent",
+        "localityId": "pcmc",
+        "propertyType": "apartment",
+        "configuration": "1-bhk",
+        "timeline": "flexible",
+        "budgetMin": null,
+        "budgetMax": null,
+        "lang": "en"
+      },
+      "expect": { "valid": true, "errorCode": null, "budgetState": "missing" }
+    },
+    {
+      "id": "intent-req-zero-budget",
+      "op": "intent-evaluate",
+      "method": "POST",
+      "path": "/property/preview/intent/evaluate",
+      "direction": "request",
+      "title": "Explicit zero budget is rejected and is never treated as missing",
+      "payload": {
+        "intentKind": "buy",
+        "localityId": "pune",
+        "budgetMin": 0,
+        "budgetMax": 6000000,
+        "lang": "en"
+      },
+      "expect": { "valid": false, "errorCode": "INVALID_BUDGET_ZERO" }
+    },
+    {
+      "id": "intent-req-zero-max-budget",
+      "op": "intent-evaluate",
+      "method": "POST",
+      "path": "/property/preview/intent/evaluate",
+      "direction": "request",
+      "title": "Zero maximum bound is rejected independently",
+      "payload": {
+        "intentKind": "buy",
+        "localityId": "pune",
+        "budgetMin": 2500000,
+        "budgetMax": 0,
+        "lang": "en"
+      },
+      "expect": { "valid": false, "errorCode": "INVALID_BUDGET_ZERO" }
+    },
+    {
+      "id": "intent-req-reversed-budget",
+      "op": "intent-evaluate",
+      "method": "POST",
+      "path": "/property/preview/intent/evaluate",
+      "direction": "request",
+      "title": "Reversed INR bounds are rejected",
+      "payload": {
+        "intentKind": "buy",
+        "localityId": "pune",
+        "budgetMin": 6000000,
+        "budgetMax": 2500000,
+        "lang": "en"
+      },
+      "expect": { "valid": false, "errorCode": "INVALID_BUDGET_RANGE" }
+    },
+    {
+      "id": "intent-req-negative-budget",
+      "op": "intent-evaluate",
+      "method": "POST",
+      "path": "/property/preview/intent/evaluate",
+      "direction": "request",
+      "title": "Negative INR bound is rejected",
+      "payload": {
+        "intentKind": "buy",
+        "localityId": "pune",
+        "budgetMin": -1,
+        "budgetMax": null,
+        "lang": "en"
+      },
+      "expect": { "valid": false, "errorCode": "INVALID_BUDGET_NEGATIVE" }
+    },
+    {
+      "id": "intent-req-overflow-budget",
+      "op": "intent-evaluate",
+      "method": "POST",
+      "path": "/property/preview/intent/evaluate",
+      "direction": "request",
+      "title": "Budget above the 10^10 INR safe bound is rejected",
+      "payload": {
+        "intentKind": "buy",
+        "localityId": "pune",
+        "budgetMin": 10000000001,
+        "budgetMax": null,
+        "lang": "en"
+      },
+      "expect": { "valid": false, "errorCode": "INVALID_BUDGET_TOO_LARGE" }
+    },
+    {
+      "id": "intent-req-non-finite-budget",
+      "op": "intent-evaluate",
+      "method": "POST",
+      "path": "/property/preview/intent/evaluate",
+      "direction": "request",
+      "title": "Non-finite budget text is rejected without evaluation",
+      "payload": {
+        "intentKind": "buy",
+        "localityId": "pune",
+        "budgetMin": "NaN",
+        "budgetMax": null,
+        "lang": "en"
+      },
+      "expect": { "valid": false, "errorCode": "INVALID_BUDGET_NON_FINITE" }
+    },
+    {
+      "id": "intent-req-unknown-locality",
+      "op": "intent-evaluate",
+      "method": "POST",
+      "path": "/property/preview/intent/evaluate",
+      "direction": "request",
+      "title": "Unknown locality is rejected, not wildcarded",
+      "payload": {
+        "intentKind": "buy",
+        "localityId": "mumbai",
+        "budgetMin": null,
+        "budgetMax": null,
+        "lang": "en"
+      },
+      "expect": { "valid": false, "errorCode": "INVALID_LOCALITY" }
+    },
+    {
+      "id": "intent-req-unknown-intent-kind",
+      "op": "intent-evaluate",
+      "method": "POST",
+      "path": "/property/preview/intent/evaluate",
+      "direction": "request",
+      "title": "Unknown intent kind is rejected",
+      "payload": {
+        "intentKind": "invest",
+        "localityId": "pune",
+        "lang": "en"
+      },
+      "expect": { "valid": false, "errorCode": "INVALID_INTENT_KIND" }
+    },
+    {
+      "id": "intent-req-hostile-locale-fallback",
+      "op": "intent-evaluate",
+      "method": "POST",
+      "path": "/property/preview/intent/evaluate",
+      "direction": "request",
+      "title": "Hostile lang falls back to en with explicit metadata",
+      "payload": {
+        "intentKind": "buy",
+        "localityId": "pune",
+        "budgetMin": null,
+        "budgetMax": null,
+        "lang": "../../etc/passwd"
+      },
+      "expect": { "valid": true, "errorCode": null, "resolvedLocale": "en", "didFallback": true }
+    },
+    {
+      "id": "intent-req-marathi-draft",
+      "op": "intent-evaluate",
+      "method": "POST",
+      "path": "/property/preview/intent/evaluate",
+      "direction": "request",
+      "title": "Marathi draft locale resolves to mr with review status",
+      "payload": {
+        "intentKind": "rent",
+        "localityId": "pcmc",
+        "budgetMin": null,
+        "budgetMax": null,
+        "lang": "mr"
+      },
+      "expect": { "valid": true, "errorCode": null, "resolvedLocale": "mr", "didFallback": false }
+    },
+    {
+      "id": "intent-req-contact-fields-rejected",
+      "op": "intent-evaluate",
+      "method": "POST",
+      "path": "/property/preview/intent/evaluate",
+      "direction": "request",
+      "title": "Contact fields are rejected before evaluation",
+      "payload": {
+        "intentKind": "buy",
+        "localityId": "pune",
+        "budgetMin": null,
+        "budgetMax": null,
+        "lang": "en",
+        "ownerPhone": "9876543210",
+        "ownerEmail": "owner@example.invalid"
+      },
+      "expect": { "valid": false, "errorCode": "PRIVATE_FIELDS_PRESENT" }
+    },
+    {
+      "id": "intent-req-consent-field-rejected",
+      "op": "intent-evaluate",
+      "method": "POST",
+      "path": "/property/preview/intent/evaluate",
+      "direction": "request",
+      "title": "Contact consent collection is forbidden in the guest preview",
+      "payload": {
+        "intentKind": "buy",
+        "localityId": "pune",
+        "budgetMin": null,
+        "budgetMax": null,
+        "lang": "en",
+        "contactConsentCollected": true
+      },
+      "expect": { "valid": false, "errorCode": "PRIVATE_FIELDS_PRESENT" }
+    },
+    {
+      "id": "intent-req-document-fields-rejected",
+      "op": "intent-evaluate",
+      "method": "POST",
+      "path": "/property/preview/intent/evaluate",
+      "direction": "request",
+      "title": "Document and government-id fields are rejected",
+      "payload": {
+        "intentKind": "buy",
+        "localityId": "pune",
+        "budgetMin": null,
+        "budgetMax": null,
+        "lang": "en",
+        "governmentId": "1234-5678-9012",
+        "documentNumber": "DOC-42"
+      },
+      "expect": { "valid": false, "errorCode": "PRIVATE_FIELDS_PRESENT" }
+    },
+    {
+      "id": "intent-req-extra-field-rejected",
+      "op": "intent-evaluate",
+      "method": "POST",
+      "path": "/property/preview/intent/evaluate",
+      "direction": "request",
+      "title": "Unknown extra field is rejected even with an otherwise valid intent",
+      "payload": {
+        "intentKind": "buy",
+        "localityId": "pune",
+        "budgetMin": null,
+        "budgetMax": null,
+        "lang": "en",
+        "savedSearchName": "my alert"
+      },
+      "expect": { "valid": false, "errorCode": "UNKNOWN_FIELD" }
+    },
+    {
+      "id": "intent-req-oversized-payload",
+      "op": "intent-evaluate",
+      "method": "POST",
+      "path": "/property/preview/intent/evaluate",
+      "direction": "request",
+      "title": "Oversized body is rejected before parsing values",
+      "payloadByReference": "JSON body larger than constraints.payload.maxBytes (16384 bytes)",
+      "expect": { "valid": false, "errorCode": "INVALID_PAYLOAD_SIZE" }
+    },
+    {
+      "id": "intent-req-malformed-json",
+      "op": "intent-evaluate",
+      "method": "POST",
+      "path": "/property/preview/intent/evaluate",
+      "direction": "request",
+      "title": "Malformed JSON is rejected with a bounded client-safe error",
+      "payloadByReference": "{ \"intentKind\": \"buy\", ",
+      "expect": { "valid": false, "errorCode": "INVALID_JSON" }
+    },
+    {
+      "id": "intent-resp-valid",
+      "op": "intent-evaluate",
+      "method": "POST",
+      "path": "/property/preview/intent/evaluate",
+      "direction": "response",
+      "title": "Valid synthetic evaluation with explicit INR units and suppressed guidance",
+      "payload": {
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noPersistence": true,
+          "noContactCollection": true,
+          "sourceFixtureIds": ["pune"]
+        },
+        "currency": "INR",
+        "units": {
+          "money": "INTEGER_RUPEES",
+          "sampleN": "COUNT_OF_SYNTHETIC_TRANSACTIONS"
+        },
+        "localeResolution": {
+          "requested": "en",
+          "resolved": "en",
+          "didFallback": false,
+          "fallbackReason": null,
+          "catalogReviewStatus": "canonical-english"
+        },
+        "evaluation": {
+          "intentKind": "buy",
+          "budgetState": "valid",
+          "budgetRange": { "min": 2500000, "max": 6000000 },
+          "budgetUnit": "INR_RUPEES",
+          "matchingState": "UNAVAILABLE",
+          "availableListingsCount": null,
+          "localityCoverage": "unavailable",
+          "priceGuidance": {
+            "state": "SUPPRESSED",
+            "sampleN": 4,
+            "medianInr": null,
+            "unit": "INR_RUPEES_PER_TRANSACTION",
+            "reason": "Cohort suppressed for privacy; sampleN=4 is below the minimum threshold of 10. No numeric median is shown."
+          },
+          "askingPriceState": "UNAVAILABLE",
+          "registeredConsiderationState": "UNAVAILABLE",
+          "asrGuidanceState": "UNAVAILABLE",
+          "affordabilityState": "UNAVAILABLE"
+        },
+        "boundary": {
+          "mode": "synthetic-guest-local",
+          "persistenceState": "IN_MEMORY_ONLY",
+          "savedSearchPersisted": false,
+          "contactConsentCollected": false,
+          "contactRequired": false,
+          "documentRequired": false,
+          "storageWritesAllowed": false,
+          "paidEnabled": false
+        }
+      },
+      "expect": { "valid": true }
+    },
+    {
+      "id": "intent-resp-missing-budget",
+      "op": "intent-evaluate",
+      "method": "POST",
+      "path": "/property/preview/intent/evaluate",
+      "direction": "response",
+      "title": "Missing budget stays a valid null range with no affordability inference",
+      "payload": {
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noPersistence": true,
+          "noContactCollection": true,
+          "sourceFixtureIds": ["pcmc"]
+        },
+        "currency": "INR",
+        "units": {
+          "money": "INTEGER_RUPEES",
+          "sampleN": "COUNT_OF_SYNTHETIC_TRANSACTIONS"
+        },
+        "localeResolution": {
+          "requested": "en",
+          "resolved": "en",
+          "didFallback": false,
+          "fallbackReason": null,
+          "catalogReviewStatus": "canonical-english"
+        },
+        "evaluation": {
+          "intentKind": "rent",
+          "budgetState": "missing",
+          "budgetRange": { "min": null, "max": null },
+          "budgetUnit": "INR_RUPEES",
+          "matchingState": "UNAVAILABLE",
+          "availableListingsCount": null,
+          "localityCoverage": "unavailable",
+          "priceGuidance": {
+            "state": "UNAVAILABLE",
+            "sampleN": null,
+            "medianInr": null,
+            "unit": "INR_RUPEES_PER_TRANSACTION",
+            "reason": "Market comparison unavailable for PCMC. Unavailable coverage is never shown as 0."
+          },
+          "askingPriceState": "UNAVAILABLE",
+          "registeredConsiderationState": "UNAVAILABLE",
+          "asrGuidanceState": "UNAVAILABLE",
+          "affordabilityState": "UNAVAILABLE"
+        },
+        "boundary": {
+          "mode": "synthetic-guest-local",
+          "persistenceState": "IN_MEMORY_ONLY",
+          "savedSearchPersisted": false,
+          "contactConsentCollected": false,
+          "contactRequired": false,
+          "documentRequired": false,
+          "storageWritesAllowed": false,
+          "paidEnabled": false
+        }
+      },
+      "expect": { "valid": true }
+    },
+    {
+      "id": "intent-resp-locale-fallback",
+      "op": "intent-evaluate",
+      "method": "POST",
+      "path": "/property/preview/intent/evaluate",
+      "direction": "response",
+      "title": "Hostile lang explicitly falls back to en without changing data",
+      "payload": {
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noPersistence": true,
+          "noContactCollection": true,
+          "sourceFixtureIds": ["pune"]
+        },
+        "currency": "INR",
+        "units": {
+          "money": "INTEGER_RUPEES",
+          "sampleN": "COUNT_OF_SYNTHETIC_TRANSACTIONS"
+        },
+        "localeResolution": {
+          "requested": "[REDACTED]",
+          "resolved": "en",
+          "didFallback": true,
+          "fallbackReason": "Requested locale is not supported; fell back to English (en) without persisting a preference.",
+          "catalogReviewStatus": "canonical-english"
+        },
+        "evaluation": {
+          "intentKind": "buy",
+          "budgetState": "missing",
+          "budgetRange": { "min": null, "max": null },
+          "budgetUnit": "INR_RUPEES",
+          "matchingState": "UNAVAILABLE",
+          "availableListingsCount": null,
+          "localityCoverage": "unavailable",
+          "priceGuidance": {
+            "state": "SUPPRESSED",
+            "sampleN": 4,
+            "medianInr": null,
+            "unit": "INR_RUPEES_PER_TRANSACTION",
+            "reason": "Cohort suppressed for privacy; sampleN=4 is below the minimum threshold of 10."
+          },
+          "askingPriceState": "UNAVAILABLE",
+          "registeredConsiderationState": "UNAVAILABLE",
+          "asrGuidanceState": "UNAVAILABLE",
+          "affordabilityState": "UNAVAILABLE"
+        },
+        "boundary": {
+          "mode": "synthetic-guest-local",
+          "persistenceState": "IN_MEMORY_ONLY",
+          "savedSearchPersisted": false,
+          "contactConsentCollected": false,
+          "contactRequired": false,
+          "documentRequired": false,
+          "storageWritesAllowed": false,
+          "paidEnabled": false
+        }
+      },
+      "expect": { "valid": true }
+    },
+    {
+      "id": "intent-resp-invalid",
+      "op": "intent-evaluate",
+      "method": "POST",
+      "path": "/property/preview/intent/evaluate",
+      "direction": "response",
+      "title": "Bounded client-safe zero-budget error with explicit provenance",
+      "payload": {
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noPersistence": true,
+          "noContactCollection": true,
+          "sourceFixtureIds": []
+        },
+        "currency": "INR",
+        "units": {
+          "money": "INTEGER_RUPEES",
+          "sampleN": "COUNT_OF_SYNTHETIC_TRANSACTIONS"
+        },
+        "error": {
+          "code": "INVALID_BUDGET_ZERO",
+          "message": "Budget minimum must be greater than zero; zero is not a valid property budget.",
+          "clientSafe": true
+        }
+      },
+      "expect": { "valid": true }
+    },
+    {
+      "id": "intent-resp-private-fields-rejected",
+      "op": "intent-evaluate",
+      "method": "POST",
+      "path": "/property/preview/intent/evaluate",
+      "direction": "response",
+      "title": "Forbidden fields rejected without echoing any value",
+      "payload": {
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noPersistence": true,
+          "noContactCollection": true,
+          "sourceFixtureIds": []
+        },
+        "currency": "INR",
+        "units": {
+          "money": "INTEGER_RUPEES",
+          "sampleN": "COUNT_OF_SYNTHETIC_TRANSACTIONS"
+        },
+        "error": {
+          "code": "PRIVATE_FIELDS_PRESENT",
+          "message": "Contact, document, consent or unknown fields are not accepted by this preview.",
+          "clientSafe": true
+        }
+      },
+      "expect": { "valid": true }
+    },
+    {
+      "id": "localities-req-default",
+      "op": "localities-list",
+      "method": "GET",
+      "path": "/property/preview/localities",
+      "direction": "request",
+      "title": "Missing lang uses the en default",
+      "payload": {},
+      "expect": { "valid": true, "errorCode": null, "resolvedLocale": "en", "didFallback": false }
+    },
+    {
+      "id": "localities-req-mr",
+      "op": "localities-list",
+      "method": "GET",
+      "path": "/property/preview/localities?lang=mr",
+      "direction": "request",
+      "title": "Marathi draft locale is accepted",
+      "payload": { "lang": "mr" },
+      "expect": { "valid": true, "errorCode": null, "resolvedLocale": "mr", "didFallback": false }
+    },
+    {
+      "id": "localities-resp",
+      "op": "localities-list",
+      "method": "GET",
+      "path": "/property/preview/localities",
+      "direction": "response",
+      "title": "Synthetic locality list with explicit coverage and cohort-suppressed guidance",
+      "payload": {
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noPersistence": true,
+          "noContactCollection": true,
+          "sourceFixtureIds": ["pune", "pcmc"]
+        },
+        "currency": "INR",
+        "units": {
+          "money": "INTEGER_RUPEES",
+          "sampleN": "COUNT_OF_SYNTHETIC_TRANSACTIONS"
+        },
+        "localeResolution": {
+          "requested": "en",
+          "resolved": "en",
+          "didFallback": false,
+          "fallbackReason": null,
+          "catalogReviewStatus": "canonical-english"
+        },
+        "vocabulary": "web",
+        "items": [
+          {
+            "id": "pune",
+            "label": "Pune",
+            "coverage": "unavailable",
+            "marketGuidance": {
+              "state": "SUPPRESSED",
+              "sampleN": 4,
+              "medianInr": null,
+              "unit": "INR_RUPEES_PER_TRANSACTION",
+              "reason": "Cohort below minimum sample size 10; no numeric median is shown."
+            }
+          },
+          {
+            "id": "pcmc",
+            "label": "PCMC",
+            "coverage": "unavailable",
+            "marketGuidance": {
+              "state": "UNAVAILABLE",
+              "sampleN": null,
+              "medianInr": null,
+              "unit": "INR_RUPEES_PER_TRANSACTION",
+              "reason": "No approved synthetic cohort is available for PCMC. Unavailable is never zero."
+            }
+          }
+        ]
+      },
+      "expect": { "valid": true }
+    },
+    {
+      "id": "locality-detail-req-known",
+      "op": "locality-by-id",
+      "method": "GET",
+      "path": "/property/preview/localities/pune?lang=en",
+      "direction": "request",
+      "title": "Well-formed approved locality identifier",
+      "payload": { "id": "pune", "lang": "en" },
+      "expect": { "valid": true, "errorCode": null }
+    },
+    {
+      "id": "locality-detail-resp-suppressed",
+      "op": "locality-by-id",
+      "method": "GET",
+      "path": "/property/preview/localities/pune",
+      "direction": "response",
+      "title": "sampleN below 10 is SUPPRESSED with a null median",
+      "payload": {
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noPersistence": true,
+          "noContactCollection": true,
+          "sourceFixtureIds": ["pune"]
+        },
+        "currency": "INR",
+        "units": {
+          "money": "INTEGER_RUPEES",
+          "sampleN": "COUNT_OF_SYNTHETIC_TRANSACTIONS"
+        },
+        "localeResolution": {
+          "requested": "en",
+          "resolved": "en",
+          "didFallback": false,
+          "fallbackReason": null,
+          "catalogReviewStatus": "canonical-english"
+        },
+        "locality": {
+          "id": "pune",
+          "label": "Pune",
+          "coverage": "unavailable",
+          "marketGuidance": {
+            "state": "SUPPRESSED",
+            "sampleN": 4,
+            "medianInr": null,
+            "unit": "INR_RUPEES_PER_TRANSACTION",
+            "reason": "Cohort suppressed for privacy and statistical reliability (sampleN=4 < 10). No numeric median is shown."
+          },
+          "askingPriceState": "UNAVAILABLE",
+          "registeredConsiderationState": "UNAVAILABLE",
+          "asrGuidanceState": "UNAVAILABLE",
+          "evidenceLimitations": [
+            "Synthetic fixture data; not a verified title, registry or ownership record.",
+            "Missing or unavailable money is null, never zero."
+          ]
+        }
+      },
+      "expect": { "valid": true }
+    },
+    {
+      "id": "locality-detail-resp-unavailable",
+      "op": "locality-by-id",
+      "method": "GET",
+      "path": "/property/preview/localities/pcmc",
+      "direction": "response",
+      "title": "Absent cohort is UNAVAILABLE, never zero",
+      "payload": {
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noPersistence": true,
+          "noContactCollection": true,
+          "sourceFixtureIds": ["pcmc"]
+        },
+        "currency": "INR",
+        "units": {
+          "money": "INTEGER_RUPEES",
+          "sampleN": "COUNT_OF_SYNTHETIC_TRANSACTIONS"
+        },
+        "localeResolution": {
+          "requested": "en",
+          "resolved": "en",
+          "didFallback": false,
+          "fallbackReason": null,
+          "catalogReviewStatus": "canonical-english"
+        },
+        "locality": {
+          "id": "pcmc",
+          "label": "PCMC",
+          "coverage": "unavailable",
+          "marketGuidance": {
+            "state": "UNAVAILABLE",
+            "sampleN": null,
+            "medianInr": null,
+            "unit": "INR_RUPEES_PER_TRANSACTION",
+            "reason": "No approved synthetic cohort is available. Unavailable coverage is never shown as 0."
+          },
+          "askingPriceState": "UNAVAILABLE",
+          "registeredConsiderationState": "UNAVAILABLE",
+          "asrGuidanceState": "UNAVAILABLE",
+          "evidenceLimitations": ["Synthetic fixture data; not a verified title, registry or ownership record."]
+        }
+      },
+      "expect": { "valid": true }
+    },
+    {
+      "id": "locality-detail-resp-threshold-no-rights",
+      "op": "locality-by-id",
+      "method": "GET",
+      "path": "/property/preview/localities/pune",
+      "direction": "response",
+      "title": "sampleN at or above 10 still cannot claim a live median without source rights",
+      "payload": {
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noPersistence": true,
+          "noContactCollection": true,
+          "sourceFixtureIds": ["pune"]
+        },
+        "currency": "INR",
+        "units": {
+          "money": "INTEGER_RUPEES",
+          "sampleN": "COUNT_OF_SYNTHETIC_TRANSACTIONS"
+        },
+        "localeResolution": {
+          "requested": "en",
+          "resolved": "en",
+          "didFallback": false,
+          "fallbackReason": null,
+          "catalogReviewStatus": "canonical-english"
+        },
+        "locality": {
+          "id": "pune",
+          "label": "Pune",
+          "coverage": "unavailable",
+          "marketGuidance": {
+            "state": "UNAVAILABLE",
+            "sampleN": 12,
+            "medianInr": null,
+            "unit": "INR_RUPEES_PER_TRANSACTION",
+            "reason": "Cohort meets the minimum sample size but no approved live source rights are active; numeric medians remain unavailable."
+          },
+          "askingPriceState": "UNAVAILABLE",
+          "registeredConsiderationState": "UNAVAILABLE",
+          "asrGuidanceState": "UNAVAILABLE",
+          "evidenceLimitations": ["Synthetic fixture data; not a verified title, registry or ownership record."]
+        }
+      },
+      "expect": { "valid": true }
+    },
+    {
+      "id": "locality-detail-req-unknown",
+      "op": "locality-by-id",
+      "method": "GET",
+      "path": "/property/preview/localities/mumbai",
+      "direction": "request",
+      "title": "Unknown well-formed locality id is not found",
+      "payload": { "id": "mumbai", "lang": "en" },
+      "expect": { "valid": false, "errorCode": "UNKNOWN_LOCALITY_ID" }
+    },
+    {
+      "id": "locality-detail-req-hostile",
+      "op": "locality-by-id",
+      "method": "GET",
+      "path": "/property/preview/localities/..%2Fetc%2Fpasswd",
+      "direction": "request",
+      "title": "Hostile locality id is rejected without fallback to another fixture",
+      "payload": { "id": "../../etc/passwd", "lang": "en" },
+      "expect": { "valid": false, "errorCode": "INVALID_LOCALITY_ID" }
+    }
+  ],
+  "gatedProductStories": [
+    {
+      "id": "MHP-0039",
+      "title": "Create buyer intent wizard web UI",
+      "ledgerStatusAtThisStory": "Backlog",
+      "preservedRequirements": "Wizard captures what, where and budget in progressive steps; guest in-memory draft, no saved search or contact collection.",
+      "useHere": "provenance only",
+      "note": "Vocabulary and missing-vs-zero states are read as design input. Nothing here implements or waives the web wizard gate."
+    },
+    {
+      "id": "MHP-0040",
+      "title": "Create saved search preference model",
+      "ledgerStatusAtThisStory": "Backlog",
+      "preservedRequirements": "Multiple named preferences can be stored with deduplication, subject to authorization and consent gates.",
+      "useHere": "provenance only",
+      "note": "This contract explicitly forbids savedSearchName/alertsEnabled and sets savedSearchPersisted=false. No storage or saved-search capability is granted; the original gate is not waived or satisfied here."
+    },
+    {
+      "id": "MHP-0146",
+      "title": "Define locale translation keys",
+      "ledgerStatusAtThisStory": "Backlog",
+      "preservedRequirements": "Versioned semantic keys cover buyer, seller and verification labels.",
+      "useHere": "provenance only",
+      "note": "Locale resolution shape is read from the accepted web locale.ts keys. No key catalog is implemented, approved or gate-waived here; the original localization gate stays open."
+    },
+    {
+      "id": "MHP-0147",
+      "title": "Add Marathi translation baseline",
+      "ledgerStatusAtThisStory": "Backlog",
+      "preservedRequirements": "High-priority flows have reviewed Marathi strings with fallback.",
+      "useHere": "provenance only",
+      "note": "Marathi is exposed only as draft-pending-human-linguistic-and-legal-review with per-key English fallback. No review gate is waived."
+    }
+  ],
+  "acceptanceTrace": {
+    "postIntentEvaluateExamples": "intent-req-* and intent-resp-* cover exact request/response shapes, INR units, missing-vs-zero, cohort suppression, provenance, rejected contact/document/extra fields and en/mr fallback.",
+    "getLocalitiesExamples": "localities-req-*, localities-resp, locality-detail-* cover both collection and /{id} request/response shapes.",
+    "cohortPrivacy": "constraints.cohortPrivacy plus locality-detail-resp-suppressed (sampleN 4), locality-detail-resp-threshold-no-rights (sampleN 12) and locality-detail-resp-unavailable (sampleN null).",
+    "provenance": "Every response example carries provenance.kind SYNTHETIC_LOCAL_PREVIEW.",
+    "gatedStories": "gatedProductStories records MHP-0039/0040/0146/0147 as provenance only with gates unwaived.",
+    "noRuntimeEndpoint": "boundary.runtimeEndpointInThisSlice=false and no service, program or client file is in this story's declared scope."
+  },
+  "gaps": [
+    "No runtime endpoint is implemented in this slice; MHP-NET-032 through MHP-NET-035 must implement and exercise it separately against this contract.",
+    "No shared IntentEvaluation or LocalityGuidance DTO exists in packages/property-foundation; a separately scoped shared-foundation story is required before clients can import one.",
+    "Marathi catalog remains draft-pending human linguistic and legal review; no released localized response values are committed here.",
+    "Mobile preview supports hi-IN in addition to en/mr; this shared .NET contract accepts only en/mr and does not invent a third catalog.",
+    "Web budget inputs are sanitized strings while this JSON contract uses integer INR numbers; the conversion adapter belongs to clients and is not specified as a second source of truth.",
+    "No live source rights, identity authority, persistence, saved search, alerts, contact collection, provider, payment or deployment is granted; all later implementation stays synthetic and loopback-only until separate gates pass.",
+    "The four gated product stories retain their own human gates and acceptance; this contract changes no status and waives no gate."
+  ]
+}

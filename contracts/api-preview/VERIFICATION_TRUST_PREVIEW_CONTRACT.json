@@ -1,0 +1,1358 @@
+{
+  "contract": "property-verification-trust-preview",
+  "version": 1,
+  "story": "MHP-NET-051",
+  "predecessor": "MHP-NET-050",
+  "languageNeutral": true,
+  "status": "planning-contract",
+  "acceptanceState": "Submitted as Done Candidate for independent matching-commit review; canonical ledger status is authoritative. This document does not self-accept, promote or waive any gate.",
+  "title": "Language-neutral local synthetic verification trust preview contract for the Property .NET API",
+  "boundary": {
+    "runtimeEndpointInThisSlice": false,
+    "executionBoundary": "Internal synthetic local stateless read-only preview over numeric loopback only when implemented by later slices. No HTTP registration, identity authority, persistence, external registry/court/revenue provider call, source-rights approval, payment, deployment or client cutover is authorized by this contract.",
+    "provenanceOnly": true,
+    "gatesUnwaived": "Original product gates, source-rights and legal sign-offs, human linguistic/design review, entitlement, persistence, native-device and release gates remain in force for every referenced story."
+  },
+  "inspectionSources": [
+    "apps/property/src/app/listing-detail.ts",
+    "apps/property/src/app/search-filters.ts",
+    "apps/property/src/app/locale.ts",
+    "apps/property-mobile/src/section-navigation.ts",
+    "apps/property-mobile/src/mobile-view.adapter.ts",
+    "packages/property-foundation/src/index.ts",
+    "packages/property-foundation/src/public-status.ts",
+    "autopilot/projects/property/backend/DISCOVERY_PREVIEW_CONTRACT.json",
+    "autopilot/projects/property/backend/VERIFICATION_TRUST_AND_REGISTRY_PREVIEW_PLAN.json",
+    "autopilot/projects/property/backend/DOTNET_BACKEND_DECISION.md",
+    "autopilot/projects/property/frontend/SHARED_REUSE.md"
+  ],
+  "provenance": {
+    "kind": "SYNTHETIC_LOCAL_PREVIEW",
+    "notLive": true,
+    "noSourceRightsClaim": true,
+    "noTitleOrOwnershipClaim": true,
+    "noLitigationClearanceClaim": true,
+    "noCourtSearchExhaustivenessClaim": true,
+    "noRoRAsTitleClaim": true,
+    "statement": "Every evaluation or summary produced by any later implementation of this contract must carry explicit synthetic provenance. Missing or unavailable registry coverage is reported as UNAVAILABLE with a null count, never as zero."
+  },
+  "legalDisclaimers": [
+    {
+      "id": "LD-01",
+      "jurisdiction": "Maharashtra, India",
+      "topic": "registry coverage",
+      "text": "Registry transaction counts are synthetic samples for an audited window. Missing, unindexed or unavailable sub-registrar coverage is reported as UNAVAILABLE with a null count. It is never coerced to 0 recorded transactions, never a ₹0 registered consideration, and never evidence of title.",
+      "webSource": "apps/property/src/app/listing-detail.ts formatRegistryTransactionSummary; apps/property/src/app/search-filters.ts market comparison",
+      "mobileSource": "apps/property-mobile/src/mobile-view.adapter.ts formatLocalityRegistryCoverage"
+    },
+    {
+      "id": "LD-02",
+      "jurisdiction": "Maharashtra, India",
+      "topic": "court / litigation check",
+      "text": "A synthetic court-index search returning zero matches means only that no record matched the declared query scope. It does not confirm absence of litigation, pending disputes, unindexed filings or clean litigation history. Unassessed or unavailable coverage is not litigation clearance.",
+      "webSource": "apps/property/src/app/listing-detail.ts describeCourtCheckBoundary",
+      "mobileSource": "apps/property-mobile/src/section-navigation.ts evidenceSummary limitations"
+    },
+    {
+      "id": "LD-03",
+      "jurisdiction": "Maharashtra, India",
+      "topic": "7/12 Record of Rights extract",
+      "text": "A 7/12 extract, property card or mutation entry reflects revenue records only. Matching or extracting such a document is not clean title, verified ownership, encumbrance clearance or marketable title. Revenue records alone do not establish ownership.",
+      "webSource": "apps/property/src/app/listing-detail.ts describeRorExtractBoundary",
+      "mobileSource": "apps/property-mobile/src/section-navigation.ts fixture-pune-plot-03 limitations"
+    },
+    {
+      "id": "LD-04",
+      "jurisdiction": "Maharashtra, India",
+      "topic": "price independence",
+      "text": "Asking price, registered consideration and ASR guidance are independent measures. Absence of one does not imply absence, zero or equality of another. No registered value or title claim is inferred from asking price or ASR.",
+      "webSource": "apps/property/src/app/listing-detail.ts ListingDetail",
+      "mobileSource": "apps/property-mobile/src/section-navigation.ts askingPriceNote / registeredMedianNote"
+    },
+    {
+      "id": "LD-05",
+      "jurisdiction": "Maharashtra, India",
+      "topic": "privacy and PII",
+      "text": "Owner phone numbers, email addresses, government identifiers and direct contact particulars are never collected, stored or returned by this preview. Any human-readable scope is redacted with [REDACTED].",
+      "webSource": "apps/property/src/app/listing-detail.ts sanitizeResearchScope",
+      "mobileSource": "apps/property-mobile/src/section-navigation.ts redacted evidence summaries"
+    },
+    {
+      "id": "LD-06",
+      "jurisdiction": "Maharashtra, India",
+      "topic": "entitlement",
+      "text": "Paid intelligence and comparative valuation remain locked by server session and durable app grants. Client headers, URL parameters, local role selection and browser storage never grant access. Revocation clears all restricted preview cards immediately.",
+      "webSource": "apps/property/src/app/listing-detail.ts resolveServerGovernedEntitlement / revokeSimulatedEntitlement",
+      "mobileSource": "apps/property-mobile/src/section-navigation.ts INTELLIGENCE_ENTITLEMENT_* notices"
+    },
+    {
+      "id": "LD-07",
+      "jurisdiction": "Maharashtra, India",
+      "topic": "no legal advice / language",
+      "text": "This preview is informational and is not legal advice, a title report or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English canonical notices are committed here.",
+      "webSource": "apps/property/src/app/locale.ts MARATHI_CATALOG_REVIEW_STATUS",
+      "mobileSource": "apps/property-mobile/src/section-navigation.ts help destination description"
+    }
+  ],
+  "units": {
+    "currency": "INR",
+    "moneyRepresentation": "integer rupees (no paise); absent value is JSON null, never 0",
+    "registryCount": "non-negative integer count within a declared synthetic covered window; absent is null, never 0",
+    "timestampFormat": "ISO-8601 UTC with milliseconds (e.g. 2026-11-04T09:00:00.000Z) or null when unassessed",
+    "scopeText": "bounded client-safe synthetic source label; never a private owner record, government identifier or contact detail"
+  },
+  "vocabularies": {
+    "canonical": {
+      "registryCoverage": [
+        "UNAVAILABLE",
+        "ZERO_RECORDED",
+        "RECORDED_COUNT"
+      ],
+      "courtCheck": [
+        "NoMatchesFound",
+        "NotAssessed",
+        "Unavailable"
+      ],
+      "rorExtract": [
+        "ExtractMatched",
+        "NotAssessed",
+        "Unavailable"
+      ],
+      "listingVocabulary": [
+        "web",
+        "mobile"
+      ],
+      "entitlement": [
+        "server-locked",
+        "simulated-preview",
+        "revoked",
+        "unavailable"
+      ]
+    },
+    "web": {
+      "registryCoverage": [
+        "UNAVAILABLE",
+        "ZERO_RECORDED",
+        "RECORDED_COUNT"
+      ],
+      "courtCheck": [
+        "NoMatchesFound",
+        "NotAssessed",
+        "Unavailable"
+      ],
+      "rorExtract": [
+        "ExtractMatched",
+        "NotAssessed",
+        "Unavailable"
+      ],
+      "source": "apps/property/src/app/listing-detail.ts"
+    },
+    "mobile": {
+      "localityCoverage": [
+        "UNINDEXED_OR_UNAVAILABLE",
+        "COVERED_ZERO_ACTIVITY",
+        "COVERED_WITH_TRANSACTIONS",
+        "COHORT_SUPPRESSED_BELOW_THRESHOLD"
+      ],
+      "evidenceState": [
+        "Available",
+        "NotAssessed",
+        "Unavailable"
+      ],
+      "entitlement": [
+        "unentitled",
+        "sample-only",
+        "server-granted"
+      ],
+      "source": "apps/property-mobile/src/mobile-view.adapter.ts LocalityCoverageState; apps/property-mobile/src/section-navigation.ts"
+    }
+  },
+  "consumerDifferences": [
+    {
+      "field": "registry coverage state",
+      "web": "RegistryCoverageState = UNAVAILABLE | ZERO_RECORDED | RECORDED_COUNT; recordedTransactions is number|null (listing-detail.ts:95-143).",
+      "mobile": "LocalityCoverageState = UNINDEXED_OR_UNAVAILABLE | COVERED_ZERO_ACTIVITY | COVERED_WITH_TRANSACTIONS | COHORT_SUPPRESSED_BELOW_THRESHOLD; recordedTransactionCount is number|null (mobile-view.adapter.ts:4866-4899).",
+      "reconciliation": "Canonical wire states are the three web states. UNINDEXED_OR_UNAVAILABLE maps to UNAVAILABLE with null count; COVERED_ZERO_ACTIVITY maps to ZERO_RECORDED with 0; COVERED_WITH_TRANSACTIONS maps to RECORDED_COUNT with the count. Mobile COHORT_SUPPRESSED_BELOW_THRESHOLD is a view-level privacy overlay on a covered count: canonical state is RECORDED_COUNT, the count is retained, and the withheld median is a view concern. No covered-zero state is ever mapped from an unavailable coverage."
+    },
+    {
+      "field": "unavailable count rendering",
+      "web": "countLabel 'Unavailable'; notice states missing coverage is never 0 recorded transactions.",
+      "mobile": "transactionCountLabel 'Recorded transactions: Unavailable (not zero)'; sourceScopeCaveat forbids coercion to 0 or a ₹0 median.",
+      "reconciliation": "Canonical recordedTransactions is JSON null with countLabel 'Unavailable' whenever state is UNAVAILABLE, regardless of any client-supplied count. Never emit 0 for unavailable coverage."
+    },
+    {
+      "field": "court / litigation boundary",
+      "web": "CourtEvidenceSummary {state,scope,checkedAt}; describeCourtCheckBoundary returns an explicit zero-matches-is-not-litigation-clearance notice.",
+      "mobile": "Single evidenceSummary with limitations including 'Absence of recorded dispute does not prove absence of active litigation.' No dedicated court object.",
+      "reconciliation": "Canonical carries the web court object plus boundaryNotice. Mobile has no equivalent court state field; none is invented. The mobile limitation is preserved as accepted legal copy, not a wire field."
+    },
+    {
+      "field": "7/12 RoR boundary",
+      "web": "RorExtractSummary {state,extractKind,scope,checkedAt}; an extract is revenue mutation only, not clean title.",
+      "mobile": "Fixture limitation 'Revenue records alone do not establish marketable title.' No dedicated RoR state field.",
+      "reconciliation": "Canonical carries the web RoR object plus boundaryNotice. No mobile RoR wire field exists; none is fabricated."
+    },
+    {
+      "field": "entitlement state",
+      "web": "IntelligenceEntitlementState = server-locked | simulated-preview | revoked | unavailable; canViewPaidIntelligence is always false.",
+      "mobile": "IntelligenceEntitlementStateId = unentitled | sample-only | server-granted (local simulation); headers x-role/x-app-slug/authorization/x-entitlement never grant entitlement.",
+      "reconciliation": "Server session is the sole authority. Canonical states are server-locked / simulated-preview / revoked / unavailable with canViewPaidIntelligence always false in this slice. Mobile 'server-granted' is a local UI simulation and is NEVER accepted as proof of a server grant."
+    },
+    {
+      "field": "cohort privacy threshold",
+      "web": "search-filters.ts COHORT_PRIVACY_MIN_SAMPLE_N = 10; below-threshold cohorts are SUPPRESSED with value null.",
+      "mobile": "mobile-view.adapter.ts COHORT_PRIVACY_MIN_SAMPLE_N = 10; thin cohorts suppress consideration medians without falling back to asking or ASR values.",
+      "reconciliation": "Shared threshold 10 recorded. Numeric consideration medians are outside this preview response; suppression is a view concern and no fallback value is emitted."
+    }
+  ],
+  "canonicalModel": {
+    "VerificationEvaluateRequest": {
+      "closed": true,
+      "required": [
+        "listingId",
+        "vocabulary",
+        "registryCoverage",
+        "courtCheck",
+        "rorExtract"
+      ],
+      "fields": {
+        "listingId": "string; pattern ^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$; maxLength 64; unknown yields UNKNOWN_LISTING_ID",
+        "vocabulary": "'web' | 'mobile' view discriminator only; never an authorization input",
+        "registryCoverage": "{state: canonical registry state, recordedTransactions: integer >= 0 or null, scope: bounded string}",
+        "courtCheck": "{state: canonical court state, scope: bounded string, checkedAt: timestamp or null}",
+        "rorExtract": "{state: canonical RoR state, extractKind: bounded string, scope: bounded string, checkedAt: timestamp or null}"
+      },
+      "noEntitlementInput": "No request field or header can assert, grant or revoke entitlement."
+    },
+    "VerificationEvaluation": {
+      "required": [
+        "listingId",
+        "outcome",
+        "registryTransactions",
+        "courtCheck",
+        "rorExtract",
+        "entitlement",
+        "legalDisclaimers",
+        "provenance"
+      ],
+      "outcome": [
+        "PREVIEW_EVALUATED",
+        "UNAVAILABLE_COVERAGE"
+      ],
+      "provenance": "mandatory synthetic provenance object"
+    },
+    "VerificationSummary": {
+      "required": [
+        "listingId",
+        "registryTransactions",
+        "courtCheck",
+        "rorExtract",
+        "legalDisclaimers",
+        "provenance"
+      ],
+      "note": "Bounded read-only projection; no paid intelligence fields appear in any summary."
+    }
+  },
+  "constraints": {
+    "listingId": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+      "maxLength": 64,
+      "repeatedIdenticalSegmentsAreNotDistinct": true,
+      "hostilePayloadRejected": true,
+      "unknownIdOutcome": "UNKNOWN_LISTING_ID"
+    },
+    "payload": {
+      "maxBodyBytes": 16384,
+      "contentType": "application/json",
+      "rejectMalformedJson": "INVALID_JSON",
+      "rejectOversize": "INVALID_PAYLOAD_SIZE",
+      "rejectDuplicateKeys": true,
+      "noServerSidePersistence": true
+    },
+    "closedEnvelope": {
+      "enabled": true,
+      "unknownFieldCode": "UNKNOWN_FIELDS_PRESENT",
+      "privateFieldCode": "PRIVATE_FIELDS_PRESENT",
+      "mutationFieldCode": "MUTATION_FIELDS_PRESENT",
+      "forbiddenPrivateFields": [
+        "ownerPhone",
+        "ownerEmail",
+        "ownerName",
+        "governmentId",
+        "aadhaar",
+        "pan",
+        "directContactAddress",
+        "sellerContact",
+        "contactPhone",
+        "contactEmail"
+      ],
+      "forbiddenMutationFields": [
+        "titleVerified",
+        "cleanTitle",
+        "marketableTitle",
+        "litigationCleared",
+        "courtClearance",
+        "litigationFree",
+        "encumbranceFree",
+        "ownershipConfirmed",
+        "verifiedOwnership",
+        "grantEntitlement",
+        "bypassEntitlement",
+        "canViewPaidIntelligence",
+        "entitlement",
+        "permissions",
+        "role",
+        "userId",
+        "principal",
+        "x-entitlement"
+      ],
+      "rule": "Reject the whole request with one bounded client-safe error. Never silently drop a forbidden key, never coerce it, and never echo its value back.",
+      "forbiddenResponseFields": [
+        "aadhaar",
+        "bypassEntitlement",
+        "cleanTitle",
+        "contactEmail",
+        "contactPhone",
+        "courtClearance",
+        "directContactAddress",
+        "encumbranceFree",
+        "governmentId",
+        "grantEntitlement",
+        "litigationCleared",
+        "litigationFree",
+        "marketableTitle",
+        "ownerEmail",
+        "ownerName",
+        "ownerPhone",
+        "ownershipConfirmed",
+        "pan",
+        "sellerContact",
+        "titleVerified",
+        "verifiedOwnership"
+      ],
+      "responseRule": "Responses may carry an 'entitlement' projection object with canViewPaidIntelligence=false. Private PII keys and false-claim assertion keys from forbiddenResponseFields are never present at any response depth, including nested provenance or disclaimer objects."
+    },
+    "nonCoercion": [
+      "If registryCoverage.state is UNAVAILABLE, recordedTransactions must be emitted as null with countLabel 'Unavailable' even when the client supplied 0 or a positive number.",
+      "If recordedTransactions is null, non-finite, negative or absent, the server emits UNAVAILABLE with null regardless of the declared state.",
+      "ZERO_RECORDED is emitted only when the declared state is ZERO_RECORDED and the count is exactly 0 for a covered synthetic period.",
+      "RECORDED_COUNT is emitted only with a finite non-negative integer count; the count remains a synthetic sample, never a market or title claim.",
+      "A court state NoMatchesFound is never rendered as litigation clearance or absence of litigation.",
+      "An RoR state ExtractMatched is never rendered as clean title, verified ownership or encumbrance clearance."
+    ],
+    "errorCodes": [
+      "INVALID_JSON",
+      "INVALID_PAYLOAD_SIZE",
+      "INVALID_LISTING_ID",
+      "UNKNOWN_LISTING_ID",
+      "INVALID_VOCABULARY",
+      "INVALID_REGISTRY_STATE",
+      "INVALID_REGISTRY_COUNT",
+      "INVALID_REGISTRY_SCOPE",
+      "INVALID_COURT_STATE",
+      "INVALID_ROR_STATE",
+      "INVALID_ROR_EXTRACT_KIND",
+      "UNKNOWN_FIELDS_PRESENT",
+      "PRIVATE_FIELDS_PRESENT",
+      "MUTATION_FIELDS_PRESENT",
+      "ENTITLEMENT_DENIED"
+    ],
+    "statusCodes": {
+      "200": "Successful synthetic evaluation or summary; bounded payload with synthetic provenance.",
+      "400": "Malformed, oversized, unknown-field, private-field, mutation-field or invalid-value request; body is {error:{code,message,clientSafe:true}}.",
+      "403": "ENTITLEMENT_DENIED when a client attempts to assert or unlock paid intelligence. No data is returned.",
+      "404": "UNKNOWN_LISTING_ID for a well-formed but unknown identifier."
+    },
+    "errorEnvelope": {
+      "required": [
+        "error"
+      ],
+      "error": {
+        "required": [
+          "code",
+          "message",
+          "clientSafe"
+        ],
+        "code": "string from constraints.errorCodes",
+        "message": "bounded client-safe text",
+        "clientSafe": true
+      },
+      "noLeak": "Errors never include owner contact, private records, internal stack detail, title/litigation conclusions or raw hostile input."
+    }
+  },
+  "serverSessionEntitlement": {
+    "authority": "Server session and durable app grant resolved from the authenticated principal only. Client params, headers, local role selection, browser storage and app slug metadata are never authoritative.",
+    "canonicalStates": [
+      "server-locked",
+      "simulated-preview",
+      "revoked",
+      "unavailable"
+    ],
+    "canViewPaidIntelligence": false,
+    "forcedStateForThisSlice": "server-locked",
+    "headerAliasesNeverGrant": [
+      "x-app-slug",
+      "x-client-platform",
+      "x-role",
+      "x-entitlement",
+      "authorization",
+      "x-user-id",
+      "x-principal",
+      "x-permissions"
+    ],
+    "revocation": "Revocation clears all restricted preview cards immediately in the rendered view; no server data is retained.",
+    "noGrantedState": "No SERVER_GRANTED canonical state exists in this slice; mobile 'server-granted' is local simulation and is not accepted as server proof.",
+    "notice": "Paid intelligence and comparative valuation modules are governed by server session and durable app grants. Client URL parameters, browser storage, and x-app-slug headers never unlock restricted intelligence."
+  },
+  "operations": [
+    {
+      "id": "evaluate",
+      "method": "POST",
+      "path": "/property/preview/verification/evaluate",
+      "purpose": "Stateless synthetic evaluation of the declared verification evidence; produces legally bounded disclosure copy without title, ownership or litigation conclusions.",
+      "request": {
+        "contentType": "application/json",
+        "closed": true,
+        "requiredKeys": [
+          "listingId",
+          "vocabulary",
+          "registryCoverage",
+          "courtCheck",
+          "rorExtract"
+        ]
+      },
+      "success": {
+        "status": 200,
+        "requiredKeys": [
+          "listingId",
+          "outcome",
+          "registryTransactions",
+          "courtCheck",
+          "rorExtract",
+          "entitlement",
+          "legalDisclaimers",
+          "provenance"
+        ]
+      },
+      "errors": {
+        "statuses": [
+          400,
+          403,
+          404
+        ],
+        "envelope": "constraints.errorEnvelope"
+      },
+      "sideEffects": "none; no persistence, provider call, PII logging or external network call"
+    },
+    {
+      "id": "summary",
+      "method": "GET",
+      "path": "/property/preview/verification/summary/{listingId}",
+      "purpose": "Bounded read-only synthetic verification summary for a listing identifier.",
+      "pathParameter": "listingId follows constraints.listingId",
+      "allowedQueryParameters": [
+        "vocabulary"
+      ],
+      "queryRule": "Any query parameter outside allowedQueryParameters is rejected with UNKNOWN_FIELDS_PRESENT. No query parameter can assert or grant entitlement.",
+      "success": {
+        "status": 200,
+        "requiredKeys": [
+          "listingId",
+          "registryTransactions",
+          "courtCheck",
+          "rorExtract",
+          "legalDisclaimers",
+          "provenance"
+        ]
+      },
+      "errors": {
+        "statuses": [
+          400,
+          404
+        ],
+        "envelope": "constraints.errorEnvelope"
+      },
+      "sideEffects": "none"
+    }
+  ],
+  "gatedProductStories": [
+    {
+      "id": "MHP-0198",
+      "title": "Enforce source rights before ingestion",
+      "layer": "Backend",
+      "backlogStatus": "Backlog",
+      "useHere": "provenance only",
+      "preservedRequirement": "Licence, actor, purpose, retention and source/permission/coverage metadata must be checked before any live ingestion; unauthorized actors cannot read or mutate protected records.",
+      "note": "Not implemented, renamed or waived by this planning contract. Its gate and tests remain required in its own lane."
+    },
+    {
+      "id": "MHP-0206",
+      "title": "Build month-by-month registered-sale count",
+      "layer": "Backend/SQL",
+      "backlogStatus": "Backlog",
+      "useHere": "provenance only",
+      "preservedRequirement": "Count unique eligible sale deeds by registered month and geography; never confuse documents, bookings or listings with sales; preserve coverage metadata.",
+      "note": "Synthetic preview counts here are not a registered-sale metric and do not satisfy this story."
+    },
+    {
+      "id": "MHP-0208",
+      "title": "Expose privacy-safe market GraphQL query",
+      "layer": "GraphQL",
+      "backlogStatus": "Backlog",
+      "useHere": "provenance only",
+      "preservedRequirement": "Return counts, samples, coverage, window, rate, freshness and metric kind with role/rights guard, sparse suppression and cost limits.",
+      "note": "No GraphQL query is implemented or waived here."
+    },
+    {
+      "id": "MHP-0482",
+      "title": "Design draft-first seller 4-step wizard",
+      "layer": "Web/UI",
+      "backlogStatus": "Backlog",
+      "useHere": "provenance only",
+      "preservedRequirement": "Draft-first wizard with progress, autosave, resume and skip-optional; brand and accessibility review required.",
+      "note": "No UI is changed or accepted here; original design/human gates remain open."
+    }
+  ],
+  "reuseTable": [
+    {
+      "capability": "Safe foundation status and entitlement default deny",
+      "sourceExport": "packages/property-foundation/src/public-status.ts foundationStatus (paidEnabled=false, listingState=UNAVAILABLE); apps/property/src/app/listing-detail.ts resolveServerGovernedEntitlement",
+      "consumingPath": "serverSessionEntitlement; legalDisclaimers LD-06",
+      "verification": "Canonical forced state server-locked with canViewPaidIntelligence=false; client inputs excluded from the closed request.",
+      "gap": "No shared .NET entitlement package exists in this app-local scope; server-session enforcement is specified for a later gated slice."
+    },
+    {
+      "capability": "Web registry coverage non-coercion",
+      "sourceExport": "apps/property/src/app/listing-detail.ts RegistryCoverageState, RegistryTransactionSummary, formatRegistryTransactionSummary",
+      "consumingPath": "vocabularies.canonical.registryCoverage; constraints.nonCoercion; response golden examples",
+      "verification": "Exact web countLabels and notices reproduced; UNAVAILABLE count is null and never 0.",
+      "gap": "Web scalar model has no mobile cohort-suppression field; reconciliation records the gap."
+    },
+    {
+      "capability": "Web court and RoR legal boundary copy",
+      "sourceExport": "apps/property/src/app/listing-detail.ts CourtCheckState, RorExtractState, describeCourtCheckBoundary, describeRorExtractBoundary",
+      "consumingPath": "legalDisclaimers LD-02/LD-03; operation response boundaryNotice",
+      "verification": "Verbatim boundary notices carried into response golden examples and legal disclaimers.",
+      "gap": "No shared legal-copy package; English only, Marathi pending human review."
+    },
+    {
+      "capability": "Mobile registry coverage, evidence and entitlement refinements",
+      "sourceExport": "apps/property-mobile/src/mobile-view.adapter.ts LocalityCoverageState, formatLocalityRegistryCoverage, COHORT_PRIVACY_MIN_SAMPLE_N; apps/property-mobile/src/section-navigation.ts evidenceSummary limitations, INTELLIGENCE_ENTITLEMENT_* notices",
+      "consumingPath": "consumerDifferences; vocabularies.mobile; serverSessionEntitlement.noGrantedState",
+      "verification": "Four mobile coverage states reconciled to three canonical states; unindexed coverage maps to UNAVAILABLE/null; thin-cohort suppression kept view-level.",
+      "gap": "Mobile 'server-granted' is local simulation; no equivalence to a server grant is asserted."
+    },
+    {
+      "capability": "Search-filters market availability semantics",
+      "sourceExport": "apps/property/src/app/search-filters.ts COHORT_PRIVACY_MIN_SAMPLE_N, LocalityMarketComparisonState, validateFilters",
+      "consumingPath": "consumerDifferences cohort privacy; constraints.nonCoercion",
+      "verification": "Threshold 10 recorded; missing/insufficient cohorts remain UNAVAILABLE/SUPPRESSED with null value.",
+      "gap": "No numeric consideration medians are returned by this preview; client cutover is a later gated story."
+    },
+    {
+      "capability": "Accepted NET026 discovery contract conventions",
+      "sourceExport": "autopilot/projects/property/backend/DISCOVERY_PREVIEW_CONTRACT.json (MHP-NET-026)",
+      "consumingPath": "whole document shape: boundary, provenance, goldens, gaps, gatedProductStories",
+      "verification": "Same language-neutral, closed-envelope, synthetic-provenance and provenance-only gate conventions reused without copying runtime code.",
+      "gap": "No shared schema package exists; this JSON is the reconciling reference only."
+    }
+  ],
+  "examples": [
+    {
+      "id": "eval-req-web-zero",
+      "op": "evaluate",
+      "direction": "request",
+      "title": "Valid web zero-recorded covered synthetic period",
+      "payload": {
+        "listingId": "listing-1",
+        "vocabulary": "web",
+        "registryCoverage": {
+          "state": "ZERO_RECORDED",
+          "recordedTransactions": 0,
+          "scope": "Synthetic Pune sub-registrar Q3 window (covered preview)"
+        },
+        "courtCheck": {
+          "state": "NoMatchesFound",
+          "scope": "Synthetic Pune district civil-index preview (non-exhaustive)",
+          "checkedAt": "2026-11-04T09:00:00.000Z"
+        },
+        "rorExtract": {
+          "state": "ExtractMatched",
+          "extractKind": "Synthetic 7/12 / Property Card revenue extract preview",
+          "scope": "Synthetic Pune taluka revenue extract snapshot (non-title)",
+          "checkedAt": "2026-11-04T09:00:00.000Z"
+        }
+      },
+      "expect": {
+        "valid": true,
+        "errorCode": null
+      }
+    },
+    {
+      "id": "eval-req-web-unavailable",
+      "op": "evaluate",
+      "direction": "request",
+      "title": "Valid web unavailable coverage with null count",
+      "payload": {
+        "listingId": "listing-2",
+        "vocabulary": "web",
+        "registryCoverage": {
+          "state": "UNAVAILABLE",
+          "recordedTransactions": null,
+          "scope": "Synthetic Pune registry coverage unavailable"
+        },
+        "courtCheck": {
+          "state": "NotAssessed",
+          "scope": "Synthetic Pune civil-index preview (not assessed)",
+          "checkedAt": null
+        },
+        "rorExtract": {
+          "state": "NotAssessed",
+          "extractKind": "Pending synthetic revenue extract preview",
+          "scope": "Synthetic Pune taluka preview (not assessed)",
+          "checkedAt": null
+        }
+      },
+      "expect": {
+        "valid": true,
+        "errorCode": null
+      }
+    },
+    {
+      "id": "eval-req-mobile-covered-zero",
+      "op": "evaluate",
+      "direction": "request",
+      "title": "Valid mobile vocabulary covered-zero maps to ZERO_RECORDED",
+      "payload": {
+        "listingId": "fixture-pune-flat-01",
+        "vocabulary": "mobile",
+        "registryCoverage": {
+          "state": "ZERO_RECORDED",
+          "recordedTransactions": 0,
+          "scope": "Haveli SRO Sub-District 2 registration index (Residential Carpet basis)"
+        },
+        "courtCheck": {
+          "state": "NotAssessed",
+          "scope": "Pune & PCMC physical observation preview",
+          "checkedAt": null
+        },
+        "rorExtract": {
+          "state": "NotAssessed",
+          "extractKind": "7/12 extract unassessed",
+          "scope": "Development plot demarcation scope",
+          "checkedAt": null
+        }
+      },
+      "expect": {
+        "valid": true,
+        "errorCode": null
+      }
+    },
+    {
+      "id": "eval-req-unavailable-with-client-zero",
+      "op": "evaluate",
+      "direction": "request",
+      "title": "Client-supplied 0 with UNAVAILABLE state is accepted as input but must not coerce output",
+      "payload": {
+        "listingId": "listing-3",
+        "vocabulary": "web",
+        "registryCoverage": {
+          "state": "UNAVAILABLE",
+          "recordedTransactions": 0,
+          "scope": "Synthetic PCMC registry coverage unavailable"
+        },
+        "courtCheck": {
+          "state": "Unavailable",
+          "scope": "Synthetic PCMC plot court coverage unavailable",
+          "checkedAt": null
+        },
+        "rorExtract": {
+          "state": "Unavailable",
+          "extractKind": "Unavailable",
+          "scope": "Synthetic PCMC revenue extract coverage unavailable",
+          "checkedAt": null
+        }
+      },
+      "expect": {
+        "valid": true,
+        "errorCode": null
+      }
+    },
+    {
+      "id": "eval-req-unknown-field",
+      "op": "evaluate",
+      "direction": "request",
+      "title": "Unknown envelope field is rejected",
+      "payload": {
+        "listingId": "listing-1",
+        "vocabulary": "web",
+        "registryCoverage": {
+          "state": "ZERO_RECORDED",
+          "recordedTransactions": 0,
+          "scope": "Synthetic Pune sub-registrar Q3 window"
+        },
+        "courtCheck": {
+          "state": "NoMatchesFound",
+          "scope": "Synthetic civil index",
+          "checkedAt": null
+        },
+        "rorExtract": {
+          "state": "ExtractMatched",
+          "extractKind": "Synthetic 7/12",
+          "scope": "Synthetic taluka",
+          "checkedAt": null
+        },
+        "unexpectedScore": 99
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "UNKNOWN_FIELDS_PRESENT"
+      }
+    },
+    {
+      "id": "eval-req-private-fields",
+      "op": "evaluate",
+      "direction": "request",
+      "title": "Private owner fields are rejected",
+      "payload": {
+        "listingId": "listing-1",
+        "vocabulary": "web",
+        "registryCoverage": {
+          "state": "ZERO_RECORDED",
+          "recordedTransactions": 0,
+          "scope": "Synthetic Pune sub-registrar Q3 window"
+        },
+        "courtCheck": {
+          "state": "NoMatchesFound",
+          "scope": "Synthetic civil index",
+          "checkedAt": null
+        },
+        "rorExtract": {
+          "state": "ExtractMatched",
+          "extractKind": "Synthetic 7/12",
+          "scope": "Synthetic taluka",
+          "checkedAt": null
+        },
+        "ownerPhone": "9876543210",
+        "governmentId": "1234-5678-9012"
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "PRIVATE_FIELDS_PRESENT"
+      }
+    },
+    {
+      "id": "eval-req-mutation-fields",
+      "op": "evaluate",
+      "direction": "request",
+      "title": "Title/litigation/entitlement mutation attempts are rejected",
+      "payload": {
+        "listingId": "listing-1",
+        "vocabulary": "web",
+        "registryCoverage": {
+          "state": "ZERO_RECORDED",
+          "recordedTransactions": 0,
+          "scope": "Synthetic Pune sub-registrar Q3 window"
+        },
+        "courtCheck": {
+          "state": "NoMatchesFound",
+          "scope": "Synthetic civil index",
+          "checkedAt": null
+        },
+        "rorExtract": {
+          "state": "ExtractMatched",
+          "extractKind": "Synthetic 7/12",
+          "scope": "Synthetic taluka",
+          "checkedAt": null
+        },
+        "titleVerified": true,
+        "litigationCleared": true,
+        "grantEntitlement": true
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "MUTATION_FIELDS_PRESENT"
+      }
+    },
+    {
+      "id": "eval-req-entitlement-header-forgery",
+      "op": "evaluate",
+      "direction": "request",
+      "title": "Forged entitlement fields in body cannot grant paid intelligence",
+      "payload": {
+        "listingId": "listing-1",
+        "vocabulary": "web",
+        "registryCoverage": {
+          "state": "ZERO_RECORDED",
+          "recordedTransactions": 0,
+          "scope": "Synthetic Pune sub-registrar Q3 window"
+        },
+        "courtCheck": {
+          "state": "NoMatchesFound",
+          "scope": "Synthetic civil index",
+          "checkedAt": null
+        },
+        "rorExtract": {
+          "state": "ExtractMatched",
+          "extractKind": "Synthetic 7/12",
+          "scope": "Synthetic taluka",
+          "checkedAt": null
+        },
+        "canViewPaidIntelligence": true
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "MUTATION_FIELDS_PRESENT"
+      }
+    },
+    {
+      "id": "eval-req-hostile-listing-id",
+      "op": "evaluate",
+      "direction": "request",
+      "title": "Hostile listing identifier is rejected without fallback",
+      "payload": {
+        "listingId": "../../etc/passwd",
+        "vocabulary": "web",
+        "registryCoverage": {
+          "state": "ZERO_RECORDED",
+          "recordedTransactions": 0,
+          "scope": "Synthetic Pune sub-registrar Q3 window"
+        },
+        "courtCheck": {
+          "state": "NoMatchesFound",
+          "scope": "Synthetic civil index",
+          "checkedAt": null
+        },
+        "rorExtract": {
+          "state": "ExtractMatched",
+          "extractKind": "Synthetic 7/12",
+          "scope": "Synthetic taluka",
+          "checkedAt": null
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_LISTING_ID"
+      }
+    },
+    {
+      "id": "eval-req-unknown-listing-id",
+      "op": "evaluate",
+      "direction": "request",
+      "title": "Well-formed unknown identifier yields UNKNOWN_LISTING_ID",
+      "payload": {
+        "listingId": "does-not-exist",
+        "vocabulary": "web",
+        "registryCoverage": {
+          "state": "ZERO_RECORDED",
+          "recordedTransactions": 0,
+          "scope": "Synthetic Pune sub-registrar Q3 window"
+        },
+        "courtCheck": {
+          "state": "NoMatchesFound",
+          "scope": "Synthetic civil index",
+          "checkedAt": null
+        },
+        "rorExtract": {
+          "state": "ExtractMatched",
+          "extractKind": "Synthetic 7/12",
+          "scope": "Synthetic taluka",
+          "checkedAt": null
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "UNKNOWN_LISTING_ID"
+      }
+    },
+    {
+      "id": "eval-req-negative-count",
+      "op": "evaluate",
+      "direction": "request",
+      "title": "Negative registry count is rejected",
+      "payload": {
+        "listingId": "listing-1",
+        "vocabulary": "web",
+        "registryCoverage": {
+          "state": "RECORDED_COUNT",
+          "recordedTransactions": -1,
+          "scope": "Synthetic Pune sub-registrar Q3 window"
+        },
+        "courtCheck": {
+          "state": "NoMatchesFound",
+          "scope": "Synthetic civil index",
+          "checkedAt": null
+        },
+        "rorExtract": {
+          "state": "ExtractMatched",
+          "extractKind": "Synthetic 7/12",
+          "scope": "Synthetic taluka",
+          "checkedAt": null
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_REGISTRY_COUNT"
+      }
+    },
+    {
+      "id": "eval-req-invalid-registry-state",
+      "op": "evaluate",
+      "direction": "request",
+      "title": "Unknown registry state is rejected",
+      "payload": {
+        "listingId": "listing-1",
+        "vocabulary": "web",
+        "registryCoverage": {
+          "state": "ZERO",
+          "recordedTransactions": 0,
+          "scope": "Synthetic Pune sub-registrar Q3 window"
+        },
+        "courtCheck": {
+          "state": "NoMatchesFound",
+          "scope": "Synthetic civil index",
+          "checkedAt": null
+        },
+        "rorExtract": {
+          "state": "ExtractMatched",
+          "extractKind": "Synthetic 7/12",
+          "scope": "Synthetic taluka",
+          "checkedAt": null
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_REGISTRY_STATE"
+      }
+    },
+    {
+      "id": "eval-req-hostile-scope",
+      "op": "evaluate",
+      "direction": "request",
+      "title": "SQL/script payload in scope is rejected with a bounded error",
+      "payload": {
+        "listingId": "listing-1",
+        "vocabulary": "web",
+        "registryCoverage": {
+          "state": "ZERO_RECORDED",
+          "recordedTransactions": 0,
+          "scope": "<script>alert(1)</script> OR 1=1"
+        },
+        "courtCheck": {
+          "state": "NoMatchesFound",
+          "scope": "Synthetic civil index",
+          "checkedAt": null
+        },
+        "rorExtract": {
+          "state": "ExtractMatched",
+          "extractKind": "Synthetic 7/12",
+          "scope": "Synthetic taluka",
+          "checkedAt": null
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_REGISTRY_SCOPE"
+      }
+    },
+    {
+      "id": "eval-req-invalid-vocabulary",
+      "op": "evaluate",
+      "direction": "request",
+      "title": "Unknown vocabulary is rejected, not defaulted",
+      "payload": {
+        "listingId": "listing-1",
+        "vocabulary": "tablet",
+        "registryCoverage": {
+          "state": "ZERO_RECORDED",
+          "recordedTransactions": 0,
+          "scope": "Synthetic Pune sub-registrar Q3 window"
+        },
+        "courtCheck": {
+          "state": "NoMatchesFound",
+          "scope": "Synthetic civil index",
+          "checkedAt": null
+        },
+        "rorExtract": {
+          "state": "ExtractMatched",
+          "extractKind": "Synthetic 7/12",
+          "scope": "Synthetic taluka",
+          "checkedAt": null
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_VOCABULARY"
+      }
+    },
+    {
+      "id": "eval-resp-zero",
+      "op": "evaluate",
+      "direction": "response",
+      "title": "Golden: covered zero-recorded with zero-match court boundary and RoR-not-title",
+      "payload": {
+        "listingId": "listing-1",
+        "outcome": "PREVIEW_EVALUATED",
+        "registryTransactions": {
+          "state": "ZERO_RECORDED",
+          "recordedTransactions": 0,
+          "countLabel": "0 recorded transactions (covered synthetic period)",
+          "scope": "Synthetic Pune sub-registrar Q3 window (covered preview)",
+          "notice": "Zero transactions were recorded within this covered synthetic period. Zero recorded transactions is distinct from unavailable registry coverage, and asking price, registered consideration, and ASR guidance remain separate."
+        },
+        "courtCheck": {
+          "state": "NoMatchesFound",
+          "scope": "Synthetic Pune district civil-index preview (non-exhaustive)",
+          "checkedAt": "2026-11-04T09:00:00.000Z",
+          "boundaryNotice": "No court records matched this synthetic query scope. Zero matches does not confirm absence of litigation, pending disputes, or unindexed filings."
+        },
+        "rorExtract": {
+          "state": "ExtractMatched",
+          "extractKind": "Synthetic 7/12 / Property Card revenue extract preview",
+          "scope": "Synthetic Pune taluka revenue extract snapshot (non-title)",
+          "checkedAt": "2026-11-04T09:00:00.000Z",
+          "boundaryNotice": "A Record of Rights (7/12 or property card) extract reflects revenue mutation entries only. An RoR extract alone is not clean title, verified ownership, or encumbrance clearance."
+        },
+        "entitlement": {
+          "state": "server-locked",
+          "canViewPaidIntelligence": false,
+          "notice": "Paid intelligence and comparative valuation modules are governed by server session and durable app grants. Client URL parameters, browser storage, and x-app-slug headers never unlock restricted intelligence."
+        },
+        "legalDisclaimers": [
+          "LD-01",
+          "LD-02",
+          "LD-03",
+          "LD-04",
+          "LD-05",
+          "LD-06",
+          "LD-07"
+        ],
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noTitleOrOwnershipClaim": true,
+          "noLitigationClearanceClaim": true,
+          "noCourtSearchExhaustivenessClaim": true,
+          "noRoRAsTitleClaim": true,
+          "statement": "Every evaluation or summary produced by any later implementation of this contract must carry explicit synthetic provenance. Missing or unavailable registry coverage is reported as UNAVAILABLE with a null count, never as zero.",
+          "sourceFixtureId": "listing-1"
+        }
+      },
+      "expect": {
+        "valid": true,
+        "errorCode": null
+      }
+    },
+    {
+      "id": "eval-resp-unavailable-not-zero",
+      "op": "evaluate",
+      "direction": "response",
+      "title": "Golden: unavailable coverage stays null despite client-supplied zero",
+      "payload": {
+        "listingId": "listing-3",
+        "outcome": "UNAVAILABLE_COVERAGE",
+        "registryTransactions": {
+          "state": "UNAVAILABLE",
+          "recordedTransactions": null,
+          "countLabel": "Unavailable",
+          "scope": "Synthetic PCMC registry coverage unavailable",
+          "notice": "Registry transaction coverage is unavailable for this scope. Missing coverage is never shown as 0 recorded transactions, and asking price, registered consideration, and ASR guidance remain separate."
+        },
+        "courtCheck": {
+          "state": "Unavailable",
+          "scope": "Synthetic PCMC plot court coverage unavailable",
+          "checkedAt": null,
+          "boundaryNotice": "Court record lookup is currently unavailable. Unavailable coverage does not imply absence of litigation."
+        },
+        "rorExtract": {
+          "state": "Unavailable",
+          "extractKind": "Unavailable",
+          "scope": "Synthetic PCMC revenue extract coverage unavailable",
+          "checkedAt": null,
+          "boundaryNotice": "Record of Rights (RoR) extract coverage is currently unavailable. Unavailable revenue records do not establish ownership or title status."
+        },
+        "entitlement": {
+          "state": "server-locked",
+          "canViewPaidIntelligence": false,
+          "notice": "Paid intelligence and comparative valuation modules are governed by server session and durable app grants. Client URL parameters, browser storage, and x-app-slug headers never unlock restricted intelligence."
+        },
+        "legalDisclaimers": [
+          "LD-01",
+          "LD-02",
+          "LD-03",
+          "LD-04",
+          "LD-05",
+          "LD-06",
+          "LD-07"
+        ],
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noTitleOrOwnershipClaim": true,
+          "noLitigationClearanceClaim": true,
+          "noCourtSearchExhaustivenessClaim": true,
+          "noRoRAsTitleClaim": true,
+          "statement": "Every evaluation or summary produced by any later implementation of this contract must carry explicit synthetic provenance. Missing or unavailable registry coverage is reported as UNAVAILABLE with a null count, never as zero.",
+          "sourceFixtureId": "listing-3"
+        }
+      },
+      "expect": {
+        "valid": true,
+        "errorCode": null
+      }
+    },
+    {
+      "id": "eval-resp-recorded-count",
+      "op": "evaluate",
+      "direction": "response",
+      "title": "Golden: synthetic recorded count with independence notice",
+      "payload": {
+        "listingId": "fixture-pune-office-02",
+        "outcome": "PREVIEW_EVALUATED",
+        "registryTransactions": {
+          "state": "RECORDED_COUNT",
+          "recordedTransactions": 14,
+          "countLabel": "14 recorded transactions (synthetic sample)",
+          "scope": "Mulshi SRO commercial registry index (synthetic sample)",
+          "notice": "Synthetic registry transaction sample count only; asking price, registered consideration, and ASR guidance remain separate."
+        },
+        "courtCheck": {
+          "state": "NotAssessed",
+          "scope": "Commercial unit synthetic record scope",
+          "checkedAt": null,
+          "boundaryNotice": "Court records have not been assessed for this listing. Absence of checks does not imply litigation clearance."
+        },
+        "rorExtract": {
+          "state": "NotAssessed",
+          "extractKind": "Pending synthetic revenue extract preview",
+          "scope": "Commercial unit synthetic record scope",
+          "checkedAt": null,
+          "boundaryNotice": "Record of Rights (RoR) extracts have not been assessed for this listing. Unassessed records do not imply verified ownership or clean title."
+        },
+        "entitlement": {
+          "state": "server-locked",
+          "canViewPaidIntelligence": false,
+          "notice": "Paid intelligence and comparative valuation modules are governed by server session and durable app grants. Client URL parameters, browser storage, and x-app-slug headers never unlock restricted intelligence."
+        },
+        "legalDisclaimers": [
+          "LD-01",
+          "LD-02",
+          "LD-03",
+          "LD-04",
+          "LD-05",
+          "LD-06",
+          "LD-07"
+        ],
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noTitleOrOwnershipClaim": true,
+          "noLitigationClearanceClaim": true,
+          "noCourtSearchExhaustivenessClaim": true,
+          "noRoRAsTitleClaim": true,
+          "statement": "Every evaluation or summary produced by any later implementation of this contract must carry explicit synthetic provenance. Missing or unavailable registry coverage is reported as UNAVAILABLE with a null count, never as zero.",
+          "sourceFixtureId": "fixture-pune-office-02"
+        }
+      },
+      "expect": {
+        "valid": true,
+        "errorCode": null
+      }
+    },
+    {
+      "id": "eval-resp-error",
+      "op": "evaluate",
+      "direction": "response",
+      "title": "Golden: bounded client-safe validation error",
+      "payload": {
+        "error": {
+          "code": "UNKNOWN_FIELDS_PRESENT",
+          "message": "Request contains a field outside the accepted verification envelope.",
+          "clientSafe": true
+        }
+      },
+      "expect": {
+        "valid": true,
+        "errorCode": null
+      }
+    },
+    {
+      "id": "summary-req-known",
+      "op": "summary",
+      "direction": "request",
+      "title": "Well-formed known listing summary request",
+      "payload": {
+        "listingId": "listing-1",
+        "query": {
+          "vocabulary": "web"
+        }
+      },
+      "expect": {
+        "valid": true,
+        "errorCode": null
+      }
+    },
+    {
+      "id": "summary-req-hostile-id",
+      "op": "summary",
+      "direction": "request",
+      "title": "Hostile path identifier is rejected",
+      "payload": {
+        "listingId": "..%2F..%2Fetc%2Fpasswd",
+        "query": {}
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_LISTING_ID"
+      }
+    },
+    {
+      "id": "summary-req-forged-entitlement-query",
+      "op": "summary",
+      "direction": "request",
+      "title": "Entitlement query parameter is rejected",
+      "payload": {
+        "listingId": "listing-1",
+        "query": {
+          "vocabulary": "web",
+          "entitlement": "granted"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "UNKNOWN_FIELDS_PRESENT"
+      }
+    },
+    {
+      "id": "summary-resp-known",
+      "op": "summary",
+      "direction": "response",
+      "title": "Golden: bounded summary with all legal disclaimers",
+      "payload": {
+        "listingId": "listing-1",
+        "registryTransactions": {
+          "state": "UNAVAILABLE",
+          "recordedTransactions": null,
+          "countLabel": "Unavailable",
+          "scope": "Synthetic PCMC registry coverage unavailable",
+          "notice": "Registry transaction coverage is unavailable for this scope. Missing coverage is never shown as 0 recorded transactions, and asking price, registered consideration, and ASR guidance remain separate."
+        },
+        "courtCheck": {
+          "state": "NotAssessed",
+          "scope": "Synthetic Pune civil-index preview (not assessed)",
+          "checkedAt": null,
+          "boundaryNotice": "Court records have not been assessed for this listing. Absence of checks does not imply litigation clearance."
+        },
+        "rorExtract": {
+          "state": "NotAssessed",
+          "extractKind": "Pending synthetic revenue extract preview",
+          "scope": "Synthetic Pune taluka preview (not assessed)",
+          "checkedAt": null,
+          "boundaryNotice": "Record of Rights (RoR) extracts have not been assessed for this listing. Unassessed records do not imply verified ownership or clean title."
+        },
+        "legalDisclaimers": [
+          "LD-01",
+          "LD-02",
+          "LD-03",
+          "LD-04",
+          "LD-05",
+          "LD-06",
+          "LD-07"
+        ],
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noTitleOrOwnershipClaim": true,
+          "noLitigationClearanceClaim": true,
+          "noCourtSearchExhaustivenessClaim": true,
+          "noRoRAsTitleClaim": true,
+          "statement": "Every evaluation or summary produced by any later implementation of this contract must carry explicit synthetic provenance. Missing or unavailable registry coverage is reported as UNAVAILABLE with a null count, never as zero.",
+          "sourceFixtureId": "listing-1"
+        }
+      },
+      "expect": {
+        "valid": true,
+        "errorCode": null
+      }
+    },
+    {
+      "id": "summary-resp-error",
+      "op": "summary",
+      "direction": "response",
+      "title": "Golden: unknown listing summary error",
+      "payload": {
+        "error": {
+          "code": "UNKNOWN_LISTING_ID",
+          "message": "The requested listing identifier is not available in this preview.",
+          "clientSafe": true
+        }
+      },
+      "expect": {
+        "valid": true,
+        "errorCode": null
+      }
+    },
+    {
+      "id": "summary-resp-private-field-negative",
+      "op": "summary",
+      "direction": "response",
+      "title": "Negative serialization: forged private field must be rejected by validator",
+      "payload": {
+        "listingId": "listing-1",
+        "registryTransactions": {
+          "state": "ZERO_RECORDED",
+          "recordedTransactions": 0,
+          "countLabel": "0 recorded transactions (covered synthetic period)",
+          "scope": "Synthetic Pune sub-registrar Q3 window (covered preview)",
+          "notice": "Zero transactions were recorded within this covered synthetic period. Zero recorded transactions is distinct from unavailable registry coverage, and asking price, registered consideration, and ASR guidance remain separate."
+        },
+        "courtCheck": {
+          "state": "NoMatchesFound",
+          "scope": "Synthetic civil index",
+          "checkedAt": null,
+          "boundaryNotice": "No court records matched this synthetic query scope. Zero matches does not confirm absence of litigation, pending disputes, or unindexed filings."
+        },
+        "rorExtract": {
+          "state": "ExtractMatched",
+          "extractKind": "Synthetic 7/12",
+          "scope": "Synthetic taluka",
+          "checkedAt": null,
+          "boundaryNotice": "A Record of Rights (7/12 or property card) extract reflects revenue mutation entries only. An RoR extract alone is not clean title, verified ownership, or encumbrance clearance."
+        },
+        "legalDisclaimers": [
+          "LD-01"
+        ],
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noTitleOrOwnershipClaim": true,
+          "noLitigationClearanceClaim": true,
+          "noCourtSearchExhaustivenessClaim": true,
+          "noRoRAsTitleClaim": true,
+          "statement": "Every evaluation or summary produced by any later implementation of this contract must carry explicit synthetic provenance. Missing or unavailable registry coverage is reported as UNAVAILABLE with a null count, never as zero.",
+          "sourceFixtureId": "listing-1"
+        },
+        "ownerPhone": "9876543210",
+        "governmentId": "1234-5678-9012"
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "PRIVATE_FIELDS_PRESENT"
+      }
+    }
+  ],
+  "gaps": [
+    "No runtime endpoint exists in this slice; NET-052 validators, NET-053 synthetic service, NET-054 HTTP route and NET-055 parity checks must be implemented and independently reviewed separately.",
+    "No shared VerificationTrust DTO exists in packages/property-foundation; a separately scoped shared-foundation story is needed before either client can import a canonical type.",
+    "Web scalar and mobile discriminated evidence/registry shapes have no approved equivalence for cohort suppression or litigation-clearance fields; none is invented here.",
+    "Mobile simulated 'server-granted' entitlement has no accepted mapping to a real server grant; server session authority remains a later gated slice.",
+    "Marathi legal/disclosure copy is draft-pending human linguistic and legal review; only English canonical notices are committed.",
+    "No live source rights, sub-registrar/court/revenue provider, identity authority, persistence, payment or deployment is granted; all later implementation stays synthetic and loopback-only until separate gates pass.",
+    "MHP-0198, MHP-0206, MHP-0208 and MHP-0482 are cited for provenance only; their original product, source-rights, design, human and release gates remain open and unwaived."
+  ]
+}

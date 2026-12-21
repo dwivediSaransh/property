@@ -1,0 +1,1142 @@
+{
+  "contract": "property-maharera-preview",
+  "version": 1,
+  "story": "MHP-NET-076",
+  "languageNeutral": true,
+  "status": "planning-contract-candidate-pending-independent-review",
+  "title": "MahaRERA project, promoter, and compliance preview contract for the Property .NET API",
+  "boundary": {
+    "runtimeEndpointInThisSlice": false,
+    "executionBoundary": "Internal synthetic local read-only/stateless preview over numeric loopback only when implemented in later slices (MHP-NET-077..080). This document defines exact JSON request/response examples, Pune/PCMC MahaRERA registered/delayed/pending-extension mock fixtures, strict registration-number and locale rejection, and statutory boundary disclosures only. No HTTP registration, identity authority, persistence, live MahaRERA portal connection, certified project document review, legal approval, provider, payment, deployment or client cutover is authorized by this contract.",
+    "provenanceOnly": true,
+    "gatesUnwaived": "Original product gates (including G04/G05/G07), MahaRERA source-rights and certified project document review, advocate/title review, Maharashtra legal approval and human linguistic/UX sign-off remain in force for every cited story. Nothing here implements, accepts or waives them.",
+    "timeboxMinutes": 45,
+    "predecessor": "MHP-NET-075",
+    "acceptanceState": "Submitted as Done Candidate for independent matching-source review. Downstream slices must treat this document as accepted only after that review records Done.",
+    "noTitleCertificationClaim": true,
+    "noInvestmentReturnClaim": true,
+    "noFinancialSolvencyClaim": true,
+    "noLiveMahaReraSearchClaim": true
+  },
+  "inspectionSources": [
+    {
+      "path": "apps/property-mobile/src/section-navigation.ts",
+      "usedFor": "Seller-role builder/developer declaration vocabulary (MHP mobile provenance, read-only): 'Self-declared developer, builder, or marketing promoter' and 'Developer representation declaration does not certify project sanctions, statutory RERA registration, or unencumbered title.'"
+    },
+    {
+      "path": "apps/property-mobile/src/mobile-view.adapter.ts",
+      "usedFor": "Synthetic boundary vocabulary (read-only): 'MahaRERA Appellate Tribunal & Real Estate Regulatory complaints unindexed' and 'Missing document caveat ... do not constitute zero defects or debt-free title under RERA or Transfer of Property Act 1882.'"
+    },
+    {
+      "path": "apps/property-mobile/test/screen.test.ts",
+      "usedFor": "Assertion proving the mobile developer-declaration limitation 'does not certify project sanctions, statutory RERA registration' is enforced (read-only provenance)."
+    },
+    {
+      "path": "apps/property/src/app/verification-trust.ts",
+      "usedFor": "Web LegalDisclaimer LD-02/LD-03/LD-06/LD-07 and MAHARASHTRA_LEGAL_BOUNDARY_DISCLOSURES.DISCLAIMERS_MANDATORY_NOTICE and ROR_TITLE_NON_GUARANTEE; mandatory statutory disclosure and legal-advice/privacy copy, read-only provenance."
+    },
+    {
+      "path": "autopilot/projects/property/backend/COURT_RECORD_PREVIEW_CONTRACT.json",
+      "usedFor": "Accepted language-neutral contract envelope, strict listingId/locale rejection, non-color indicator, legal-disclosure, exactExamples and golden idioms (MHP-NET-071, Done); pattern reuse only."
+    },
+    {
+      "path": "autopilot/projects/property/backend/MAHARERA_PREVIEW_PLAN.json",
+      "usedFor": "Owner-authorized planning provenance for the NET076..080 MahaRERA slice split (MHP-0688); read only, not edited."
+    },
+    {
+      "path": "MahaRERA project registration schema (public registration-number semantics only)",
+      "usedFor": "Field semantics only: P521000... project registration number, promoter entity, sanctioned building count, proposed/extended completion dates and registration/completion certificate status. No official MahaRERA access, source right, certification or live query is claimed; the exact official schema remains a live-integration gate."
+    }
+  ],
+  "inspectedFindings": [
+    "Mobile seller-role builder/developer declaration reads 'Self-declared developer, builder, or marketing promoter' and states 'Developer representation declaration does not certify project sanctions, statutory RERA registration, or unencumbered title.' A promoter declaration is self-declared, not statutory verification.",
+    "Mobile synthetic court boundary lists 'MahaRERA Appellate Tribunal & Real Estate Regulatory complaints unindexed'; MahaRERA appellate/complaint records stay outside the indexed local preview scope.",
+    "Mobile missing-document caveat states that missing Occupancy/Completion certificates or title deeds do not constitute zero defects or debt-free title under RERA or the Transfer of Property Act 1882.",
+    "Web verification-trust.ts carries mandatory statutory disclosure that legal disclaimers cannot be bypassed, dismissed or hidden, plus LD-02 (court zero-match), LD-03 (revenue-record non-title), LD-06 (privacy) and LD-07 (not legal advice / Marathi draft).",
+    "The accepted COURT_RECORD_PREVIEW_CONTRACT.json (MHP-NET-071) fixes the envelope, strict rejection, non-color indicator, disclosure and golden idioms reused here; no accepted file was copied or modified.",
+    "No MahaRERA registration number, promoter entity, completion date or certificate status in this contract is sourced from the live MahaRERA portal; all are bounded synthetic fixtures with sourceRightsStatus NOT_APPROVED."
+  ],
+  "provenance": {
+    "kind": "SYNTHETIC_LOCAL_PREVIEW",
+    "notLive": true,
+    "noSourceRightsClaim": true,
+    "noTitleOrOwnershipClaim": true,
+    "noInvestmentReturnClaim": true,
+    "noFinancialSolvencyClaim": true,
+    "statement": "Every MahaRERA registration number, promoter entity, sanctioned building count, proposed/extended completion date, certificate status and compliance indicator returned by a later implementation must carry explicit synthetic provenance and a visible informational-only notice. No fixture represents a real MahaRERA registration, promoter, project document, complaint record, title opinion or financial-solvency conclusion.",
+    "citedProductStories": [
+      {
+        "id": "EP-20",
+        "title": "MahaRERA project and promoter checks",
+        "canonicalStatus": "Backlog",
+        "entryGate": "G07 - not explicitly reviewed",
+        "useHere": "provenance only",
+        "note": "Epic acceptance and its MahaRERA source-rights gates are untouched. This contract neither satisfies nor waives them."
+      },
+      {
+        "id": "EP-41",
+        "title": "Buyer-facing verification answers and trust UX",
+        "canonicalStatus": "Backlog",
+        "entryGate": "G07 - not approved",
+        "useHere": "provenance only",
+        "note": "No buyer-facing RERA badge, UX cutover, compliance assurance or human legal approval is granted here."
+      },
+      {
+        "id": "MHP-NET-075",
+        "title": "Accepted predecessor contract parity slice",
+        "canonicalStatus": "Done (accepted predecessor)",
+        "useHere": "dependency provenance",
+        "note": "Predecessor verified Done before edits; no predecessor file was edited."
+      },
+      {
+        "id": "MHP-NET-071",
+        "title": "Court record preview contract",
+        "canonicalStatus": "Done (accepted contract)",
+        "useHere": "accepted envelope/idom provenance",
+        "note": "Envelope and rejection idioms reused; no predecessor file was edited."
+      }
+    ]
+  },
+  "operations": [
+    {
+      "id": "GET_MAHARERA_PROJECTS",
+      "method": "GET",
+      "path": "/property/preview/maharera/projects",
+      "summary": "Return a bounded synthetic MahaRERA project registration preview for one registration number and supported locale: registration number, registration status, district/locality, sanctioned building count, proposed/extended completion dates, certificate status and mandatory statutory boundary disclosures.",
+      "queryParameters": {
+        "registrationNumber": {
+          "type": "string",
+          "required": true,
+          "pattern": "^P521[0-9]{8}$",
+          "maxLength": 12,
+          "minLength": 12
+        },
+        "lang": {
+          "type": "string",
+          "required": false,
+          "default": "en",
+          "allowedAfterNormalization": [
+            "en",
+            "mr"
+          ]
+        }
+      },
+      "requestShape": {
+        "registrationNumber": "string (required, strict P521 pattern, 12 chars)",
+        "lang": "string|optional"
+      },
+      "responseEnvelope": {
+        "registrationNumber": "string, echoed only from validated allow-list",
+        "locale": "'en'|'mr'",
+        "provenance": "synthetic preview marker object",
+        "coverage": {
+          "state": "'RECORDED_MATCH'|'UNKNOWN'|'UNAVAILABLE'",
+          "countLabel": "string",
+          "notice": "bounded client-safe notice"
+        },
+        "projects": "array of synthetic project objects from mahareraProjectFixtures; empty only for UNKNOWN or UNAVAILABLE",
+        "disclosures": "legal boundary disclosure object (always present)",
+        "pendingHumanGates": "array of stable gate ids"
+      },
+      "validation": [
+        "Reject missing, malformed, non-string, encoded-traversal, oversized (!=12 chars), wrong-prefix or character-set-violating registrationNumber with INVALID_REGISTRATION_NUMBER (HTTP 400); never echo the offending value.",
+        "Reject well-formed but unrecognised registrationNumber with UNKNOWN_REGISTRATION_NUMBER (HTTP 404).",
+        "Reject a lang whose primary subtag is not 'en' or 'mr' with INVALID_LOCALE (HTTP 400); hi-IN remains mobile preview-locale only and this API does not silently broaden it.",
+        "Reject unknown, private or mutation fields with UNKNOWN_FIELDS_PRESENT / PRIVATE_FIELDS_PRESENT / MUTATION_FIELDS_PRESENT (HTTP 400) without echoing them.",
+        "An asserted certified project document or licensed MahaRERA feed returns SOURCE_RIGHTS_DENIED (HTTP 403) with no data."
+      ]
+    },
+    {
+      "id": "GET_MAHARERA_PROMOTERS",
+      "method": "GET",
+      "path": "/property/preview/maharera/promoters",
+      "summary": "Return the bounded synthetic promoter/developer entity preview associated with one MahaRERA project registration number: anonymized promoter entity, self-declaration summary and statutory limitation, with mandatory boundary disclosures.",
+      "queryParameters": {
+        "registrationNumber": {
+          "type": "string",
+          "required": true,
+          "pattern": "^P521[0-9]{8}$",
+          "maxLength": 12,
+          "minLength": 12
+        },
+        "lang": {
+          "type": "string",
+          "required": false,
+          "default": "en",
+          "allowedAfterNormalization": [
+            "en",
+            "mr"
+          ]
+        }
+      },
+      "requestShape": {
+        "registrationNumber": "string (required, strict P521 pattern, 12 chars)",
+        "lang": "string|optional"
+      },
+      "responseEnvelope": {
+        "registrationNumber": "string, echoed only from validated allow-list",
+        "locale": "'en'|'mr'",
+        "provenance": "synthetic preview marker object",
+        "coverage": {
+          "state": "'RECORDED_MATCH'|'UNKNOWN'|'UNAVAILABLE'",
+          "countLabel": "string",
+          "notice": "bounded client-safe notice"
+        },
+        "promoters": "array of synthetic promoter entities; empty only for UNKNOWN or UNAVAILABLE",
+        "disclosures": "legal boundary disclosure object (always present)",
+        "pendingHumanGates": "array of stable gate ids"
+      },
+      "validation": [
+        "Same strict registrationNumber rejection as GET_MAHARERA_PROJECTS: malformed or wrong-length values return INVALID_REGISTRATION_NUMBER (HTTP 400) and well-formed unknown values return UNKNOWN_REGISTRATION_NUMBER (HTTP 404), never echoing the input.",
+        "Reject a lang whose primary subtag is not 'en' or 'mr' with INVALID_LOCALE (HTTP 400); hi-IN is not silently broadened.",
+        "Reject unknown, private or mutation fields without echoing them.",
+        "promoterEntity is a closed anonymized code; no personal name, relative, address, contact detail, government identifier or director identity is returned, logged or inferred.",
+        "The promoter self-declaration is informational only and never certifies project sanctions, statutory RERA registration or unencumbered title."
+      ]
+    }
+  ],
+  "registrationNumber": {
+    "pattern": "^P521[0-9]{8}$",
+    "length": 12,
+    "example": "P52100000001",
+    "syntheticOnly": true,
+    "strictRejection": "Reject non-string, empty, whitespace, wrong prefix (not P521), wrong length (!=12), non-digit suffix, traversal ('..', '/', '\\\\', percent-encoded variants), SQL/JS metacharacters, NUL/control characters and any value that is not exactly 12 characters with INVALID_REGISTRATION_NUMBER (HTTP 400). A well-formed value absent from fixtures returns UNKNOWN_REGISTRATION_NUMBER (HTTP 404). The API never normalises a hostile identifier into a fixture and never echoes rejected input.",
+    "allowedFixtureIds": [
+      "P52100000001",
+      "P52100000002",
+      "P52100000003"
+    ],
+    "notice": "The P521000... shape is a bounded synthetic stand-in for MahaRERA project registration numbers. The official MahaRERA schema and validation belong to a separate live source-rights/integration gate; this contract does not claim to reproduce it exhaustively."
+  },
+  "locales": {
+    "supported": [
+      "en",
+      "mr"
+    ],
+    "normalization": "Trim, require a BCP-47-shaped /^[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]{2,8}){0,2}$/ tag, lowercase and take the primary subtag before '-' or '_'. 'en', 'en-IN', 'en_IN' resolve to 'en'; 'mr', 'mr-IN', 'mr_IN' resolve to 'mr'.",
+    "strictRejection": "Reject any value whose primary subtag is not 'en' or 'mr' with INVALID_LOCALE (HTTP 400). Mobile preview-locale also supports hi-IN; this API deliberately does not, and the divergence is documented rather than silently broadened.",
+    "defaultWhenAbsent": "en",
+    "reviewStatusByLocale": {
+      "en": "canonical-english",
+      "mr": "draft-pending-human-linguistic-and-legal-review"
+    }
+  },
+  "registrationStatusCatalog": [
+    {
+      "code": "REGISTERED",
+      "labelEn": "Registered",
+      "labelMr": "नोंदणीकृत"
+    },
+    {
+      "code": "DELAYED",
+      "labelEn": "Delayed",
+      "labelMr": "विलंबित"
+    },
+    {
+      "code": "PENDING_EXTENSION",
+      "labelEn": "Pending extension",
+      "labelMr": "मुदत वाढ प्रलंबित"
+    }
+  ],
+  "certificateStatusCatalog": [
+    {
+      "code": "REGISTRATION_CERTIFICATE_ISSUED",
+      "labelEn": "Registration certificate issued",
+      "labelMr": "नोंदणी प्रमाणपत्र जारी",
+      "symbol": "solid-check-in-circle",
+      "shape": "circle",
+      "ariaLabel": "Registration certificate issued - statutory registration only, not title or solvency",
+      "colorAlone": false
+    },
+    {
+      "code": "COMPLETION_CERTIFICATE_ISSUED",
+      "labelEn": "Completion certificate issued",
+      "labelMr": "पूर्णता प्रमाणपत्र जारी",
+      "symbol": "solid-check-in-circle",
+      "shape": "circle",
+      "ariaLabel": "Completion certificate issued - not a title or investment conclusion",
+      "colorAlone": false
+    },
+    {
+      "code": "COMPLETION_CERTIFICATE_PENDING",
+      "labelEn": "Completion certificate pending",
+      "labelMr": "पूर्णता प्रमाणपत्र प्रलंबित",
+      "symbol": "hollow-clock-in-circle",
+      "shape": "circle",
+      "ariaLabel": "Completion certificate pending - no compliance or title conclusion inferred",
+      "colorAlone": false
+    },
+    {
+      "code": "CERTIFICATE_STATUS_UNAVAILABLE",
+      "labelEn": "Certificate status unavailable",
+      "labelMr": "प्रमाणपत्र स्थिती अनुपलब्ध",
+      "symbol": "hollow-question-in-circle",
+      "shape": "circle",
+      "ariaLabel": "Certificate status unavailable - no conclusion inferred",
+      "colorAlone": false
+    }
+  ],
+  "certificateStatusNotice": "A registration or completion certificate status is a statutory certificate fact only. Its presence, absence or unavailability is never promoted to title evidence, investment-return assurance, financial solvency or a clean-compliance badge.",
+  "promoterEntityCatalog": {
+    "anonymizedOnly": true,
+    "entities": [
+      {
+        "code": "PROMOTER_ENTITY_BUILDER",
+        "declarationSummary": "Self-declared developer, builder, or marketing promoter",
+        "labelEn": "Builder / Developer Representative",
+        "labelMr": "बिल्डर / विकासक प्रतिनिधी",
+        "legalLimitation": "Developer representation declaration does not certify project sanctions, statutory RERA registration, or unencumbered title."
+      },
+      {
+        "code": "PROMOTER_ENTITY_UNAVAILABLE",
+        "declarationSummary": "Promoter entity unavailable",
+        "labelEn": "Promoter entity unavailable",
+        "labelMr": "प्रमोटर संस्था अनुपलब्ध",
+        "legalLimitation": "Unavailable promoter data fails closed and is never coerced to a verified entity."
+      }
+    ],
+    "forbiddenFields": [
+      "promoterName",
+      "promoterFatherName",
+      "directorName",
+      "phone",
+      "email",
+      "aadhaar",
+      "pan",
+      "gstin",
+      "address",
+      "documentImage",
+      "certificatePdf"
+    ],
+    "anonymizationNotice": "Promoter identity is reduced to a closed anonymized entity code. No name, relation, address, contact detail, government identifier, director identity or document image is returned, logged or inferred; DPDP Act 2023 data-minimisation applies."
+  },
+  "sanctionedBuildingCountSemantics": {
+    "type": "integer|null",
+    "minimum": 0,
+    "bounded": true,
+    "notice": "Sanctioned building count is a bounded synthetic integer from the fixture only. A missing or unavailable count is null and is never coerced to 0; 0 is never inferred as no construction."
+  },
+  "completionDateSemantics": {
+    "proposedCompletionDate": "ISO-8601 date (YYYY-MM-DD) or null when unavailable",
+    "extendedCompletionDate": "ISO-8601 date (YYYY-MM-DD) or null when no extension was applied or granted",
+    "extendedDateProvisional": "boolean; true only for a pending-extension fixture where the extended date is not yet granted",
+    "notice": "Proposed and extended completion dates are bounded synthetic fixture values. An elapsed proposed date with no granted extension is reported as DELAYED; a pending extension is reported as PENDING_EXTENSION with a provisional extended date. Neither state certifies possession, compliance or title."
+  },
+  "projectComplianceIndicators": [
+    {
+      "code": "REGISTRATION_IN_DATE",
+      "labelEn": "Registration in date",
+      "symbol": "solid-check-in-circle",
+      "shape": "circle",
+      "ariaLabel": "Registration in date - no compliance or title guarantee",
+      "colorAlone": false
+    },
+    {
+      "code": "COMPLETION_DATE_ELAPSED",
+      "labelEn": "Proposed completion date elapsed",
+      "symbol": "solid-exclamation-in-triangle",
+      "shape": "triangle",
+      "ariaLabel": "Proposed completion date elapsed - informational only",
+      "colorAlone": false
+    },
+    {
+      "code": "EXTENSION_UNDER_REVIEW",
+      "labelEn": "Extension under review",
+      "symbol": "hollow-clock-in-circle",
+      "shape": "circle",
+      "ariaLabel": "Extension under review - no outcome inferred",
+      "colorAlone": false
+    }
+  ],
+  "mahareraProjectFixtures": [
+    {
+      "registrationNumber": "P52100000001",
+      "registrationStatus": "REGISTERED",
+      "district": "Pune",
+      "locality": "PMC · Kothrud",
+      "sanctionedBuildingCount": 4,
+      "proposedCompletionDate": "2026-06-30",
+      "extendedCompletionDate": null,
+      "certificateStatus": "REGISTRATION_CERTIFICATE_ISSUED",
+      "sourceRightsStatus": "NOT_APPROVED",
+      "extensionApplicationFiled": false,
+      "complianceIndicator": "REGISTRATION_IN_DATE"
+    },
+    {
+      "registrationNumber": "P52100000002",
+      "registrationStatus": "DELAYED",
+      "district": "Pune (PCMC)",
+      "locality": "PCMC · Wakad",
+      "sanctionedBuildingCount": 2,
+      "proposedCompletionDate": "2025-12-31",
+      "extendedCompletionDate": null,
+      "certificateStatus": "COMPLETION_CERTIFICATE_PENDING",
+      "sourceRightsStatus": "NOT_APPROVED",
+      "extensionApplicationFiled": false,
+      "complianceIndicator": "COMPLETION_DATE_ELAPSED"
+    },
+    {
+      "registrationNumber": "P52100000003",
+      "registrationStatus": "PENDING_EXTENSION",
+      "district": "Pune",
+      "locality": "PMC · Baner",
+      "sanctionedBuildingCount": 3,
+      "proposedCompletionDate": "2025-09-30",
+      "extendedCompletionDate": "2027-03-31",
+      "certificateStatus": "COMPLETION_CERTIFICATE_PENDING",
+      "sourceRightsStatus": "NOT_APPROVED",
+      "extensionApplicationFiled": true,
+      "complianceIndicator": "EXTENSION_UNDER_REVIEW",
+      "extendedDateProvisional": true
+    }
+  ],
+  "promoterFixtures": [
+    {
+      "registrationNumber": "P52100000001",
+      "promoterEntity": "PROMOTER_ENTITY_BUILDER",
+      "declarationSummary": "Self-declared developer, builder, or marketing promoter",
+      "legalLimitation": "Developer representation declaration does not certify project sanctions, statutory RERA registration, or unencumbered title.",
+      "registrationStatus": "REGISTERED",
+      "sourceRightsStatus": "NOT_APPROVED"
+    }
+  ],
+  "legalBoundaryDisclosures": {
+    "alwaysPresent": true,
+    "reraNonCertificationNotice": "MahaRERA project registration is a statutory registration under the Real Estate (Regulation and Development) Act, 2016. It does NOT certify title, investment returns, or financial solvency.",
+    "noCleanTitleNotice": "No clean-title, encumbrance-free, or marketable-title conclusion is granted by a registration number or certificate status in this preview.",
+    "mandatoryDisclosureNotice": "Mandatory statutory disclosure: Legal disclaimers cannot be bypassed, dismissed, or hidden in accordance with Maharashtra property disclosure requirements.",
+    "unindexedComplaintsNotice": "MahaRERA Appellate Tribunal & Real Estate Regulatory complaints unindexed",
+    "developerDeclarationNotice": "Developer representation declaration does not certify project sanctions, statutory RERA registration, or unencumbered title.",
+    "missingDocumentCaveat": "Missing document caveat: Missing or unattached documents (e.g. Occupancy Certificate, Commencement Certificate, or prior title deeds chain) do not constitute zero defects or debt-free title under RERA or Transfer of Property Act 1882.",
+    "zeroMatchesNotice": "A synthetic MahaRERA lookup returning no project means only that no fixture matched the declared scope. It does not confirm absence of a registration, complaint, project delay or title defect.",
+    "unavailableNotice": "Unavailable, unindexed or source-rights-denied project coverage fails closed to UNAVAILABLE with an empty projects[] and is never represented as registered, compliant or certified.",
+    "nonExhaustiveScopeNotice": "The declared synthetic MahaRERA fixture scope is narrow and non-exhaustive. Unindexed complaints, appellate orders and uncertified project records remain unverified.",
+    "legalAdviceNotice": "This preview is informational and is not legal advice, a title report or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English canonical notices are committed here.",
+    "privacyNotice": "Owner and promoter phone numbers, email addresses, government identifiers and direct contact particulars are never collected, stored or returned by this preview. Any human-readable scope is redacted with [REDACTED].",
+    "entitlementNotice": "Paid intelligence and comparative valuation remain locked by server session and durable app grants. Client headers, URL parameters, local role selection and browser storage never grant access. Revocation clears all restricted preview cards immediately.",
+    "syntheticOnlyNotice": "All MahaRERA registration numbers, promoter entities, sanctioned building counts, completion dates and certificate statuses in this contract are synthetic fixtures with no live MahaRERA portal connection or certified project document.",
+    "provenanceOnlyNotice": "Citations to EP-20 and EP-41 are provenance only. They do not satisfy, modify or waive any original product gate, source-rights review or human approval.",
+    "marathiDraftNotice": "Marathi labels and notices are draft-pending human linguistic and legal review; only English canonical notices are approved here."
+  },
+  "constraints": {
+    "errorCodes": [
+      "INVALID_REGISTRATION_NUMBER",
+      "UNKNOWN_REGISTRATION_NUMBER",
+      "INVALID_LOCALE",
+      "INVALID_QUERY",
+      "INVALID_JSON",
+      "INVALID_PAYLOAD_SIZE",
+      "UNKNOWN_FIELDS_PRESENT",
+      "PRIVATE_FIELDS_PRESENT",
+      "MUTATION_FIELDS_PRESENT",
+      "SOURCE_RIGHTS_DENIED"
+    ],
+    "statusCodes": {
+      "200": "Successful bounded synthetic preview with provenance and statutory disclosures.",
+      "400": "Malformed, unsupported-locale, wrong-length, unknown/private/mutation-field or wrong-type request. Body is {error:{code,message,clientSafe:true}} with no echoed input.",
+      "403": "SOURCE_RIGHTS_DENIED when a caller asserts a licensed/certified MahaRERA feed or certified project document. No data is returned.",
+      "404": "UNKNOWN_REGISTRATION_NUMBER for a well-formed but unrecognised registration number."
+    },
+    "errorEnvelope": {
+      "required": [
+        "error"
+      ],
+      "error": {
+        "required": [
+          "code",
+          "message",
+          "clientSafe"
+        ],
+        "code": "string from constraints.errorCodes",
+        "message": "bounded client-safe text without the rejected value",
+        "clientSafe": true
+      },
+      "forbidden": [
+        "echoedInput",
+        "stackTrace",
+        "connectionString",
+        "serverPath",
+        "credential",
+        "identityNumber",
+        "promoterName",
+        "registrationNumberEcho"
+      ]
+    },
+    "nonCoercion": [
+      "A registration number is never normalised into a fixture; malformed input is a bounded 400 with no echo.",
+      "An unknown or unavailable fixture emits an empty projects[]/promoters[] and never a registered, compliant or certified record.",
+      "An elapsed proposed completion date is DELAYED, never silently converted to a granted extension or a compliant state.",
+      "A pending extension is PENDING_EXTENSION with a provisional extended date, never a granted extension or title evidence.",
+      "A promoterEntity is a closed anonymized code; no personal identifier, contact field or document image is ever returned or logged.",
+      "A certificate or compliance indicator is a procedural/statutory status only and is never promoted to title, investment-return or financial-solvency assurance."
+    ],
+    "pendingHumanGates": [
+      "G04",
+      "G05",
+      "G07",
+      "MAHARERA_SOURCE_RIGHTS_REVIEW",
+      "CERTIFIED_PROJECT_DOCUMENT_REVIEW",
+      "LEGAL_TITLE_REVIEW",
+      "MR_LINGUISTIC_REVIEW"
+    ]
+  },
+  "exactExamples": [
+    {
+      "id": "projects-request-registered",
+      "op": "GET_MAHARERA_PROJECTS",
+      "direction": "request",
+      "title": "projects request registered",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/maharera/projects",
+        "query": {
+          "registrationNumber": "P52100000001",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "projects-response-registered",
+      "op": "GET_MAHARERA_PROJECTS",
+      "direction": "response",
+      "title": "Bounded synthetic registered Pune project with statutory disclosures",
+      "payload": {
+        "registrationNumber": "P52100000001",
+        "locale": "en",
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "sourceRightsStatus": "NOT_APPROVED"
+        },
+        "coverage": {
+          "state": "RECORDED_MATCH",
+          "countLabel": "1 synthetic project matched",
+          "notice": "Synthetic MahaRERA project fixture scope only"
+        },
+        "projects": [
+          {
+            "registrationNumber": "P52100000001",
+            "registrationStatus": "REGISTERED",
+            "district": "Pune",
+            "locality": "PMC · Kothrud",
+            "sanctionedBuildingCount": 4,
+            "proposedCompletionDate": "2026-06-30",
+            "extendedCompletionDate": null,
+            "certificateStatus": "REGISTRATION_CERTIFICATE_ISSUED",
+            "sourceRightsStatus": "NOT_APPROVED",
+            "extensionApplicationFiled": false,
+            "complianceIndicator": "REGISTRATION_IN_DATE"
+          }
+        ],
+        "disclosures": {
+          "reraNonCertificationNotice": "MahaRERA project registration is a statutory registration under the Real Estate (Regulation and Development) Act, 2016. It does NOT certify title, investment returns, or financial solvency.",
+          "noCleanTitleNotice": "No clean-title, encumbrance-free, or marketable-title conclusion is granted by a registration number or certificate status in this preview.",
+          "mandatoryDisclosureNotice": "Mandatory statutory disclosure: Legal disclaimers cannot be bypassed, dismissed, or hidden in accordance with Maharashtra property disclosure requirements.",
+          "unindexedComplaintsNotice": "MahaRERA Appellate Tribunal & Real Estate Regulatory complaints unindexed",
+          "developerDeclarationNotice": "Developer representation declaration does not certify project sanctions, statutory RERA registration, or unencumbered title.",
+          "legalAdviceNotice": "This preview is informational and is not legal advice, a title report or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English canonical notices are committed here.",
+          "privacyNotice": "Owner and promoter phone numbers, email addresses, government identifiers and direct contact particulars are never collected, stored or returned by this preview. Any human-readable scope is redacted with [REDACTED].",
+          "entitlementNotice": "Paid intelligence and comparative valuation remain locked by server session and durable app grants. Client headers, URL parameters, local role selection and browser storage never grant access. Revocation clears all restricted preview cards immediately.",
+          "syntheticOnlyNotice": "All MahaRERA registration numbers, promoter entities, sanctioned building counts, completion dates and certificate statuses in this contract are synthetic fixtures with no live MahaRERA portal connection or certified project document.",
+          "provenanceOnlyNotice": "Citations to EP-20 and EP-41 are provenance only. They do not satisfy, modify or waive any original product gate, source-rights review or human approval.",
+          "marathiDraftNotice": "Marathi labels and notices are draft-pending human linguistic and legal review; only English canonical notices are approved here."
+        },
+        "pendingHumanGates": [
+          "G04",
+          "G05",
+          "G07",
+          "MAHARERA_SOURCE_RIGHTS_REVIEW",
+          "LEGAL_TITLE_REVIEW",
+          "MR_LINGUISTIC_REVIEW"
+        ]
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "projects-request-delayed",
+      "op": "GET_MAHARERA_PROJECTS",
+      "direction": "request",
+      "title": "projects request delayed",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/maharera/projects",
+        "query": {
+          "registrationNumber": "P52100000002",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "projects-response-delayed",
+      "op": "GET_MAHARERA_PROJECTS",
+      "direction": "response",
+      "title": "PCMC delayed project keeps elapsed proposed date with no fabricated extension",
+      "payload": {
+        "registrationNumber": "P52100000002",
+        "locale": "en",
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "sourceRightsStatus": "NOT_APPROVED"
+        },
+        "coverage": {
+          "state": "RECORDED_MATCH",
+          "countLabel": "1 synthetic project matched",
+          "notice": "Synthetic MahaRERA project fixture scope only"
+        },
+        "projects": [
+          {
+            "registrationNumber": "P52100000002",
+            "registrationStatus": "DELAYED",
+            "district": "Pune (PCMC)",
+            "locality": "PCMC · Wakad",
+            "sanctionedBuildingCount": 2,
+            "proposedCompletionDate": "2025-12-31",
+            "extendedCompletionDate": null,
+            "certificateStatus": "COMPLETION_CERTIFICATE_PENDING",
+            "sourceRightsStatus": "NOT_APPROVED",
+            "extensionApplicationFiled": false,
+            "complianceIndicator": "COMPLETION_DATE_ELAPSED"
+          }
+        ],
+        "disclosures": {
+          "reraNonCertificationNotice": "MahaRERA project registration is a statutory registration under the Real Estate (Regulation and Development) Act, 2016. It does NOT certify title, investment returns, or financial solvency.",
+          "noCleanTitleNotice": "No clean-title, encumbrance-free, or marketable-title conclusion is granted by a registration number or certificate status in this preview.",
+          "mandatoryDisclosureNotice": "Mandatory statutory disclosure: Legal disclaimers cannot be bypassed, dismissed, or hidden in accordance with Maharashtra property disclosure requirements.",
+          "unindexedComplaintsNotice": "MahaRERA Appellate Tribunal & Real Estate Regulatory complaints unindexed",
+          "developerDeclarationNotice": "Developer representation declaration does not certify project sanctions, statutory RERA registration, or unencumbered title.",
+          "legalAdviceNotice": "This preview is informational and is not legal advice, a title report or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English canonical notices are committed here.",
+          "privacyNotice": "Owner and promoter phone numbers, email addresses, government identifiers and direct contact particulars are never collected, stored or returned by this preview. Any human-readable scope is redacted with [REDACTED].",
+          "entitlementNotice": "Paid intelligence and comparative valuation remain locked by server session and durable app grants. Client headers, URL parameters, local role selection and browser storage never grant access. Revocation clears all restricted preview cards immediately.",
+          "syntheticOnlyNotice": "All MahaRERA registration numbers, promoter entities, sanctioned building counts, completion dates and certificate statuses in this contract are synthetic fixtures with no live MahaRERA portal connection or certified project document.",
+          "provenanceOnlyNotice": "Citations to EP-20 and EP-41 are provenance only. They do not satisfy, modify or waive any original product gate, source-rights review or human approval.",
+          "marathiDraftNotice": "Marathi labels and notices are draft-pending human linguistic and legal review; only English canonical notices are approved here."
+        },
+        "pendingHumanGates": [
+          "G04",
+          "G05",
+          "G07",
+          "MAHARERA_SOURCE_RIGHTS_REVIEW",
+          "LEGAL_TITLE_REVIEW",
+          "MR_LINGUISTIC_REVIEW"
+        ]
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "projects-request-pending-extension",
+      "op": "GET_MAHARERA_PROJECTS",
+      "direction": "request",
+      "title": "projects request pending extension",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/maharera/projects",
+        "query": {
+          "registrationNumber": "P52100000003",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "projects-response-pending-extension",
+      "op": "GET_MAHARERA_PROJECTS",
+      "direction": "response",
+      "title": "Pune pending-extension project marks extended date provisional",
+      "payload": {
+        "registrationNumber": "P52100000003",
+        "locale": "en",
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "sourceRightsStatus": "NOT_APPROVED"
+        },
+        "coverage": {
+          "state": "RECORDED_MATCH",
+          "countLabel": "1 synthetic project matched",
+          "notice": "Synthetic MahaRERA project fixture scope only"
+        },
+        "projects": [
+          {
+            "registrationNumber": "P52100000003",
+            "registrationStatus": "PENDING_EXTENSION",
+            "district": "Pune",
+            "locality": "PMC · Baner",
+            "sanctionedBuildingCount": 3,
+            "proposedCompletionDate": "2025-09-30",
+            "extendedCompletionDate": "2027-03-31",
+            "certificateStatus": "COMPLETION_CERTIFICATE_PENDING",
+            "sourceRightsStatus": "NOT_APPROVED",
+            "extensionApplicationFiled": true,
+            "complianceIndicator": "EXTENSION_UNDER_REVIEW",
+            "extendedDateProvisional": true
+          }
+        ],
+        "disclosures": {
+          "reraNonCertificationNotice": "MahaRERA project registration is a statutory registration under the Real Estate (Regulation and Development) Act, 2016. It does NOT certify title, investment returns, or financial solvency.",
+          "noCleanTitleNotice": "No clean-title, encumbrance-free, or marketable-title conclusion is granted by a registration number or certificate status in this preview.",
+          "mandatoryDisclosureNotice": "Mandatory statutory disclosure: Legal disclaimers cannot be bypassed, dismissed, or hidden in accordance with Maharashtra property disclosure requirements.",
+          "unindexedComplaintsNotice": "MahaRERA Appellate Tribunal & Real Estate Regulatory complaints unindexed",
+          "developerDeclarationNotice": "Developer representation declaration does not certify project sanctions, statutory RERA registration, or unencumbered title.",
+          "legalAdviceNotice": "This preview is informational and is not legal advice, a title report or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English canonical notices are committed here.",
+          "privacyNotice": "Owner and promoter phone numbers, email addresses, government identifiers and direct contact particulars are never collected, stored or returned by this preview. Any human-readable scope is redacted with [REDACTED].",
+          "entitlementNotice": "Paid intelligence and comparative valuation remain locked by server session and durable app grants. Client headers, URL parameters, local role selection and browser storage never grant access. Revocation clears all restricted preview cards immediately.",
+          "syntheticOnlyNotice": "All MahaRERA registration numbers, promoter entities, sanctioned building counts, completion dates and certificate statuses in this contract are synthetic fixtures with no live MahaRERA portal connection or certified project document.",
+          "provenanceOnlyNotice": "Citations to EP-20 and EP-41 are provenance only. They do not satisfy, modify or waive any original product gate, source-rights review or human approval.",
+          "marathiDraftNotice": "Marathi labels and notices are draft-pending human linguistic and legal review; only English canonical notices are approved here."
+        },
+        "pendingHumanGates": [
+          "G04",
+          "G05",
+          "G07",
+          "MAHARERA_SOURCE_RIGHTS_REVIEW",
+          "LEGAL_TITLE_REVIEW",
+          "MR_LINGUISTIC_REVIEW"
+        ]
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "promoters-request-registered",
+      "op": "GET_MAHARERA_PROMOTERS",
+      "direction": "request",
+      "title": "promoters request registered",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/maharera/promoters",
+        "query": {
+          "registrationNumber": "P52100000001",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "promoters-response-registered",
+      "op": "GET_MAHARERA_PROMOTERS",
+      "direction": "response",
+      "title": "Synthetic promoter entity with verbatim self-declaration legal limitation",
+      "payload": {
+        "registrationNumber": "P52100000001",
+        "locale": "en",
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "sourceRightsStatus": "NOT_APPROVED"
+        },
+        "coverage": {
+          "state": "RECORDED_MATCH",
+          "countLabel": "1 synthetic promoter matched",
+          "notice": "Synthetic MahaRERA promoter fixture scope only"
+        },
+        "promoters": [
+          {
+            "registrationNumber": "P52100000001",
+            "promoterEntity": "PROMOTER_ENTITY_BUILDER",
+            "declarationSummary": "Self-declared developer, builder, or marketing promoter",
+            "legalLimitation": "Developer representation declaration does not certify project sanctions, statutory RERA registration, or unencumbered title.",
+            "registrationStatus": "REGISTERED",
+            "sourceRightsStatus": "NOT_APPROVED"
+          }
+        ],
+        "disclosures": {
+          "reraNonCertificationNotice": "MahaRERA project registration is a statutory registration under the Real Estate (Regulation and Development) Act, 2016. It does NOT certify title, investment returns, or financial solvency.",
+          "noCleanTitleNotice": "No clean-title, encumbrance-free, or marketable-title conclusion is granted by a registration number or certificate status in this preview.",
+          "mandatoryDisclosureNotice": "Mandatory statutory disclosure: Legal disclaimers cannot be bypassed, dismissed, or hidden in accordance with Maharashtra property disclosure requirements.",
+          "unindexedComplaintsNotice": "MahaRERA Appellate Tribunal & Real Estate Regulatory complaints unindexed",
+          "developerDeclarationNotice": "Developer representation declaration does not certify project sanctions, statutory RERA registration, or unencumbered title.",
+          "legalAdviceNotice": "This preview is informational and is not legal advice, a title report or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English canonical notices are committed here.",
+          "privacyNotice": "Owner and promoter phone numbers, email addresses, government identifiers and direct contact particulars are never collected, stored or returned by this preview. Any human-readable scope is redacted with [REDACTED].",
+          "entitlementNotice": "Paid intelligence and comparative valuation remain locked by server session and durable app grants. Client headers, URL parameters, local role selection and browser storage never grant access. Revocation clears all restricted preview cards immediately.",
+          "syntheticOnlyNotice": "All MahaRERA registration numbers, promoter entities, sanctioned building counts, completion dates and certificate statuses in this contract are synthetic fixtures with no live MahaRERA portal connection or certified project document.",
+          "provenanceOnlyNotice": "Citations to EP-20 and EP-41 are provenance only. They do not satisfy, modify or waive any original product gate, source-rights review or human approval.",
+          "marathiDraftNotice": "Marathi labels and notices are draft-pending human linguistic and legal review; only English canonical notices are approved here."
+        },
+        "pendingHumanGates": [
+          "G04",
+          "G05",
+          "G07",
+          "MAHARERA_SOURCE_RIGHTS_REVIEW",
+          "LEGAL_TITLE_REVIEW",
+          "MR_LINGUISTIC_REVIEW"
+        ]
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "projects-request-mr",
+      "op": "GET_MAHARERA_PROJECTS",
+      "direction": "request",
+      "title": "projects request mr",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/maharera/projects",
+        "query": {
+          "registrationNumber": "P52100000001",
+          "lang": "mr-IN"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "projects-response-mr",
+      "op": "GET_MAHARERA_PROJECTS",
+      "direction": "response",
+      "title": "Marathi locale normalizes to mr with draft label and canonical notices",
+      "payload": {
+        "registrationNumber": "P52100000001",
+        "locale": "mr",
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "sourceRightsStatus": "NOT_APPROVED"
+        },
+        "coverage": {
+          "state": "RECORDED_MATCH",
+          "countLabel": "1 सिंथेटिक प्रकल्प",
+          "notice": "केवळ सिंथेटिक महारERA प्रकल्प कक्ष"
+        },
+        "projects": [
+          {
+            "registrationNumber": "P52100000001",
+            "registrationStatus": "REGISTERED",
+            "district": "Pune",
+            "locality": "PMC · Kothrud",
+            "sanctionedBuildingCount": 4,
+            "proposedCompletionDate": "2026-06-30",
+            "extendedCompletionDate": null,
+            "certificateStatus": "REGISTRATION_CERTIFICATE_ISSUED",
+            "sourceRightsStatus": "NOT_APPROVED",
+            "extensionApplicationFiled": false,
+            "complianceIndicator": "REGISTRATION_IN_DATE",
+            "registrationStatusLabel": "नोंदणीकृत",
+            "certificateStatusLabel": "नोंदणी प्रमाणपत्र जारी"
+          }
+        ],
+        "disclosures": {
+          "reraNonCertificationNotice": "MahaRERA project registration is a statutory registration under the Real Estate (Regulation and Development) Act, 2016. It does NOT certify title, investment returns, or financial solvency.",
+          "noCleanTitleNotice": "No clean-title, encumbrance-free, or marketable-title conclusion is granted by a registration number or certificate status in this preview.",
+          "mandatoryDisclosureNotice": "Mandatory statutory disclosure: Legal disclaimers cannot be bypassed, dismissed, or hidden in accordance with Maharashtra property disclosure requirements.",
+          "unindexedComplaintsNotice": "MahaRERA Appellate Tribunal & Real Estate Regulatory complaints unindexed",
+          "developerDeclarationNotice": "Developer representation declaration does not certify project sanctions, statutory RERA registration, or unencumbered title.",
+          "legalAdviceNotice": "This preview is informational and is not legal advice, a title report or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English canonical notices are committed here.",
+          "privacyNotice": "Owner and promoter phone numbers, email addresses, government identifiers and direct contact particulars are never collected, stored or returned by this preview. Any human-readable scope is redacted with [REDACTED].",
+          "entitlementNotice": "Paid intelligence and comparative valuation remain locked by server session and durable app grants. Client headers, URL parameters, local role selection and browser storage never grant access. Revocation clears all restricted preview cards immediately.",
+          "syntheticOnlyNotice": "All MahaRERA registration numbers, promoter entities, sanctioned building counts, completion dates and certificate statuses in this contract are synthetic fixtures with no live MahaRERA portal connection or certified project document.",
+          "provenanceOnlyNotice": "Citations to EP-20 and EP-41 are provenance only. They do not satisfy, modify or waive any original product gate, source-rights review or human approval.",
+          "marathiDraftNotice": "Marathi labels and notices are draft-pending human linguistic and legal review; only English canonical notices are approved here."
+        },
+        "pendingHumanGates": [
+          "G04",
+          "G05",
+          "G07",
+          "MAHARERA_SOURCE_RIGHTS_REVIEW",
+          "LEGAL_TITLE_REVIEW",
+          "MR_LINGUISTIC_REVIEW"
+        ]
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "reject-malformed-registration-number",
+      "op": "GET_MAHARERA_PROJECTS",
+      "direction": "request",
+      "title": "Traversal registration number is rejected without echo",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/maharera/projects",
+        "query": {
+          "registrationNumber": "P52100000/../etc",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_REGISTRATION_NUMBER",
+        "status": 400,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-short-registration-number",
+      "op": "GET_MAHARERA_PROJECTS",
+      "direction": "request",
+      "title": "Short P521 registration number is rejected",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/maharera/projects",
+        "query": {
+          "registrationNumber": "P5210001",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_REGISTRATION_NUMBER",
+        "status": 400,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-unsupported-locale",
+      "op": "GET_MAHARERA_PROJECTS",
+      "direction": "request",
+      "title": "Unsupported hi-IN locale is rejected",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/maharera/projects",
+        "query": {
+          "registrationNumber": "P52100000001",
+          "lang": "hi-IN"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_LOCALE",
+        "status": 400,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-unknown-registration-number",
+      "op": "GET_MAHARERA_PROJECTS",
+      "direction": "request",
+      "title": "Well-formed unknown registration number is rejected",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/maharera/projects",
+        "query": {
+          "registrationNumber": "P52100000099",
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "UNKNOWN_REGISTRATION_NUMBER",
+        "status": 404,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-private-field",
+      "op": "GET_MAHARERA_PROMOTERS",
+      "direction": "request",
+      "title": "Promoter personal identity field is rejected without echo",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/maharera/promoters",
+        "query": {
+          "registrationNumber": "P52100000001",
+          "lang": "en",
+          "promoterName": "A Real Person"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "PRIVATE_FIELDS_PRESENT",
+        "status": 400,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-wrong-type-registration-number",
+      "op": "GET_MAHARERA_PROJECTS",
+      "direction": "request",
+      "title": "Non-string registrationNumber is rejected",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/maharera/projects",
+        "query": {
+          "registrationNumber": 52100000001,
+          "lang": "en"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "INVALID_REGISTRATION_NUMBER",
+        "status": 400,
+        "noEcho": true
+      }
+    },
+    {
+      "id": "reject-source-rights-assertion",
+      "op": "GET_MAHARERA_PROJECTS",
+      "direction": "request",
+      "title": "Asserted certified project document is denied without data",
+      "payload": {
+        "method": "GET",
+        "path": "/property/preview/maharera/projects",
+        "query": {
+          "registrationNumber": "P52100000001",
+          "lang": "en",
+          "certifiedProjectDocument": "true"
+        },
+        "headers": {
+          "x-app-slug": "property",
+          "x-client-platform": "web"
+        }
+      },
+      "expect": {
+        "valid": false,
+        "errorCode": "SOURCE_RIGHTS_DENIED",
+        "status": 403,
+        "noEcho": true
+      }
+    }
+  ],
+  "goldens": [
+    {
+      "id": "registration-number-shape",
+      "assertion": "Every fixture registrationNumber matches ^P521[0-9]{8}$ (length 12) with the P521 prefix; no malformed value is ever projected."
+    },
+    {
+      "id": "registered-fixture-fidelity",
+      "assertion": "P52100000001 projects exactly one REGISTERED Pune project with 4 sanctioned buildings, proposedCompletionDate 2026-06-30, extendedCompletionDate null and REGISTRATION_CERTIFICATE_ISSUED."
+    },
+    {
+      "id": "delayed-fixture-fidelity",
+      "assertion": "P52100000002 projects a PCMC DELAYED project with an elapsed proposedCompletionDate 2025-12-31, extendedCompletionDate null and COMPLETION_CERTIFICATE_PENDING; no extension is fabricated."
+    },
+    {
+      "id": "pending-extension-fixture-fidelity",
+      "assertion": "P52100000003 projects a Pune PENDING_EXTENSION project with extensionApplicationFiled true, a provisional extendedCompletionDate 2027-03-31 and EXTENSION_UNDER_REVIEW; no extension is granted in this preview."
+    },
+    {
+      "id": "promoter-declaration-limitation",
+      "assertion": "Promoter response carries verbatim mobile declaration summary 'Self-declared developer, builder, or marketing promoter' and legalLimitation 'Developer representation declaration does not certify project sanctions, statutory RERA registration, or unencumbered title.'"
+    },
+    {
+      "id": "statutory-non-certification-and-mandatory-notice",
+      "assertion": "Every response carries reraNonCertificationNotice denying title, investment-return and financial-solvency certification, plus the mandatory statutory disclosure and no clean-title badge."
+    },
+    {
+      "id": "non-color-compliance-indicators",
+      "assertion": "Every certificateStatusCatalog and projectComplianceIndicators entry carries symbol, shape, ariaLabel and colorAlone=false; no color-only indicator exists."
+    },
+    {
+      "id": "no-private-fields",
+      "assertion": "No response contains any promoterEntityCatalog.forbiddenFields key at any depth; private-field requests are bounded 400 with no echo."
+    },
+    {
+      "id": "strict-rejection-and-provenance-only",
+      "assertion": "Malformed registration numbers and unsupported locales are rejected with no echo; EP-20/EP-41 are cited provenance-only with G04/G05/G07 and MahaRERA source-rights gates unwaived."
+    }
+  ],
+  "consumerDifferences": {
+    "web": "apps/property/src/app/verification-trust.ts supplies LD-02/LD-03/LD-06/LD-07 and MAHARASHTRA_LEGAL_BOUNDARY_DISCLOSURES; this contract maps statutory boundary disclosures verbatim into legalBoundaryDisclosures and consumerDifferences. Read-only provenance; no web file is edited or cut over.",
+    "mobile": "apps/property-mobile/src/section-navigation.ts builder/developer declaration and apps/property-mobile/src/mobile-view.adapter.ts MahaRERA-unindexed and missing-document caveats are read-only provenance; the wire emits structured equivalents. No Expo build, device or release evidence is claimed.",
+    "locale": "Mobile preview-locale supports hi-IN; this API supports only en/mr and rejects hi-IN as INVALID_LOCALE. Documented divergence, not silently broadened."
+  },
+  "reuseTable": [
+    {
+      "capability": "Accepted numeric-loopback contract envelope and rejection idioms",
+      "sourceExport": "COURT_RECORD_PREVIEW_CONTRACT.json (MHP-NET-071, Done) and RECORD_OF_RIGHTS_PREVIEW_CONTRACT.json (MHP-NET-066, Done)",
+      "consumingPath": "operations, registrationNumber, locales, constraints, exactExamples, goldens",
+      "executedTest": "Structural parity with the two accepted contracts; strict reg-number/locale/private-field examples included and validated by the focused offline checker.",
+      "gap": "Pattern reuse only; no accepted source or client file was copied or modified."
+    },
+    {
+      "capability": "Mobile promoter declaration and MahaRERA boundary vocabulary",
+      "sourceExport": "apps/property-mobile/src/section-navigation.ts; apps/property-mobile/src/mobile-view.adapter.ts; apps/property-mobile/test/screen.test.ts (read-only)",
+      "consumingPath": "promoterEntityCatalog, legalBoundaryDisclosures.developerDeclarationNotice/unindexedComplaintsNotice/missingDocumentCaveat, exactExamples, goldens",
+      "executedTest": "Exact declaration summary, legal limitation, unindexed-complaints and missing-document literals read from the named sources and reused verbatim.",
+      "gap": "Read-only provenance; no Expo build, device or release evidence and no shared mobile package import in this contract-only slice."
+    },
+    {
+      "capability": "Web statutory disclosure and legal disclaimer copy",
+      "sourceExport": "apps/property/src/app/verification-trust.ts (LD-02/LD-03/LD-06/LD-07 and MAHARASHTRA_LEGAL_BOUNDARY_DISCLOSURES, read-only)",
+      "consumingPath": "legalBoundaryDisclosures.mandatoryDisclosureNotice/legalAdviceNotice/privacyNotice and consumerDifferences.web",
+      "executedTest": "Mandatory statutory disclosure, legal-advice and privacy strings transcribed verbatim from the named source.",
+      "gap": "Read-only provenance; no Angular/Jest, SSR render or client cutover evidence."
+    },
+    {
+      "capability": "Property public status and .NET backend boundary",
+      "sourceExport": "DOTNET_BACKEND_DECISION.md, SHARED_REUSE.md, BACKEND_REUSE_INVENTORY.md, packages/property-foundation/src/public-status.ts, core/README.md",
+      "consumingPath": "boundary, provenance and the two-file scope decision",
+      "executedTest": "Baseline API build exit 0 before authoring; pre-existing red contract suite recorded with exact failure; no shared package, identity or client file edited.",
+      "gap": "SHARED_REUSE.md and BACKEND_REUSE_INVENTORY.md still describe the historical NestJS Property target; outside this exact two-file scope, not edited."
+    },
+    {
+      "capability": "Non-color status indicator idioms",
+      "sourceExport": "RECORD_OF_RIGHTS_PREVIEW_CONTRACT.json mutationStatusCatalog (MHP-NET-066, Done); COURT_RECORD_PREVIEW_CONTRACT.json interimStayCatalog (MHP-NET-071, Done)",
+      "consumingPath": "certificateStatusCatalog and projectComplianceIndicators",
+      "executedTest": "symbol/shape/ariaLabel/colorAlone=false shape reconciled by the focused checker.",
+      "gap": "Pattern reuse only; no UI component was rendered in this contract slice."
+    }
+  ],
+  "gaps": [
+    "No live MahaRERA portal connection exists; all registration numbers, promoter entities, building counts, completion dates and certificate statuses are synthetic fixtures with sourceRightsStatus NOT_APPROVED.",
+    "MahaRERA registration does not certify title, investment returns or financial solvency; no clean-title or clean-compliance badge is permitted.",
+    "No clean title, ownership chain, investment-return conclusion or financial-solvency conclusion is established; EP-20/EP-41 and G04/G05/G07 plus MahaRERA source-rights/certified-document/advocate-title gates remain pending and unwaived.",
+    "MahaRERA Appellate Tribunal and Real Estate Regulatory complaints remain unindexed; no complaint, appellate order or delay adjudication is certified by this preview.",
+    "Marathi copy is draft-pending human linguistic and legal review; reviewStatus is a discriminator, not an approval.",
+    "Runtime slices MHP-NET-077..080 (domain/validator, synthetic service, loopback endpoints, parity checks) are separate gated stories; no endpoint exists in this slice.",
+    "No reviewed shared .NET MahaRERA package exists in the backend inventory; adding one needs a separate shared-foundation story."
+  ]
+}
