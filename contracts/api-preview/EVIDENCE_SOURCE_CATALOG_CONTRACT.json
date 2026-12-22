@@ -1,0 +1,717 @@
+{
+  "contract": "property-evidence-source-catalog",
+  "version": 1,
+  "story": "MHP-NET-096",
+  "languageNeutral": true,
+  "status": "accepted-planning-contract",
+  "title": "Synthetic multi-source evidence coverage catalog contract for the Property .NET preview API",
+  "boundary": {
+    "runtimeEndpointInThisSlice": false,
+    "provenanceOnly": true,
+    "noLiveSource": true,
+    "noPropertyAssociation": true,
+    "noClearance": true,
+    "fixtureJoinProhibited": true,
+    "noCountsPricesOrPii": true,
+    "noScores": true,
+    "executionBoundary": "Language-neutral planning contract only. A later slice may implement GET /property/preview/evidence/sources as an internal synthetic numeric-loopback read-only preview over numeric loopback, never over a live provider, persisted property association or real record. This document implements, serves, accepts or waives nothing.",
+    "gatesUnwaived": "Original product gates, legal/source-rights review, human linguistic and design approvals (including G04/G05/G07 where cited) remain in force. Nothing here approves title, ownership, litigation, encumbrance, tax or clearance conclusions.",
+    "timeboxMinutes": 50,
+    "predecessor": "MHP-NET-095"
+  },
+  "inspectionSources": [
+    "Property.Api/PropertyApplication.cs",
+    "contracts/api-preview/REGISTRY_TRANSACTION_PREVIEW_CONTRACT.json",
+    "contracts/api-preview/RECORD_OF_RIGHTS_PREVIEW_CONTRACT.json",
+    "contracts/api-preview/COURT_RECORD_PREVIEW_CONTRACT.json",
+    "contracts/api-preview/MAHARERA_PREVIEW_CONTRACT.json",
+    "contracts/api-preview/MUNICIPAL_TAX_PREVIEW_CONTRACT.json",
+    "contracts/api-preview/CERSAI_SECURITY_INTEREST_PREVIEW_CONTRACT.json",
+    "contracts/api-preview/ASR_VALUATION_PREVIEW_CONTRACT.json",
+    "contracts/api-preview/LOCALE_AND_UNITS_PREVIEW_CONTRACT.json",
+    "autopilot/projects/property/backend/MHP-NET-095/ASSIGNMENT_PROMPT.md"
+  ],
+  "inspectedFindings": {
+    "routeRegistration": "PropertyApplication.cs registers 24 GET endpoints and 2 fallback GET/POST maps under /property/preview. The fourteen catalog routes are all already registered: registry transactions/encumbrance, RoR extract/mutations, court records/tribunals, MahaRERA projects/promoters, municipal tax assessment/dues, CERSAI security interests/charges and ASR/stamp-duty. No /property/preview/evidence/sources route or EvidenceSourceCatalog type exists in the standalone checkout.",
+    "operationShapes": "Each of the fourteen routes owns its operation discriminator, reads only closed query keys and returns a bounded synthetic envelope with explicit UNAVAILABLE or NOT_INDEXED coverage where applicable. None exposes a clearance conclusion, an authentic record, a price, a score or a property association.",
+    "provenancePattern": "The accepted preview contracts use SYNTHETIC_LOCAL_PREVIEW provenance with notLive, noSourceRightsClaim, noTitleOrOwnershipClaim and noLitigationClearanceClaim flags and an explicit execution boundary. This catalog follows the same pattern and adds no-clearance and no-fixture-join flags.",
+    "fixturePattern": "Source-specific fixtures use independent synthetic id prefixes and are never treated as aliases. Different prefixes are different fixtures and must never be joined or inferred as the same property.",
+    "gap": "No cross-source catalog exists in the implementation or in any accepted contract. The seven route pairs below are the complete inventory approved for this catalog; adding a route requires a separate story and source review."
+  },
+  "provenance": {
+    "kind": "SYNTHETIC_LOCAL_PREVIEW",
+    "notLive": true,
+    "noSourceRightsClaim": true,
+    "noTitleOrOwnershipClaim": true,
+    "noLitigationClearanceClaim": true,
+    "noEncumbranceClearanceClaim": true,
+    "noTaxClearanceClaim": true,
+    "statement": "Every catalog entry is a planning statement about an internal synthetic preview route. No value in this document is a live record, an authentic extract, a title, ownership, litigation, encumbrance, tax or clearance conclusion, a price, a score or personal data.",
+    "citedProductStories": [
+      {
+        "id": "MHP-NET-091",
+        "title": "Accept the ASR Ready Reckoner and stamp-duty preview contract",
+        "canonicalStatus": "Done",
+        "useHere": "provenance and contract conventions",
+        "note": "The ASR/stamp-duty pair is read from the accepted NET091 contract; this catalog does not redefine its units, rates or guidance."
+      },
+      {
+        "id": "MHP-NET-092",
+        "title": "Freeze the ASR domain and validator",
+        "canonicalStatus": "Done",
+        "useHere": "provenance and rejection conventions",
+        "note": "Closed enums and bounded errors are inherited, not copied into this catalog."
+      },
+      {
+        "id": "MHP-NET-093",
+        "title": "Add the synthetic ASR preview service",
+        "canonicalStatus": "Done",
+        "useHere": "provenance and service conventions",
+        "note": "The synthetic read port and projection idiom are reused by later catalog slices."
+      },
+      {
+        "id": "MHP-NET-094",
+        "title": "Add the ASR and stamp-duty preview endpoints",
+        "canonicalStatus": "Done",
+        "useHere": "route inventory",
+        "note": "The two valuation routes are cited from the implemented PropertyApplication.cs route map."
+      },
+      {
+        "id": "MHP-NET-095",
+        "title": "Prove ASR contract parity across web and mobile",
+        "canonicalStatus": "Done",
+        "useHere": "predecessor and review discipline",
+        "note": "This catalog is the next planning slice after the accepted NET095 parity work."
+      }
+    ]
+  },
+  "closedEnums": {
+    "sourceIds": [
+      "registry",
+      "record_of_rights",
+      "court",
+      "maharera",
+      "municipal_tax",
+      "cersai",
+      "asr_stamp_duty"
+    ],
+    "coverageLevels": [
+      "ROUTE_METADATA_ONLY"
+    ],
+    "exampleDirections": [
+      "request",
+      "response"
+    ],
+    "exampleClasses": [
+      "positive",
+      "unavailable",
+      "malformed"
+    ],
+    "errorCodes": [
+      "SOURCE_UNAVAILABLE",
+      "MALFORMED_REQUEST"
+    ],
+    "httpStatuses": [
+      200,
+      400,
+      404
+    ]
+  },
+  "sourceCatalog": [
+    {
+      "id": "registry",
+      "displayName": "Registry Transactions and Encumbrance",
+      "sourceKind": "land-registry",
+      "routePairId": "REGISTRY",
+      "routes": [
+        {
+          "id": "GET_REGISTRY_TRANSACTIONS",
+          "method": "GET",
+          "path": "/property/preview/registry/transactions",
+          "routePairId": "REGISTRY",
+          "registeredIn": "PropertyApplication.cs",
+          "syntheticFixtureNamespace": "SYN-REG-TRANSACTION"
+        },
+        {
+          "id": "GET_REGISTRY_ENCUMBRANCE",
+          "method": "GET",
+          "path": "/property/preview/registry/encumbrance",
+          "routePairId": "REGISTRY",
+          "registeredIn": "PropertyApplication.cs",
+          "syntheticFixtureNamespace": "SYN-REG-ENCUMBRANCE"
+        }
+      ],
+      "coverage": {
+        "level": "ROUTE_METADATA_ONLY",
+        "supports": [
+          "route-discovery",
+          "synthetic-fixture-namespace",
+          "limitation-disclosure"
+        ],
+        "doesNotSupport": [
+          "record-data",
+          "document-retrieval",
+          "clearance-conclusion",
+          "fixture-join"
+        ],
+        "indexState": "NOT_INDEXED"
+      },
+      "limitations": [
+        "Synthetic registry fixtures are not extracts from any revenue office and no registration number, document or party is authentic.",
+        "The route describes its operation and limitations only; it does not return transaction or encumbrance data in this catalog.",
+        "Any later service may return synthetic records only, never an authentic extract and never a clearance conclusion."
+      ],
+      "noClearance": true,
+      "fixtureJoinProhibited": true,
+      "propertyAssociation": false
+    },
+    {
+      "id": "record_of_rights",
+      "displayName": "Record of Rights Extract and Mutations",
+      "sourceKind": "revenue-office-record",
+      "routePairId": "ROR",
+      "routes": [
+        {
+          "id": "GET_ROR_EXTRACT",
+          "method": "GET",
+          "path": "/property/preview/ror/extract",
+          "routePairId": "ROR",
+          "registeredIn": "PropertyApplication.cs",
+          "syntheticFixtureNamespace": "SYN-ROR-EXTRACT"
+        },
+        {
+          "id": "GET_ROR_MUTATIONS",
+          "method": "GET",
+          "path": "/property/preview/ror/mutations",
+          "routePairId": "ROR",
+          "registeredIn": "PropertyApplication.cs",
+          "syntheticFixtureNamespace": "SYN-ROR-MUTATIONS"
+        }
+      ],
+      "coverage": {
+        "level": "ROUTE_METADATA_ONLY",
+        "supports": [
+          "route-discovery",
+          "synthetic-fixture-namespace",
+          "limitation-disclosure"
+        ],
+        "doesNotSupport": [
+          "record-data",
+          "document-retrieval",
+          "clearance-conclusion",
+          "fixture-join"
+        ],
+        "indexState": "NOT_INDEXED"
+      },
+      "limitations": [
+        "Synthetic RoR fixtures are not extracts from any revenue office and no survey, mutation or document reference is authentic.",
+        "The route pair describes extract and mutation operations only; this catalog returns no mutation history or record payload.",
+        "A later service may return synthetic records only, never an authentic extract and never a title or clearance conclusion."
+      ],
+      "noClearance": true,
+      "fixtureJoinProhibited": true,
+      "propertyAssociation": false
+    },
+    {
+      "id": "court",
+      "displayName": "Court Records and Tribunals",
+      "sourceKind": "judicial-record",
+      "routePairId": "COURT",
+      "routes": [
+        {
+          "id": "GET_COURT_RECORDS",
+          "method": "GET",
+          "path": "/property/preview/court/records",
+          "routePairId": "COURT",
+          "registeredIn": "PropertyApplication.cs",
+          "syntheticFixtureNamespace": "SYN-CRT-RECORDS"
+        },
+        {
+          "id": "GET_COURT_TRIBUNALS",
+          "method": "GET",
+          "path": "/property/preview/court/tribunals",
+          "routePairId": "COURT",
+          "registeredIn": "PropertyApplication.cs",
+          "syntheticFixtureNamespace": "SYN-CRT-TRIBUNALS"
+        }
+      ],
+      "coverage": {
+        "level": "ROUTE_METADATA_ONLY",
+        "supports": [
+          "route-discovery",
+          "synthetic-fixture-namespace",
+          "limitation-disclosure"
+        ],
+        "doesNotSupport": [
+          "record-data",
+          "document-retrieval",
+          "clearance-conclusion",
+          "fixture-join"
+        ],
+        "indexState": "NOT_INDEXED"
+      },
+      "limitations": [
+        "Synthetic court fixtures are not extracts from any court or tribunal and no case number, party or filing is authentic.",
+        "The route pair describes record and tribunal scope operations only; this catalog returns no case data.",
+        "Zero matches or unavailable coverage are never coerced to clean litigation and never imply clearance."
+      ],
+      "noClearance": true,
+      "fixtureJoinProhibited": true,
+      "propertyAssociation": false
+    },
+    {
+      "id": "maharera",
+      "displayName": "MahaRERA Projects and Promoters",
+      "sourceKind": "real-estate-regulator",
+      "routePairId": "MAHARERA",
+      "routes": [
+        {
+          "id": "GET_MAHARERA_PROJECTS",
+          "method": "GET",
+          "path": "/property/preview/maharera/projects",
+          "routePairId": "MAHARERA",
+          "registeredIn": "PropertyApplication.cs",
+          "syntheticFixtureNamespace": "SYN-MR-PROJECTS"
+        },
+        {
+          "id": "GET_MAHARERA_PROMOTERS",
+          "method": "GET",
+          "path": "/property/preview/maharera/promoters",
+          "routePairId": "MAHARERA",
+          "registeredIn": "PropertyApplication.cs",
+          "syntheticFixtureNamespace": "SYN-MR-PROMOTERS"
+        }
+      ],
+      "coverage": {
+        "level": "ROUTE_METADATA_ONLY",
+        "supports": [
+          "route-discovery",
+          "synthetic-fixture-namespace",
+          "limitation-disclosure"
+        ],
+        "doesNotSupport": [
+          "record-data",
+          "document-retrieval",
+          "clearance-conclusion",
+          "fixture-join"
+        ],
+        "indexState": "NOT_INDEXED"
+      },
+      "limitations": [
+        "Synthetic MahaRERA fixtures are not extracts from the regulator and no registration number, project or promoter identity is authentic.",
+        "Promoter identities remain anonymized closed codes; no personal data is accepted or returned.",
+        "The route pair describes project and promoter operations only; this catalog returns no project or promoter record."
+      ],
+      "noClearance": true,
+      "fixtureJoinProhibited": true,
+      "propertyAssociation": false
+    },
+    {
+      "id": "municipal_tax",
+      "displayName": "Municipal Tax Assessment and Dues",
+      "sourceKind": "municipal-assessment",
+      "routePairId": "TAX",
+      "routes": [
+        {
+          "id": "GET_TAX_ASSESSMENT",
+          "method": "GET",
+          "path": "/property/preview/tax/assessment",
+          "routePairId": "TAX",
+          "registeredIn": "PropertyApplication.cs",
+          "syntheticFixtureNamespace": "SYN-TAX-ASSESSMENT"
+        },
+        {
+          "id": "GET_TAX_DUES",
+          "method": "GET",
+          "path": "/property/preview/tax/dues",
+          "routePairId": "TAX",
+          "registeredIn": "PropertyApplication.cs",
+          "syntheticFixtureNamespace": "SYN-TAX-DUES"
+        }
+      ],
+      "coverage": {
+        "level": "ROUTE_METADATA_ONLY",
+        "supports": [
+          "route-discovery",
+          "synthetic-fixture-namespace",
+          "limitation-disclosure"
+        ],
+        "doesNotSupport": [
+          "record-data",
+          "document-retrieval",
+          "clearance-conclusion",
+          "fixture-join"
+        ],
+        "indexState": "NOT_INDEXED"
+      },
+      "limitations": [
+        "Synthetic municipal fixtures are not extracts from any municipal authority and no assessment, receipt or payment reference is authentic.",
+        "The route pair describes assessment and dues operations only; this catalog returns no tax amount, dues status or payment instruction.",
+        "Unavailable coverage is never reported as paid, cleared or settled."
+      ],
+      "noClearance": true,
+      "fixtureJoinProhibited": true,
+      "propertyAssociation": false
+    },
+    {
+      "id": "cersai",
+      "displayName": "CERSAI Security Interests and Charges",
+      "sourceKind": "security-interest-registry",
+      "routePairId": "CERSAI",
+      "routes": [
+        {
+          "id": "GET_CERSAI_SECURITY_INTERESTS",
+          "method": "GET",
+          "path": "/property/preview/encumbrance/cersai",
+          "routePairId": "CERSAI",
+          "registeredIn": "PropertyApplication.cs",
+          "syntheticFixtureNamespace": "SYN-CER-SECURITY"
+        },
+        {
+          "id": "GET_CERSAI_CHARGES",
+          "method": "GET",
+          "path": "/property/preview/encumbrance/charges",
+          "routePairId": "CERSAI",
+          "registeredIn": "PropertyApplication.cs",
+          "syntheticFixtureNamespace": "SYN-CER-CHARGES"
+        }
+      ],
+      "coverage": {
+        "level": "ROUTE_METADATA_ONLY",
+        "supports": [
+          "route-discovery",
+          "synthetic-fixture-namespace",
+          "limitation-disclosure"
+        ],
+        "doesNotSupport": [
+          "record-data",
+          "document-retrieval",
+          "clearance-conclusion",
+          "fixture-join"
+        ],
+        "indexState": "NOT_INDEXED"
+      },
+      "limitations": [
+        "Synthetic CERSAI fixtures are not extracts from the security-interest registry and no asset identifier, charge or lender is authentic.",
+        "The route pair describes security-interest and charge operations only; this catalog returns no charge register or satisfaction status.",
+        "NOT_INDEXED or unavailable coverage is never reported as free of encumbrances or as satisfied."
+      ],
+      "noClearance": true,
+      "fixtureJoinProhibited": true,
+      "propertyAssociation": false
+    },
+    {
+      "id": "asr_stamp_duty",
+      "displayName": "ASR Ready Reckoner and Stamp Duty Guidance",
+      "sourceKind": "valuation-guidance",
+      "routePairId": "ASR",
+      "routes": [
+        {
+          "id": "GET_ASR_VALUATION",
+          "method": "GET",
+          "path": "/property/preview/valuation/asr",
+          "routePairId": "ASR",
+          "registeredIn": "PropertyApplication.cs",
+          "syntheticFixtureNamespace": "SYN-ASR-VALUATION"
+        },
+        {
+          "id": "GET_STAMP_DUTY_GUIDANCE",
+          "method": "GET",
+          "path": "/property/preview/valuation/stamp-duty",
+          "routePairId": "ASR",
+          "registeredIn": "PropertyApplication.cs",
+          "syntheticFixtureNamespace": "SYN-ASR-STAMP-DUTY"
+        }
+      ],
+      "coverage": {
+        "level": "ROUTE_METADATA_ONLY",
+        "supports": [
+          "route-discovery",
+          "synthetic-fixture-namespace",
+          "limitation-disclosure"
+        ],
+        "doesNotSupport": [
+          "record-data",
+          "document-retrieval",
+          "clearance-conclusion",
+          "fixture-join"
+        ],
+        "indexState": "NOT_INDEXED"
+      },
+      "limitations": [
+        "Synthetic ASR fixtures are not ready-reckoner outputs from any authority and no rate, unit or valuation is authentic.",
+        "Stamp duty content is guidance only; it is not a computation, a demand, a receipt or a payment instruction.",
+        "The route pair describes valuation and guidance operations only; this catalog returns no price, rate or score."
+      ],
+      "noClearance": true,
+      "fixtureJoinProhibited": true,
+      "propertyAssociation": false
+    }
+  ],
+  "routeInventory": [
+    {
+      "id": "GET_REGISTRY_TRANSACTIONS",
+      "method": "GET",
+      "path": "/property/preview/registry/transactions",
+      "sourceId": "registry",
+      "routePairId": "REGISTRY",
+      "registeredIn": "PropertyApplication.cs"
+    },
+    {
+      "id": "GET_REGISTRY_ENCUMBRANCE",
+      "method": "GET",
+      "path": "/property/preview/registry/encumbrance",
+      "sourceId": "registry",
+      "routePairId": "REGISTRY",
+      "registeredIn": "PropertyApplication.cs"
+    },
+    {
+      "id": "GET_ROR_EXTRACT",
+      "method": "GET",
+      "path": "/property/preview/ror/extract",
+      "sourceId": "record_of_rights",
+      "routePairId": "ROR",
+      "registeredIn": "PropertyApplication.cs"
+    },
+    {
+      "id": "GET_ROR_MUTATIONS",
+      "method": "GET",
+      "path": "/property/preview/ror/mutations",
+      "sourceId": "record_of_rights",
+      "routePairId": "ROR",
+      "registeredIn": "PropertyApplication.cs"
+    },
+    {
+      "id": "GET_COURT_RECORDS",
+      "method": "GET",
+      "path": "/property/preview/court/records",
+      "sourceId": "court",
+      "routePairId": "COURT",
+      "registeredIn": "PropertyApplication.cs"
+    },
+    {
+      "id": "GET_COURT_TRIBUNALS",
+      "method": "GET",
+      "path": "/property/preview/court/tribunals",
+      "sourceId": "court",
+      "routePairId": "COURT",
+      "registeredIn": "PropertyApplication.cs"
+    },
+    {
+      "id": "GET_MAHARERA_PROJECTS",
+      "method": "GET",
+      "path": "/property/preview/maharera/projects",
+      "sourceId": "maharera",
+      "routePairId": "MAHARERA",
+      "registeredIn": "PropertyApplication.cs"
+    },
+    {
+      "id": "GET_MAHARERA_PROMOTERS",
+      "method": "GET",
+      "path": "/property/preview/maharera/promoters",
+      "sourceId": "maharera",
+      "routePairId": "MAHARERA",
+      "registeredIn": "PropertyApplication.cs"
+    },
+    {
+      "id": "GET_TAX_ASSESSMENT",
+      "method": "GET",
+      "path": "/property/preview/tax/assessment",
+      "sourceId": "municipal_tax",
+      "routePairId": "TAX",
+      "registeredIn": "PropertyApplication.cs"
+    },
+    {
+      "id": "GET_TAX_DUES",
+      "method": "GET",
+      "path": "/property/preview/tax/dues",
+      "sourceId": "municipal_tax",
+      "routePairId": "TAX",
+      "registeredIn": "PropertyApplication.cs"
+    },
+    {
+      "id": "GET_CERSAI_SECURITY_INTERESTS",
+      "method": "GET",
+      "path": "/property/preview/encumbrance/cersai",
+      "sourceId": "cersai",
+      "routePairId": "CERSAI",
+      "registeredIn": "PropertyApplication.cs"
+    },
+    {
+      "id": "GET_CERSAI_CHARGES",
+      "method": "GET",
+      "path": "/property/preview/encumbrance/charges",
+      "sourceId": "cersai",
+      "routePairId": "CERSAI",
+      "registeredIn": "PropertyApplication.cs"
+    },
+    {
+      "id": "GET_ASR_VALUATION",
+      "method": "GET",
+      "path": "/property/preview/valuation/asr",
+      "sourceId": "asr_stamp_duty",
+      "routePairId": "ASR",
+      "registeredIn": "PropertyApplication.cs"
+    },
+    {
+      "id": "GET_STAMP_DUTY_GUIDANCE",
+      "method": "GET",
+      "path": "/property/preview/valuation/stamp-duty",
+      "sourceId": "asr_stamp_duty",
+      "routePairId": "ASR",
+      "registeredIn": "PropertyApplication.cs"
+    }
+  ],
+  "fixtureJoinRule": {
+    "prohibited": true,
+    "samePrefixOnly": true,
+    "crossSourceEqualityNeverAlias": true,
+    "inferenceProhibited": true,
+    "statement": "Synthetic fixture ids are namespaced per source and per operation. Equality across different namespaces, or a shared suffix, is not evidence that two records describe the same property. No catalog entry may join, infer, correlate or reconcile fixtures from different sources."
+  },
+  "examples": [
+    {
+      "id": "catalog-example-positive-full-inventory",
+      "class": "positive",
+      "direction": "response",
+      "title": "Full closed catalog with seven sources and fourteen routes",
+      "payload": {
+        "available": true,
+        "sourceIds": [
+          "registry",
+          "record_of_rights",
+          "court",
+          "maharera",
+          "municipal_tax",
+          "cersai",
+          "asr_stamp_duty"
+        ],
+        "routePaths": [
+          "/property/preview/registry/transactions",
+          "/property/preview/registry/encumbrance",
+          "/property/preview/ror/extract",
+          "/property/preview/ror/mutations",
+          "/property/preview/court/records",
+          "/property/preview/court/tribunals",
+          "/property/preview/maharera/projects",
+          "/property/preview/maharera/promoters",
+          "/property/preview/tax/assessment",
+          "/property/preview/tax/dues",
+          "/property/preview/encumbrance/cersai",
+          "/property/preview/encumbrance/charges",
+          "/property/preview/valuation/asr",
+          "/property/preview/valuation/stamp-duty"
+        ],
+        "syntheticProvenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true
+        },
+        "noClearance": true,
+        "fixtureJoinProhibited": true,
+        "propertyAssociation": false
+      },
+      "expect": {
+        "valid": true,
+        "httpStatus": 200
+      }
+    },
+    {
+      "id": "catalog-example-unavailable-unknown-source",
+      "class": "unavailable",
+      "direction": "response",
+      "title": "Unknown source id is unavailable without fabrication",
+      "payload": {
+        "available": false,
+        "requestedSourceId": "history",
+        "errorCode": "SOURCE_UNAVAILABLE",
+        "httpStatus": 404,
+        "message": "Unknown source id. The closed catalog contains seven sources.",
+        "data": null,
+        "clearance": null,
+        "echo": false
+      },
+      "expect": {
+        "valid": false,
+        "httpStatus": 404
+      }
+    },
+    {
+      "id": "catalog-example-malformed-request",
+      "class": "malformed",
+      "direction": "response",
+      "title": "Malformed request is rejected without echo",
+      "payload": {
+        "available": false,
+        "errorCode": "MALFORMED_REQUEST",
+        "httpStatus": 400,
+        "message": "Malformed request. No catalog or value is echoed.",
+        "echo": false
+      },
+      "expect": {
+        "valid": false,
+        "httpStatus": 400
+      }
+    }
+  ],
+  "constraints": [
+    "Closed seven source IDs in the declared order; no additional source may be added without a separate story and source review.",
+    "Every route in routeInventory must exist in PropertyApplication.cs with the same method and path; no catalog route may be invented.",
+    "Stable order is contractual: sourceCatalog, routeInventory and each example list must not be reordered without a new contract version and review.",
+    "Synthetic provenance is mandatory on every entry and example; a non-synthetic or live claim fails validation.",
+    "No clearance conclusion, no fixture join and no property association may appear in any entry, example or response.",
+    "No counts, prices, amounts, scores or personal data are accepted or returned.",
+    "Unknown source ids are unavailable (404) and malformed requests are rejected (400); neither may echo a value, fabricate data or imply clearance.",
+    "No HTTP endpoint, live provider, persistence, identity, entitlement or client cutover is implemented or authorized by this slice."
+  ],
+  "consumerDifferences": [
+    {
+      "consumer": "Angular web",
+      "difference": "The catalog is a planning contract only; no web consumer is added in this slice and no client-side clearance or fixture join is permitted.",
+      "gapOrFollowUp": "A future consumer story must declare its own scope and must not infer property association from catalog ids."
+    },
+    {
+      "consumer": "React Native mobile",
+      "difference": "The catalog is a planning contract only; no mobile adapter is added and missing-coverage fallback must continue to require nonempty limitations without inferring clearance.",
+      "gapOrFollowUp": "A future mobile story must reuse the closed source ids and must never join fixtures across sources."
+    },
+    {
+      "consumer": "Verification trust preview",
+      "difference": "Existing verification posture remains independent; this catalog does not change LD-01..07 or listing-detail behavior.",
+      "gapOrFollowUp": "None for this slice; any catalog-to-verification linkage is a separate reviewed story."
+    }
+  ],
+  "reuseTable": [
+    {
+      "sharedCapability": "Accepted preview contract conventions",
+      "reusedFrom": "contracts/api-preview/ASR_VALUATION_PREVIEW_CONTRACT.json and the other accepted NET061..NET094 contracts",
+      "howUsed": "The catalog reuses the established key vocabulary, synthetic provenance block, closed enums, exact-example style and gap reporting. Values are not copied from a runtime.",
+      "gapOrFollowUp": "None; the catalog adds a new cross-source view, not a new source implementation."
+    },
+    {
+      "sharedCapability": "Implemented route map",
+      "reusedFrom": "Property.Api/PropertyApplication.cs",
+      "howUsed": "The fourteen route ids, methods and paths are read from the existing registrations; no route is added or renamed.",
+      "gapOrFollowUp": "None; the catalog is deliberately read-only with respect to the implementation."
+    },
+    {
+      "sharedCapability": "Contract consistency test harness",
+      "reusedFrom": "Property.Api.ContractTests/*Checks.cs and Program.cs focused-runner idioms",
+      "howUsed": "The new suite reuses the repository's JSON node, closed-enum, forbidden-key, no-echo and deterministic-id idioms and the --focused runner pattern.",
+      "gapOrFollowUp": "None; neighboring suites remain unchanged."
+    },
+    {
+      "sharedCapability": "Shared package exports",
+      "reusedFrom": "packages/property-foundation/src/public-status.ts (read-only)",
+      "howUsed": "Confirmed the foundation remains foundation-only with UNAVAILABLE/NotAssessed states; no package export is edited or claimed.",
+      "gapOrFollowUp": "No shared package change is required or made."
+    }
+  ],
+  "gaps": [
+    "No /property/preview/evidence/sources endpoint exists; a later slice must implement and prove it separately.",
+    "No live provider, real extract, persistence, identity, entitlement or client cutover is available or claimed.",
+    "The catalog is planning-only and cannot by itself establish source rights, legal validity or human review.",
+    "No shared cross-source catalog package exists; a later shared-foundation story would be required if more than one consumer needs the same view.",
+    "Original human gates, legal/source-rights review and all product approvals remain Pending."
+  ]
+}
