@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Net;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -15,6 +15,99 @@ void Check(bool condition, string label)
     if (!condition) throw new InvalidOperationException(label);
     checks++;
     Console.WriteLine($"PASS {label}");
+}
+
+// MHP-NET-102 focused runner: the canonical suite still contains the
+// pre-existing RED gate in RegistryTransactionPreviewCompatibilityChecks
+// (clean-at-HEAD web verification-trust.ts lacks VerificationRegistryBadgeView),
+// owned by foreign work outside this story's exact scope. This filter runs ONLY
+// this story's new pure domain/validator/contract checks so they can be exercised
+// explicitly without touching that gate. No HTTP endpoint, real data, entitlement,
+// title inference, property-count inference or persistence is involved.
+if (args.Length == 1 && args[0] == "--market-sample-validator")
+{
+    var focusedChecks = await MarketSampleValidatorChecks.RunAsync();
+    Console.WriteLine($"{focusedChecks} MHP-NET-102 market sample validator checks passed (focused)");
+    return;
+}
+
+// MHP-NET-103 focused runner: the pure eligibility classifier checks. The full
+// suite also carries the pre-existing foreign RED gate in
+// RegistryTransactionPreviewCompatibilityChecks, so this filter exercises the
+// new classifier without touching any other story's gate. No HTTP endpoint,
+// live source, provider, persistence, entitlement, title inference or
+// property-count inference is involved.
+if (args.Length == 1 && args[0] == "--market-sample-eligibility")
+{
+    var focusedEligibilityChecks = await MarketSampleEligibilityChecks.RunAsync();
+    Console.WriteLine($"{focusedEligibilityChecks} MHP-NET-103 market sample eligibility checks passed (focused)");
+    return;
+}
+
+// MHP-NET-104 focused runner: the pure recorded-area normalizer (exact rational
+// conversion, basis retention, 6-decimal half-up rendering, zero/negative/overflow
+// rejection and flat-plot denominator reconciliation). The full suite also carries
+// a pre-existing RED gate in RegistryTransactionPreviewCompatibilityChecks owned
+// by foreign work outside this story's scope, so this filter exercises the new
+// normalizer without touching any other story's gate.
+if (args.Length == 1 && args[0] == "--market-area-normalization")
+{
+    var focusedNormalizationChecks = await MarketAreaNormalizationChecks.RunAsync();
+    Console.WriteLine($"{focusedNormalizationChecks} MHP-NET-104 market area normalization checks passed (focused)");
+    return;
+}
+
+// MHP-NET-105 focused runner: the canonical suite still stops at the same
+// pre-existing RED gate in RegistryTransactionPreviewCompatibilityChecks
+// (clean-at-HEAD web verification-trust.ts lacks VerificationRegistryBadgeView),
+// owned by foreign work outside this story's exact scope. This filter runs ONLY
+// this story's new pure domain checks so they can be exercised explicitly
+// without touching that gate. No HTTP endpoint, live source, provider,
+// persistence, entitlement, title inference, property-count inference or
+// deployment is involved.
+if (args.Length == 1 && args[0] == "--market-sale-deduplication")
+{
+    var focusedDeduplicationChecks = await MarketSaleDeduplicationChecks.RunAsync();
+    Console.WriteLine($"{focusedDeduplicationChecks} MHP-NET-105 market sale deduplication checks passed (focused)");
+    return;
+}
+
+// MHP-NET-106 focused runner: the pure comparable cohort selection checks.
+// The canonical full suite also registers them below; this filter exercises
+// the new selection explicitly without touching any other story's gate. No
+// HTTP endpoint, live source, provider, persistence, entitlement, statistical
+// computation, title inference or property-count inference is involved.
+if (args.Length == 1 && args[0] == "--market-comparable-selection")
+{
+    var focusedSelectionChecks = await MarketComparableSelectionChecks.RunAsync();
+    Console.WriteLine($"{focusedSelectionChecks} MHP-NET-106 market comparable selection checks passed (focused)");
+    return;
+}
+
+// MHP-NET-107 focused runner: the pure per-transaction registered-rate statistics
+// checks (hand-calculated odd/even/endpoint values, linear P25/P75, the defined
+// 2-decimal half-up contract precision, bounded arithmetic, empty/non-positive/
+// overflow/precision rejections, outlier inclusion, determinism and input
+// immutability). The canonical full suite also registers them below. No HTTP
+// endpoint, live source, provider, persistence, entitlement, statistical
+// conclusion, title inference or property-count inference is involved.
+if (args.Length == 1 && args[0] == "--market-rate-statistics")
+{
+    var focusedStatisticsChecks = await MarketRateStatisticsChecks.RunAsync();
+    Console.WriteLine($"{focusedStatisticsChecks} MHP-NET-107 market rate statistics checks passed (focused)");
+    return;
+}
+
+// MHP-NET-108 focused runner: the pure suppression policy checks (boundaries,
+// exact zero vs missing, coverage suppression, distinct labels/denominators,
+// independence, validation and the five offline contract goldens). The
+// canonical full suite also registers them above. No HTTP endpoint, live
+// source, provider, persistence, entitlement or statistical computation.
+if (args.Length == 1 && args[0] == "--market-metric-suppression")
+{
+    var focusedSuppressionChecks = await MarketMetricSuppressionChecks.RunAsync();
+    Console.WriteLine($"{focusedSuppressionChecks} MHP-NET-108 market metric suppression checks passed (focused)");
+    return;
 }
 
 // MHP-NET-077 focused runner: the full suite has a pre-existing RED gate in
@@ -157,6 +250,103 @@ if (args.Length == 1 && args[0] == "--asr-parity")
     await parityApp.StopAsync();
     return;
 }
+
+// MHP-NET-096 focused runner: the canonical suite still stops at the same
+// pre-existing RED gate in RegistryTransactionPreviewCompatibilityChecks
+// (clean-at-HEAD web verification-trust.ts lacks VerificationRegistryBadgeView),
+// owned by foreign work outside this story's exact scope. This filter runs ONLY
+// the new MHP-NET-096 contract JSON consistency suite (closed seven ids, stable
+// order, exact fourteen-route inventory checked against PropertyApplication.cs,
+// synthetic provenance, limitations, fixture-join/no-clearance rules, forbidden
+// count/price/score/PII-shaped keys and the positive/unavailable/malformed
+// examples) so the acceptance can be exercised explicitly without touching that
+// foreign gate. No HTTP endpoint, live source, provider, persistence or client
+// cutover is involved.
+if (args.Length == 1 && args[0] == "--evidence-sources")
+{
+    var focusedChecks = await EvidenceSourceCatalogContractChecks.RunAsync();
+    Console.WriteLine($"{focusedChecks} evidence source catalog contract checks passed (focused)");
+    return;
+}
+
+// MHP-NET-097 focused runner: the canonical suite still stops at the same
+// pre-existing RED gate in RegistryTransactionPreviewCompatibilityChecks
+// (clean-at-HEAD web verification-trust.ts lacks VerificationRegistryBadgeView),
+// owned by foreign work outside this story's exact scope. This filter runs ONLY
+// this story's new pure domain/validator checks so the default catalog, exact
+// source filters, partial-payload rejection, unknown/duplicate/overlong inputs,
+// private/mutation/entitlement fields, bounded errors and no-echo/no-property-id
+// rules can be exercised explicitly without touching that gate. No HTTP endpoint,
+// live source, provider, persistence or client cutover is involved.
+if (args.Length == 1 && args[0] == "--evidence-source-catalog")
+{
+    var focusedChecks = await EvidenceSourceCatalogValidatorChecks.RunAsync();
+    Console.WriteLine($"{focusedChecks} evidence source catalog validator checks passed (focused)");
+    return;
+}
+
+// MHP-NET-098 focused runner: this story's application service composes the
+// NET097 catalog and is checked against the accepted NET096 contract. This
+// filter runs ONLY the new service checks (full catalog, exact single/multi
+// filters in canonical order, 404/400 mapping, missing-evidence
+// non-assessment, forbidden members, order/repeatability and cancellation) so
+// the acceptance can be exercised explicitly. No HTTP endpoint, live source,
+// provider, persistence or client cutover is involved.
+if (args.Length == 1 && args[0] == "--evidence-source-catalog-service")
+{
+    var focusedChecks = await EvidenceSourceCatalogServiceChecks.RunAsync();
+    Console.WriteLine($"{focusedChecks} evidence source catalog service checks passed (focused)");
+    return;
+}
+
+// MHP-NET-099 focused runner: boots the real numeric loopback host and runs
+// ONLY the new catalog HTTP endpoint checks (closed seven-source envelope,
+// exact single/multi/all filters in canonical order, 404 without echo,
+// duplicate/overlong/private/mutation/entitlement/oversized rejections with
+// bounded 400s, non-GET rejection inside the closed 200/400/404 status set,
+// forged headers granting nothing, unchanged neighbouring routes, DI wiring
+// and determinism). The canonical suite still stops at the same pre-existing
+// RED gate in RegistryTransactionPreviewCompatibilityChecks (clean-at-HEAD web
+// verification-trust.ts lacks VerificationRegistryBadgeView), owned by foreign
+// work outside this story's exact scope, so this filter exercises the new
+// acceptance explicitly. No live provider, persistence, identity, entitlement,
+// property association, client cutover or deployment is involved.
+if (args.Length == 1 && args[0] == "--evidence-endpoints")
+{
+    await using var evidenceApp = PropertyApplication.Build([], "http://127.0.0.1:0");
+    await evidenceApp.StartAsync();
+    var evidenceAddress = evidenceApp.Services.GetRequiredService<IServer>()
+        .Features.Get<IServerAddressesFeature>()!.Addresses.Single();
+    using var evidenceClient = new HttpClient { BaseAddress = new Uri(evidenceAddress) };
+    var focusedChecks = await EvidenceSourceCatalogEndpointChecks.RunAsync(
+        evidenceClient, evidenceApp.Services);
+    Console.WriteLine($"{focusedChecks} MHP-NET-099 endpoint checks passed (focused)");
+    await evidenceApp.StopAsync();
+    return;
+}
+
+    // MHP-NET-100 focused runner: boots the real numeric loopback host and runs
+    // ONLY the new cross-layer parity checks (contract/domain/HTTP inventory,
+    // canonical order and determinism, 404/400 bounded failures without echo,
+    // web LD-01..07 mapping or recorded vocabulary differences, mobile
+    // EvidenceSummarySchema fixtures/fallback, fail-closed missing coverage,
+    // recursive PII/entitlement/count/price/score key scans, exact domain member
+    // sets, no client copy into API source and non-vacuity predicates). No live
+    // provider, persistence, identity, entitlement, property association, client
+    // cutover or deployment is involved.
+    if (args.Length == 1 && args[0] == "--evidence-parity")
+    {
+        await using var parityApp = PropertyApplication.Build([], "http://127.0.0.1:0");
+        await parityApp.StartAsync();
+        var parityAddress = parityApp.Services.GetRequiredService<IServer>()
+            .Features.Get<IServerAddressesFeature>()!.Addresses.Single();
+        using var parityClient = new HttpClient { BaseAddress = new Uri(parityAddress) };
+        var focusedChecks = await EvidenceSourceCatalogParityChecks.RunAsync(
+            parityClient, parityApp.Services);
+        Console.WriteLine($"{focusedChecks} MHP-NET-100 evidence catalog cross-layer parity checks passed (focused)");
+        await parityApp.StopAsync();
+        return;
+    }
 
 // MHP-NET-082 focused runner: the canonical suite still stops at the same
 // pre-existing RED gate in RegistryTransactionPreviewCompatibilityChecks
@@ -768,6 +958,54 @@ try
     // contract-shape-only bounded 404s because they are not live lookup ids.
     checks += await AsrParityChecks.RunAsync(client);
 
+    // MHP-NET-096: contract JSON consistency for the seven-source evidence
+    // catalog. It reads the accepted contract, asserts closed ids/stable order,
+    // the exact fourteen-route inventory against PropertyApplication.cs, synthetic
+    // provenance, limitations, no-clearance/no-fixture-join rules, forbidden
+    // count/price/score/PII-shaped keys and the positive/unavailable/malformed
+    // examples. No endpoint, live source or client cutover is exercised.
+    checks += await EvidenceSourceCatalogContractChecks.RunAsync();
+
+    // MHP-NET-097: pure typed evidence source catalog domain types and strict
+    // input validator. Exercises the default catalog, exact single/multi source
+    // filters, partial-payload rejection, unknown names, duplicates, overlong
+    // inputs, private/mutation/entitlement fields, bounded client-safe errors,
+    // no-echo and the no-property-id rule. No HTTP endpoint, live source,
+    // provider, persistence or client cutover is exercised here
+    // (the catalog is planning/metadata only; a route would be a separate story).
+    checks += await EvidenceSourceCatalogValidatorChecks.RunAsync();
+
+    // MHP-NET-098: application service over the NET097 catalog, composed and
+    // checked against the accepted NET096 contract JSON. Exercises the full
+    // catalog, exact single/multi filters in canonical order, 404/400 mapping
+    // for unknown/malformed input, missing-evidence non-assessment, forbidden
+    // count/price/score/PII/property members, order/repeatability and
+    // cancellation. Pure: no HTTP endpoint, live source, provider, persistence
+    // or client cutover.
+    checks += await EvidenceSourceCatalogServiceChecks.RunAsync();
+
+    // MHP-NET-099: real numeric-loopback HTTP checks for GET
+    // /property/preview/evidence/sources. The endpoint serves the accepted
+    // NET096 contract envelope through the frozen NET097 validator and the
+    // NET098 service: full catalog, exact single/multi/all filters in
+    // canonical order, 404 without echo for unknown ids, bounded 400s for
+    // duplicates/overlong/private/mutation/entitlement/oversized inputs,
+    // non-GET rejection inside the closed status set, forged-header denial,
+    // unchanged neighbouring routes, DI wiring and determinism. No live
+    // provider, persistence, identity, entitlement, property association,
+    // client cutover or deployment is involved.
+    checks += await EvidenceSourceCatalogEndpointChecks.RunAsync(client, app.Services);
+
+    // MHP-NET-100: cross-layer coverage/disclosure parity over the same real
+    // loopback endpoint. Re-runs the inventory/filter/failure contract, then
+    // reconciles the domain and HTTP catalogs with the accepted contract, the
+    // implemented route map, the ignored web LD-01..07 array and the mobile
+    // EvidenceSummarySchema fixtures/fallback. Records genuine vocabulary
+    // differences, proves missing coverage is never zero/clearance, scans all
+    // responses for PII/entitlement/count/price/score keys at any depth, pins
+    // stable canonical order and keeps client code private/unmodified.
+    checks += await EvidenceSourceCatalogParityChecks.RunAsync(client, app.Services);
+
     // MHP-NET-065: accepted NET061 web/mobile compatibility over the real
     // registry transactions and encumbrance loopback routes. Web verification
     // badge and mobile bottom-sheet summary vocabularies are read-only; the
@@ -1002,6 +1240,76 @@ checks += await LocaleAndUnitsValidatorChecks.RunAsync();
 // and non-coercion checks. No HTTP endpoint, provider, persistence or
 // client cutover in this slice (NET063 service, NET064 route, NET065 parity).
 checks += await RegistryTransactionValidatorChecks.RunAsync();
+
+// MHP-NET-102: pure typed synthetic market sample preview, typed request and
+// errors, and a pure validator against every accepted NET101 example with
+// contract parity, closed-vocabulary, partial-payload, hostile-payload, no-echo,
+// bounded-error and immutability checks. No HTTP endpoint, real data, entitlement,
+// title inference, property-count inference, provider or client cutover in this
+// slice (NET103 classifier, NET104 aggregation, NET105 service, NET106 route later).
+checks += await MarketSampleValidatorChecks.RunAsync();
+
+// MHP-NET-103: pure eligibility classifier over the accepted typed request,
+// with contract parity for the seven closed reason codes, all document kinds,
+// bundle/fractional allocation states, explicit supersession, duplicate
+// documentKey dedup, rate-sample exclusion precedence, envelope rejection,
+// determinism, order independence, immutability and no suppression behaviour.
+// No HTTP endpoint, live source, provider, persistence, entitlement, title
+// inference, property-count inference, deployment or client cutover in this
+// slice (NET104 aggregation, NET105 service, NET106 route later).
+checks += await MarketSampleEligibilityChecks.RunAsync();
+
+// MHP-NET-104: pure recorded-area normalization over the accepted NET101 area
+// units/bases and NET056 exact locale helpers, with the full basis x unit matrix,
+// exact rational conversions, half-up 6-decimal rendering that preserves basis,
+// integer results that are never rounded, zero/negative/overflow rejection,
+// flat-plot denominator reconciliation, determinism, immutability and exact
+// round trips. No HTTP endpoint, live source, provider, persistence, entitlement,
+// title inference, property-count inference, deployment or client cutover in this
+// slice (NET105 service, NET106 route later).
+checks += await MarketAreaNormalizationChecks.RunAsync();
+
+// MHP-NET-105: pure explicit synthetic documentKey deduplication and
+// correction resolution. Reuses the accepted MHP-NET-103 envelope and
+// per-record eligibility, adds exact-key duplicate equivalence, conflicting-
+// duplicate exclusion, explicit supersedes chains/cycles/ambiguous multi-
+// superseder components, joint-party once semantics, deterministic ordinal
+// grouping and closed vocabularies. No HTTP endpoint, live source, provider,
+// persistence, entitlement, title inference, property-count inference,
+// deployment or client cutover in this slice (NET106 route/parity later).
+checks += await MarketSaleDeduplicationChecks.RunAsync();
+
+// MHP-NET-106: pure comparable cohort selection over the accepted MHP-NET-102
+// typed request. Reuses the reviewed MHP-NET-103 envelope/eligibility,
+// MHP-NET-105 explicit-key deduplication/correction resolution and
+// MHP-NET-104 exact-rational area normalization; selects only counted, rate-
+// eligible keys that match the requested class, basis, geography precision and
+// inclusive window exactly; assigns one explicit per-basis size band from exact
+// normalized area; reports closed exclusion reason counts with no document
+// identifiers/keys/private values and per-band count/rate states under the
+// proposed synthetic 5/10 thresholds. No median/mean/percentile, statistical
+// conclusion, title, ownership or property-count inference is produced. No
+// HTTP endpoint, live source, provider, persistence, entitlement or client
+// cutover in this slice.
+checks += await MarketComparableSelectionChecks.RunAsync();
+
+// MHP-NET-107: pure per-transaction registered-rate statistics over the accepted
+// MHP-NET-101 normalized rates. Computes the unweighted mean, median and
+// linear-interpolated P25/P75 with sample n using decimal bounded arithmetic and
+// a defined 2-decimal half-up output precision; includes every input (no silent
+// outlier removal) and fails closed with no metric on empty/invalid input. No
+// HTTP endpoint, live source, provider, persistence, entitlement or client
+// cutover in this slice.
+checks += await MarketRateStatisticsChecks.RunAsync();
+
+// MHP-NET-108: pure synthetic metric-suppression policy over the accepted
+// MHP-NET-101 aggregate shape. Applies the proposed n>=10 price / n>=5 count
+// fixture floors, thin/missing/partial/restricted coverage suppression, exact
+// ZERO_RECORDED zero-vs-missing rules and the distinct price/count/ASR/asking
+// labels and denominators; validates the five accepted contract goldens
+// offline. No HTTP endpoint, live source, provider, persistence, entitlement,
+// statistical computation, title inference or property-count inference.
+checks += await MarketMetricSuppressionChecks.RunAsync();
 
 // MHP-NET-067: pure typed Record of Rights (7/12), cultivable-area and Ferfar
 // mutation domain models and validators against every accepted NET066 request

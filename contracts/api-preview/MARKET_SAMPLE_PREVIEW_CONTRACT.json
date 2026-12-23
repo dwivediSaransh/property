@@ -1,0 +1,1360 @@
+{
+  "contract": "property-market-sample-preview",
+  "version": 1,
+  "story": "MHP-NET-101",
+  "languageNeutral": true,
+  "status": "planning-contract-candidate-pending-independent-review",
+  "title": "Synthetic registered-market sample and aggregate contract for the Property .NET preview API",
+  "boundary": {
+    "runtimeEndpointInThisSlice": false,
+    "provenanceOnly": true,
+    "noRealInputs": true,
+    "noIngestionOfRealRecords": true,
+    "noSourceLicence": true,
+    "noPaidEntitlement": true,
+    "noDeployment": true,
+    "noRealMarketRecommendation": true,
+    "noDataRelease": true,
+    "noTitleInference": true,
+    "neverInferPropertyCount": true,
+    "noChangeToOriginalProductGates": true,
+    "noClientCutover": true,
+    "executionBoundary": "Language-neutral planning contract only. A later slice may implement GET /property/preview/market/snapshot as an internal synthetic numeric-loopback read-only preview over numeric loopback, never over a live provider, persisted record or real market recommendation. This document implements, serves, accepts or waives nothing.",
+    "gatesUnwaived": "Original product gates (including G04/G05/G07), IGR source-rights review, statistical methodology review, Maharashtra legal approval, title approval and human linguistic/UX sign-off remain in force. Nothing here approves title, ownership, litigation, encumbrance, tax or clearance conclusions.",
+    "timeboxMinutes": 50,
+    "predecessors": [
+      "MHP-NET-060",
+      "MHP-NET-065",
+      "MHP-NET-095"
+    ],
+    "acceptanceState": "Submitted as Done Candidate for independent matching-source review. Downstream slices must treat this document as accepted only after that review records Done.",
+    "noLiveRegistrationIndex": true,
+    "noStatisticalOrLegalSignoff": true,
+    "proposedFixturesAreNotApprovedMethodology": true
+  },
+  "inspectionSources": [
+    {
+      "path": "autopilot/projects/property/backend/SYNTHETIC_MARKET_INTELLIGENCE_SPRINT_PLAN.json",
+      "usedFor": "Owner-authorized sprint plan and MHP-NET-101 scope, predecessor chain and acceptance wording. Read-only; not edited."
+    },
+    {
+      "path": "Property.Api/Domain/RegistryTransactionPreview.cs",
+      "usedFor": "Current source types for the five closed deed kinds, three coverage states, three consideration availability states, SRO fixtures, zero-vs-unavailable copy and synthetic provenance."
+    },
+    {
+      "path": "Property.Api/Domain/LocaleAndUnitsPreview.cs",
+      "usedFor": "Current source types for Guntha/SqFt/Acre/Hectare, exact rational conversions, en/mr locale handling and the 1e12 numeric bound."
+    },
+    {
+      "path": "Property.Api/Domain/AsrValuationPreview.cs",
+      "usedFor": "Current ASR types: closed unit/state enums, AVAILABLE requiring a positive finite rate, UNAVAILABLE/NOT_INDEXED null rules, LD-04 copy and pending gates."
+    },
+    {
+      "path": "Property.Api/PropertyApplication.cs",
+      "usedFor": "Existing /property/preview/valuation/asr and /property/preview/valuation/stamp-duty route registrations and the numeric-loopback transport idiom."
+    },
+    {
+      "path": "contracts/api-preview/ASR_VALUATION_PREVIEW_CONTRACT.json",
+      "usedFor": "Accepted contract vocabulary: provenance block, closed enums, LD-04 verbatim English/Marathi, pending gates, forbidden keys and exact-example style."
+    },
+    {
+      "path": "contracts/api-preview/REGISTRY_TRANSACTION_PREVIEW_CONTRACT.json",
+      "usedFor": "Index II deed entry shape, SRO fixtures, coverage states and zero/unavailable semantics."
+    },
+    {
+      "path": "contracts/api-preview/LOCALE_AND_UNITS_PREVIEW_CONTRACT.json",
+      "usedFor": "Supported land units, canonical SqFt base, exact conversions and no-double arithmetic rule."
+    },
+    {
+      "path": "autopilot/projects/property/docs/ANALYTICS_METHODOLOGY.md",
+      "usedFor": "Metric definitions, proposed n>=10 price and n>=5 count thresholds, available/thin/partial/unavailable states and price-independence rules."
+    },
+    {
+      "path": "autopilot/projects/property/docs/SOCIETY_PRICES_METHODOLOGY.md",
+      "usedFor": "Class/area-basis matching rules, per-unit rates and the three separate price disclosures."
+    },
+    {
+      "path": "autopilot/projects/property/docs/VERIFICATION_AND_MARKET_API_CONTRACTS.md",
+      "usedFor": "Proposed market snapshot shape: saleDeedCount null means missing not 0, eligibleSample<10 suppressed, and independent source statuses."
+    },
+    {
+      "path": "autopilot/projects/property/product/METRIC_CATALOG.csv",
+      "usedFor": "Proposal-only metric rows: REG_PRICE_MEDIAN/REG_SALES_N thresholds, states and non-unique-property caveats. Proposals only, not approved methodology."
+    },
+    {
+      "path": "autopilot/projects/property/docs/DATA_RIGHTS_AND_TRUTH_POLICY.md",
+      "usedFor": "Data-rights and truth boundaries: registered sale rate vs asking vs ASR, missing months not zero, and no automated clearance."
+    }
+  ],
+  "inspectedFindings": {
+    "sourceTypes": "RegistryTransactionPreview.cs closes deed kinds to SALE_DEED, MORTGAGE_DEED, RELEASE_DEED, LEASE_DEED and CHARGE_DEED; coverage to RECORDED_COUNT, ZERO_RECORDED and UNAVAILABLE; consideration availability to DISCLOSED, UNAVAILABLE and SUPPRESSED. LocaleAndUnitsPreview.cs closes land units to Guntha, SqFt, Acre and Hectare with exact rational conversions and en/mr locales. AsrValuationPreview.cs closes units to INR_PER_CARPET_SQFT and INR_PER_LAND_SQM and states to AVAILABLE, UNAVAILABLE and NOT_INDEXED.",
+    "existingRoutes": "PropertyApplication.cs already registers GET /property/preview/valuation/asr and GET /property/preview/valuation/stamp-duty under the numeric loopback host. No /property/preview/market/snapshot route and no MarketSamplePreview type exist in the standalone checkout.",
+    "thresholds": "ANALYTICS_METHODOLOGY.md proposes n>=10 eligible records for price metrics and n>=5 for counts, with Available/Thin/Partial/Unavailable states and an explicit zero-vs-missing rule. METRIC_CATALOG.csv repeats the same proposals as planning-only rows. These are conservative synthetic fixture thresholds, not approved real-market methodology.",
+    "priceIndependence": "ASR, shortlist and discovery contracts keep asking price, registered consideration and ASR guidance as independent disclosures; LD-04 states that absence, zero or equality of one never implies another. The market aggregate must preserve that separation.",
+    "zeroVsMissing": "RegistryCoverageFormatter emits ZERO_RECORDED only for a covered exact zero and UNAVAILABLE for null/negative/non-finite counts; VERIFICATION_AND_MARKET_API_CONTRACTS.md repeats that saleDeedCount null means missing, not 0.",
+    "gap": "No market-sample contract or implementation exists yet. This document defines the closed schema and golden outcomes only; MHP-NET-102 onward implement types, classification, normalization, deduplication, statistics, suppression, partitioning, fixtures, service and HTTP."
+  },
+  "provenance": {
+    "kind": "SYNTHETIC_LOCAL_PREVIEW",
+    "notLive": true,
+    "noSourceRightsClaim": true,
+    "noOfficialValuationClaim": true,
+    "noTitleApprovalClaim": true,
+    "noLegalAdviceClaim": true,
+    "noPriceInferenceClaim": true,
+    "noRealInputs": true,
+    "statement": "Every sample, fixture, example and later projection is a synthetic planning marker. No value is a live registration extract, authentic record, official valuation, title, ownership, litigation, encumbrance, tax or clearance conclusion, real price or real market recommendation.",
+    "citedProductStories": [
+      {
+        "id": "MHP-NET-060",
+        "title": "Registry and encumbrance preview foundations",
+        "canonicalStatus": "Done",
+        "useHere": "closed deed/consideration/coverage vocabulary and provenance pattern"
+      },
+      {
+        "id": "MHP-NET-065",
+        "title": "Localized registry badge parity",
+        "canonicalStatus": "Done",
+        "useHere": "locale and display vocabulary reuse"
+      },
+      {
+        "id": "MHP-NET-091",
+        "title": "Accept the ASR and stamp-duty preview contract",
+        "canonicalStatus": "Done",
+        "useHere": "ASR units, states, LD-04 and pending-gate conventions"
+      },
+      {
+        "id": "MHP-NET-095",
+        "title": "Prove ASR contract parity across web and mobile",
+        "canonicalStatus": "Done",
+        "useHere": "predecessor and review discipline"
+      }
+    ]
+  },
+  "closedEnums": {
+    "documentKinds": [
+      "SALE_DEED",
+      "MORTGAGE_DEED",
+      "RELEASE_DEED",
+      "LEASE_DEED",
+      "CHARGE_DEED",
+      "GIFT_DEED",
+      "POA_EXECUTION",
+      "PARTITION_DEED"
+    ],
+    "nonSaleKinds": [
+      "MORTGAGE_DEED",
+      "RELEASE_DEED",
+      "LEASE_DEED",
+      "CHARGE_DEED",
+      "GIFT_DEED",
+      "POA_EXECUTION",
+      "PARTITION_DEED"
+    ],
+    "eligibleKinds": [
+      "SALE_DEED"
+    ],
+    "propertyClasses": [
+      "PRIMARY_FLAT",
+      "RESALE_FLAT",
+      "INDEPENDENT_HOUSE",
+      "AGRICULTURAL_PARCEL",
+      "NA_RESIDENTIAL_PLOT",
+      "COMMERCIAL_UNIT"
+    ],
+    "areaBases": [
+      "CARPET_SQFT",
+      "BUILTUP_SQFT",
+      "SUPERBUILTUP_SQFT",
+      "LAND_SQFT",
+      "LAND_SQM",
+      "LAND_ACRE",
+      "LAND_HECTARE",
+      "LAND_GUNTHA"
+    ],
+    "areaUnits": [
+      "SqFt",
+      "SqM",
+      "Acre",
+      "Guntha",
+      "Hectare"
+    ],
+    "considerationAvailability": [
+      "DISCLOSED",
+      "UNAVAILABLE",
+      "SUPPRESSED"
+    ],
+    "coverageStates": [
+      "RECORDED_COUNT",
+      "ZERO_RECORDED",
+      "UNAVAILABLE",
+      "PARTIAL",
+      "RESTRICTED"
+    ],
+    "countStates": [
+      "REPORTED",
+      "SUPPRESSED",
+      "UNAVAILABLE"
+    ],
+    "rateStates": [
+      "AVAILABLE",
+      "SUPPRESSED",
+      "UNAVAILABLE"
+    ],
+    "asrStates": [
+      "AVAILABLE",
+      "UNAVAILABLE",
+      "NOT_INDEXED"
+    ],
+    "askingStates": [
+      "AVAILABLE",
+      "UNAVAILABLE"
+    ],
+    "metricStates": [
+      "AVAILABLE",
+      "THIN",
+      "PARTIAL",
+      "UNAVAILABLE",
+      "RESTRICTED"
+    ],
+    "suppressionReasons": [
+      "THIN_SAMPLE",
+      "NO_ELIGIBLE_DOCUMENTS",
+      "COVERAGE_NOT_COMPLETE",
+      "COVERAGE_PARTIAL",
+      "COVERAGE_RESTRICTED"
+    ],
+    "eligibilityReasons": [
+      "EXCLUDED_DOCUMENT_KIND",
+      "EXCLUDED_BUNDLE_UNALLOCATABLE",
+      "EXCLUDED_FRACTIONAL_UNALLOCATABLE",
+      "EXCLUDED_SUPERSEDED_DOCUMENT",
+      "RATE_EXCLUDED_CONSIDERATION_SUPPRESSED",
+      "RATE_EXCLUDED_CONSIDERATION_UNAVAILABLE",
+      "RATE_EXCLUDED_AREA_UNKNOWN_OR_UNSUPPORTED"
+    ],
+    "exampleClasses": [
+      "positive",
+      "negative",
+      "zero",
+      "missing",
+      "suppressed"
+    ],
+    "exampleDirections": [
+      "response"
+    ],
+    "errorCodes": [
+      "INVALID_QUERY",
+      "INVALID_IDENTIFIER",
+      "INVALID_PROPERTY_CLASS",
+      "INVALID_AREA_BASIS",
+      "INVALID_AREA_UNIT",
+      "INVALID_CONSIDERATION",
+      "INVALID_DATE",
+      "INVALID_COVERAGE",
+      "INVALID_FIXTURE_ID",
+      "UNKNOWN_FIELDS_PRESENT",
+      "PRIVATE_FIELDS_PRESENT",
+      "MUTATION_FIELDS_PRESENT",
+      "SOURCE_RIGHTS_DENIED",
+      "UNKNOWN_FIXTURE_ID"
+    ],
+    "httpStatuses": [
+      200,
+      400,
+      403,
+      404
+    ],
+    "locales": [
+      "en",
+      "mr"
+    ],
+    "aggregationMetricKinds": [
+      "SALE_DOCUMENT_COUNT",
+      "REGISTERED_RATE",
+      "ASR_GUIDANCE",
+      "LISTING_ASKING"
+    ]
+  },
+  "units": {
+    "currency": "INR",
+    "moneyRepresentation": "integer rupees (no paise); absent money is JSON null, never 0",
+    "askingPriceUnit": "INR_RUPEES",
+    "considerationUnit": "INR_RUPEES",
+    "rateUnits": [
+      "INR_PER_CARPET_SQFT",
+      "INR_PER_LAND_SQM"
+    ],
+    "areaUnits": [
+      "SqFt",
+      "SqM",
+      "Acre",
+      "Guntha",
+      "Hectare"
+    ],
+    "areaBasisRule": "An area basis names the measured dimension and class relationship (carpet, built-up, super-built-up or land). Source unit is retained and converted only in the later normalization slice, never by mixing bases.",
+    "dateFormat": "ISO-8601 date YYYY-MM-DD for registration dates; ISO-8601 UTC with milliseconds for asOf timestamps",
+    "countRepresentation": "non-negative integer; null means unavailable/suppressed, never zero",
+    "proposedThresholds": {
+      "priceMinN": 10,
+      "countMinN": 5,
+      "status": "SYNTHETIC_FIXTURE_PROPOSAL_NOT_APPROVED_METHODOLOGY"
+    },
+    "localePolicy": {
+      "canonical": [
+        "en",
+        "mr"
+      ],
+      "default": "en",
+      "rejected": [
+        "hi-IN"
+      ],
+      "rule": "Only primary subtags en and mr are accepted; unsupported locales are rejected with INVALID_LOCALE and never silently mapped."
+    },
+    "explicitUnitRule": "Bare numbers are never self-describing: money is INR rupees, rates are INR per the labelled area basis, and counts are integers. Every response carries currency and unit labels where a number is present."
+  },
+  "documentSchema": {
+    "description": "Closed synthetic input document shape. Later slices implement classification (103), normalization (104), deduplication (105), selection (106), statistics (107), suppression (108) and fixture read models (110) against this schema.",
+    "required": [
+      "documentId",
+      "documentKey",
+      "documentKind",
+      "registrationDate",
+      "consideration",
+      "area",
+      "propertyClass",
+      "geography",
+      "sourceFixtureIds"
+    ],
+    "fields": {
+      "documentId": "string, stable synthetic id, pattern ^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+      "documentKey": "string, required stable dedup key; distinct documentKey values are distinct documents until the explicit 105 correction/supersession policy is applied",
+      "documentKind": "one of closedEnums.documentKinds",
+      "registrationDate": "string, ISO-8601 date YYYY-MM-DD; must be a real calendar date and not in the future relative to asOf",
+      "consideration": {
+        "amountInr": "integer|null; positive when availability is DISCLOSED, null when UNAVAILABLE or SUPPRESSED",
+        "currency": "INR",
+        "availability": "one of DISCLOSED, UNAVAILABLE, SUPPRESSED"
+      },
+      "area": {
+        "value": "decimal string or number; finite, non-negative; zero allowed only with a stated LAND_* exception code",
+        "unit": "one of areaUnits",
+        "basis": "one of areaBases; basis must be dimensionally compatible with unit (CARPET_SQFT/BUILTUP_SQFT/SUPERBUILTUP_SQFT require SqFt; LAND_* require SqFt, SqM, Acre, Guntha or Hectare)"
+      },
+      "propertyClass": "one of closedEnums.propertyClasses",
+      "geography": {
+        "sroCode": "string, one of the synthetic SRO fixtures",
+        "district": "string, non-empty",
+        "taluka": "string, non-empty",
+        "locality": "string|null, never used to infer an SRO or property count"
+      },
+      "sourceFixtureIds": "non-empty array of stable synthetic fixture id strings; no real record ids and no cross-source join keys",
+      "bundle": {
+        "isBundle": "boolean",
+        "allocationStatus": "ALLOCATABLE|UNALLOCATABLE|UNKNOWN"
+      },
+      "fractionalShare": "decimal|null; present only for an explicitly fractional record, never inferred",
+      "supersedes": "string|null, an explicit documentKey; supersedes chains are explicit and never fuzzy",
+      "jointPartyCount": "non-negative integer; role labels only, no party names or identifiers"
+    },
+    "forbiddenFields": [
+      "ownerPhone",
+      "ownerEmail",
+      "ownerName",
+      "governmentId",
+      "aadhaar",
+      "aadhaarNumber",
+      "pan",
+      "directContactAddress",
+      "sellerContact",
+      "contactPhone",
+      "contactEmail",
+      "password",
+      "token",
+      "accessToken",
+      "refreshToken",
+      "apiKey",
+      "authorization",
+      "otp",
+      "titleVerified",
+      "verifiedOwnership",
+      "clearTitle",
+      "noLitigation",
+      "governmentCertified",
+      "legalOpinion",
+      "grantEntitlement",
+      "bypassEntitlement",
+      "entitlement",
+      "permissions",
+      "role",
+      "userId",
+      "principal",
+      "isAdmin",
+      "approved",
+      "verified"
+    ],
+    "nonCoercion": [
+      "A missing, null, suppressed or unavailable consideration is never replaced by 0 and never used to derive a rate.",
+      "A missing, partial or restricted coverage is never represented as ZERO_RECORDED or RECORDED_COUNT.",
+      "A bundle or fractional record is never split, reallocated or counted without the explicit 105 policy.",
+      "No document kind is inferred from a date, amount, area or text fragment.",
+      "No property count or title conclusion is derived from the number of documents."
+    ]
+  },
+  "aggregateSchema": {
+    "description": "Closed synthetic aggregate response. The four public measures are independent: saleDocumentCount, registeredRate, asr and asking. Null means unavailable or suppressed, never zero.",
+    "requiredTopLevel": [
+      "operation",
+      "asOf",
+      "version",
+      "provenance",
+      "coverage",
+      "saleDocumentCount",
+      "registeredRate",
+      "asr",
+      "asking",
+      "sourceFixtureIds",
+      "disclosures",
+      "pendingHumanGates"
+    ],
+    "operation": "GET_MARKET_SAMPLE_PREVIEW",
+    "asOf": "ISO-8601 UTC timestamp with milliseconds; fixed per synthetic snapshot",
+    "version": "synthetic snapshot version string; late registrations change an earlier snapshot, so version and asOf are mandatory",
+    "coverage": {
+      "state": "one of RECORDED_COUNT, ZERO_RECORDED, UNAVAILABLE, PARTIAL, RESTRICTED",
+      "countLabel": "bounded client-safe label",
+      "notice": "bounded client-safe notice; zero vs missing vs suppressed is explicit",
+      "windowFrom": "YYYY-MM-DD",
+      "windowTo": "YYYY-MM-DD",
+      "asOf": "ISO-8601 UTC timestamp"
+    },
+    "saleDocumentCount": {
+      "value": "non-negative integer|null; 0 only for ZERO_RECORDED; null for UNAVAILABLE/PARTIAL/RESTRICTED or a suppressed thin count",
+      "state": "REPORTED|SUPPRESSED|UNAVAILABLE",
+      "reason": "string|null from suppressionReasons or coverage reason",
+      "n": "integer|null, the underlying eligible distinct document key count before any reporting suppression"
+    },
+    "registeredRate": {
+      "state": "AVAILABLE|SUPPRESSED|UNAVAILABLE",
+      "n": "integer|null, rate-eligible document count (disclosed consideration and compatible area); may be smaller than saleDocumentCount",
+      "median": "positive decimal|null",
+      "p25": "positive decimal|null",
+      "p75": "positive decimal|null",
+      "mean": "positive decimal|null; marked outlier-sensitive",
+      "suppressed": "boolean",
+      "reason": "string|null",
+      "basis": "the exact propertyClass, areaBasis, geography and window used; no mixed basis or class",
+      "thresholds": {
+        "priceMinN": 10,
+        "countMinN": 5,
+        "policy": "SYNTHETIC_FIXTURE_PROPOSAL_NOT_APPROVED_METHODOLOGY"
+      }
+    },
+    "asr": "closed ASR object: AVAILABLE with positive finite ratePerUnit, unit, effectiveDate, fiscalYear, zoneLabel, propertyCategory and purpose; UNAVAILABLE/NOT_INDEXED with reason and all five value fields null. Independent of registeredRate and asking.",
+    "asking": "closed asking object: AVAILABLE with positive integer amountInr, INR_RUPEES and basis; UNAVAILABLE with reason and null amount/unit/basis. Independent of registeredRate and ASR.",
+    "sourceFixtureIds": "non-empty array of synthetic fixture ids that support the aggregate; no real ids and no cross-source join claims",
+    "disclosures": "the closed disclosure block, including verbatim LD-04 English/Marathi and noDifferencingNotice",
+    "pendingHumanGates": "array of stable gate ids",
+    "nonCoercion": [
+      "Missing coverage is never zero, never suppressed-as-zero and never inferred from asking price or ASR.",
+      "An exact ZERO_RECORDED count is 0 only when the window is fully covered and no eligible sale documents exist.",
+      "A thin complete sample reports the count and suppresses price metrics with null values and reason THIN_SAMPLE; it never emits a mean or median.",
+      "Restricted/partial coverage releases no count, rate, ASR or asking value.",
+      "ASR AVAILABLE does not imply registeredRate AVAILABLE and vice versa; asking AVAILABLE does not imply either.",
+      "No metric is computed on empty data; no empty-cell mean, median or percentile is emitted."
+    ],
+    "provenance": "the closed synthetic provenance block (SYNTHETIC_LOCAL_PREVIEW, notLive, noSourceRightsClaim, noOfficialValuationClaim, noTitleApprovalClaim, noLegalAdviceClaim, noPriceInferenceClaim and statement)"
+  },
+  "eligibilityRules": {
+    "summary": "A SALE_DEED with a valid closed kind, real registration date, allowed geography and source fixture ids is a sale document for the count. It contributes to the rate sample only when consideration is DISCLOSED and area is present with a compatible basis/unit. This is the contract-level rule that MHP-NET-103 classifier and MHP-NET-105 dedupe must implement; this slice implements none of it.",
+    "countRules": [
+      "Only documentKind SALE_DEED counts as an eligible sale document.",
+      "Non-sale kinds (MORTGAGE_DEED, RELEASE_DEED, LEASE_DEED, CHARGE_DEED, GIFT_DEED, POA_EXECUTION, PARTITION_DEED) are excluded with EXCLUDED_DOCUMENT_KIND.",
+      "A bundle with allocationStatus UNALLOCATABLE or UNKNOWN is excluded with EXCLUDED_BUNDLE_UNALLOCATABLE.",
+      "A fractional record with an unallocatable or unknown share is excluded with EXCLUDED_FRACTIONAL_UNALLOCATABLE.",
+      "An explicit supersedes chain counts only the terminal live document; superseded documents are excluded with EXCLUDED_SUPERSEDED_DOCUMENT.",
+      "Distinct documentKey values count once; duplicate/joint-party records do not multiply the count.",
+      "A document with an invalid/missing date, geography or source fixture id is rejected, not counted."
+    ],
+    "rateRules": [
+      "Rate eligibility requires availability DISCLOSED and a positive finite amountInr.",
+      "Rate eligibility requires area with a non-negative finite value and a basis/unit pair from closedEnums.areaBases/areaUnits that is dimensionally compatible.",
+      "Consideration SUPPRESSED or UNAVAILABLE excludes the document from the rate sample with RATE_EXCLUDED_CONSIDERATION_SUPPRESSED or RATE_EXCLUDED_CONSIDERATION_UNAVAILABLE, but it may still count as a sale document.",
+      "Unknown/unsupported area or basis excludes from the rate sample with RATE_EXCLUDED_AREA_UNKNOWN_OR_UNSUPPORTED, but may still count.",
+      "No fuzzy matching, no inferred class/geography, no property-count inference and no input mutation."
+    ],
+    "reasonCodes": [
+      "EXCLUDED_DOCUMENT_KIND",
+      "EXCLUDED_BUNDLE_UNALLOCATABLE",
+      "EXCLUDED_FRACTIONAL_UNALLOCATABLE",
+      "EXCLUDED_SUPERSEDED_DOCUMENT",
+      "RATE_EXCLUDED_CONSIDERATION_SUPPRESSED",
+      "RATE_EXCLUDED_CONSIDERATION_UNAVAILABLE",
+      "RATE_EXCLUDED_AREA_UNKNOWN_OR_UNSUPPORTED"
+    ]
+  },
+  "suppressionRules": {
+    "summary": "Synthetic fixture policy only. Price metrics need n>=10 rate-eligible documents; counts need n>=5 distinct sale document keys. Coverage states PARTIAL/RESTRICTED/UNAVAILABLE suppress all public measures. An exact zero is reported only for a fully covered ZERO_RECORDED window.",
+    "priceMinN": 10,
+    "countMinN": 5,
+    "thin": "COMPLETE coverage with count n in 1..4: saleDocumentCount is SUPPRESSED/null with THIN_SAMPLE. COMPLETE coverage with count n in 5..9: saleDocumentCount is REPORTED, while registeredRate is SUPPRESSED with null metrics and reason THIN_SAMPLE.",
+    "zero": "ZERO_RECORDED with 0 eligible sale documents: saleDocumentCount is 0/REPORTED; registeredRate is UNAVAILABLE with null metrics and reason NO_ELIGIBLE_DOCUMENTS; suppressed is false because this is an exact zero, not a thin sample.",
+    "missing": "UNAVAILABLE/PARTIAL/RESTRICTED: saleDocumentCount value/state null/SUPPRESSED or UNAVAILABLE with the coverage reason; registeredRate n/metrics null; asr and asking null with their own reasons. Never 0.",
+    "noDifferencing": "Partitions are fixed and non-overlapping; suppressed cells must not be recoverable by differencing adjacent queries.",
+    "thresholdStatus": "Proposed synthetic fixture thresholds, not approved statistical methodology or a real-release guarantee.",
+    "noPrivacyPromise": "Suppression is a fixture policy, not a promise of statistical disclosure control or privacy for real data."
+  },
+  "fixtures": {
+    "scenarios": [
+      {
+        "id": "market-positive-adequate",
+        "documentCount": 12,
+        "documentKinds": {
+          "SALE_DEED": 12
+        },
+        "rateEligibleCount": 12,
+        "coverage": "RECORDED_COUNT",
+        "propertyClass": "RESALE_FLAT",
+        "areaBasis": "CARPET_SQFT",
+        "asr": "AVAILABLE",
+        "asking": "AVAILABLE"
+      },
+      {
+        "id": "market-negative-thin",
+        "documentCount": 9,
+        "documentKinds": {
+          "SALE_DEED": 9
+        },
+        "rateEligibleCount": 9,
+        "coverage": "RECORDED_COUNT",
+        "propertyClass": "RESALE_FLAT",
+        "areaBasis": "CARPET_SQFT",
+        "asr": "AVAILABLE",
+        "asking": "AVAILABLE"
+      },
+      {
+        "id": "market-zero-covered",
+        "documentCount": 0,
+        "documentKinds": {},
+        "rateEligibleCount": 0,
+        "coverage": "ZERO_RECORDED",
+        "propertyClass": "NA_RESIDENTIAL_PLOT",
+        "areaBasis": "LAND_SQM",
+        "asr": "AVAILABLE",
+        "asking": "UNAVAILABLE"
+      },
+      {
+        "id": "market-missing-coverage",
+        "documentCount": null,
+        "documentKinds": {},
+        "rateEligibleCount": null,
+        "coverage": "UNAVAILABLE",
+        "propertyClass": "RESALE_FLAT",
+        "areaBasis": "CARPET_SQFT",
+        "asr": "UNAVAILABLE",
+        "asking": "UNAVAILABLE"
+      },
+      {
+        "id": "market-suppressed-restricted",
+        "documentCount": null,
+        "documentKinds": {},
+        "rateEligibleCount": null,
+        "coverage": "RESTRICTED",
+        "propertyClass": "COMMERCIAL_UNIT",
+        "areaBasis": "BUILTUP_SQFT",
+        "asr": "NOT_INDEXED",
+        "asking": "UNAVAILABLE"
+      }
+    ],
+    "namespaceRule": "Synthetic ids use SYN-MKT-* for sample fixtures, SYN-ASR-* for ASR fixtures and SYN-SRO-* for jurisdiction slots. Different prefixes are different fixtures and must never be joined, aliased or inferred as the same property.",
+    "noRealInputs": true
+  },
+  "examples": [
+    {
+      "id": "market-positive-adequate",
+      "class": "positive",
+      "direction": "response",
+      "title": "Positive: adequate synthetic cohort, n=12, price and count reportable",
+      "payload": {
+        "operation": "GET_MARKET_SAMPLE_PREVIEW",
+        "asOf": "2026-11-25T00:00:00.000Z",
+        "version": "synthetic-market-2026-11",
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noOfficialValuationClaim": true,
+          "noTitleApprovalClaim": true,
+          "noLegalAdviceClaim": true,
+          "noPriceInferenceClaim": true,
+          "statement": "Synthetic local preview only: no live registration index, official valuation, title approval, legal advice or price inference. Every fixture, example and later projection must carry this provenance and an asOf timestamp."
+        },
+        "coverage": {
+          "state": "RECORDED_COUNT",
+          "countLabel": "12 eligible synthetic sale documents (covered synthetic window)",
+          "notice": "Synthetic sample only; asking price, registered consideration, ASR guidance and sale document count are separate. No title, ownership or property-count conclusion is inferred.",
+          "windowFrom": "2026-01-01",
+          "windowTo": "2026-06-30",
+          "asOf": "2026-11-25T00:00:00.000Z"
+        },
+        "saleDocumentCount": {
+          "value": 12,
+          "state": "REPORTED",
+          "reason": null,
+          "n": 12
+        },
+        "registeredRate": {
+          "state": "AVAILABLE",
+          "n": 12,
+          "median": 8100,
+          "p25": 7550,
+          "p75": 8650,
+          "mean": 8100,
+          "suppressed": false,
+          "reason": null,
+          "basis": {
+            "propertyClass": "RESALE_FLAT",
+            "areaBasis": "CARPET_SQFT",
+            "geography": {
+              "sroCode": "SRO-PUNE-HAVELI-01",
+              "district": "Pune",
+              "taluka": "Haveli"
+            },
+            "windowFrom": "2026-01-01",
+            "windowTo": "2026-06-30"
+          },
+          "thresholds": {
+            "priceMinN": 10,
+            "countMinN": 5,
+            "policy": "SYNTHETIC_FIXTURE_PROPOSAL_NOT_APPROVED_METHODOLOGY"
+          }
+        },
+        "asr": {
+          "state": "AVAILABLE",
+          "ratePerUnit": 6850,
+          "unit": "INR_PER_CARPET_SQFT",
+          "effectiveDate": "2026-04-01",
+          "fiscalYear": "FY 2026–27 (Synthetic preview)",
+          "zoneLabel": "Synthetic ASR Zone · PCMC Wakad Sample",
+          "propertyCategory": "Residential Apartment",
+          "purpose": "Statutory stamp-duty reference guidance (synthetic informational preview only)",
+          "reason": null
+        },
+        "asking": {
+          "state": "AVAILABLE",
+          "amountInr": 7500000,
+          "unit": "INR_RUPEES",
+          "basis": "Synthetic advertised ask on a carpet square foot basis",
+          "reason": null
+        },
+        "sourceFixtureIds": [
+          "SYN-MKT-POSITIVE-01",
+          "SYN-ASR-WAKAD",
+          "SYN-SRO-PUNE-HAVELI-01"
+        ],
+        "disclosures": {
+          "syntheticNotice": "Synthetic local preview only; not a live registration index, official valuation, title approval, legal advice or market recommendation.",
+          "priceIndependence": {
+            "ld04": {
+              "id": "LD-04",
+              "jurisdiction": "Maharashtra, India",
+              "topic": "price independence",
+              "english": "Asking price, registered consideration and ASR guidance are independent measures. Absence of one does not imply absence, zero or equality of another. No registered value or title claim is inferred from asking price or ASR.",
+              "marathi": "मागणी केलेली किंमत, नोंदणीकृत व्यवहार मोबदला आणि एएसआर मार्गदर्शन ही स्वतंत्र मूल्यमापने आहेत. एकाचा अभाव दुसऱ्याचा अभाव, शून्य किंवा समानता दर्शवत नाही. मागणी किंमत किंवा एएसआर वरून कोणताही नोंदणीकृत व्यवहार किंवा मालकी दावा गृहीत धरला जात नाही."
+            },
+            "noAskingPriceInferenceNotice": "No asking price, registered consideration, ASR value or other price input is accepted, inferred or used to derive another measure; absence of one never implies absence, zero or equality of another."
+          },
+          "noTitleApprovalNotice": "This preview does not approve, certify or attest title, ownership, encumbrance clearance, litigation clearance or market value.",
+          "legalAdviceNotice": "This preview is informational and is not legal advice, a title report or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English canonical notices are committed here.",
+          "privacyNotice": "Owner phone numbers, email addresses, government identifiers and direct contact particulars are never collected, stored or returned. Party names, if ever needed, are role labels only; any human-readable scope is redacted with [REDACTED].",
+          "entitlementNotice": "Paid intelligence and comparative valuation remain locked by server session and durable app grants. Client headers, URL parameters, local role selection and browser storage never grant access. Revocation clears all restricted preview cards immediately.",
+          "noDifferencingNotice": "Suppressed and unavailable cells must not be recoverable by differencing adjacent queries; partitions are fixed and non-overlapping and no cross-query inferred disclosure is produced."
+        },
+        "pendingHumanGates": [
+          "G04",
+          "G05",
+          "G07",
+          "IGR_SOURCE_RIGHTS_REVIEW",
+          "STATISTICAL_METHODOLOGY_REVIEW",
+          "MAHARASHTRA_LEGAL_APPROVAL",
+          "MR_LINGUISTIC_REVIEW",
+          "TITLE_APPROVAL"
+        ]
+      },
+      "expect": {
+        "valid": true,
+        "httpStatus": 200,
+        "assertions": {
+          "coverage.state": "RECORDED_COUNT",
+          "saleDocumentCount.value": 12,
+          "saleDocumentCount.state": "REPORTED",
+          "registeredRate.state": "AVAILABLE",
+          "registeredRate.n": 12,
+          "registeredRate.median": 8100,
+          "registeredRate.p25": 7550,
+          "registeredRate.p75": 8650,
+          "registeredRate.mean": 8100,
+          "registeredRate.suppressed": false,
+          "asr.state": "AVAILABLE",
+          "asr.ratePerUnit": 6850,
+          "asr.unit": "INR_PER_CARPET_SQFT",
+          "asking.state": "AVAILABLE",
+          "asking.amountInr": 7500000,
+          "sourceFixtureIds": [
+            "SYN-MKT-POSITIVE-01",
+            "SYN-ASR-WAKAD",
+            "SYN-SRO-PUNE-HAVELI-01"
+          ]
+        }
+      }
+    },
+    {
+      "id": "market-negative-thin",
+      "class": "negative",
+      "direction": "response",
+      "title": "Negative: n=9 complete coverage, count reportable but price metrics suppressed",
+      "payload": {
+        "operation": "GET_MARKET_SAMPLE_PREVIEW",
+        "asOf": "2026-11-25T00:00:00.000Z",
+        "version": "synthetic-market-2026-11",
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noOfficialValuationClaim": true,
+          "noTitleApprovalClaim": true,
+          "noLegalAdviceClaim": true,
+          "noPriceInferenceClaim": true,
+          "statement": "Synthetic local preview only: no live registration index, official valuation, title approval, legal advice or price inference. Every fixture, example and later projection must carry this provenance and an asOf timestamp."
+        },
+        "coverage": {
+          "state": "RECORDED_COUNT",
+          "countLabel": "9 eligible synthetic sale documents (covered synthetic window; thin price sample n=9)",
+          "notice": "Synthetic sample only; the count is reportable while the price sample is below the proposed n>=10 fixture floor. No title or property-count conclusion is inferred.",
+          "windowFrom": "2026-01-01",
+          "windowTo": "2026-06-30",
+          "asOf": "2026-11-25T00:00:00.000Z"
+        },
+        "saleDocumentCount": {
+          "value": 9,
+          "state": "REPORTED",
+          "reason": null,
+          "n": 9
+        },
+        "registeredRate": {
+          "state": "SUPPRESSED",
+          "n": 9,
+          "median": null,
+          "p25": null,
+          "p75": null,
+          "mean": null,
+          "suppressed": true,
+          "reason": "THIN_SAMPLE",
+          "basis": {
+            "propertyClass": "RESALE_FLAT",
+            "areaBasis": "CARPET_SQFT",
+            "geography": {
+              "sroCode": "SRO-PUNE-HAVELI-01",
+              "district": "Pune",
+              "taluka": "Haveli"
+            },
+            "windowFrom": "2026-01-01",
+            "windowTo": "2026-06-30"
+          },
+          "thresholds": {
+            "priceMinN": 10,
+            "countMinN": 5,
+            "policy": "SYNTHETIC_FIXTURE_PROPOSAL_NOT_APPROVED_METHODOLOGY"
+          }
+        },
+        "asr": {
+          "state": "AVAILABLE",
+          "ratePerUnit": 6850,
+          "unit": "INR_PER_CARPET_SQFT",
+          "effectiveDate": "2026-04-01",
+          "fiscalYear": "FY 2026–27 (Synthetic preview)",
+          "zoneLabel": "Synthetic ASR Zone · PCMC Wakad Sample",
+          "propertyCategory": "Residential Apartment",
+          "purpose": "Statutory stamp-duty reference guidance (synthetic informational preview only)",
+          "reason": null
+        },
+        "asking": {
+          "state": "AVAILABLE",
+          "amountInr": 7200000,
+          "unit": "INR_RUPEES",
+          "basis": "Synthetic advertised ask on a carpet square foot basis",
+          "reason": null
+        },
+        "sourceFixtureIds": [
+          "SYN-MKT-NEGATIVE-01",
+          "SYN-ASR-WAKAD",
+          "SYN-SRO-PUNE-HAVELI-01"
+        ],
+        "disclosures": {
+          "syntheticNotice": "Synthetic local preview only; not a live registration index, official valuation, title approval, legal advice or market recommendation.",
+          "priceIndependence": {
+            "ld04": {
+              "id": "LD-04",
+              "jurisdiction": "Maharashtra, India",
+              "topic": "price independence",
+              "english": "Asking price, registered consideration and ASR guidance are independent measures. Absence of one does not imply absence, zero or equality of another. No registered value or title claim is inferred from asking price or ASR.",
+              "marathi": "मागणी केलेली किंमत, नोंदणीकृत व्यवहार मोबदला आणि एएसआर मार्गदर्शन ही स्वतंत्र मूल्यमापने आहेत. एकाचा अभाव दुसऱ्याचा अभाव, शून्य किंवा समानता दर्शवत नाही. मागणी किंमत किंवा एएसआर वरून कोणताही नोंदणीकृत व्यवहार किंवा मालकी दावा गृहीत धरला जात नाही."
+            },
+            "noAskingPriceInferenceNotice": "No asking price, registered consideration, ASR value or other price input is accepted, inferred or used to derive another measure; absence of one never implies absence, zero or equality of another."
+          },
+          "noTitleApprovalNotice": "This preview does not approve, certify or attest title, ownership, encumbrance clearance, litigation clearance or market value.",
+          "legalAdviceNotice": "This preview is informational and is not legal advice, a title report or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English canonical notices are committed here.",
+          "privacyNotice": "Owner phone numbers, email addresses, government identifiers and direct contact particulars are never collected, stored or returned. Party names, if ever needed, are role labels only; any human-readable scope is redacted with [REDACTED].",
+          "entitlementNotice": "Paid intelligence and comparative valuation remain locked by server session and durable app grants. Client headers, URL parameters, local role selection and browser storage never grant access. Revocation clears all restricted preview cards immediately.",
+          "noDifferencingNotice": "Suppressed and unavailable cells must not be recoverable by differencing adjacent queries; partitions are fixed and non-overlapping and no cross-query inferred disclosure is produced."
+        },
+        "pendingHumanGates": [
+          "G04",
+          "G05",
+          "G07",
+          "IGR_SOURCE_RIGHTS_REVIEW",
+          "STATISTICAL_METHODOLOGY_REVIEW",
+          "MAHARASHTRA_LEGAL_APPROVAL",
+          "MR_LINGUISTIC_REVIEW",
+          "TITLE_APPROVAL"
+        ]
+      },
+      "expect": {
+        "valid": true,
+        "httpStatus": 200,
+        "assertions": {
+          "coverage.state": "RECORDED_COUNT",
+          "saleDocumentCount.value": 9,
+          "registeredRate.state": "SUPPRESSED",
+          "registeredRate.n": 9,
+          "registeredRate.median": null,
+          "registeredRate.p25": null,
+          "registeredRate.p75": null,
+          "registeredRate.mean": null,
+          "registeredRate.suppressed": true,
+          "registeredRate.reason": "THIN_SAMPLE",
+          "asr.state": "AVAILABLE",
+          "asr.ratePerUnit": 6850,
+          "asking.state": "AVAILABLE",
+          "asking.amountInr": 7200000
+        }
+      }
+    },
+    {
+      "id": "market-zero-covered",
+      "class": "zero",
+      "direction": "response",
+      "title": "Zero: exact zero eligible sale documents in a fully covered window, not missing",
+      "payload": {
+        "operation": "GET_MARKET_SAMPLE_PREVIEW",
+        "asOf": "2026-11-25T00:00:00.000Z",
+        "version": "synthetic-market-2026-11",
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noOfficialValuationClaim": true,
+          "noTitleApprovalClaim": true,
+          "noLegalAdviceClaim": true,
+          "noPriceInferenceClaim": true,
+          "statement": "Synthetic local preview only: no live registration index, official valuation, title approval, legal advice or price inference. Every fixture, example and later projection must carry this provenance and an asOf timestamp."
+        },
+        "coverage": {
+          "state": "ZERO_RECORDED",
+          "countLabel": "0 eligible synthetic sale documents (fully covered synthetic window)",
+          "notice": "Synthetic sample only; an exact zero in a fully covered synthetic window is distinct from missing coverage, suppressed thin data and unavailable. No title or property-count conclusion is inferred.",
+          "windowFrom": "2026-01-01",
+          "windowTo": "2026-06-30",
+          "asOf": "2026-11-25T00:00:00.000Z"
+        },
+        "saleDocumentCount": {
+          "value": 0,
+          "state": "REPORTED",
+          "reason": null,
+          "n": 0
+        },
+        "registeredRate": {
+          "state": "UNAVAILABLE",
+          "n": 0,
+          "median": null,
+          "p25": null,
+          "p75": null,
+          "mean": null,
+          "suppressed": false,
+          "reason": "NO_ELIGIBLE_DOCUMENTS",
+          "basis": {
+            "propertyClass": "NA_RESIDENTIAL_PLOT",
+            "areaBasis": "LAND_SQM",
+            "geography": {
+              "sroCode": "SRO-PUNE-MULSHI-02",
+              "district": "Pune",
+              "taluka": "Mulshi"
+            },
+            "windowFrom": "2026-01-01",
+            "windowTo": "2026-06-30"
+          },
+          "thresholds": {
+            "priceMinN": 10,
+            "countMinN": 5,
+            "policy": "SYNTHETIC_FIXTURE_PROPOSAL_NOT_APPROVED_METHODOLOGY"
+          }
+        },
+        "asr": {
+          "state": "AVAILABLE",
+          "ratePerUnit": 24500,
+          "unit": "INR_PER_LAND_SQM",
+          "effectiveDate": "2026-04-01",
+          "fiscalYear": "FY 2026–27 (Synthetic preview)",
+          "zoneLabel": "Synthetic ASR Zone · Suburban Plot Sample",
+          "propertyCategory": "Development Plot",
+          "purpose": "Statutory stamp-duty reference guidance (synthetic informational preview only)",
+          "reason": null
+        },
+        "asking": {
+          "state": "UNAVAILABLE",
+          "amountInr": null,
+          "unit": null,
+          "basis": null,
+          "reason": "No synthetic asking disclosure exists for this covered zero-document fixture"
+        },
+        "sourceFixtureIds": [
+          "SYN-MKT-ZERO-01",
+          "SYN-ASR-HINJAWADI",
+          "SYN-SRO-PUNE-MULSHI-02"
+        ],
+        "disclosures": {
+          "syntheticNotice": "Synthetic local preview only; not a live registration index, official valuation, title approval, legal advice or market recommendation.",
+          "priceIndependence": {
+            "ld04": {
+              "id": "LD-04",
+              "jurisdiction": "Maharashtra, India",
+              "topic": "price independence",
+              "english": "Asking price, registered consideration and ASR guidance are independent measures. Absence of one does not imply absence, zero or equality of another. No registered value or title claim is inferred from asking price or ASR.",
+              "marathi": "मागणी केलेली किंमत, नोंदणीकृत व्यवहार मोबदला आणि एएसआर मार्गदर्शन ही स्वतंत्र मूल्यमापने आहेत. एकाचा अभाव दुसऱ्याचा अभाव, शून्य किंवा समानता दर्शवत नाही. मागणी किंमत किंवा एएसआर वरून कोणताही नोंदणीकृत व्यवहार किंवा मालकी दावा गृहीत धरला जात नाही."
+            },
+            "noAskingPriceInferenceNotice": "No asking price, registered consideration, ASR value or other price input is accepted, inferred or used to derive another measure; absence of one never implies absence, zero or equality of another."
+          },
+          "noTitleApprovalNotice": "This preview does not approve, certify or attest title, ownership, encumbrance clearance, litigation clearance or market value.",
+          "legalAdviceNotice": "This preview is informational and is not legal advice, a title report or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English canonical notices are committed here.",
+          "privacyNotice": "Owner phone numbers, email addresses, government identifiers and direct contact particulars are never collected, stored or returned. Party names, if ever needed, are role labels only; any human-readable scope is redacted with [REDACTED].",
+          "entitlementNotice": "Paid intelligence and comparative valuation remain locked by server session and durable app grants. Client headers, URL parameters, local role selection and browser storage never grant access. Revocation clears all restricted preview cards immediately.",
+          "noDifferencingNotice": "Suppressed and unavailable cells must not be recoverable by differencing adjacent queries; partitions are fixed and non-overlapping and no cross-query inferred disclosure is produced."
+        },
+        "pendingHumanGates": [
+          "G04",
+          "G05",
+          "G07",
+          "IGR_SOURCE_RIGHTS_REVIEW",
+          "STATISTICAL_METHODOLOGY_REVIEW",
+          "MAHARASHTRA_LEGAL_APPROVAL",
+          "MR_LINGUISTIC_REVIEW",
+          "TITLE_APPROVAL"
+        ]
+      },
+      "expect": {
+        "valid": true,
+        "httpStatus": 200,
+        "assertions": {
+          "coverage.state": "ZERO_RECORDED",
+          "saleDocumentCount.value": 0,
+          "saleDocumentCount.state": "REPORTED",
+          "registeredRate.state": "UNAVAILABLE",
+          "registeredRate.n": 0,
+          "registeredRate.median": null,
+          "registeredRate.reason": "NO_ELIGIBLE_DOCUMENTS",
+          "registeredRate.suppressed": false,
+          "asr.state": "AVAILABLE",
+          "asr.ratePerUnit": 24500,
+          "asr.unit": "INR_PER_LAND_SQM",
+          "asking.state": "UNAVAILABLE",
+          "asking.amountInr": null
+        }
+      }
+    },
+    {
+      "id": "market-missing-coverage",
+      "class": "missing",
+      "direction": "response",
+      "title": "Missing: unavailable coverage yields nulls, never zero",
+      "payload": {
+        "operation": "GET_MARKET_SAMPLE_PREVIEW",
+        "asOf": "2026-11-25T00:00:00.000Z",
+        "version": "synthetic-market-2026-11",
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noOfficialValuationClaim": true,
+          "noTitleApprovalClaim": true,
+          "noLegalAdviceClaim": true,
+          "noPriceInferenceClaim": true,
+          "statement": "Synthetic local preview only: no live registration index, official valuation, title approval, legal advice or price inference. Every fixture, example and later projection must carry this provenance and an asOf timestamp."
+        },
+        "coverage": {
+          "state": "UNAVAILABLE",
+          "countLabel": "Unavailable",
+          "notice": "Registry coverage is unavailable for this scope. Missing coverage is never shown as 0 recorded sale documents or zero price; asking price, registered consideration and ASR guidance remain separate.",
+          "windowFrom": "2026-01-01",
+          "windowTo": "2026-06-30",
+          "asOf": "2026-11-25T00:00:00.000Z"
+        },
+        "saleDocumentCount": {
+          "value": null,
+          "state": "UNAVAILABLE",
+          "reason": "COVERAGE_NOT_COMPLETE",
+          "n": null
+        },
+        "registeredRate": {
+          "state": "UNAVAILABLE",
+          "n": null,
+          "median": null,
+          "p25": null,
+          "p75": null,
+          "mean": null,
+          "suppressed": false,
+          "reason": "COVERAGE_NOT_COMPLETE",
+          "basis": {
+            "propertyClass": "RESALE_FLAT",
+            "areaBasis": "CARPET_SQFT",
+            "geography": {
+              "sroCode": "SRO-PUNE-CITY-03",
+              "district": "Pune",
+              "taluka": "Pune City"
+            },
+            "windowFrom": "2026-01-01",
+            "windowTo": "2026-06-30"
+          },
+          "thresholds": {
+            "priceMinN": 10,
+            "countMinN": 5,
+            "policy": "SYNTHETIC_FIXTURE_PROPOSAL_NOT_APPROVED_METHODOLOGY"
+          }
+        },
+        "asr": {
+          "state": "UNAVAILABLE",
+          "ratePerUnit": null,
+          "unit": null,
+          "effectiveDate": null,
+          "fiscalYear": null,
+          "zoneLabel": null,
+          "propertyCategory": null,
+          "purpose": null,
+          "reason": "Missing synthetic ASR zone coverage for this preview fixture or locality"
+        },
+        "asking": {
+          "state": "UNAVAILABLE",
+          "amountInr": null,
+          "unit": null,
+          "basis": null,
+          "reason": "Coverage is unavailable, so no synthetic asking disclosure is available"
+        },
+        "sourceFixtureIds": [
+          "SYN-MKT-MISSING-01",
+          "SYN-SRO-PUNE-CITY-03"
+        ],
+        "disclosures": {
+          "syntheticNotice": "Synthetic local preview only; not a live registration index, official valuation, title approval, legal advice or market recommendation.",
+          "priceIndependence": {
+            "ld04": {
+              "id": "LD-04",
+              "jurisdiction": "Maharashtra, India",
+              "topic": "price independence",
+              "english": "Asking price, registered consideration and ASR guidance are independent measures. Absence of one does not imply absence, zero or equality of another. No registered value or title claim is inferred from asking price or ASR.",
+              "marathi": "मागणी केलेली किंमत, नोंदणीकृत व्यवहार मोबदला आणि एएसआर मार्गदर्शन ही स्वतंत्र मूल्यमापने आहेत. एकाचा अभाव दुसऱ्याचा अभाव, शून्य किंवा समानता दर्शवत नाही. मागणी किंमत किंवा एएसआर वरून कोणताही नोंदणीकृत व्यवहार किंवा मालकी दावा गृहीत धरला जात नाही."
+            },
+            "noAskingPriceInferenceNotice": "No asking price, registered consideration, ASR value or other price input is accepted, inferred or used to derive another measure; absence of one never implies absence, zero or equality of another."
+          },
+          "noTitleApprovalNotice": "This preview does not approve, certify or attest title, ownership, encumbrance clearance, litigation clearance or market value.",
+          "legalAdviceNotice": "This preview is informational and is not legal advice, a title report or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English canonical notices are committed here.",
+          "privacyNotice": "Owner phone numbers, email addresses, government identifiers and direct contact particulars are never collected, stored or returned. Party names, if ever needed, are role labels only; any human-readable scope is redacted with [REDACTED].",
+          "entitlementNotice": "Paid intelligence and comparative valuation remain locked by server session and durable app grants. Client headers, URL parameters, local role selection and browser storage never grant access. Revocation clears all restricted preview cards immediately.",
+          "noDifferencingNotice": "Suppressed and unavailable cells must not be recoverable by differencing adjacent queries; partitions are fixed and non-overlapping and no cross-query inferred disclosure is produced."
+        },
+        "pendingHumanGates": [
+          "G04",
+          "G05",
+          "G07",
+          "IGR_SOURCE_RIGHTS_REVIEW",
+          "STATISTICAL_METHODOLOGY_REVIEW",
+          "MAHARASHTRA_LEGAL_APPROVAL",
+          "MR_LINGUISTIC_REVIEW",
+          "TITLE_APPROVAL"
+        ]
+      },
+      "expect": {
+        "valid": true,
+        "httpStatus": 200,
+        "assertions": {
+          "coverage.state": "UNAVAILABLE",
+          "saleDocumentCount.value": null,
+          "saleDocumentCount.state": "UNAVAILABLE",
+          "saleDocumentCount.reason": "COVERAGE_NOT_COMPLETE",
+          "registeredRate.state": "UNAVAILABLE",
+          "registeredRate.n": null,
+          "registeredRate.median": null,
+          "registeredRate.suppressed": false,
+          "registeredRate.reason": "COVERAGE_NOT_COMPLETE",
+          "asr.state": "UNAVAILABLE",
+          "asr.ratePerUnit": null,
+          "asking.state": "UNAVAILABLE",
+          "asking.amountInr": null
+        }
+      }
+    },
+    {
+      "id": "market-suppressed-restricted",
+      "class": "suppressed",
+      "direction": "response",
+      "title": "Suppressed: restricted coverage releases no count, rate, ASR or asking value",
+      "payload": {
+        "operation": "GET_MARKET_SAMPLE_PREVIEW",
+        "asOf": "2026-11-25T00:00:00.000Z",
+        "version": "synthetic-market-2026-11",
+        "provenance": {
+          "kind": "SYNTHETIC_LOCAL_PREVIEW",
+          "notLive": true,
+          "noSourceRightsClaim": true,
+          "noOfficialValuationClaim": true,
+          "noTitleApprovalClaim": true,
+          "noLegalAdviceClaim": true,
+          "noPriceInferenceClaim": true,
+          "statement": "Synthetic local preview only: no live registration index, official valuation, title approval, legal advice or price inference. Every fixture, example and later projection must carry this provenance and an asOf timestamp."
+        },
+        "coverage": {
+          "state": "RESTRICTED",
+          "countLabel": "Restricted",
+          "notice": "Synthetic coverage is restricted by the fixture policy; no count, registered rate, ASR or asking value is released. This is not a zero and not an availability claim.",
+          "windowFrom": "2026-01-01",
+          "windowTo": "2026-06-30",
+          "asOf": "2026-11-25T00:00:00.000Z"
+        },
+        "saleDocumentCount": {
+          "value": null,
+          "state": "SUPPRESSED",
+          "reason": "COVERAGE_RESTRICTED",
+          "n": null
+        },
+        "registeredRate": {
+          "state": "SUPPRESSED",
+          "n": null,
+          "median": null,
+          "p25": null,
+          "p75": null,
+          "mean": null,
+          "suppressed": true,
+          "reason": "COVERAGE_RESTRICTED",
+          "basis": {
+            "propertyClass": "COMMERCIAL_UNIT",
+            "areaBasis": "BUILTUP_SQFT",
+            "geography": {
+              "sroCode": "SRO-PUNE-CITY-03",
+              "district": "Pune",
+              "taluka": "Pune City"
+            },
+            "windowFrom": "2026-01-01",
+            "windowTo": "2026-06-30"
+          },
+          "thresholds": {
+            "priceMinN": 10,
+            "countMinN": 5,
+            "policy": "SYNTHETIC_FIXTURE_PROPOSAL_NOT_APPROVED_METHODOLOGY"
+          }
+        },
+        "asr": {
+          "state": "NOT_INDEXED",
+          "ratePerUnit": null,
+          "unit": null,
+          "effectiveDate": null,
+          "fiscalYear": null,
+          "zoneLabel": null,
+          "propertyCategory": null,
+          "purpose": null,
+          "reason": "Synthetic registry index has no ASR zone row for this listing or locality; NOT_INDEXED is distinct from UNAVAILABLE and never zero."
+        },
+        "asking": {
+          "state": "UNAVAILABLE",
+          "amountInr": null,
+          "unit": null,
+          "basis": null,
+          "reason": "Coverage is restricted, so no synthetic asking disclosure is available"
+        },
+        "sourceFixtureIds": [
+          "SYN-MKT-SUPPRESSED-01",
+          "SYN-SRO-PUNE-CITY-03"
+        ],
+        "disclosures": {
+          "syntheticNotice": "Synthetic local preview only; not a live registration index, official valuation, title approval, legal advice or market recommendation.",
+          "priceIndependence": {
+            "ld04": {
+              "id": "LD-04",
+              "jurisdiction": "Maharashtra, India",
+              "topic": "price independence",
+              "english": "Asking price, registered consideration and ASR guidance are independent measures. Absence of one does not imply absence, zero or equality of another. No registered value or title claim is inferred from asking price or ASR.",
+              "marathi": "मागणी केलेली किंमत, नोंदणीकृत व्यवहार मोबदला आणि एएसआर मार्गदर्शन ही स्वतंत्र मूल्यमापने आहेत. एकाचा अभाव दुसऱ्याचा अभाव, शून्य किंवा समानता दर्शवत नाही. मागणी किंमत किंवा एएसआर वरून कोणताही नोंदणीकृत व्यवहार किंवा मालकी दावा गृहीत धरला जात नाही."
+            },
+            "noAskingPriceInferenceNotice": "No asking price, registered consideration, ASR value or other price input is accepted, inferred or used to derive another measure; absence of one never implies absence, zero or equality of another."
+          },
+          "noTitleApprovalNotice": "This preview does not approve, certify or attest title, ownership, encumbrance clearance, litigation clearance or market value.",
+          "legalAdviceNotice": "This preview is informational and is not legal advice, a title report or a litigation certificate. Marathi copy remains draft-pending human linguistic and legal review; only English canonical notices are committed here.",
+          "privacyNotice": "Owner phone numbers, email addresses, government identifiers and direct contact particulars are never collected, stored or returned. Party names, if ever needed, are role labels only; any human-readable scope is redacted with [REDACTED].",
+          "entitlementNotice": "Paid intelligence and comparative valuation remain locked by server session and durable app grants. Client headers, URL parameters, local role selection and browser storage never grant access. Revocation clears all restricted preview cards immediately.",
+          "noDifferencingNotice": "Suppressed and unavailable cells must not be recoverable by differencing adjacent queries; partitions are fixed and non-overlapping and no cross-query inferred disclosure is produced."
+        },
+        "pendingHumanGates": [
+          "G04",
+          "G05",
+          "G07",
+          "IGR_SOURCE_RIGHTS_REVIEW",
+          "STATISTICAL_METHODOLOGY_REVIEW",
+          "MAHARASHTRA_LEGAL_APPROVAL",
+          "MR_LINGUISTIC_REVIEW",
+          "TITLE_APPROVAL"
+        ]
+      },
+      "expect": {
+        "valid": true,
+        "httpStatus": 200,
+        "assertions": {
+          "coverage.state": "RESTRICTED",
+          "saleDocumentCount.value": null,
+          "saleDocumentCount.state": "SUPPRESSED",
+          "saleDocumentCount.reason": "COVERAGE_RESTRICTED",
+          "registeredRate.state": "SUPPRESSED",
+          "registeredRate.n": null,
+          "registeredRate.median": null,
+          "registeredRate.suppressed": true,
+          "registeredRate.reason": "COVERAGE_RESTRICTED",
+          "asr.state": "NOT_INDEXED",
+          "asr.ratePerUnit": null,
+          "asr.reason": "Synthetic registry index has no ASR zone row for this listing or locality; NOT_INDEXED is distinct from UNAVAILABLE and never zero.",
+          "asking.state": "UNAVAILABLE",
+          "asking.amountInr": null
+        }
+      }
+    }
+  ],
+  "goldens": [
+    {
+      "id": "schema-closed",
+      "assertion": "documentKinds, propertyClasses, areaBases, areaUnits, considerationAvailability, coverageStates, countStates, rateStates, asrStates and askingStates are closed and contain no alias or third value."
+    },
+    {
+      "id": "positive-adequate",
+      "assertion": "The positive example has coverage RECORDED_COUNT, saleDocumentCount 12, registeredRate AVAILABLE with n=12 and hand-checkable median 8100, p25 7550, p75 8650 and mean 8100, plus independent AVAILABLE ASR 6850 and asking 7500000."
+    },
+    {
+      "id": "negative-thin-suppressed",
+      "assertion": "The negative example has count 9 REPORTED but registeredRate SUPPRESSED with null median/p25/p75/mean, suppressed true and reason THIN_SAMPLE; ASR and asking remain AVAILABLE, proving independent suppression."
+    },
+    {
+      "id": "zero-covered-not-missing",
+      "assertion": "The zero example has coverage ZERO_RECORDED, saleDocumentCount 0 REPORTED, registeredRate UNAVAILABLE with n=0 and reason NO_ELIGIBLE_DOCUMENTS, suppressed false, while ASR remains AVAILABLE and asking is null."
+    },
+    {
+      "id": "missing-nulls",
+      "assertion": "The missing example has coverage UNAVAILABLE, count null/UNAVAILABLE with reason COVERAGE_NOT_COMPLETE, registeredRate null n/metrics with the same reason, ASR UNAVAILABLE and asking UNAVAILABLE; no value is zero."
+    },
+    {
+      "id": "suppressed-restricted",
+      "assertion": "The suppressed example has coverage RESTRICTED, count SUPPRESSED/null with reason COVERAGE_RESTRICTED, registeredRate SUPPRESSED/null, ASR NOT_INDEXED and asking UNAVAILABLE; no value is released or coerced."
+    },
+    {
+      "id": "count-vs-rate-distinction",
+      "assertion": "saleDocumentCount.n and registeredRate.n are separate fields; rate n may be smaller when consideration/area suppress rate eligibility, and the contract never equates the two."
+    },
+    {
+      "id": "asr-asking-independence",
+      "assertion": "ASR and asking are independent of registeredRate and of each other; the examples include available ASR with suppressed rate and available ASR with a zero-document count, and no example derives one from another."
+    },
+    {
+      "id": "thresholds-not-approval",
+      "assertion": "priceMinN=10 and countMinN=5 are labelled SYNTHETIC_FIXTURE_PROPOSAL_NOT_APPROVED_METHODOLOGY and no example claims statistical, legal or real-market approval."
+    },
+    {
+      "id": "provenance-asOf",
+      "assertion": "Every golden example carries provenance with notLive/noSourceRightsClaim/noTitleApprovalClaim/noLegalAdviceClaim/noPriceInferenceClaim true and an asOf timestamp; no example contains a real record, PII or entitlement assertion."
+    },
+    {
+      "id": "determinism",
+      "assertion": "No example contains timestamps other than the fixed asOf, randomness or request-derived echoes; identical validated input and locale produce identical projections."
+    },
+    {
+      "id": "no-echo-forbidden",
+      "assertion": "No example contains private, mutation, entitlement or source-rights assertion fields; this contract is response-only and the later request slice owns bounded errors."
+    },
+    {
+      "id": "consumer-parity-gap",
+      "assertion": "No web/mobile consumer is changed; future market snapshot and endpoint stories record parity and must reuse these closed enums and null rules."
+    }
+  ],
+  "constraints": [
+    "Closed enums exactly as declared; adding a document kind, class, basis, unit, state or reason requires a new contract version and review.",
+    "Every response carries provenance, asOf, version, coverage, count, rate, ASR, asking, sourceFixtureIds, disclosures and pendingHumanGates; no required field may be omitted.",
+    "Null means unavailable or suppressed, never zero; the only numeric zero allowed is an exact ZERO_RECORDED count.",
+    "Price metrics require n>=10 and counts require n>=5 under the proposed fixture policy; thin samples suppress metrics with null values and an explicit reason.",
+    "No real government records, real PII, source licence, paid entitlement, deployment, real market recommendation, data release or production fallback.",
+    "Never infer title, ownership, litigation, encumbrance, property count or market value from documents or counts.",
+    "No cross-source fixture join, aliasing or inference; synthetic ids are namespaced and independent.",
+    "Deterministic output for identical synthetic input and locale; no randomness, timestamps other than fixed asOf or request echoes.",
+    "No HTTP endpoint, persistence, identity, entitlement or client cutover is implemented or authorized by this slice.",
+    "Only English canonical notices are committed; Marathi copy remains draft-pending human linguistic and legal review."
+  ],
+  "consumerDifferences": [
+    {
+      "consumer": "Angular web",
+      "difference": "No web consumer is added in this slice. Existing discovery/shortlist consumers keep independent askingPrice/registrationConsideration/asrGuidance fields and must not gain a market aggregate without a separate story.",
+      "gapOrFollowUp": "A future market snapshot consumer must reuse these closed enums and null rules and must not infer property count or title."
+    },
+    {
+      "consumer": "React Native mobile",
+      "difference": "No mobile adapter is added. The existing mobile ASR discriminated union and unavailable handling remain independent; missing coverage must continue to fail closed without zero.",
+      "gapOrFollowUp": "A future mobile story must reuse the closed asrStates, rateStates and null rules; no mobile NOT_INDEXED build is claimed here."
+    },
+    {
+      "consumer": "Verification trust preview",
+      "difference": "Existing verification posture and LD-01..07 remain independent; this contract does not change listing-detail or verification-trust behavior.",
+      "gapOrFollowUp": "Any linkage between market aggregates and verification checks is a separate reviewed story."
+    }
+  ],
+  "reuseTable": [
+    {
+      "sharedCapability": "ASR unit/state enums and LD-04 copy",
+      "reusedFrom": "contracts/api-preview/ASR_VALUATION_PREVIEW_CONTRACT.json and Property.Api/Domain/AsrValuationPreview.cs",
+      "howUsed": "The market contract reuses the closed INR_PER_CARPET_SQFT/INR_PER_LAND_SQM units, AVAILABLE/UNAVAILABLE/NOT_INDEXED states, the positive-rate requirement and the verbatim LD-04 English/Marathi text. Values are not copied from a runtime.",
+      "gapOrFollowUp": "None; the aggregate owns its count/rate objects but must stay consistent with the ASR contract."
+    },
+    {
+      "sharedCapability": "Registry deed/consideration/coverage vocabulary",
+      "reusedFrom": "contracts/api-preview/REGISTRY_TRANSACTION_PREVIEW_CONTRACT.json and Property.Api/Domain/RegistryTransactionPreview.cs",
+      "howUsed": "The five source deed kinds, three consideration availability states, RECORDED_COUNT/ZERO_RECORDED/UNAVAILABLE coverage semantics and zero-vs-unavailable copy are reused; PARTIAL/RESTRICTED are added only as synthetic coverage-limitation states.",
+      "gapOrFollowUp": "MHP-NET-103 must reconcile any additional non-sale kind with the accepted NET061 vocabulary before implementation."
+    },
+    {
+      "sharedCapability": "Land units and exact conversion rule",
+      "reusedFrom": "contracts/api-preview/LOCALE_AND_UNITS_PREVIEW_CONTRACT.json and Property.Api/Domain/LocaleAndUnitsPreview.cs",
+      "howUsed": "Guntha/SqFt/Acre/Hectare, the SqFt canonical base, exact rational arithmetic and the 1e12 bound are reused; SqM is accepted only as the SI land unit with the documented exact rational relationship.",
+      "gapOrFollowUp": "MHP-NET-104 owns conversion and must retain the original unit and basis; this contract does not convert."
+    },
+    {
+      "sharedCapability": "Metric catalog proposals",
+      "reusedFrom": "autopilot/projects/property/product/METRIC_CATALOG.csv and autopilot/projects/property/docs/ANALYTICS_METHODOLOGY.md",
+      "howUsed": "REG_PRICE_MEDIAN/REG_SALES_N proposal rows and the Available/Thin/Partial/Unavailable state vocabulary inform the proposed n>=10/n>=5 fixture policy. They remain proposals only.",
+      "gapOrFollowUp": "Statistical methodology review and human approval remain pending; no real-market threshold is claimed."
+    },
+    {
+      "sharedCapability": "Contract conventions and exact-example style",
+      "reusedFrom": "the accepted NET061..NET099 preview contracts",
+      "howUsed": "The provenance block, closed enums, constraints, goldens, consumer differences, reuse table and gap reporting follow the established contract format.",
+      "gapOrFollowUp": "None; this is a contract-only slice with no runtime or client change."
+    }
+  ],
+  "gaps": [
+    "No /property/preview/market/snapshot endpoint exists; a later slice must implement and prove it separately.",
+    "No MarketSamplePreview domain/application/test types exist yet; MHP-NET-102 onward implement them against this contract.",
+    "Proposed n>=10/n>=5 thresholds are synthetic fixture policy, not approved statistical methodology or a real-release guarantee.",
+    "No persistence, live registration index, provider, identity, entitlement, deployment or client cutover is available or claimed.",
+    "No statistical, legal, title, source-rights or human review approval is granted by this document.",
+    "No shared market-sample package exists; a later shared-foundation story would be required if more than one consumer needs the same view.",
+    "Original human gates and all product approvals remain Pending."
+  ]
+}

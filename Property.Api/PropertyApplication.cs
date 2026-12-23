@@ -124,6 +124,11 @@ public static class PropertyApplication
         // persistence, payment or live IGR e-ASR call is registered.
         builder.Services.AddSingleton<IAsrValuationPreviewRead, SyntheticAsrValuationPreviewRead>();
         builder.Services.AddScoped<AsrValuationPreviewService>();
+        // MHP-NET-099: stateless evidence catalog service reuses the accepted
+        // NET097 validator and NET098 composition. No reader, persistence,
+        // identity, provider or outbound dependency is registered for the
+        // read-only preview endpoint; the service has zero constructor deps.
+        builder.Services.AddScoped<EvidenceSourceCatalogService>();
         var app = builder.Build();
         app.MapGet("/property/foundation", (PropertyFoundationService service) => service.PublicStatus());
         app.MapGet("/property/preview/search", async (
@@ -491,6 +496,21 @@ public static class PropertyApplication
             CancellationToken cancellationToken) =>
             await AsrPreviewAsync(context, service,
                 AsrValuationLimits.OperationGetStampDutyGuidance, cancellationToken));
+        // MHP-NET-099: bounded synthetic evidence source catalog over the same
+        // numeric loopback host. Only the reviewed GET route exists. The route
+        // uses app.Map (not MapGet) and owns the method discriminator so every
+        // non-GET method is rejected with the closed 400 MALFORMED_REQUEST
+        // envelope instead of a 405 outside the contract's closed status set
+        // (200/400/404). The transport caps the raw query, rejects repeated
+        // non-filter keys, forwards only the closed sourceFilter values plus
+        // every supplied key name to the frozen NET097 validator and maps the
+        // NET098 service result to the NET096 wire example. No live provider,
+        // persistence, identity, entitlement, property association or client
+        // cutover is added; source fixtures stay namespaced and never joined.
+        app.Map("/property/preview/evidence/sources", async (
+            HttpContext context, EvidenceSourceCatalogService service,
+            CancellationToken cancellationToken) =>
+            await EvidenceCatalogPreviewAsync(context, service, cancellationToken));
         return app;
     }
 
@@ -2415,4 +2435,130 @@ public static class PropertyApplication
                 AsrWireOptions),
             AsrWireContentType,
             statusCode: StatusCodes.Status400BadRequest);
+
+    // ---- MHP-NET-099 transport edge for the synthetic evidence catalog. ----
+    // The route is GET-only by behavior: every other method is rejected with
+    // the closed 400 MALFORMED_REQUEST envelope because the NET096 contract
+    // closes the status set at 200/400/404 and a 405 would leave it. The raw
+    // query is capped before any key is read, repeated non-filter keys are a
+    // hostile duplicate, and every supplied key name (including sourceFilter)
+    // is forwarded to the frozen NET097 validator so private/mutation/
+    // entitlement names, empty or overlong names and duplicate/overlong source
+    // ids are rejected with one bounded error. No value is echoed, defaulted,
+    // logged or coerced; the service owns every domain outcome.
+    private const int EvidenceCatalogMaxQueryBytes = 4 * 1024;
+
+    private const string EvidenceCatalogFieldSourceFilter = "sourceFilter";
+
+    private static readonly JsonSerializerOptions EvidenceCatalogWireOptions = new(JsonSerializerDefaults.Web);
+
+    private const string EvidenceCatalogWireContentType = "application/json; charset=utf-8";
+
+    private static async ValueTask<IResult> EvidenceCatalogPreviewAsync(
+        HttpContext context,
+        EvidenceSourceCatalogService service,
+        CancellationToken cancellationToken)
+    {
+        if (!HttpMethods.IsGet(context.Request.Method))
+            return EvidenceCatalogTransportFailure(EvidenceSourceCatalogValidator.CodeMalformedRequest, "request");
+        if (context.Request.QueryString.Value is { Length: > EvidenceCatalogMaxQueryBytes })
+            return EvidenceCatalogTransportFailure(EvidenceSourceCatalogValidator.CodeMalformedRequest, "request");
+
+        var query = context.Request.Query;
+        var keys = new List<string>(query.Count);
+        foreach (var key in query.Keys)
+            keys.Add(key);
+
+        // A repeated non-filter key is a hostile duplicate. A repeated
+        // sourceFilter key is an array value; the validator rejects repeated
+        // ids inside that array, so the duplicate-id rule still holds.
+        foreach (var key in keys)
+        {
+            if (!string.Equals(key, EvidenceCatalogFieldSourceFilter, StringComparison.Ordinal)
+                && query[key].Count > 1)
+                return EvidenceCatalogTransportFailure(EvidenceSourceCatalogValidator.CodeMalformedRequest, "request");
+        }
+
+        var sourceFilter = query[EvidenceCatalogFieldSourceFilter];
+        var filterValues = sourceFilter.Select(value => value ?? string.Empty).ToArray();
+        var request = new EvidenceSourceCatalogQueryRequest(
+            filterValues.Length == 0 ? null : filterValues,
+            filterValues.Length > 0,
+            keys,
+            keys.Count > 0);
+
+        var result = await service.GetCatalogAsync(request, cancellationToken);
+        if (result.IsSuccess && result.Catalog is not null)
+            return Results.Text(
+                JsonSerializer.Serialize(EvidenceCatalogWire(result.Catalog), EvidenceCatalogWireOptions),
+                EvidenceCatalogWireContentType,
+                statusCode: StatusCodes.Status200OK);
+
+        var error = result.Errors.Length switch
+        {
+            1 => result.Errors[0],
+            _ => new EvidenceSourceCatalogError(
+                EvidenceSourceCatalogValidator.CodeMalformedRequest,
+                "request",
+                "Malformed request. No catalog or value is echoed."),
+        };
+        return Results.Text(
+            JsonSerializer.Serialize(EvidenceCatalogFailureWire(error, result.StatusCode), EvidenceCatalogWireOptions),
+            EvidenceCatalogWireContentType,
+            statusCode: result.StatusCode);
+    }
+
+    // Success is the exact NET096 positive example: a closed seven-source
+    // inventory in stable order (or the exact filtered subset in canonical
+    // order), synthetic provenance and the three boundary flags. No per-source
+    // payload, count, price, score, PII or property identifier is emitted; a
+    // filtered response never contains an unfiltered source.
+    private static object EvidenceCatalogWire(EvidenceSourceCatalog catalog)
+    {
+        var sources = catalog.Sources;
+        return new Dictionary<string, object?>
+        {
+            ["available"] = true,
+            ["sourceIds"] = sources.Select(source => source.Id).ToArray(),
+            ["routePaths"] = catalog.RoutePaths.ToArray(),
+            ["syntheticProvenance"] = new Dictionary<string, object?>
+            {
+                ["kind"] = EvidenceSourceCatalog.ProvenanceKind,
+                ["notLive"] = true,
+                ["noSourceRightsClaim"] = true,
+            },
+            ["noClearance"] = sources.All(source => source.NoClearance),
+            ["fixtureJoinProhibited"] = sources.All(source => source.FixtureJoinProhibited),
+            ["propertyAssociation"] = sources.Any(source => source.PropertyAssociation),
+        };
+    }
+
+    // Failure is the NET096 unavailable/malformed envelope without the
+    // illustrative requestedSourceId: the validator forbids echoing any
+    // rejected value, so the rejected id never appears in code or message.
+    private static object EvidenceCatalogFailureWire(
+        EvidenceSourceCatalogError error, int statusCode) => new Dictionary<string, object?>
+    {
+        ["available"] = false,
+        ["errorCode"] = error.Code,
+        ["httpStatus"] = statusCode,
+        ["message"] = error.Message,
+        ["echo"] = false,
+        ["data"] = null,
+        ["clearance"] = null,
+    };
+
+    private static IResult EvidenceCatalogTransportFailure(string code, string field)
+    {
+        var error = new EvidenceSourceCatalogError(
+            code,
+            field,
+            code == EvidenceSourceCatalogValidator.CodeMalformedRequest
+                ? "Malformed request. No catalog or value is echoed."
+                : "Unknown source id. The closed catalog contains seven sources.");
+        return Results.Text(
+            JsonSerializer.Serialize(EvidenceCatalogFailureWire(error, StatusCodes.Status400BadRequest), EvidenceCatalogWireOptions),
+            EvidenceCatalogWireContentType,
+            statusCode: StatusCodes.Status400BadRequest);
+    }
 }
