@@ -41,7 +41,18 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $suites = @('--maharera-validator', '--maharera-preview', '--maharera-endpoints', '--municipal-tax-validator', '--municipal-tax-preview', '--municipal-tax-endpoints', '--cersai-validator', '--cersai-preview', '--cersai-endpoints', '--asr-service', '--asr-endpoints')
+          $suites = @(
+            '--maharera-validator', '--maharera-preview', '--maharera-endpoints',
+            '--municipal-tax-validator', '--municipal-tax-preview', '--municipal-tax-endpoints',
+            '--cersai-validator', '--cersai-preview', '--cersai-endpoints',
+            '--asr-service', '--asr-endpoints',
+            # NET096-099: public evidence catalog contract, domain, service, loopback.
+            '--evidence-sources', '--evidence-source-catalog', '--evidence-source-catalog-service', '--evidence-endpoints',
+            # NET102-108: public synthetic market validation, analytics and suppression.
+            '--market-sample-validator', '--market-sample-eligibility', '--market-area-normalization',
+            '--market-sale-deduplication', '--market-comparable-selection', '--market-rate-statistics',
+            '--market-metric-suppression'
+          )
           foreach ($suite in $suites) {
             $output = dotnet run --project Property.Api.ContractTests/Property.Api.ContractTests.csproj --no-build --no-restore -- $suite | Tee-Object -Variable lines
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
