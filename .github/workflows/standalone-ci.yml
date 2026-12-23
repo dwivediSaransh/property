@@ -1,0 +1,52 @@
+name: Property standalone CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Property standalone backend focused contract gate
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9
+        with:
+          dotnet-version: |
+            10.0.401
+            11.0.101
+      - name: Restore and build
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((dotnet --version) -ne '11.0.101') { throw 'Unexpected SDK' }
+          dotnet restore Property.Api.sln
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet build Property.Api.sln --no-restore
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Synthetic service and loopback HTTP focused checks (private frontend parity excluded)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $suites = @('--maharera-validator', '--maharera-preview', '--maharera-endpoints', '--municipal-tax-validator', '--municipal-tax-preview', '--municipal-tax-endpoints', '--cersai-validator', '--cersai-preview', '--cersai-endpoints', '--asr-service', '--asr-endpoints')
+          foreach ($suite in $suites) {
+            $output = dotnet run --project Property.Api.ContractTests/Property.Api.ContractTests.csproj --no-build --no-restore -- $suite | Tee-Object -Variable lines
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            $output | Write-Host
+            if (($lines -join [Environment]::NewLine) -notmatch '(?m)^[1-9][0-9]* .+checks passed \(focused\)\s*$') {
+              throw "No positive focused-check conclusion for $suite"
+            }
+          }
