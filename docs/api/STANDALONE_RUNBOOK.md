@@ -1,6 +1,6 @@
 # Standalone Property API developer setup
 
-ASP.NET Core net10.0 preview API with no external NuGet/database/provider dependency. Runtime binds numeric loopback only; no actual provider access or customer data. The 95 MHP-NET authored/reviewed slices are migrated from the canonical Coefficiant backend, whose shared ledger remains authoritative.
+ASP.NET Core net11.0 preview API with no external NuGet/database/provider dependency. Runtime binds numeric loopback only; no actual provider access or customer data. The 95 MHP-NET authored/reviewed slices are migrated from the canonical Coefficiant backend, whose shared ledger remains authoritative.
 
 Run from standalone Property repository root:
 
